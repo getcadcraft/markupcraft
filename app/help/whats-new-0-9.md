@@ -2,7 +2,7 @@
 title: What's new in 0.9 (earlier)
 summary: Notes and a pasteboard that never print, encrypted private notes and a clean copy for the client, batch links for a whole drawing set, an Arc tool with ten methods, following another reviewer in Live, and a fix for deleted markups staying in the saved PDF.
 section: start
-order: 8
+order: 9
 keywords: whats new 0.9, earlier release, whats new, what's new, 0.9, release notes, changelog, notes, pasteboard, private notes, passphrase, encrypted, hide notes, show notes, clean copy, snapshot, batch links, sheet callouts, link sheets, title block, sheet number, addendum, renumber, pdf link, arc, arc methods, three point arc, radius, follow, follow me, live, class view, people list, deleted markup, tooltips, tab titles, whats new, what's new, release notes, changelog, changes, 0.8, 0.8.1, version, new features, task, tasks, assignee, due day, overdue, check now, what changed, revisions, compare, voice note, decision, redline, answers file, drafter, assistant, mcp, problems, languages, input devices, trackpad, toolbar rows, property grid, update
 ---
 

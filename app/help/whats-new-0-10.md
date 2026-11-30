@@ -2,7 +2,7 @@
 title: What's new in 0.10 (earlier)
 summary: Switching sheets in a 2,000-sheet set no longer causes long pauses, revision clouds and a drawing changelog for the tender and construction stage, and toolbar buttons that are real commands.
 section: start
-order: 7
+order: 8
 keywords: whats new 0.10, earlier release, whats new, what's new, 0.10, release notes, changelog, changes, version, new features, big sets, 2000 sheets, sheet list, switch sheets, pauses, revision cloud, drawing changelog, issues, revisions, tender, construction stage, pdf to model, toolbar buttons, commands, pro layouts, trackpad, swipe, tour
 ---
 

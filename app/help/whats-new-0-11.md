@@ -2,7 +2,7 @@
 title: What's new in 0.11 (earlier)
 summary: PDF form fields you can see, edit and add, each page's size and paper name, big PDFs read once instead of twice, and notes that come and go with Land records.
 section: start
-order: 6
+order: 7
 keywords: whats new 0.11, earlier release, whats new, what's new, 0.11, release notes, changelog, changes, version, new features, pdf form, form fields, fill form, add fields, page size, paper name, a series, b series, c series, ansi, arch, mixed set, big pdf, read once, land records, parcel notes, menus, pop-up, dock, interface style, icons, theme
 ---
 
