@@ -2,7 +2,7 @@
 title: Neuerungen in 0.9 (früher)
 summary: Notizen und eine Ablagefläche, die nie gedruckt werden, verschlüsselte private Notizen und eine bereinigte Kopie für den Kunden, Stapelverknüpfungen für einen ganzen Zeichnungssatz, ein Bogenwerkzeug mit zehn Methoden, das Folgen eines anderen Prüfers in Live und eine Korrektur, nach der gelöschte Markierungen nicht mehr in der gespeicherten PDF bleiben.
 keywords: Neuerungen 0.9, frühere Version, Neuerungen, Was ist neu, 0.9, Versionshinweise, Änderungsprotokoll, Notizen, Ablagefläche, private Notizen, Passphrase, verschlüsselt, Notizen ausblenden, Notizen anzeigen, bereinigte Kopie, Momentaufnahme, Stapelverknüpfungen, Blattverweise, Blätter verknüpfen, Schriftfeld, Blattnummer, Nachtrag, umnummerieren, PDF-Link, Bogen, Bogenmethoden, Dreipunktbogen, Radius, folgen, Folge mir, Live, Klassenansicht, Personenliste, gelöschte Markierung, Tooltips, Registerkartentitel, Neuerungen, Was ist neu, Versionshinweise, Änderungsprotokoll, Änderungen, 0.8, 0.8.1, Version, neue Funktionen, Aufgabe, Aufgaben, Zuständige Person, Fälligkeitstag, überfällig, Jetzt prüfen, was sich geändert hat, Revisionen, Vergleichen, Sprachnotiz, Entscheidung, Redline, Antwortdatei, Zeichner, Assistent, mcp, Probleme, Sprachen, Eingabegeräte, Trackpad, Symbolleistenzeilen, Eigenschaftsraster, Aktualisierung
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Das hat sich in MarkupCraft 0.9 gegenüber 0.8.1 geändert. Die Grundidee: Ihre Arbeitsnotizen bleiben aus dem Dokument heraus, das der Kunde erhält, und ein ganzer Zeichnungssatz kann in einem Durchgang verknüpft werden.

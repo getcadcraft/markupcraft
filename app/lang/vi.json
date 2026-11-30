@@ -1966,6 +1966,8 @@
   "ws.panel": "Tìm kiếm và lớp",
   "ws.scale": "Tỷ lệ",
   "ws.reviewer": "Tên của bạn",
+  "ui.vp.view": "Chế độ xem {n}",
+  "ui.vp.activate": "Đặt {view} làm chế độ xem đang hoạt động",
   "ws.opt.open": "Mở PDF hoặc bắt đầu với các trang trống.",
   "ws.opt.pick": "Nhấp vào đánh dấu để chọn, hoặc chọn một công cụ.",
   "ws.opt.tool": "Esc kết thúc công cụ.",

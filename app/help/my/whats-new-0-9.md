@@ -2,7 +2,7 @@
 title: 0.9 တွင် အသစ်များ (ယခင်)
 summary: ဘယ်တော့မှ မပရင့်သော မှတ်စုများနှင့် pasteboard၊ ကုဒ်ပြုထားသော ကိုယ်ပိုင်မှတ်စုများနှင့် ဖောက်သည်အတွက် သန့်စင်သော မိတ္တူ၊ စာရွက်အစုတစ်ခုလုံးအတွက် အစုလိုက် လင့်ခ်များ၊ ဆယ်နည်းပါ Arc ကိရိယာ၊ Live တွင် အခြားပြန်လည်သုံးသပ်သူကို လိုက်ခြင်းနှင့် ဖျက်ထားသော မှတ်ချက်များ သိမ်းထားသော PDF တွင် ကျန်နေခြင်း ပြင်ဆင်ချက်။
 keywords: 0.9 အသစ်, ယခင် ဗားရှင်း, အသစ်ဖြစ်ပုံ, 0.9, ဗားရှင်းမှတ်စု, changelog, မှတ်စုများ, pasteboard, ကိုယ်ပိုင်မှတ်စု, passphrase, ကုဒ်ပြု, မှတ်စုဝှက်, သန့်စင်မိတ္တူ, snapshot, အစုလိုက်လင့်ခ်, စာရွက် ရည်ညွှန်းချက်, စာရွက်ချိတ်ရန်, title block, sheet number, addendum, renumber, pdf link, arc, arc methods, three point arc, radius, follow, follow me, live, class view, လူစာရင်း, ဖျက်ထားသော မှတ်ချက်, tooltips, tab titles, အသစ်များ, 0.8, 0.8.1, ဗားရှင်း, အင်္ဂါရပ်အသစ်များ, task, လုပ်ငန်း, assignee, due day, overdue, ယခု စစ်ဆေးရန်, ဘာပြောင်းခဲ့သလဲ, revisions, compare, voice note, decision, redline, answers file, drafter, assistant, mcp, problems, ဘာသာစကားများ, input devices, trackpad, toolbar rows, property grid, update
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 ဤသည်မှာ MarkupCraft 0.8.1 နှင့် နှိုင်းယှဉ်လျှင် 0.9 တွင် ပြောင်းလဲချက်များ ဖြစ်သည်။ အဓိကအယူအဆမှာ သင်၏ အလုပ်မှတ်စုများသည် ဖောက်သည်ရရှိသော စာမျက်နှာပေါ်တွင် မပါဝင်ဘဲ နေမည်ဖြစ်ပြီး ဒရော်ဝင်းစာရွက်အစုတစ်ခုလုံးကို တစ်ကြိမ်တည်းဖြင့် လင့်ခ်ချိတ်နိုင်သည်။

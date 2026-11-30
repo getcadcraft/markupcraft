@@ -2116,6 +2116,8 @@
   "ws.panel": "Zoeken en lagen",
   "ws.scale": "Schaal",
   "ws.reviewer": "Uw naam",
+  "ui.vp.view": "Weergave {n}",
+  "ui.vp.activate": "{view} de actieve weergave maken",
   "ws.opt.open": "Open een pdf of begin met lege pagina's.",
   "ws.opt.pick": "Klik op een markup om die te selecteren, of kies een gereedschap.",
   "ws.opt.tool": "Esc beëindigt het gereedschap.",

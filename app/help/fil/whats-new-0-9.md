@@ -2,7 +2,7 @@
 title: Ano ang bago sa 0.9 (mas maaga)
 summary: Mga note at pasteboard na hindi kailanman nagpi-print, naka-encrypt na private note at malinis na kopya para sa client, batch links para sa buong set ng drawing, Arc tool na may sampung paraan, pagsunod sa ibang reviewer sa Live, at ayos para sa mga deleted markup na nananatili sa na-save na PDF.
 keywords: ano ang bago 0.9, nakaraang release, whats new, what's new, 0.9, release notes, changelog, notes, pasteboard, private notes, passphrase, encrypted, itago ang notes, ipakita ang notes, clean copy, snapshot, batch links, sheet callouts, link sheets, title block, sheet number, addendum, renumber, pdf link, arc, arc methods, three point arc, radius, follow, follow me, live, class view, people list, deleted markup, tooltips, tab titles, 0.8, 0.8.1, version, bagong feature, task, tasks, assignee, due day, overdue, check now, ano ang nagbago, revisions, compare, voice note, decision, redline, answers file, drafter, assistant, mcp, problems, languages, input devices, trackpad, toolbar rows, property grid, update
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Ito ang mga nagbago sa MarkupCraft 0.9, kumpara sa 0.8.1. Ang pangunahing ideya ay nananatiling wala sa pahinang natatanggap ng client ang iyong mga working note, at maaaring i-link ang buong set ng drawing sa isang bagsakan.

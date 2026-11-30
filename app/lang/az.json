@@ -2116,6 +2116,8 @@
   "ws.panel": "Tapma və qatlar",
   "ws.scale": "Miqyas",
   "ws.reviewer": "Adınız",
+  "ui.vp.view": "Görünüş {n}",
+  "ui.vp.activate": "{view} aktiv görünüş edin",
   "ws.opt.open": "PDF açın və ya boş səhifələrlə başlayın.",
   "ws.opt.pick": "Markupu seçmək üçün klikləyin və ya alət seçin.",
   "ws.opt.tool": "Esc alətdən çıxır.",

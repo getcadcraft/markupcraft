@@ -2116,6 +2116,8 @@
   "ws.panel": "Tafuta na tabaka",
   "ws.scale": "Skeli",
   "ws.reviewer": "Jina lako",
+  "ui.vp.view": "Mwonekano {n}",
+  "ui.vp.activate": "Fanya {view} kuwa mwonekano amilifu",
   "ws.opt.open": "Fungua PDF au anza na kurasa tupu.",
   "ws.opt.pick": "Bofya alama ili kuichagua, au chagua zana.",
   "ws.opt.tool": "Esc inamaliza zana.",

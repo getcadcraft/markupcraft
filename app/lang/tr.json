@@ -2116,6 +2116,8 @@
   "ws.panel": "Bul ve katmanlar",
   "ws.scale": "Ölçek",
   "ws.reviewer": "Adınız",
+  "ui.vp.view": "Görünüm {n}",
+  "ui.vp.activate": "{view} etkin görünüm yap",
   "ws.opt.open": "Bir PDF açın ya da boş sayfalarla başlayın.",
   "ws.opt.pick": "Seçmek için bir işaretlemeye tıklayın ya da bir araç seçin.",
   "ws.opt.tool": "Esc aracı bitirir.",

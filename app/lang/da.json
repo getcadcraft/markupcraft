@@ -2116,6 +2116,8 @@
   "ws.panel": "Find og lag",
   "ws.scale": "Målestok",
   "ws.reviewer": "Dit navn",
+  "ui.vp.view": "Visning {n}",
+  "ui.vp.activate": "Gør {view} til den aktive visning",
   "ws.opt.open": "Åbn en PDF, eller start med tomme sider.",
   "ws.opt.pick": "Klik på en markering for at vælge den, eller vælg et værktøj.",
   "ws.opt.tool": "Esc afslutter værktøjet.",

@@ -85,6 +85,7 @@ export function mountActions(ctx) {
     'paste-in-place': () => { ctx.paste('place'); },
     'paste-picture': () => { ctx.pastePictureMenu(); },
     'insert-picture': () => { insertPicture(); },
+    'my-objects': () => { window.markupcraft.myObjects?.open(); },   // 0.12 PO.3
     'save-stamp': async () => { if (ST.tool === 'content') { const cc = await ctx.baseUi.copy(); if (cc) ctx.saveStamp({ content: cc }); } else ctx.saveStamp(); },
     'duplicate': () => { ctx.duplicate(); },
     'select-all': () => { ctx.selectAll(); },

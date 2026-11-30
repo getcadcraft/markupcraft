@@ -2,7 +2,7 @@
 title: Kas jauns 0.9 (iepriekš)
 summary: Piezīmes un laukums, kas nekad netiek drukāts, šifrētas privātās piezīmes un tīra kopija klientam, masveida saites visam rasējumu komplektam, Loka rīks ar desmit metodēm, sekošana citam pārskatītājam Live režīmā un labojums dzēstām atzīmēm, kas paliek saglabātajā PDF.
 keywords: kas jauns 0.9, iepriekšējs laidiens, kas jauns, 0.9, izlaiduma piezīmes, izmaiņu žurnāls, piezīmes, laukums, privātās piezīmes, parole, šifrēts, paslēpt piezīmes, rādīt piezīmes, tīra kopija, momentuzņēmums, masveida saites, lapu norādes, saistīt lapas, titula bloks, lapas numurs, papildinājums, pārnumurēt, PDF saite, loks, loka metodes, trīs punktu loks, rādiuss, sekot, sekot man, live, klases skats, dalībnieku saraksts, dzēsta atzīme, rīka padomi, cilņu nosaukumi, kas jauns, izlaiduma piezīmes, izmaiņas, 0.8, 0.8.1, versija, jaunas funkcijas, uzdevums, uzdevumi, izpildītājs, termiņa diena, nokavēts, pārbaudīt tagad, kas mainījies, versijas, salīdzināt, balss piezīme, lēmums, pārskatīšanas atzīmes, atbilžu fails, sagatavotājs, palīgs, mcp, problēmas, valodas, ievades ierīces, skārienpaliktnis, rīkjoslas rindas, rekvizītu režģis, atjauninājums
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Šis ir MarkupCraft 0.9 izmaiņu apraksts salīdzinājumā ar 0.8.1. Galvenā ideja: jūsu darba piezīmes paliek ārpus lapas, ko saņem klients, un visu rasējumu komplektu var saistīt vienā gaitā.

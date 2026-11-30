@@ -2116,6 +2116,8 @@
   "ws.panel": "Søk og layer",
   "ws.scale": "Målestokk",
   "ws.reviewer": "Navnet ditt",
+  "ui.vp.view": "Visning {n}",
+  "ui.vp.activate": "Gjør {view} til den aktive visningen",
   "ws.opt.open": "Åpne en PDF eller start blanke sider.",
   "ws.opt.pick": "Klikk på en markering for å velge den, eller velg et verktøy.",
   "ws.opt.tool": "Esc avslutter verktøyet.",

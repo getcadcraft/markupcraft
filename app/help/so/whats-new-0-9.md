@@ -2,7 +2,7 @@
 title: Waxa cusub 0.9 (hore)
 summary: Qoraallo iyo looxa aan waligood la daabicin, qoraallo gaar ah oo sirta leh iyo nuqul nadiif ah oo macmiilka loo diro, xidhiidhyo kooxeed oo dhammaan naqshadda loo sameeyo, qalab Qaanso oo leh toban habood, raacidda dib-u-eegaha kale ee Live, iyo hagaajin calaamadaha la tirtiray ee ku sii jira PDF-ka la kaydiyay.
 keywords: waxa cusub 0.9, nooca hore, waxa cusub, 0.9, sheekada nooca, changelog, qoraallo, looxa, qoraallo gaar ah, erayga sirta, sirta, qarsoon, qari qoraallada, muuji qoraallada, nuqul nadiif ah, sawir, xidhiidhyada kooxeed, tilmaamaha xaashiyada, xidhiidh xaashiyada, xaashi, dib u tirin, arc, habka qaansada, qaanso saddex-barreed, radius, raac, raac i, live, aragtida fasalka, liiska dadka, calaamad la tirtiray, tooltips, cinwaanka tabka, waxa cusub, 0.8, 0.8.1, nooca, astaamo cusub, hawl, hawlaha, xil-qaate, taariikhda dhammaadka, dib u dhacay, hubi hadda, waxa beddelay, dib-u-eegis, isbarbardhig, duubista codka, go'aan, redline, faylka jawaabaha, naqshadeeye, caawiye, mcp, dhibaatooyin, luqadaha, qalabka gelinta, trackpad, safafka qalabka, property grid, cusboonaysiin
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Tani waa wixii isbeddelay MarkupCraft 0.9, marka la barbardhigo 0.8.1. Fikradda ugu weyn waa in qoraalladaadu ka maqnaadaan bogga macmiilku helo, iyo in naqshadda oo dhan lagu xidhi karo hal marin.

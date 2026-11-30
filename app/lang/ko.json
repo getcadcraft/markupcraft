@@ -1966,6 +1966,8 @@
   "ws.panel": "찾기 및 도면층",
   "ws.scale": "축척",
   "ws.reviewer": "이름",
+  "ui.vp.view": "뷰 {n}",
+  "ui.vp.activate": "{view}을(를) 활성 뷰로 설정",
   "ws.opt.open": "PDF를 열거나 빈 페이지로 시작합니다.",
   "ws.opt.pick": "마크업을 클릭하여 선택하거나 도구를 고르십시오.",
   "ws.opt.tool": "Esc 키로 도구를 종료합니다.",

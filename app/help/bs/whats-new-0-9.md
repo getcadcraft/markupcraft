@@ -2,7 +2,7 @@
 title: Šta je novo u 0.9 (ranije)
 summary: Bilješke i radna ploča koje se nikad ne štampaju, šifrovane privatne bilješke i čista kopija za klijenta, grupne veze za cijeli set crteža, alat Luk s deset metoda, praćenje drugog pregledača u Live sesiji i ispravka za obrisane oznake koje ostaju u spašenom PDF-u.
 keywords: šta je novo 0.9, raniji izdanje, šta je novo, 0.9, bilješke o izdanju, dnevnik promjena, bilješke, radna ploča, privatne bilješke, lozinka, šifrovano, sakrij bilješke, prikaži bilješke, čista kopija, snimak, grupne veze, veze oznaka lista, poveži listove, blok naslova, broj lista, dodatak, preimenovanje, pdf veza, luk, metode luka, luk kroz tri tačke, poluprečnik, prati, prati me, live, pogled razreda, spisak ljudi, obrisana oznaka, savjeti, naslovi kartica, promjene, 0.8, 0.8.1, verzija, nove funkcije, zadatak, zadaci, zaduženi, rok, prekoračen rok, provjeri sada, šta se promijenilo, revizije, poređenje, glasovna bilješka, odluka, redline, datoteka odgovora, crtač, asistent, mcp, problemi, jezici, ulazni uređaji, trackpad, redovi alatne trake, tabela svojstava, ažuriranje
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Ovo se promijenilo u MarkupCraftu 0.9 u odnosu na 0.8.1. Glavna ideja je da radne bilješke ostaju van stranice koju dobija klijent, a cijeli set crteža može se povezati u jednom prolazu.

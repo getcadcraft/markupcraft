@@ -2,7 +2,7 @@
 title: Nýtt í 0.9 (eldra)
 summary: Athugasemdir og klippiborð sem prentast aldrei, dulkóðaðar einkaathugasemdir og hreint afrit fyrir viðskiptavininn, fjöldatenglar fyrir heilt teikningasett, bogaverkfæri með tíu aðferðum, að fylgja öðrum yfirferðaraðila í Live og lagfæring á því að eydd merking haldist í vistaðri PDF-skrá.
 keywords: nýtt 0.9, eldri útgáfa, hvað er nýtt, 0.9, útgáfuskýringar, breytingaskrá, athugasemdir, klippiborð, einkaathugasemdir, lykilsetning, dulkóðað, fela athugasemdir, sýna athugasemdir, hreint afrit, mynd, fjöldatenglar, tenglar á blöð, titilreitur, blaðnúmer, viðauki, endurnúmera, pdf-tengill, bogi, bogaaðferðir, þriggja punkta bogi, radíus, fylgja, fylgja mér, live, bekkjarsýn, listi yfir fólk, eydd merking, vísbendingar, titlar flipa, breytingar, 0.8, 0.8.1, útgáfa, nýir eiginleikar, verkefni, úthlutun, skiladagur, útrunnið, athuga núna, hvað breyttist, endurskoðanir, bera saman, raddathugasemd, ákvörðun, rauðlína, svarskrá, teiknari, aðstoðarmaður, mcp, vandamál, tungumál, inntakstæki, snertiborð, línur tækjastikunnar, eiginleikatafla, uppfærsla
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Þetta er það sem breyttist í MarkupCraft 0.9 miðað við 0.8.1. Meginhugmyndin er að vinnuathugasemdirnar þínar haldist af síðunni sem viðskiptavinurinn fær, og að heilt teikningasett sé hægt að tengja í einni umferð.

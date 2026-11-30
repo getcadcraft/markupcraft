@@ -2,7 +2,7 @@
 title: Nyt i 0.9 (tidligere)
 summary: Notater og en opslagstavle, der aldrig udskrives, krypterede private notater og en ren kopi til kunden, batch-links for et helt tegningssæt, et Bue-værktøj med ti metoder, at følge en anden gennemgår i Live, og en rettelse af slettede markeringer, der bliver i den gemte PDF.
 keywords: nyt i 0.9, tidligere udgivelse, nyheder, hvad er nyt, 0.9, udgivelsesnoter, ændringslog, notater, opslagstavle, private notater, adgangssætning, krypteret, skjul notater, vis notater, ren kopi, øjebliksbillede, batch-links, arkhenvisninger, link ark, tegningshoved, arknummer, tillæg, omnummerering, pdf-link, bue, buemetoder, trepunktsbue, radius, følg, følg mig, live, klassevisning, personliste, slettet markering, værktøjstips, fanetitler, nyheder, ændringer, 0.8, 0.8.1, version, nye funktioner, opgave, opgaver, tildelt, forfaldsdag, overskredet, kontrollér nu, hvad der er ændret, revisioner, sammenlign, talebesked, beslutning, rettelse, svarfil, tegner, assistent, mcp, problemer, sprog, inputenheder, trackpad, værktøjslinjens rækker, egenskabsgitter, opdatering
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Dette er, hvad der er ændret i MarkupCraft 0.9 sammenlignet med 0.8.1. Hovedidéen er, at dine arbejdsnoter holdes væk fra den side, kunden får, og at et helt tegningssæt kan linkes på én gang.

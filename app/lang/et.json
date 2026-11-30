@@ -2116,6 +2116,8 @@
   "ws.panel": "Otsing ja kihid",
   "ws.scale": "Mõõtkava",
   "ws.reviewer": "Sinu nimi",
+  "ui.vp.view": "Vaade {n}",
+  "ui.vp.activate": "Muuda {view} aktiivseks vaateks",
   "ws.opt.open": "Ava PDF või alusta tühjade lehtedega.",
   "ws.opt.pick": "Klõpsa märgistusel, et see valida, või vali tööriist.",
   "ws.opt.tool": "Esc lõpetab tööriista.",

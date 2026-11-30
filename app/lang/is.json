@@ -2116,6 +2116,8 @@
   "ws.panel": "Leit og lög",
   "ws.scale": "Mælikvarði",
   "ws.reviewer": "Nafnið þitt",
+  "ui.vp.view": "Sýn {n}",
+  "ui.vp.activate": "Gera {view} að virkri sýn",
   "ws.opt.open": "Opnaðu PDF eða byrjaðu á auðum síðum.",
   "ws.opt.pick": "Smelltu á merkingu til að velja hana, eða veldu verkfæri.",
   "ws.opt.tool": "Esc lýkur verkfærinu.",

@@ -2266,6 +2266,8 @@
   "ws.panel": "Traženje i slojevi",
   "ws.scale": "Mjerilo",
   "ws.reviewer": "Vaše ime",
+  "ui.vp.view": "Prikaz {n}",
+  "ui.vp.activate": "Postavi {view} kao aktivni prikaz",
   "ws.opt.open": "Otvorite PDF ili započnite praznim stranicama.",
   "ws.opt.pick": "Kliknite oznaku da je odaberete ili odaberite alat.",
   "ws.opt.tool": "Esc završava alat.",

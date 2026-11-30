@@ -2266,6 +2266,8 @@
   "ws.panel": "Pronalaženje i slojevi",
   "ws.scale": "Razmjera",
   "ws.reviewer": "Tvoje ime",
+  "ui.vp.view": "Prikaz {n}",
+  "ui.vp.activate": "Postavi {view} kao aktivni prikaz",
   "ws.opt.open": "Otvori PDF ili započni prazne stranice.",
   "ws.opt.pick": "Klikni označavanje da ga odabereš ili izaberi alat.",
   "ws.opt.tool": "Esc završava alat.",

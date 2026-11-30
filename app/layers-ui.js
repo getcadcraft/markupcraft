@@ -35,9 +35,9 @@ export function mountLayers(ctx) {
       const st = store.layerState(n);
       return el('li', { className: 'mc-layer' + (n === ST.curLayer ? ' is-current' : ''), dataset: { layer: n } },
         el('button', { type: 'button', className: 'mc-layer-btn', 'aria-pressed': st.hidden ? 'false' : 'true', title: t(st.hidden ? 'layer.show' : 'layer.hide', { name: n }), dataset: { layerAct: 'eye' } },
-          el('i', { className: 'bi bi-' + (st.hidden ? 'eye-slash' : 'eye'), 'aria-hidden': 'true' }), el('span', { className: 'visually-hidden' }, t(st.hidden ? 'layer.show' : 'layer.hide', { name: n }))),
+          el('i', { className: 'bi bi-' + (st.hidden ? 'eye-slash' : 'eye'), 'aria-hidden': 'true' }), el('span', { className: 'visually-hidden' }, t(st.hidden ? 'layer.show' : 'layer.hide', { name: n }))),   // i18n-ignore: Bootstrap icon class
         el('button', { type: 'button', className: 'mc-layer-btn', 'aria-pressed': st.locked ? 'true' : 'false', title: t(st.locked ? 'layer.unlock' : 'layer.lock', { name: n }), dataset: { layerAct: 'lock' } },
-          el('i', { className: 'bi bi-' + (st.locked ? 'lock' : 'unlock'), 'aria-hidden': 'true' }), el('span', { className: 'visually-hidden' }, t(st.locked ? 'layer.unlock' : 'layer.lock', { name: n }))),
+          el('i', { className: 'bi bi-' + (st.locked ? 'lock' : 'unlock'), 'aria-hidden': 'true' }), el('span', { className: 'visually-hidden' }, t(st.locked ? 'layer.unlock' : 'layer.lock', { name: n }))),   // i18n-ignore: Bootstrap icon class
         el('button', { type: 'button', className: 'mc-layer-name', title: t('layer.current.title', { name: n }), 'aria-current': n === ST.curLayer ? 'true' : 'false', dataset: { layerAct: 'current' } }, n),
         el('span', { className: 'mc-muted mc-layer-n' }, String(count.get(n) || 0)),
         el('button', { type: 'button', className: 'mc-layer-btn', title: t('layer.more', { name: n }), dataset: { layerAct: 'rename' } }, el('i', { className: 'bi bi-pencil', 'aria-hidden': 'true' }), el('span', { className: 'visually-hidden' }, t('layer.more', { name: n }))));

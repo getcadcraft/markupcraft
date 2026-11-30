@@ -2,7 +2,7 @@
 title: Mitä uutta versiossa 0.9 (aiempi)
 summary: Huomautukset ja työalusta, jotka eivät koskaan tulostu, yksityiset salatut huomautukset ja puhdas kopio asiakkaalle, erälinkit koko piirustussarjalle, kaarityökalu kymmenellä menetelmällä, toisen katselijan seuraaminen Live-istunnossa sekä korjaus poistettujen merkintöjen jäämiseen tallennettuun PDF-tiedostoon.
 keywords: mitä uutta 0.9, aiempi julkaisu, mitä uutta, what's new, 0.9, julkaisutiedot, muutosloki, huomautukset, työalusta, yksityiset huomautukset, salalause, salattu, piilota huomautukset, näytä huomautukset, puhdas kopio, kuvakaappaus, erälinkit, arkkiviitteet, linkitä arkit, piirustusotsikko, arkin numero, lisäys, uudelleennumerointi, pdf-linkki, kaari, kaarimenetelmät, kolmen pisteen kaari, säde, seuraa, seuraa minua, live, luokkanäkymä, henkilöluettelo, poistettu merkintä, työkaluvihjeet, välilehtien otsikot, muutokset, 0.8, 0.8.1, versio, uudet ominaisuudet, tehtävä, tehtävät, vastuuhenkilö, eräpäivä, myöhässä, tarkista nyt, mikä muuttui, revisiot, vertaa, äänimuistiinpano, päätös, punakynä, vastaustiedosto, piirtäjä, avustaja, mcp, ongelmat, kielet, syöttölaitteet, kosketuslevy, työkalurivin rivit, ominaisuusruudukko, päivitys
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Tämä kuvaa, mitä muuttui versiossa MarkupCraft 0.9 verrattuna versioon 0.8.1. Pääajatus on, että työmuistiinpanot pysyvät poissa asiakkaalle menevältä sivulta, ja koko piirustussarja voidaan linkittää yhdellä kerralla.

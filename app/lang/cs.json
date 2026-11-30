@@ -2268,6 +2268,8 @@
   "ws.panel": "Hledání a vrstvy",
   "ws.scale": "Měřítko",
   "ws.reviewer": "Vaše jméno",
+  "ui.vp.view": "Pohled {n}",
+  "ui.vp.activate": "Nastavit {view} jako aktivní pohled",
   "ws.opt.open": "Otevřete PDF nebo začněte s prázdnými stranami.",
   "ws.opt.pick": "Kliknutím na poznámku ji vyberete, nebo zvolte nástroj.",
   "ws.opt.tool": "Esc ukončí nástroj.",

@@ -2,7 +2,7 @@
 title: Noutăți în 0.9 (anterioară)
 summary: Note și un panou alăturat care nu se tipăresc niciodată, note private criptate și o copie curată pentru client, legături în lot pentru un set complet de desene, un instrument Arc cu zece metode, urmărirea altui revizuitor în Live și o remediere pentru adnotările șterse care rămâneau în PDF-ul salvat.
 keywords: noutăți 0.9, versiune anterioară, noutăți, ce e nou, 0.9, note de lansare, jurnal modificări, note, panou alăturat, note private, parolă, criptat, ascundere note, afișare note, copie curată, captură, legături în lot, indicatoare de foaie, legare foi, bloc de titlu, număr foaie, addendum, renumerotare, legătură PDF, arc, metode arc, arc cu trei puncte, rază, urmărire, urmărește-mă, live, vizualizare pe clase, listă persoane, adnotare ștearsă, titluri file, 0.8, 0.8.1, versiune, funcții noi, sarcină, sarcini, persoană atribuită, zi scadentă, întârziate, verificare acum, ce s-a schimbat, revizii, comparare, notă vocală, decizie, linii roșii, fișier de răspunsuri, desenator, asistent, mcp, probleme, limbi, dispozitive de intrare, trackpad, rânduri bară de instrumente, grilă proprietăți, actualizare
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Aceasta este lista modificărilor din MarkupCraft 0.9, comparativ cu 0.8.1. Ideea principală este că notele de lucru rămân în afara paginii pe care o primește clientul, iar un întreg set de desene poate fi legat dintr-o singură trecere.

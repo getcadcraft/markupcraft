@@ -2,7 +2,7 @@
 title: Novinky vo verzii 0.9 (staršie)
 summary: Poznámky a pracovná plocha, ktoré sa nikdy netlačia, šifrované súkromné poznámky a čistá kópia pre klienta, dávkové prepojenia pre celú sadu výkresov, nástroj Oblúk s desiatimi metódami, sledovanie iného revidujúceho v relácii Live a oprava zmazaných poznámok, ktoré zostávali v uloženom PDF.
 keywords: novinky 0.9, staršie vydanie, novinky, čo je nové, 0.9, poznámky k vydaniu, zoznam zmien, poznámky, pracovná plocha, súkromné poznámky, heslo, šifrované, skryť poznámky, zobraziť poznámky, čistá kópia, snímka, dávkové prepojenia, odkazy na listy, prepojiť listy, popisové pole, číslo listu, dodatok, prečíslovanie, odkaz pdf, oblúk, metódy oblúka, oblúk tromi bodmi, polomer, sledovať, sledovať ma, live, zobrazenie tried, zoznam ľudí, zmazaná poznámka, popisky, názvy kariet, zoznam zmien, 0.8, 0.8.1, verzia, nové funkcie, úloha, úlohy, pridelenie, deň termínu, po termíne, skontrolovať teraz, čo sa zmenilo, revízie, porovnať, hlasová poznámka, rozhodnutie, červené opravy, súbor odpovedí, kreslič, asistent, mcp, problémy, jazyky, vstupné zariadenia, touchpad, riadky panela nástrojov, mriežka vlastností, aktualizácia
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Toto sa zmenilo vo verzii MarkupCraft 0.9 v porovnaní s verziou 0.8.1. Hlavná myšlienka je, že vaše pracovné poznámky zostávajú mimo strany, ktorú dostane klient, a že celú sadu výkresov možno prepojiť v jednom kroku.

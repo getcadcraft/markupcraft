@@ -2,7 +2,7 @@
 title: Nyheter i 0.9 (tidigare)
 summary: Anteckningar och en urklippsyta som aldrig skrivs ut, krypterade privata anteckningar och en ren kopia till kunden, batchlänkar för en hel ritningsuppsättning, ett Båge-verktyg med tio metoder, följning av en annan granskare i Live samt en rättning för borttagna markeringar som stannar kvar i den sparade PDF:en.
 keywords: nyheter 0.9, tidigare version, nyheter, vad är nytt, 0.9, versionsnoteringar, ändringslogg, anteckningar, urklippsyta, privata anteckningar, lösenord, krypterad, dölj anteckningar, visa anteckningar, ren kopia, ögonblicksbild, batchlänkar, bladhänvisningar, länka blad, ritningshuvud, bladnummer, tillägg, numrera om, pdf-länk, båge, bågmetoder, trepunktsbåge, radie, följ, följ mig, live, klassvy, deltagarlista, borttagen markering, verktygstips, flikrubriker, ändringar, 0.8, 0.8.1, version, nya funktioner, uppgift, uppgifter, tilldelad, förfallodag, försenad, kontrollera nu, vad som ändrats, revisioner, jämför, röstanteckning, beslut, redline, svarsfil, ritare, assistent, mcp, problem, språk, indataenheter, styrplatta, verktygsfältsrader, egenskapsrutnät, uppdatering
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Detta är vad som ändrats i MarkupCraft 0.9, jämfört med 0.8.1. Huvudidén är att dina arbetsanteckningar stannar utanför sidan som kunden får, och att en hel ritningsuppsättning kan länkas i ett enda svep.

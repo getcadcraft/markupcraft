@@ -2416,6 +2416,8 @@
   "ws.panel": "Szukanie i warstwy",
   "ws.scale": "Skala",
   "ws.reviewer": "Twoje imię i nazwisko",
+  "ui.vp.view": "Widok {n}",
+  "ui.vp.activate": "Ustaw widok {view} jako aktywny",
   "ws.opt.open": "Otwórz PDF lub zacznij od pustych stron.",
   "ws.opt.pick": "Kliknij adnotację, aby ją zaznaczyć, albo wybierz narzędzie.",
   "ws.opt.tool": "Esc kończy narzędzie.",

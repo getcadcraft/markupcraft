@@ -108,7 +108,7 @@ export class View {
   }
 
   resize() {
-    const r = this.stage.getBoundingClientRect();
+    const r = (this.sizeEl || this.stage).getBoundingClientRect();   // 0.12 FX.306: the active pane while the sheet is split
     const first = this.w <= 1;
     const cx = this.w / 2, cy = this.h / 2;
     this.w = Math.max(1, r.width); this.h = Math.max(1, r.height);
@@ -583,6 +583,7 @@ export class View {
 
   draw() {
     const { bctx: b, octx: o, dpr } = this;
+    const baseDrawn = this.dirtyBase;
     if (this.dirtyBase) {
       this.dirtyBase = false;
       b.setTransform(1, 0, 0, 1, 0, 0);
@@ -628,6 +629,7 @@ export class View {
       o.clearRect(0, 0, this.over.width, this.over.height);
       if (this.page) { o.setTransform(dpr, 0, 0, dpr, 0, 0); this.onOver?.(o, this); }
     }
+    if (baseDrawn) this.panes?.draw();   // 0.12 FX.306: the other panes of a split sheet (viewports-markupcraft.js)
   }
 
   // ---- painting display lists (shapes.js) ----

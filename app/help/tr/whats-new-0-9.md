@@ -2,7 +2,7 @@
 title: 0.9 sürümündeki yenilikler (önceki)
 summary: Notlar ve asla yazdırılmayan pano, şifreli özel notlar ve müşteri için temiz kopya, tüm bir çizim takımı için toplu bağlantılar, on yöntemli bir Yay aracı, Canlı'da başka bir inceleyiciyi takip etme ve silinen işaretlemelerin kaydedilmiş PDF'te kalmasını düzelten bir düzeltme.
 keywords: 0.9 yenilikleri, önceki sürüm, yenilikler, 0.9, sürüm notları, değişiklik günlüğü, notlar, pano, özel notlar, parola, şifreli, notları gizle, notları göster, temiz kopya, anlık görüntü, toplu bağlantılar, sayfa çağrıları, sayfa bağlantıları, başlık bloğu, sayfa numarası, zeyilname, yeniden numaralandırma, pdf bağlantısı, yay, yay yöntemleri, üç noktalı yay, yarıçap, takip et, canlı, sınıf görünümü, kişi listesi, silinen işaretleme, ipuçları, sekme başlıkları, 0.8, 0.8.1, sürüm, yeni özellikler, görev, asistan, atanan, bitiş günü, gecikmiş, şimdi denetle, neyin değiştiği, revizyonlar, karşılaştır, sesli not, karar, kırmızı kalem, yanıt dosyası, çizimci, asistan, mcp, sorunlar, diller, giriş aygıtları, dokunmatik yüzey, araç çubuğu satırları, özellik tablosu, güncelleme
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Bu, MarkupCraft 0.9'da 0.8.1'e göre neyin değiştiğidir. Ana fikir, çalışma notlarınızın müşterinin aldığı sayfada görünmemesi ve tüm bir çizim takımının tek seferde bağlanabilmesidir.

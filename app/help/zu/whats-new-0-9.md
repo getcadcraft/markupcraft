@@ -2,7 +2,7 @@
 title: Okusha ku-0.9 (ngaphambili)
 summary: Amanothi nebhodi lokusebenza okungaphrintwa, amanothi asese abethelwe nekhophi ehlanzekile yeklayenti, amaxhumanisi ngebhetshi wesethi yonke yemizobo, ithuluzi le-Arc enezindlela ezilishumi, ukulandela omunye umbuyekezi ku-Live, nokulungiswa kokumaka okususiwe okusalokhu kusePDF elondoloziwe.
 keywords: okusha 0.9, inguqulo edlule, okusha, izinto ezisha, 0.9, amanothi okuthoniwe, izinguquko, amanothi, ibhodi lokusebenza, amanothi asese, iphasiwedi, ifakwe ekhodini, bonisa amanothi, fihla amanothi, ikhophi ehlanzekile, isithombe, amaxhumanisi ngebhetshi, izimakhalekhukhwini zeshidi, xhuma amashidi, ibhulokhi yesihloko, inombolo yeshidi, addendum, ukubalwa kabusha, i-pdf link, arc, izindlela ze-arc, amajika amathathu wamaphoyinti, iradiyasi, landela, landela mina, live, ukubuka kwekilasi, uhlu lwabantu, okumakiwe okususiwe, amathiphu, izihloko zamathebhu, okusha, izinguquko, 0.8, 0.8.1, inguqulo, izici ezintsha, umsebenzi, imisebenzi, umuntu obekiwe, usuku lokufika, ephuzile, hlola manje, okushintshile, izinguquko zokubuyekeza, qhathanisa, inothi lezwi, inqumo, redline, ifayela lezimpendulo, umdwebi, umsizi, mcp, izinkinga, izilimi, amadivayisi okufaka, i-trackpad, imigqa yebha yamathuluzi, ipanele yezakhiwo, buyekeza
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Lokhu kushintshe kuMarkupCraft 0.9, uma kuqhathaniswa no-0.8.1. Umqondo oyinhloko ukuthi amanothi akho okusebenza ahlala ngaphandle kwekhasi umkliyenti alithola, nesethi yonke yemizobo ingaxhunyanwa ngokudlula kanye.

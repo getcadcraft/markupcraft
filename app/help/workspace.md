@@ -28,7 +28,7 @@ In full screen, {{key:Esc}} also makes the browser leave full screen. If you onl
 
 ## The toolbar
 
-Under the top bar, the tools are grouped and labeled:
+Under the top bar, the tools are grouped and labeled. {{ui:File}} and {{ui:Edit}} come first on the toolbar, then the tool groups:
 
 | Group | Buttons |
 |---|---|

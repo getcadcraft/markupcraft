@@ -2116,6 +2116,8 @@
   "ws.panel": "Raadinta iyo lakabyada",
   "ws.scale": "Miisaan",
   "ws.reviewer": "Magacaaga",
+  "ui.vp.view": "Aragti {n}",
+  "ui.vp.activate": "Ka dhig {view} aragtida firfircoon",
   "ws.opt.open": "Fur PDF ama bilow bogag madhan.",
   "ws.opt.pick": "Guji calaamad si aad u xusho, ama dooro qalab.",
   "ws.opt.tool": "Esc waa uu joojiyaa qalabka.",

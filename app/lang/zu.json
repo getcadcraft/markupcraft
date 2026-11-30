@@ -2116,6 +2116,8 @@
   "ws.panel": "Thola nezingqimba",
   "ws.scale": "Isikali",
   "ws.reviewer": "Igama lakho",
+  "ui.vp.view": "Ibonakude {n}",
+  "ui.vp.activate": "Yenza i-{view} ibe yibonakude esebenzayo",
   "ws.opt.open": "Vula i-PDF noma qala amakhasi angenalutho.",
   "ws.opt.pick": "Chofoza ukumaka ukuze ukukhethe, noma khetha ithuluzi.",
   "ws.opt.tool": "Esc iphetha ithuluzi.",

@@ -1229,7 +1229,8 @@ section('Arc tool: the ten methods (0.9 FX.137)');
   const cal = { mmPerPt: 1, unit: 'mm' };
   ok(near(tv('length', '150', cal).value, 150) && near(tv('radius', '-150', cal).value, -150) && tv('length', '12', null).error === 'sketch.err.scale' && tv('length', 'x', cal).error === 'sketch.err.length', 'a typed length or radius uses the sheet scale; minus is kept');
   const EN2 = JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8'));
-  const words = [...T.ARC_METHODS.map((m) => 'arc.method.' + m), ...new Set(T.ARC_METHODS.flatMap((m) => T.ROLES[m].map((r) => 'arc.role.' + r))),
+  const words = [...T.ARC_METHODS.map((m) => 'arc.method.' + m.toLowerCase()), // pretest-12: the app asks t('arc.method.' + m.toLowerCase()) (arc-draw-ui.js:20/36, props-ui.js:40) and every lang file has the lowercase keys
+...new Set(T.ARC_METHODS.flatMap((m) => T.ROLES[m].map((r) => 'arc.role.' + r))),
     ...['angle', 'length', 'direction', 'radius'].map((r) => 'arc.type.' + r), ...['degrees', 'line', 'same', 'chord', 'angle', 'direction', 'radius', 'full', 'incomplete', 'method'].map((e) => 'arc.err.' + e), 'arc.method', 'arc.esc'];
   ok(words.every((k) => typeof EN2[k] === 'string'), 'every method, step, prompt and error has its words in lang/en.json', words.filter((k) => !EN2[k]));
 }

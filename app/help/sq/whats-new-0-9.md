@@ -2,7 +2,7 @@
 title: Çfarë ka të re në 0.9 (më herët)
 summary: Shënime dhe tabelë e lirë që nuk shtypen kurrë, shënime private të enkriptuara dhe një kopje e pastër për klientin, lidhje në grup për një set të tërë vizatimesh, një mjet Hark me dhjetë metoda, ndjekja e një tjetri rishikues në Live, dhe një rregullim për shënimet e fshira që mbeten në PDF-in e ruajtur.
 keywords: çfarë ka të re 0.9, version i mëparshëm, çfarë ka të re, 0.9, shënimet e versionit, ndryshimet, shënime, tabelë e lirë, shënime private, frazë kalimi, enkriptuar, fshih shënimet, shfaq shënimet, kopje e pastër, foto, lidhje në grup, thirrje fletësh, lidh fletët, blloku i titullit, numri i fletës, shtesë, riemërto, lidhje pdf, hark, metodat e harkut, hark me tre pika, rreze, ndiq, ndiq të tjerët, live, pamja e klasës, lista e njerëzve, shënim i fshirë, tooltip, titujt e skedave, ndryshimet, 0.8, 0.8.1, version, veçori të reja, detyrë, detyrat, caktuar, data e afatit, me vonesë, kontrollo tani, çfarë ndryshoi, rishikime, krahaso, shënim zanor, vendim, redline, skedari i përgjigjeve, hartues, asistent, mcp, problemet, gjuhët, pajisjet hyrëse, trackpad, rreshtat e shiritit të veglave, shtyllë vetive, përditëso
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Kjo është ajo që ndryshoi në MarkupCraft 0.9, krahasuar me 0.8.1. Ideja kryesore është që shënimet e punës të mbeten jashtë faqes që merr klienti, dhe një set i tërë vizatimesh mund të lidhet në një kalim.

@@ -2116,6 +2116,8 @@
   "ws.panel": "Hanapin at layers",
   "ws.scale": "Scale",
   "ws.reviewer": "Ang pangalan mo",
+  "ui.vp.view": "Tanaw {n}",
+  "ui.vp.activate": "Gawing aktibong tanaw ang {view}",
   "ws.opt.open": "Magbukas ng PDF o magsimula ng blangkong pahina.",
   "ws.opt.pick": "I-click ang markup para piliin ito, o pumili ng tool.",
   "ws.opt.tool": "Ang Esc ang nagtatapos sa tool.",

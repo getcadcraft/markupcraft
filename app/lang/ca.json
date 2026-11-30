@@ -2116,6 +2116,8 @@
   "ws.panel": "Cerca i capes",
   "ws.scale": "Escala",
   "ws.reviewer": "El teu nom",
+  "ui.vp.view": "Vista {n}",
+  "ui.vp.activate": "Fes {view} la vista activa",
   "ws.opt.open": "Obre un PDF o comença amb pàgines en blanc.",
   "ws.opt.pick": "Fes clic en una marca per seleccionar-la, o tria una eina.",
   "ws.opt.tool": "Esc acaba l'eina.",

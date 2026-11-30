@@ -2,7 +2,7 @@
 title: Uudised versioonis 0.9 (varem)
 summary: Märkmed ja lauapind, mida ei prindita kunagi, krüpteeritud privaatsed märkmed ja puhas koopia kliendile, partiilingid kogu joonisekomplektile, kaarefunktsioon kümne meetodiga, teise kolleegi jälgimine Live-seansis ning parandus, mis jättis kustutatud märgistused salvestatud PDF-i.
 keywords: uudised 0.9, varasem väljaanne, uudised, 0.9, väljaande märkmed, muudatuste logi, märkmed, lauapind, privaatsed märkmed, parool, krüpteeritud, peida märkmed, näita märkmeid, puhas koopia, hetktõmmis, partiilingid, lehe viited, lehtede linkimine, tiitelplokk, lehe number, lisa, ümbernumbrimine, pdf-link, kaar, kaare meetodid, kolmepunktikaar, raadius, jälgi, jälgi mind, live, klassivaade, inimeste loend, kustutatud märgistus, tööriistavihjed, vahekaartide pealkirjad, muudatused, 0.8, 0.8.1, versioon, uued funktsioonid, ülesanne, ülesanded, vastutaja, tähtpäev, tähtaeg ületatud, kontrolli kohe, mis muutus, redaktsioonid, võrdle, häälmärkus, otsus, punane parandus, vastusefail, koostaja, abiline, mcp, probleemid, keeled, sisendseadmed, puuteplaat, tööriistariba read, omaduste ruudustik, uuendus
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 See on see, mis muutus MarkupCraft 0.9-s võrreldes versiooniga 0.8.1. Põhimõte on, et sinu töömärkmed jäävad kliendile antavalt lehelt välja ning kogu joonisekomplekti saab linkida ühe käiguga.

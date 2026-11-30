@@ -31,7 +31,7 @@ $__tools = [
     'Edit' => [['act:undo', 'arrow-counterclockwise'], ['act:redo', 'arrow-clockwise'], ['act:copy', 'copy'], ['act:paste', 'clipboard-plus']], // i18n-ignore
 ];
 $__tabs = ['props', 'list', 'punch', 'tasks', 'notes', 'field', 'chest', 'compare'];
-$__menu = [['cut', 'Ctrl+X'], ['copy', 'Ctrl+C'], ['paste', 'Ctrl+V'], ['paste-in-place', 'Ctrl+Shift+V'], ['paste-picture', 'Ctrl+V'], ['insert-picture', ''], ['duplicate', 'Ctrl+D'],
+$__menu = [['cut', 'Ctrl+X'], ['copy', 'Ctrl+C'], ['paste', 'Ctrl+V'], ['paste-in-place', 'Ctrl+Shift+V'], ['paste-picture', 'Ctrl+V'], ['insert-picture', ''], ['my-objects', ''], ['duplicate', 'Ctrl+D'],
            ['delete', 'Delete'], ['clean-pen', ''], null, ['save-stamp', ''], null, ['select-all', 'Ctrl+A'], ['select-none', 'Esc'], null, ['seltext', ''], ['copy-area', ''], ['line-up', '']];   // i18n-ignore (key names; 0.7.1 71.7 insert-picture, 71.9 save-stamp, 71.10 seltext; 0.8 D8.15 copy-area, line-up)
 /* File › Pages (0.4 K1): on the PDF the open sheet belongs to. */
 $__pagesMenu = [['print-pages', 'printer'], ['save-flat', 'file-earmark-lock'], ['save-clean', 'file-earmark-check'], ['slip-sheet', 'layers'], ['batch-links', 'link-45deg'], ['client-review', 'people'], null, ['page-rotate-cw', 'arrow-clockwise'], ['page-rotate-ccw', 'arrow-counterclockwise'],
@@ -56,6 +56,7 @@ $__k = static fn (string $s): string => str_replace([':', '-'], ['_', '_'], $s);
   <h1 class="visually-hidden"><?= Lang::e('ui.h1', ['app' => $app['name']]) ?></h1>
 
   <div class="mc-tools" role="toolbar" aria-label="<?= Lang::e('ui.toolbar') ?>">
+    <?php $__tools = array_merge(array_flip(['File', 'Edit']), $__tools); // ORS4 menu (owner 2026-11-27): File first, then Edit and View; each group keeps its key ?>
     <?php foreach ($__tools as $__group => $__items): $__gk = strtolower($__group); ?>
       <div class="mc-tool-group" role="group" data-tb-key="<?= e($__group) ?>" aria-label="<?= Lang::e('group.' . $__gk) ?>">
         <span class="mc-tool-label" aria-hidden="true"><?= Lang::e('group.' . $__gk) ?></span>

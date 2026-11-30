@@ -2,7 +2,7 @@
 title: Novetats de la versió 0.9 (anteriors)
 summary: Notes i una zona del costat que mai no s'imprimeixen, notes privades xifrades i una còpia neta per al client, enllaços en lot per a un joc complet de plànols, una eina d'arc amb deu mètodes, seguir un altre revisor en Live, i una correcció perquè les marques suprimides no es quedin al PDF desat.
 keywords: novetats 0.9, versió anterior, novetats, què hi ha de nou, 0.9, notes de la versió, registre de canvis, notes, zona del costat, notes privades, contrasenya, xifrat, amaga notes, mostra notes, còpia neta, instantània, enllaços en lot, crides de full, enllaça fulls, bloc de títol, número de full, addenda, renumerar, enllaç pdf, arc, mètodes d'arc, arc de tres punts, radi, segueix, segueix-me, live, vista de classe, llista de persones, marca suprimida, consells emergents, títols de pestanya, canvis, 0.8, 0.8.1, versió, funcions noves, tasca, tasques, persona assignada, dia límit, fora de termini, comprova ara, quins canvis, revisions, compara, nota de veu, decisió, marcatge de revisió, fitxer de respostes, delineant, assistent, mcp, problemes, idiomes, dispositius d'entrada, trackpad, files de la barra d'eines, graella de propietats, actualització
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Això és el que ha canviat a MarkupCraft 0.9, en comparació amb la 0.8.1. La idea principal és que les vostres notes de treball no surtin de la pàgina que rep el client, i que un joc complet de plànols es pot enllaçar en una sola passada.

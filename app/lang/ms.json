@@ -1966,6 +1966,8 @@
   "ws.panel": "Cari dan lapisan",
   "ws.scale": "Skala",
   "ws.reviewer": "Nama anda",
+  "ui.vp.view": "Paparan {n}",
+  "ui.vp.activate": "Jadikan {view} paparan aktif",
   "ws.opt.open": "Buka PDF atau mula dengan halaman kosong.",
   "ws.opt.pick": "Klik markup untuk memilihnya, atau pilih alat.",
   "ws.opt.tool": "Esc menamatkan alat.",

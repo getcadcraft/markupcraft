@@ -1966,6 +1966,8 @@
   "ws.panel": "検索とレイヤー",
   "ws.scale": "縮尺",
   "ws.reviewer": "名前",
+  "ui.vp.view": "ビュー {n}",
+  "ui.vp.activate": "{view} をアクティブなビューにする",
   "ws.opt.open": "PDFを開くか、白紙ページから始めます。",
   "ws.opt.pick": "マークアップをクリックして選択するか、ツールを選びます。",
   "ws.opt.tool": "Escキーでツールを終了します。",

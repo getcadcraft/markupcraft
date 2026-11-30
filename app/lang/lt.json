@@ -2421,6 +2421,8 @@
   "ws.panel": "Paieška ir sluoksniai",
   "ws.scale": "Mastelis",
   "ws.reviewer": "Jūsų vardas",
+  "ui.vp.view": "Rodinys {n}",
+  "ui.vp.activate": "Padaryti {view} aktyviu rodiniu",
   "ws.opt.open": "Atidarykite PDF arba pradėkite su tuščiais puslapiais.",
   "ws.opt.pick": "Spustelėkite žymėjimą, kad jį pasirinktumėte, arba pasirinkite įrankį.",
   "ws.opt.tool": "Esc baigia įrankį.",

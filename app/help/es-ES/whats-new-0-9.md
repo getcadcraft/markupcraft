@@ -2,7 +2,7 @@
 title: Novedades de la versión 0.9 (anteriores)
 summary: Notas y una mesa de trabajo que nunca se imprimen, notas privadas cifradas y una copia limpia para el cliente, enlaces por lotes para un conjunto completo de planos, una herramienta Arco con diez métodos, seguir a otro revisor en Live y una corrección para que las anotaciones borradas sigan en el PDF guardado.
 keywords: novedades 0.9, versión anterior, novedades, qué hay de nuevo, 0.9, notas de la versión, registro de cambios, notas, mesa de trabajo, notas privadas, frase de contraseña, cifrado, ocultar notas, mostrar notas, copia limpia, instantánea, enlaces por lotes, llamadas a hojas, enlazar hojas, bloque de rótulos, número de hoja, adenda, renumerar, enlace pdf, arco, métodos de arco, arco de tres puntos, radio, seguir, seguir a otro, live, vista de clase, lista de personas, anotación borrada, información emergente, títulos de pestaña, cambios, 0.8, 0.8.1, versión, nuevas funciones, tarea, tareas, responsable, día límite, vencido, comprobar ahora, qué ha cambiado, revisiones, comparar, nota de voz, decisión, corrección, archivo de respuestas, delineante, asistente, mcp, problemas, idiomas, dispositivos de entrada, panel táctil, filas de la barra de herramientas, cuadrícula de propiedades, actualización
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Esto es lo que ha cambiado en MarkupCraft 0.9, respecto a la 0.8.1. La idea principal es que sus notas de trabajo no llegan a la página que recibe el cliente, y que un conjunto completo de planos se puede enlazar de una sola vez.

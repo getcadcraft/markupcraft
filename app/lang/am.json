@@ -2116,6 +2116,8 @@
   "ws.panel": "ፈልግ እና ንብርብሮች",
   "ws.scale": "ስኬል",
   "ws.reviewer": "ስምህ",
+  "ui.vp.view": "እይታ {n}",
+  "ui.vp.activate": "{view}ን ገባሪ እይታ አድርግ",
   "ws.opt.open": "PDF ይክፈቱ ወይም ባዶ ገጾችን ይጀምሩ።",
   "ws.opt.pick": "ምልክት ለመምረጥ ጠቅ ያድርጉ፣ ወይም መሣሪያ ይምረጡ።",
   "ws.opt.tool": "Esc መሣሪያውን ያቆማል።",

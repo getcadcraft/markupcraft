@@ -2116,6 +2116,8 @@
   "ws.panel": "Gjetja dhe shtresat",
   "ws.scale": "Shkallë",
   "ws.reviewer": "Emri yt",
+  "ui.vp.view": "Pamja {n}",
+  "ui.vp.activate": "Bëje {view} pamjen aktive",
   "ws.opt.open": "Hap një PDF ose fillo me faqe bosh.",
   "ws.opt.pick": "Kliko një shënim për ta përzgjedhur, ose zgjidh një mjet.",
   "ws.opt.tool": "Esc e mbyll mjetin.",

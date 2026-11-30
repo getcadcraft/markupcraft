@@ -2116,6 +2116,8 @@
   "ws.panel": "Keresés és rétegek",
   "ws.scale": "Méretarány",
   "ws.reviewer": "Az Ön neve",
+  "ui.vp.view": "Nézet {n}",
+  "ui.vp.activate": "A(z) {view} legyen az aktív nézet",
   "ws.opt.open": "Nyisson meg egy PDF-et, vagy indítson üres oldalakkal.",
   "ws.opt.pick": "Kattintson egy jelölésre a kijelöléséhez, vagy válasszon eszközt.",
   "ws.opt.tool": "Az Esc befejezi az eszközt.",

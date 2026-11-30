@@ -2116,6 +2116,8 @@
   "ws.panel": "Trova e layer",
   "ws.scale": "Scala",
   "ws.reviewer": "Il tuo nome",
+  "ui.vp.view": "Vista {n}",
+  "ui.vp.activate": "Imposta {view} come vista attiva",
   "ws.opt.open": "Aprire un PDF o iniziare con pagine vuote.",
   "ws.opt.pick": "Fare clic su un'annotazione per selezionarla, oppure scegliere uno strumento.",
   "ws.opt.tool": "Esc termina lo strumento.",
@@ -2753,5 +2755,9 @@
   "live.cr.helper": "{name} sta aiutando nel file.",
   "live.cr.someone": "L'insegnante",
   "live.cr.how.title": "Come funziona l'aula",
-  "live.cr.how.body": "Gli studenti conservano i propri file. Le loro modifiche arrivano nella finestra come copia di sola lettura tenuta in memoria. Guarda dentro apre una copia e segue la vista dello studente; Aiuta consente di modificare insieme a lui. Con un link di invito un'aula accoglie fino a 20 persone; una classe su una stessa rete può essere più grande."
+  "live.cr.how.body": "Gli studenti conservano i propri file. Le loro modifiche arrivano nella finestra come copia di sola lettura tenuta in memoria. Guarda dentro apre una copia e segue la vista dello studente; Aiuta consente di modificare insieme a lui. Con un link di invito un'aula accoglie fino a 20 persone; una classe su una stessa rete può essere più grande.",
+  "myobj.signin": "Accedi alla libreria",
+  "myobj.signout": "Esci dalla libreria",
+  "myobj.unreachable": "Impossibile raggiungere la libreria.",
+  "myobj.answered": "La libreria ha risposto {status}."
 }

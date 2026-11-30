@@ -2116,6 +2116,8 @@
   "ws.panel": "Suchen und Layer",
   "ws.scale": "Maßstab",
   "ws.reviewer": "Ihr Name",
+  "ui.vp.view": "Ansicht {n}",
+  "ui.vp.activate": "{view} als aktive Ansicht festlegen",
   "ws.opt.open": "Ein PDF öffnen oder leere Seiten beginnen.",
   "ws.opt.pick": "Eine Markierung anklicken, um sie zu wählen, oder ein Werkzeug wählen.",
   "ws.opt.tool": "Esc beendet das Werkzeug.",

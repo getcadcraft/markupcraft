@@ -2116,6 +2116,8 @@
   "ws.panel": "Haku ja tasot",
   "ws.scale": "Mittakaava",
   "ws.reviewer": "Nimesi",
+  "ui.vp.view": "Näkymä {n}",
+  "ui.vp.activate": "Aseta {view} aktiiviseksi näkymäksi",
   "ws.opt.open": "Avaa PDF tai aloita tyhjillä sivuilla.",
   "ws.opt.pick": "Napsauta merkintää valitaksesi sen tai valitse työkalu.",
   "ws.opt.tool": "Esc lopettaa työkalun.",

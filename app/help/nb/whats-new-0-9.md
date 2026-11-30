@@ -2,7 +2,7 @@
 title: Nytt i 0.9 (tidligere)
 summary: Notater og et limbord som aldri skrives ut, krypterte private notater og en ren kopi til kunden, batchlenker for et helt tegningssett, et Bue-verktøy med ti metoder, å følge en annen gjennomgåer i Live, og en rettelse for slettede markeringer som forblir i den lagrede PDF-en.
 keywords: nytt i 0.9, tidligere utgivelse, nytt i, hva er nytt, 0.9, versjonsnotater, endringslogg, notater, limbord, private notater, passfrase, kryptert, skjul notater, vis notater, ren kopi, øyeblikksbilde, batchlenker, arkhenvisninger, lenk ark, titleblokk, arknummer, tillegg, nummerere på nytt, pdf-lenke, bue, buemetoder, trepunktsbue, radius, følg, følg meg, live, klassevisning, personliste, slettet markering, verktøytips, fanetitler, nytt i, versjonsnotater, endringslogg, endringer, 0.8, 0.8.1, versjon, nye funksjoner, oppgave, oppgaver, ansvarlig, frist, forfalt, kontroller nå, hva som endret seg, revisjoner, sammenlign, talenotat, beslutning, rødlinje, svarfil, tegner, assistent, mcp, problemer, språk, inndataenheter, styreplate, verktøylinjerader, egenskapsrutenett, oppdatering
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Dette er hva som endret seg i MarkupCraft 0.9, sammenlignet med 0.8.1. Hovedideen er at arbeidsnotatene dine holdes borte fra siden kunden får, og at et helt tegningssett kan lenkes i ett trekk.

@@ -2,7 +2,7 @@
 title: Perkara baharu dalam 0.9 (terdahulu)
 summary: Nota dan papan tampal yang tidak pernah dicetak, nota persendirian yang disulitkan dan salinan bersih untuk klien, pautan berkelompok untuk keseluruhan set lukisan, alat Lengkok dengan sepuluh kaedah, mengikut penyemak lain dalam Live, dan pembetulan bagi markup yang dipadam yang kekal dalam PDF tersimpan.
 keywords: perkara baharu 0.9, keluaran terdahulu, perkara baharu, 0.9, nota keluaran, log perubahan, nota, papan tampal, nota persendirian, frasa laluan, disulitkan, sembunyi nota, tunjuk nota, salinan bersih, tangkapan, pautan berkelompok, pautan kenyataan helaian, pautkan helaian, blok tajuk, nombor helaian, addendum, nombor semula, pautan pdf, lengkok, kaedah lengkok, lengkok tiga titik, jejari, ikut, ikut saya, live, paparan kelas, senarai orang, markup dipadam, petua alat, tajuk tab, perkara baharu, 0.8, 0.8.1, versi, ciri baharu, tugasan, penerima tugas, hari akhir, lewat tempoh, semak sekarang, apa yang berubah, semakan, bandingkan, nota suara, keputusan, redline, fail jawapan, pelukis pelan, pembantu, mcp, masalah, bahasa, peranti input, trackpad, baris bar alat, grid sifat, kemas kini
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Ini ialah apa yang berubah dalam MarkupCraft 0.9, berbanding dengan 0.8.1. Idea utamanya ialah nota kerja anda kekal di luar halaman yang diterima klien, dan keseluruhan set lukisan boleh dipautkan dalam satu laluan.

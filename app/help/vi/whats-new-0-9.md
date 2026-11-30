@@ -2,7 +2,7 @@
 title: Có gì mới trong 0.9 (trước đó)
 summary: Ghi chú và bảng ghi tạm không bao giờ được in, ghi chú riêng tư được mã hóa và bản sao sạch cho khách hàng, liên kết hàng loạt cho cả bộ bản vẽ, công cụ Cung tròn với mười phương pháp, theo dõi một người duyệt khác trong Live, và sửa lỗi đánh dấu đã xóa vẫn còn trong PDF đã lưu.
 keywords: có gì mới 0.9, phiên bản trước, có gì mới, 0.9, ghi chú phát hành, nhật ký thay đổi, ghi chú, bảng ghi tạm, ghi chú riêng tư, cụm mật khẩu, mã hóa, ẩn ghi chú, hiện ghi chú, bản sao sạch, ảnh chụp, liên kết hàng loạt, chú thích tờ, liên kết tờ, khối tiêu đề, số tờ, phụ lục, đánh số lại, liên kết pdf, cung tròn, phương pháp cung tròn, cung ba điểm, bán kính, theo dõi, theo tôi, live, chế độ lớp, danh sách người, đánh dấu đã xóa, chú giải công cụ, tiêu đề thẻ, thay đổi, 0.8, 0.8.1, phiên bản, tính năng mới, nhiệm vụ, người được giao, ngày hạn, quá hạn, kiểm tra ngay, bản sửa đổi, so sánh, ghi âm giọng nói, quyết định, redline, tệp trả lời, người vẽ, trợ lý, mcp, vấn đề, ngôn ngữ, thiết bị nhập, bàn di chuột, số hàng thanh công cụ, lưới thuộc tính, cập nhật
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Đây là những gì đã thay đổi trong MarkupCraft 0.9, so với 0.8.1. Ý chính là các ghi chú làm việc của bạn không xuất hiện trên trang mà khách hàng nhận, và cả một bộ bản vẽ có thể được liên kết chỉ trong một lần.

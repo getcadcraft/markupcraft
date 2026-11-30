@@ -31,6 +31,7 @@ export function mountFiles(ctx) {
     list = await unbundle(list);   // 0.8 BIM-BUNDLE-OPEN: a project bundle opens as its layout sheets
     const pdfs = list.filter((f) => /\.pdf$/i.test(f.name) || f.type === 'application/pdf');
     const skipped = list.length - pdfs.length;
+    for (const f of list) if (!pdfs.includes(f)) await opts.onRefused?.(f);   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused) (opts.onRefused: markupcraft.js openHostFiles)
     if (!pdfs.length) { status(list[0]?.name ? t('open.not_pdf.named', { file: list[0].name }) : t('open.not_pdf')); return; }
     busy(t('open.loading'));
     await frame();
@@ -61,6 +62,7 @@ export function mountFiles(ctx) {
         for (const n of rec.notes) errors.push(t('open.note', { file: f.name, note: n }));
       } catch (e) {
         errors.push(e.message || String(e));
+        await opts.onRefused?.(f);   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
       }
     }
     ctx.rebuildSheets();

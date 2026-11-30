@@ -63,6 +63,7 @@ export function mountBlank(ctx) {
       busy('');
       if (!await openFiles([new File([bytes], name, { type: 'application/pdf' })])) return null;
       const f = files[n0];
+      window.dispatchEvent(new CustomEvent('cc-doc-new'));   // DI.1: the shell starts the document's details today (created = today, author = the signed-in name)
       status(t('new.done', { name, n: spec.pages, paper: t('new.paper.' + spec.paper), orient: t('new.orient.' + spec.orient).toLocaleLowerCase(document.documentElement.lang || undefined) }));
       return f;
     } catch (e) {

@@ -2116,6 +2116,8 @@
   "ws.panel": "Recherche et calques",
   "ws.scale": "Échelle",
   "ws.reviewer": "Votre nom",
+  "ui.vp.view": "Vue {n}",
+  "ui.vp.activate": "Rendre {view} la vue active",
   "ws.opt.open": "Ouvrez un PDF ou démarrez avec des pages vierges.",
   "ws.opt.pick": "Cliquez sur une annotation pour la sélectionner, ou choisissez un outil.",
   "ws.opt.tool": "Échap termine l'outil.",

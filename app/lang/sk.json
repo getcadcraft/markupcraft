@@ -2270,6 +2270,8 @@
   "ws.panel": "Hľadanie a hladiny",
   "ws.scale": "Mierka",
   "ws.reviewer": "Vaše meno",
+  "ui.vp.view": "Pohľad {n}",
+  "ui.vp.activate": "Nastaviť {view} ako aktívny pohľad",
   "ws.opt.open": "Otvorte PDF alebo začnite prázdnymi stranami.",
   "ws.opt.pick": "Kliknutím na poznámku ju vyberte, alebo zvoľte nástroj.",
   "ws.opt.tool": "Esc ukončí nástroj.",

@@ -2266,6 +2266,8 @@
   "ws.panel": "Meklēšana un slāņi",
   "ws.scale": "Mērogs",
   "ws.reviewer": "Jūsu vārds",
+  "ui.vp.view": "Skats {n}",
+  "ui.vp.activate": "Padarīt {view} par aktīvo skatu",
   "ws.opt.open": "Atveriet PDF vai sāciet ar tukšām lappusēm.",
   "ws.opt.pick": "Noklikšķiniet uz atzīmes, lai to atlasītu, vai izvēlieties rīku.",
   "ws.opt.tool": "Esc beidz rīku.",

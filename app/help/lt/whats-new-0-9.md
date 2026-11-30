@@ -2,7 +2,7 @@
 title: Kas naujo 0.9 versijoje (ankstesnė)
 summary: Pastabos ir šalinė sritis, kurios niekada nespausdinamos, šifruotos privačios pastabos ir švari kopija klientui, paketinės nuorodos visam brėžinių rinkiniui, lankų įrankis su dešimčia būdų, kito peržiūrėtojo sekimas Live sesijoje ir pataisa, kad ištrinti žymėjimai neliktų išsaugotame PDF.
 keywords: kas naujo 0.9, ankstesnis leidimas, kas naujo, 0.9, leidimo pastabos, pakeitimų žurnalas, pastabos, šalinė sritis, privačios pastabos, slaptafraze, šifruota, slėpti pastabas, rodyti pastabas, švari kopija, momentinė nuotrauka, paketinės nuorodos, lapų nuorodos, susieti lapus, antraštės blokas, lapo numeris, priedas, pervardijimas, pdf nuoroda, lankas, lankų būdai, trijų taškų lankas, spindulys, sekti, sekti mane, live, klasės vaizdas, dalyvių sąrašas, ištrintas žymėjimas, patarimai, skirtukų pavadinimai, 0.8, 0.8.1, versija, naujos funkcijos, užduotis, užduotys, atsakingasis, terminas, pavėluota, tikrinti dabar, kas pasikeitė, revizijos, palyginti, balso pastaba, sprendimas, raudonasis žymėjimas, atsakymų failas, brėžėjas, asistentas, mcp, problemos, kalbos, įvesties įrenginiai, jutiklinė plokštė, 3D pelė, įrankių juostos eilutės, ypatybių lentelė, atnaujinimas
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Tai, kas pasikeitė MarkupCraft 0.9 versijoje, palyginti su 0.8.1. Pagrindinė idėja: jūsų darbo pastabos lieka ne klientui skirtame puslapyje, o visą brėžinių rinkinį galima susieti vienu ėjimu.

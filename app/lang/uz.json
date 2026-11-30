@@ -2116,6 +2116,8 @@
   "ws.panel": "Qidiruv va qatlamlar",
   "ws.scale": "Masshtab",
   "ws.reviewer": "Ismingiz",
+  "ui.vp.view": "Ko'rinish {n}",
+  "ui.vp.activate": "{view}ni faol ko'rinishga o'tkazish",
   "ws.opt.open": "PDF faylini oching yoki boʻsh sahifalar yarating.",
   "ws.opt.pick": "Belgilashni tanlash uchun bosing yoki vositani tanlang.",
   "ws.opt.tool": "Esc asbobni yakunlaydi.",

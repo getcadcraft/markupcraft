@@ -2,7 +2,7 @@
 title: 0.9-da yeniliklər (əvvəlki)
 summary: Heç vaxt çap olunmayan qeydlər və pasteboard, şifrələnmiş şəxsi qeydlər və müştəri üçün təmiz nüsxə, bütün çertyoj dəsti üçün kütləvi keçidlər, on üsullu Qövs aləti, Live-da başqa bir rəyçini izləmək və silinmiş qeydlərin saxlanmış PDF-də qalmasının düzəldilməsi.
 keywords: 0.9-da yeniliklər, əvvəlki buraxılış, yeniliklər, 0.9, buraxılış qeydləri, dəyişikliklər jurnalı, qeydlər, pasteboard, şəxsi qeydlər, parol ifadəsi, şifrələnmiş, qeydləri gizlət, qeydləri göstər, təmiz nüsxə, snapshot, kütləvi keçidlər, vərəq çağırışları, vərəqlərə keçid, ştamp bloku, vərəq nömrəsi, əlavə, yenidən nömrələmə, pdf keçidi, qövs, qövs üsulları, üç nöqtəli qövs, radius, izləmək, məni izləyin, live, sinif görünüşü, iştirakçılar siyahısı, silinmiş qeyd, ipuclar, sekmə başlıqları, 0.8, 0.8.1, versiya, yeni xüsusiyyətlər, tapşırıq, tapşırıqlar, məsul şəxs, son gün, müddəti keçmiş, indi yoxla, nəyin dəyişdiyi, revizyonlar, müqayisə, səsli qeyd, qərar, redline, cavablar faylı, çertyojçu, köməkçi, mcp, problemlər, dillər, giriş cihazları, trackpad, alət paneli sətirləri, xüsusiyyət cədvəli, yeniləmə
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Bu, 0.8.1 ilə müqayisədə MarkupCraft 0.9-da nə dəyişdiyini göstərir. Əsas fikir budur ki, işçi qeydləriniz müştərinin aldığı səhifədən kənarda qalır və bütün çertyoj dəsti bir keçidlə əlaqələndirilə bilər.

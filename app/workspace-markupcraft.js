@@ -98,7 +98,12 @@ export async function createMarkupcraftWorkspace({ root, app }) {
     // 0.11 UI.25: ccState.select / reveal / highlight. Refs: a markup id ({ kind: 'markup', id } or bare) or a sheet ({ kind: 'sheet', id: <page key> }, as a Problems line has it)
     select: (ids) => pickRefs(ids, false), reveal: (ids) => pickRefs(ids, true), highlight: (ids) => pickRefs(ids, false),
     endTool() { if (app.tool() !== 'select') app.setTool('select'); },
-    toolbox: () => base.toolbox().map((g) => ({ ...g, tools: g.tools.filter(toolbarOnly) })).filter((g) => g.tools.length),
+    toolbox: () => {
+      // ORS4 menu: the toolbar now reads File, Edit, then the tools; each group keeps the id it had (saved docks and a person's own layout name it)
+      const els = [...(base.toolbar?.()?.querySelectorAll('[role="group"]') || [])], WAS = ['File', 'Select', 'Draw', 'Revise', 'Annotate', 'Measure', 'Edit'];
+      const same = (g) => { const at = WAS.indexOf(els[Number(g.id.slice(2))]?.dataset.tbKey); return at < 0 ? g : { ...g, id: 'tb' + at }; };
+      return base.toolbox().map(same).map((g) => ({ ...g, tools: g.tools.filter(toolbarOnly) })).filter((g) => g.tools.length);
+    },
     can(id, block, s) {
       // with the palettes on, the right panel's Properties and Markups tabs are the palettes: their commands show those
       if (tabsAside && (id === 'panel.props' || id === 'panel.list')) return { enabled: true, reason: '' };
@@ -143,6 +148,7 @@ export async function createMarkupcraftWorkspace({ root, app }) {
         if (i >= 0 && i !== app.cur()) app.goTo(i);
       },
     },
+    viewports: { flat: true, set: (layout) => app.setViews?.(layout === 'four' ? 'four' : 'single') },   // 0.12 FX.306
     hide: [],
     entered(c) {
       ctx = c;

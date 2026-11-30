@@ -2,7 +2,7 @@
 title: Co nowego w 0.9 (wcześniej)
 summary: Notatki i tablica, które nigdy się nie drukują, zaszyfrowane notatki prywatne i czysta kopia dla klienta, zbiorcze łącza dla całego zestawu rysunków, narzędzie Łuk z dziesięcioma metodami, podążanie za innym recenzentem w Live oraz poprawka usuniętych adnotacji pozostających w zapisanym PDF.
 keywords: co nowego 0.9, wcześniejsze wydanie, co nowego, 0.9, informacje o wydaniu, dziennik zmian, notatki, tablica, notatki prywatne, hasło, zaszyfrowane, ukryj notatki, pokaż notatki, czysta kopia, zrzut, zbiorcze łącza, odwołania do arkuszy, połącz arkusze, tabliczka rysunkowa, numer arkusza, addendum, przenumerowanie, link pdf, łuk, metody łuku, łuk trzypunktowy, promień, podążaj, podążaj za mną, live, widok klasy, lista osób, usunięta adnotacja, podpowiedzi, nazwy kart, zmiany, 0.8, 0.8.1, wersja, nowe funkcje, zadanie, zadania, przypisany, termin, po terminie, sprawdź teraz, co się zmieniło, rewizje, porównaj, notatka głosowa, decyzja, redline, plik z odpowiedziami, rysownik, asystent, mcp, problemy, języki, urządzenia wejściowe, gładzik, wiersze paska narzędzi, siatka właściwości, aktualizacja
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 To jest lista zmian w MarkupCraft 0.9 w porównaniu z 0.8.1. Najważniejsza idea: Twoje notatki robocze nie trafiają na stronę, którą dostaje klient, a cały zestaw rysunków można połączyć w jednym przebiegu.

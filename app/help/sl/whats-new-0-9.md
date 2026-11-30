@@ -2,7 +2,7 @@
 title: Kaj je novega v 0.9 (prej)
 summary: Zapiski in odložna površina, ki se nikoli ne natisnejo, šifrirani zasebni zapiski in čista kopija za stranko, skupne povezave za cel nabor risb, orodje Lok z desetimi načini, sledenje drugemu pregledovalcu v seji v živo ter popravek za izbrisane označbe, ki ostanejo v shranjenem PDF.
 keywords: kaj je novega 0.9, prejšnja izdaja, kaj je novega, 0.9, opombe o izdaji, dnevnik sprememb, zapiski, odložna površina, zasebni zapiski, geslo, šifrirano, skrij zapiske, pokaži zapiske, čista kopija, posnetek, skupne povezave, sklici na liste, povezave listov, glava risbe, številka lista, dopolnilo, preštevilčenje, povezava pdf, lok, načini loka, lok s tremi točkami, polmer, sledi, sledi meni, v živo, pogled razreda, seznam oseb, izbrisana označba, namigi, naslovi zavihkov, opombe o izdaji, spremembe, 0.8, 0.8.1, različica, nove funkcije, naloga, naloge, pooblaščenec, rok, zamujeno, preveri zdaj, kaj se je spremenilo, revizije, primerjava, glasovna opomba, odločitev, rdeči popravki, datoteka z odgovori, risar, pomočnik, mcp, težave, jeziki, vnosne naprave, sledilna ploščica, vrstice orodne vrstice, mreža lastnosti, posodobitev
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Tu je, kaj se je spremenilo v MarkupCraft 0.9 v primerjavi z 0.8.1. Glavna zamisel je, da vaši delovni zapiski ostanejo zunaj strani, ki jo dobi stranka, cel nabor risb pa je mogoče povezati v enem prehodu.

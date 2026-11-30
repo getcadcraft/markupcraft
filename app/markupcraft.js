@@ -27,6 +27,7 @@ import { mountUndoHook } from './undo-hook.js';   // 0.8 EG.77: tells Studio eac
 import { el, download } from './ui-util.js';
 import { Store, makeMarkup, roughBox, TYPES, STAMPS, stampLabel, defaultStyle, stampColor, clone, nowIso } from './model.js';
 import { View, PX_PER_PT, mix } from './view.js';
+import { createViewports } from './viewports-markupcraft.js';   // 0.12 FX.306
 import { displayOf, boundsOf, BOX_TYPES } from './geom.js';
 import { stampSub, frame as textFrame } from './shapes.js';
 import { textWidth } from './font.js';
@@ -90,6 +91,7 @@ import { mountNav } from './nav-ui.js';
 import { mountPrint } from './print-ui.js';
 import { mountSignatures } from './signature-ui.js';
 import { mountPictures } from './picture-ui.js';
+import { mountMyObjects } from './myobjects/my-objects.js';   // 0.12 PO.3: My objects (lib/myobjects, synced)
 import { mountLayers } from './layers-ui.js';
 import { mountSlip } from './slip-ui.js';
 import { mountBlank } from './blank-ui.js';
@@ -153,6 +155,7 @@ function init(root) {
   const store = new Store();
   mountUndoHook({ store });   // 0.8 EG.77
   const view = new View(ui.canvases, ui.base, ui.over);
+  const viewports = createViewports({ stage: ui.canvases, base: ui.base, over: ui.over, view, t });   // 0.12 FX.306: the Multi-view style's four views of the sheet
   const applyContrast = () => { ui.canvases.style.filter = CONTRAST[settings.contrast] || ''; };
   const files = [];
   ST.fileSeq = 0;
@@ -216,7 +219,7 @@ function init(root) {
   // the text box's while a markup's text is being typed
   window.ccInputHooks = { status: (text) => status(text || ''), busy: () => !!ST.editing };
   // functions are read through getters (same values once init has run), so the topics they live in can be mounted further down (PERF.71 round two)
-  window.markupcraft = { store, view, files, get sheets() { return ST.sheets; }, get cur() { return ST.cur; }, get sel() { return ST.sel; }, get tool() { return ST.tool; }, get setTool() { return setTool; }, get goTo() { return goTo; }, get openFiles() { return openFiles; }, get saveFiles() { return saveFiles; }, cmp, settings, get author() { return ST.author; }, get clip() { return currentClip; }, styleFor, status, get pointer() { return ST.pointer; }, stage: ui.stage, boundsOfMarkup: (m) => boundsOf(m, envOf(m)), boundsOfId: (id) => { const m = store.get(id); return m ? boundsOf(m, envOf(m)) : null; }, get refreshList() { return renderList; }, get exportSet() { return exportSet; } };
+  window.markupcraft = { store, view, viewports, files, get sheets() { return ST.sheets; }, get cur() { return ST.cur; }, get sel() { return ST.sel; }, get tool() { return ST.tool; }, get setTool() { return setTool; }, get goTo() { return goTo; }, get openFiles() { return openFiles; }, get saveFiles() { return saveFiles; }, cmp, settings, get author() { return ST.author; }, get clip() { return currentClip; }, styleFor, status, get pointer() { return ST.pointer; }, stage: ui.stage, boundsOfMarkup: (m) => boundsOf(m, envOf(m)), boundsOfId: (id) => { const m = store.get(id); return m ? boundsOf(m, envOf(m)) : null; }, get refreshList() { return renderList; }, get exportSet() { return exportSet; } };
   /**
    * The export set's entry (SuperCad Studio's Finalize and export, SC.7): the list's own exports and Save, run without the list panel being open (they never needed
    * it: they read the store and the list's filters). The files leave through the same download. sheets() → the open pages; can(kind) → null | 'empty' | 'unknown';
@@ -355,9 +358,9 @@ function init(root) {
   /** An export: a download in the browser, a native save dialog in the desktop app. */
   const dl = (data, name, type) => (host.kind === 'desktop' ? host.download(data, name, type) : download(data, name, type));
   async function openHostFiles(list) {
-    const fs = [];
-    for (const hf of list || []) { try { const b = await hf.file(); fs.push(b instanceof File ? b : new File([b], hf.name, { type: 'application/pdf' })); } catch { /* gone meanwhile */ } }
-    if (fs.length) await openFiles(fs);
+    const fs = [], handed = new Map();   // handed: the File made from each HostFile
+    for (const hf of list || []) { try { const b = await hf.file(); const f = b instanceof File ? b : new File([b], hf.name, { type: 'application/pdf' }); handed.set(f, hf); fs.push(f); } catch { await host.recent.refused(hf); /* gone meanwhile */ } }   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
+    if (fs.length) await openFiles(fs, { onRefused: (f) => (handed.has(f) ? host.recent.refused(handed.get(f)) : null) });
   }
   host.onOpenFiles((list) => openHostFiles(list));
 
@@ -455,6 +458,18 @@ function init(root) {
     get renderProps() { return renderProps; },
     get lsGet() { return lsGet; },
     get lsSet() { return lsSet; },
+  });
+  // 0.12 PO.3: My objects. "Stamp it" places the object's drawing (its preview.svg) on the open page as a picture markup, the way Edit > Insert a picture does.
+  window.markupcraft.myObjects = mountMyObjects({
+    app: 'markupcraft', t, status,
+    uses: [{ id: 'stamp', label: t('myobj.use.stamp'), title: t('myobj.use.stamp.title'), run: async (card, io) => {
+      if (!curSheet()) return t('need.pdf');
+      const svg = await io.preview();
+      if (!svg) throw new Error(t('myobj.use.nopicture'));
+      io.close();
+      await insertPicture(new File([svg], (card.name || 'object').replace(/[^\w .-]+/g, '').trim().slice(0, 60) + '.svg', { type: 'image/svg+xml' }));
+      return '';
+    } }],
   });
   const { setTool, updateCursor } = mountTools({
     ST, findAll, ui, store, view, settings, cmp, curSheet, curKey, status, askAuthor, commitEdit, currentPicture, root,
@@ -854,7 +869,7 @@ function init(root) {
       const [{ mountWorkspaces }, { createMarkupcraftWorkspace }] = await Promise.all([import('cc-workspace'), import('./workspace-markupcraft.js')]);
       const ws = await createMarkupcraftWorkspace({ root, app: {
         sheets: () => ST.sheets, cur: () => ST.cur, goTo: (i) => goTo(i), files: () => files, dirty: anyDirty, busy: () => !ui.busy.hidden,
-        sel: () => ST.sel, tool: () => ST.tool, setTool: (n) => setTool(n), status, pageMode: () => settings.pageMode,
+        sel: () => ST.sel, tool: () => ST.tool, setTool: (n) => setTool(n), status, pageMode: () => settings.pageMode, setViews: (l) => viewports.set(l),
         // 0.11 UI.25 (ccState): what a selected markup is, and the reverse channel (select on its sheet; jump = the markups list's own show)
         kindOf: (id) => store.get(id)?.type || '', jump: jumpTo, sheetIndex: (key) => ST.sheets.findIndex((s) => s.page.key === key),
         selectIds: async (ids) => {

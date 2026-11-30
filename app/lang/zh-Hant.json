@@ -1966,6 +1966,8 @@
   "ws.panel": "尋找與圖層",
   "ws.scale": "比例",
   "ws.reviewer": "你的姓名",
+  "ui.vp.view": "檢視 {n}",
+  "ui.vp.activate": "將{view}設為作用中的檢視",
   "ws.opt.open": "開啟 PDF 或從空白頁開始。",
   "ws.opt.pick": "按一下標記即可選取，或選取工具。",
   "ws.opt.tool": "按 Esc 結束工具。",

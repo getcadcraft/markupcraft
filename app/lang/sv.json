@@ -2116,6 +2116,8 @@
   "ws.panel": "Sök och lager",
   "ws.scale": "Skala",
   "ws.reviewer": "Ditt namn",
+  "ui.vp.view": "Vy {n}",
+  "ui.vp.activate": "Gör {view} till aktiv vy",
   "ws.opt.open": "Öppna en PDF eller starta tomma sidor.",
   "ws.opt.pick": "Klicka på en markering för att markera den, eller välj ett verktyg.",
   "ws.opt.tool": "Esc avslutar verktyget.",

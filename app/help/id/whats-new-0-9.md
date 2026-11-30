@@ -2,7 +2,7 @@
 title: Yang baru di 0.9 (sebelumnya)
 summary: Catatan dan papan tempel yang tidak pernah tercetak, catatan pribadi terenkripsi dan salinan bersih untuk klien, tautan massal untuk seluruh set gambar, alat Busur dengan sepuluh metode, mengikuti peninjau lain di Live, serta perbaikan untuk markup yang dihapus tetapi tetap ada di PDF yang disimpan.
 keywords: yang baru 0.9, rilis sebelumnya, yang baru, apa yang baru, 0.9, catatan rilis, changelog, catatan, papan tempel, catatan pribadi, frasa sandi, terenkripsi, sembunyikan catatan, tampilkan catatan, salinan bersih, jepretan, tautan massal, callout lembar, tautkan lembar, kepala gambar, nomor lembar, addendum, beri nomor ulang, tautan pdf, busur, metode busur, busur tiga titik, radius, ikuti, ikuti saya, live, tampilan kelas, daftar orang, markup terhapus, tooltip, judul tab, pembaruan, perubahan, 0.8, 0.8.1, versi, fitur baru, tugas, penerima tugas, hari tenggat, lewat batas waktu, periksa sekarang, apa yang berubah, revisi, bandingkan, catatan suara, keputusan, redline, file jawaban, drafter, asisten, mcp, masalah, bahasa, perangkat input, trackpad, baris bilah alat, kisi properti
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Ini yang berubah di MarkupCraft 0.9, dibandingkan dengan 0.8.1. Gagasan utamanya adalah catatan kerja Anda tetap tidak ada di halaman yang diterima klien, dan seluruh set gambar dapat ditautkan dalam satu kali proses.

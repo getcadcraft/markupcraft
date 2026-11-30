@@ -2114,6 +2114,8 @@
   "ws.panel": "Buscar y capas",
   "ws.scale": "Escala",
   "ws.reviewer": "Su nombre",
+  "ui.vp.view": "Ahechakuaa {n}",
+  "ui.vp.activate": "Eguereko {view} ahechakuaa ojapóva",
   "ws.opt.open": "Abrir un PDF o empezar con páginas en blanco.",
   "ws.opt.pick": "Haga clic en una anotación para seleccionarla, o elija una herramienta.",
   "ws.opt.tool": "Esc termina la herramienta.",

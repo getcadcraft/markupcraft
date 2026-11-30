@@ -2,7 +2,7 @@
 title: Újdonságok a 0.9-es verzióban (korábbi)
 summary: Olyan jegyzetek és vázlattábla, amelyek nem nyomtatódnak, titkosított privát jegyzetek és tiszta másolat az ügyfélnek, kötegelt hivatkozások egy teljes rajzkészlethez, egy ívrajzoló eszköz tíz módszerrel, egy másik felülvizsgáló követése élő munkamenetben, valamint javítás arra, hogy a törölt jelölések nem maradnak a mentett PDF-ben.
 keywords: újdonságok 0.9, korábbi kiadás, újdonságok, 0.9, kiadási megjegyzések, változásnapló, jegyzetek, vázlattábla, privát jegyzetek, jelmondat, titkosított, jegyzetek elrejtése, jegyzetek megjelenítése, tiszta másolat, pillanatkép, kötegelt hivatkozások, rajzlap-hivatkozások, rajzlapok összekötése, rajzfej, rajzlapszám, kiegészítés, átszámozás, pdf-hivatkozás, ív, ívmódszerek, háromponti ív, sugár, követés, követés élőben, élő, osztálynézet, résztvevők listája, törölt jelölés, a böngészőlapok címei, 0.8, 0.8.1, verzió, új funkciók, feladat, feladatok, felelős, határnap, lejárt, ellenőrzés most, mi változott, revíziók, összehasonlítás, hangjegyzet, döntés, piros javítás, válaszfájl, rajzoló, asszisztens, mcp, problémák, nyelvek, beviteli eszközök, érintőpad, eszköztársorok, tulajdonságrács, frissítés
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Ez a változások listája a MarkupCraft 0.9 verziójában a 0.8.1-hez képest. A fő gondolat, hogy a munkajegyzetek nem kerülnek az ügyfél által kapott oldalra, és egy teljes rajzkészlet egy lépésben köthető össze hivatkozásokkal.

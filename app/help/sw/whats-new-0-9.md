@@ -2,7 +2,7 @@
 title: Mapya katika 0.9 (ya awali)
 summary: Maelezo na ubao wa kubandika visivyochapishwa kamwe, maelezo ya faragha yaliyosimbwa na nakala safi kwa mteja, viungo vya kundi kwa seti nzima ya michoro, zana ya Tao yenye mbinu kumi, kumfuata mkaguzi mwingine moja kwa moja, na marekebisho ya alama zilizofutwa zinazobaki kwenye PDF iliyohifadhiwa.
 keywords: mapya 0.9, toleo la awali, mapya, nini kipya, 0.9, maelezo ya toleo, mabadiliko, maelezo, ubao wa kubandika, maelezo ya faragha, nenosiri, kusimbwa, ficha maelezo, onyesha maelezo, nakala safi, picha, viungo vya kundi, marejeo ya karatasi, unganisha karatasi, kichwa cha mchoro, nambari ya karatasi, nyongeza, nambari upya, kiungo cha pdf, tao, mbinu za tao, tao la pointi tatu, radius, fuata, nifuate, moja kwa moja, mwonekano wa darasa, orodha ya watu, alama iliyofutwa, vidokezo, majina ya vichupo, 0.8, 0.8.1, toleo, vipengele vipya, kazi, aliyepewa, siku ya mwisho, imechelewa, kagua sasa, nini kimebadilika, marekebisho, linganisha, noti ya sauti, uamuzi, redline, faili la majibu, mchora-rasimu, msaidizi, mcp, matatizo, lugha, vifaa vya kuingiza, trackpad, safu za upau wa zana, gridi ya sifa, sasisho
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Hii ndiyo iliyobadilika katika MarkupCraft 0.9, ikilinganishwa na 0.8.1. Wazo kuu ni kwamba maelezo yako ya kazi yanabaki mbali na ukurasa anaopokea mteja, na seti nzima ya michoro inaweza kuunganishwa kwa pitio moja.

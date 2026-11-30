@@ -2,7 +2,7 @@
 title: Wat is er nieuw in 0.9 (eerder)
 summary: Notities en een plakbord die nooit worden afgedrukt, versleutelde privénotities en een schone kopie voor de opdrachtgever, batchkoppelingen voor een hele tekenset, een boogtool met tien methoden, het volgen van een andere reviewer in Live, en een oplossing voor verwijderde markups die in het opgeslagen PDF blijven staan.
 keywords: wat is er nieuw 0.9, eerdere uitgave, wat is er nieuw, 0.9, uitgavenotities, wijzigingslog, notities, plakbord, privénotities, wachtwoordzin, versleuteld, notities verbergen, notities tonen, schone kopie, momentopname, batchkoppelingen, bladaanwijzingen, bladen koppelen, titelblok, bladnummer, addendum, hernummeren, pdf-koppeling, boog, boogmethoden, driepuntsboog, straal, volgen, volg mij, live, klassenweergave, deelnemerslijst, verwijderde markup, tooltips, tabbladtitels, wijzigingen, 0.8, 0.8.1, versie, nieuwe functies, taak, taken, toegewezen aan, vervaldag, te laat, nu controleren, wat er veranderd is, revisies, vergelijken, spraaknotitie, besluit, redline, antwoordbestand, tekenaar, assistent, mcp, problemen, talen, invoerapparaten, trackpad, werkbalkrijen, eigenschappenraster, update
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Dit is wat er is veranderd in MarkupCraft 0.9, vergeleken met 0.8.1. Het kernidee is dat uw werknotities van de pagina blijven die de opdrachtgever krijgt, en dat een hele tekenset in één keer gekoppeld kan worden.

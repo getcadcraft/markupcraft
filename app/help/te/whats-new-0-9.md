@@ -2,7 +2,7 @@
 title: 0.9 లో కొత్తగా ఏముంది (గత విడుదల)
 summary: ఎప్పటికీ ముద్రించబడని నోట్లు మరియు పాస్‌బోర్డ్, ఎన్‌క్రిప్ట్ చేసిన ప్రైవేట్ నోట్లు మరియు క్లయింట్ కోసం శుభ్రమైన కాపీ, మొత్తం డ్రాయింగ్ సెట్ కోసం బ్యాచ్ లింక్‌లు, పది పద్ధతులున్న చాప సాధనం, Live లో మరొక సమీక్షకుడిని అనుసరించడం, మరియు తొలగించిన మార్కప్‌లు సేవ్ చేసిన PDF లో ఉండిపోవడానికి పరిష్కారం.
 keywords: 0.9 కొత్తగా ఏముంది, గత విడుదల, కొత్తగా ఏముంది, what's new, 0.9, విడుదల గమనికలు, changelog, నోట్లు, పాస్‌బోర్డ్, ప్రైవేట్ నోట్లు, పాస్‌ఫ్రేజ్, ఎన్‌క్రిప్ట్, నోట్లను దాచు, నోట్లను చూపు, శుభ్రమైన కాపీ, స్నాప్‌షాట్, బ్యాచ్ లింక్‌లు, షీట్ కాల్‌అవుట్‌లు, షీట్‌లను లింక్ చేయి, title block, షీట్ నంబర్, addendum, renumber, pdf link, arc, arc methods, three point arc, radius, follow, follow me, live, class view, people list, deleted markup, tooltips, tab titles, release notes, changelog, changes, 0.8, 0.8.1, version, కొత్త ఫీచర్లు, task, tasks, assignee, due day, overdue, check now, what changed, revisions, compare, voice note, decision, redline, answers file, drafter, assistant, mcp, problems, languages, input devices, trackpad, toolbar rows, property grid, update
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 ఇది MarkupCraft 0.8.1 తో పోలిస్తే 0.9 లో ఏమి మారిందో. ప్రధాన ఆలోచన ఏమిటంటే మీ పని నోట్లు క్లయింట్‌కు వెళ్ళే పేజీపై ఉండవు, మరియు మొత్తం డ్రాయింగ్ సెట్‌ను ఒకే పాస్‌లో లింక్ చేయవచ్చు.

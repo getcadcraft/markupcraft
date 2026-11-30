@@ -2116,6 +2116,8 @@
   "ws.panel": "Buscar y capas",
   "ws.scale": "Escala",
   "ws.reviewer": "Su nombre",
+  "ui.vp.view": "Vista {n}",
+  "ui.vp.activate": "Hacer que {view} sea la vista activa",
   "ws.opt.open": "Abra un PDF o empiece con páginas en blanco.",
   "ws.opt.pick": "Haga clic en una marca para seleccionarla o elija una herramienta.",
   "ws.opt.tool": "Esc termina la herramienta.",

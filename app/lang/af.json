@@ -2116,6 +2116,8 @@
   "ws.panel": "Soek en lae",
   "ws.scale": "Skaal",
   "ws.reviewer": "Jou naam",
+  "ui.vp.view": "Aansig {n}",
+  "ui.vp.activate": "Maak {view} die aktiewe aansig",
   "ws.opt.open": "Maak 'n PDF oop of begin met leë bladsye.",
   "ws.opt.pick": "Klik op 'n opmerking om dit te kies, of kies 'n hulpmiddel.",
   "ws.opt.tool": "Esc beëindig die instrument.",

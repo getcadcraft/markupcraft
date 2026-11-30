@@ -78,6 +78,7 @@ export const COMMANDS = [
   C('edit.paste-in-place', 'edit', 'bi-clipboard-check', A('paste-in-place'), { defKeys: ['Ctrl+Shift+V'] }),
   C('edit.paste-picture', 'edit', 'bi-image', A('paste-picture')),   // 0.6 DF.6 (Ctrl+V takes a picture too)
   C('edit.insert-picture', 'edit', 'bi-file-earmark-image', A('insert-picture')),   // 0.7.1 71.7 (PNG, JPEG, SVG, a PDF page)
+  C('edit.my-objects', 'edit', 'bi-box-seam', A('my-objects')),   // 0.12 PO.3: My objects (the person's own private Library objects)
   C('edit.copy-area', 'edit', 'bi-bounding-box-circles', A('copy-area')),   // 0.8 D8.15: Copy area (rectangle, ellipse, freeform; picture or overlay)
   C('edit.line-up', 'edit', 'bi-pin-angle', A('line-up')),   // 0.8 D8.15: a picture lined up with two points
   C('edit.save-stamp', 'edit', 'bi-collection', A('save-stamp')),
@@ -126,6 +127,7 @@ export const COMMANDS = [
   C('app.settings', 'app', 'bi-gear', '[data-settings-open]', { defKeys: ['Ctrl+,'], keyOnly: true }),
   C('app.palette', 'app', 'bi-search', '[data-palette-open]', { defKeys: ['Ctrl+K'], keyOnly: true }),
   C('app.help', 'app', 'bi-question-circle', '[data-help-open]', { defKeys: ['F1'], keyOnly: true }),
+  C('app.about', 'app', 'bi-info-circle', '[data-about-open]', { keyOnly: true }),   // ABT.1: opens the shell's About dialog
 ];
 export const GROUPS = ['file', 'pages', 'tools', 'draw', 'revise', 'annotate', 'measure', 'edit', 'view', 'panels', 'review', 'app'];
 
@@ -154,7 +156,7 @@ const RIBBON_TABS = [
     ['r-measure', [lg('tool.measure'), lg('tool.area'), sm('tool.angle'), sm('tool.count')]],
   ]),
   rtab('r-edit', [
-    ['r-clipboard', [lg('edit.paste'), sm('edit.cut'), sm('edit.copy'), sm('edit.duplicate'), sm('edit.paste-in-place'), sm('edit.paste-picture'), sm('edit.insert-picture'), sm('edit.copy-area'), sm('edit.line-up'), sm('edit.save-stamp'), sm('edit.clean-pen'), sm('edit.delete')]],
+    ['r-clipboard', [lg('edit.paste'), sm('edit.cut'), sm('edit.copy'), sm('edit.duplicate'), sm('edit.paste-in-place'), sm('edit.paste-picture'), sm('edit.insert-picture'), sm('edit.my-objects'), sm('edit.copy-area'), sm('edit.line-up'), sm('edit.save-stamp'), sm('edit.clean-pen'), sm('edit.delete')]],
     ['r-selection', [sm('edit.select-all'), sm('edit.select-none'), sm('edit.find')]],
   ]),
   rtab('r-review', [
@@ -186,7 +188,7 @@ const RIBBON_LABELS = {
   'tool.callout': 'tool.callout', 'tool.text': 'tool.text', 'tool.note': 'tool.note', 'tool.stamp': 'tool.stamp', 'tool.calibrate': 'tool.calibrate',
   'tool.measure': 'tool.measure', 'tool.angle': 'tool.angle', 'tool.area': 'tool.area', 'tool.count': 'tool.count',
   'edit.paste': 'tool.paste', 'edit.cut': 'menu.cut', 'edit.copy': 'tool.copy', 'edit.duplicate': 'menu.duplicate', 'edit.paste-in-place': 'menu.paste_in_place',
-  'edit.paste-picture': L('picture'), 'edit.insert-picture': 'menu.insert_picture', 'edit.copy-area': 'menu.copy_area', 'edit.line-up': 'menu.line_up', 'edit.save-stamp': 'menu.save_stamp', 'edit.delete': 'menu.delete', 'edit.select-all': 'menu.select_all', 'edit.select-none': 'menu.select_none', 'edit.find': L('find'),
+  'edit.paste-picture': L('picture'), 'edit.insert-picture': 'menu.insert_picture', 'edit.my-objects': 'menu.my_objects', 'edit.copy-area': 'menu.copy_area', 'edit.line-up': 'menu.line_up', 'edit.save-stamp': 'menu.save_stamp', 'edit.delete': 'menu.delete', 'edit.select-all': 'menu.select_all', 'edit.select-none': 'menu.select_none', 'edit.find': L('find'),
   'panel.list': 'tab.list', 'panel.punch': 'tab.punch', 'panel.field': 'tab.field', 'panel.chest': 'tab.chest', 'panel.compare': 'tab.compare', 'panel.props': 'tab.props',
   'markups.csv': 'list.csv', 'markups.xlsx': 'list.xlsx', 'markups.summary': L('summary'), 'markups.legend': 'legend.add', 'markups.bcf': L('bcf'), 'markups.bcf-import': 'bcfin.button',
   'punch.add': L('punch-add'), 'punch.csv': 'punch.csv', 'chest.save': L('chest-save'), 'chest.import': 'chest.import', 'chest.export': 'chest.export',
@@ -207,8 +209,8 @@ export const STYLES = {
   review: {
     format: 'cadcraft-input', version: 1, id: 'review', name: 'input.style.review', builtin: true, layout: 'menubar',
     menus: [
-      m('file', ['file.new', 'file.open', '-', 'file.save', 'file.save-flat', 'file.save-clean', 'file.print', '-', 'file.close', '-', 'app.settings', 'app.palette', 'app.help']),
-      m('edit', ['edit.undo', 'edit.redo', '-', 'edit.cut', 'edit.copy', 'edit.paste', 'edit.paste-in-place', 'edit.paste-picture', 'edit.insert-picture', 'edit.copy-area', 'edit.line-up', 'edit.duplicate', 'edit.delete', '-', 'edit.save-stamp', 'edit.clean-pen', '-', 'edit.select-all', 'edit.select-none', '-', 'edit.find']),
+      m('file', ['file.new', 'file.open', '-', 'file.save', 'file.save-flat', 'file.save-clean', 'file.print', '-', 'file.close', '-', 'app.settings', 'app.palette', 'app.help', 'app.about']),
+      m('edit', ['edit.undo', 'edit.redo', '-', 'edit.cut', 'edit.copy', 'edit.paste', 'edit.paste-in-place', 'edit.paste-picture', 'edit.insert-picture', 'edit.my-objects', 'edit.copy-area', 'edit.line-up', 'edit.duplicate', 'edit.delete', '-', 'edit.save-stamp', 'edit.clean-pen', '-', 'edit.select-all', 'edit.select-none', '-', 'edit.find']),
       m('view', ['view.prev', 'view.next', 'view.page-mode', 'view.notes-toggle', '-', 'view.zoom-in', 'view.zoom-out', 'view.fit-page', 'view.fit-width', '-', 'view.turn-ccw', 'view.turn-cw', '-', 'tool.pan']),
       m('document', ['pages.rotate-cw', 'pages.rotate-ccw', 'pages.move-up', 'pages.move-down', '-', 'pages.insert-pdf', 'pages.insert-blank', 'pages.delete', 'pages.extract', '-', 'pages.ocr', 'pages.slip-sheet', 'pages.batch-links', 'pages.client-review', 'view.takeoff']),
       m('markup', ['tool.select', 'tool.content', 'tool.seltext', 'tool.fill', '-', 'tool.pen', 'tool.highlight', 'tool.line', 'tool.arrow', 'tool.arc', 'tool.rect', 'tool.ellipse', 'tool.polyline', 'tool.polygon', '-', 'tool.cloudrect', 'tool.cloud', '-', 'tool.callout', 'tool.text', 'tool.note', 'tool.stamp']),
@@ -255,8 +257,8 @@ export function hooks({ root } = {}) {
     keepKey: (combo, plain) => plain && /^[0-9.]$/.test(combo),
     mouse: (mm) => setMouse(mm),
     // 0.7 WS.10: a right-panel button whose tab is not open is still there to use: the tab opens first (prepare)
-    why: (c, b, generic) => (inClosedTab(b) ? '' : generic(c, b)),
-    prepare: (c) => { openTabOf(target(c)); return ''; },
+    why: (c, b, generic) => (c.id === 'app.about' && !b && document.querySelector('[data-about]') ? '' : inClosedTab(b) ? '' : generic(c, b)),   // ABT.1: the shell's About button exists only inside the Help panel; the event opens the same dialog
+    prepare: (c) => { if (c.id === 'app.about' && !document.querySelector('[data-about-open]')) { window.dispatchEvent(new CustomEvent('cc-about-open')); return ''; } openTabOf(target(c)); return ''; },
   };
 }
 

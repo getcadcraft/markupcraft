@@ -2266,6 +2266,8 @@
   "ws.panel": "Căutare și straturi",
   "ws.scale": "Scară",
   "ws.reviewer": "Numele dumneavoastră",
+  "ui.vp.view": "Vedere {n}",
+  "ui.vp.activate": "Fă din {view} vederea activă",
   "ws.opt.open": "Deschideți un PDF sau începeți cu pagini goale.",
   "ws.opt.pick": "Faceți clic pe o adnotare pentru a o selecta sau alegeți un instrument.",
   "ws.opt.tool": "Esc încheie instrumentul.",

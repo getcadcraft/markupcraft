@@ -2416,6 +2416,8 @@
   "ws.panel": "Iskanje in sloji",
   "ws.scale": "Merilo",
   "ws.reviewer": "Vaše ime",
+  "ui.vp.view": "Pogled {n}",
+  "ui.vp.activate": "Nastavi {view} kot aktivni pogled",
   "ws.opt.open": "Odprite PDF ali začnite s praznimi stranmi.",
   "ws.opt.pick": "Kliknite označbo, da jo izberete, ali izberite orodje.",
   "ws.opt.tool": "Esc konča orodje.",

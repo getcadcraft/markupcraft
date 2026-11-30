@@ -2,7 +2,7 @@
 title: 0.9 dagi yangiliklar (oldinroq)
 summary: Chop etilmaydigan eslatmalar va taxta, shifrlangan shaxsiy eslatmalar va mijoz uchun toza nusxa, chizmalar toʻplami uchun ommaviy havolalar, oʻn usulli Yoy asbobi, Live da boshqa sharhlovchini kuzatish va oʻchirilgan belgilarning saqlangan PDF da qolishini tuzatish.
 keywords: 0.9 dagi yangiliklar, oldingi reliz, yangiliklar, 0.9, reliz eslatmalari, oʻzgarishlar jurnali, eslatmalar, taxta, shaxsiy eslatmalar, parol ibora, shifrlangan, eslatmalarni yashirish, eslatmalarni koʻrsatish, toza nusxa, surat, ommaviy havolalar, varaq chaqiruvlari, varaqlarni bogʻlash, sarlavha bloki, varaq raqami, qoʻshimcha, qayta raqamlash, pdf havolasi, yoy, yoy usullari, uch nuqtali yoy, radius, kuzatish, kuzatish meni, live, sinf koʻrinishi, ishtirokchilar roʻyxati, oʻchirilgan belgi, maslahat oynalari, yorliq sarlavhalari, reviziya, solishtirish, ovozli eslatma, qaror, qizil belgilash, javoblar fayli, chizmachi, yordamchi, mcp, muammolar, tillar, kiritish qurilmalari, sensorli panel, asboblar paneli qatorlari, xususiyatlar jadvali, yangilash
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Bu MarkupCraft 0.9 da 0.8.1 bilan solishtirganda nimalar oʻzgarganini koʻrsatadi. Asosiy gʻoya shuki, ishchi eslatmalaringiz mijoz oladigan sahifadan tashqarida qoladi va butun chizmalar toʻplamini bir marta oʻtishda bogʻlash mumkin.

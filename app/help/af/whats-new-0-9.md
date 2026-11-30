@@ -2,7 +2,7 @@
 title: Wat is nuut in 0.9 (vroeër)
 summary: Notas en 'n plakbord wat nooit druk nie, versleutelde privaat notas en 'n skoon kopie vir die kliënt, groepskakels vir 'n hele tekeningstel, 'n Boog-gereedskap met tien metodes, 'n ander hersiener volg in Live, en 'n regstelling vir uitgevee opmerkings wat in die gestoorde PDF bly.
 keywords: wat is nuut 0.9, vroeëre vrystelling, wat is nuut, wat's nuut, 0.9, vrystellingsnotas, veranderingslog, notas, plakbord, privaat notas, wagfrase, versleutel, versteek notas, wys notas, skoon kopie, momentopname, groepskakels, bladverwysings, skakel blaaie, titelblok, bladnommer, addendum, hernommer, pdf-skakel, boog, boogmetodes, drie-punt-boog, radius, volg, volg my, live, klasaansig, mense-lys, uitgevee opmerking, wenke, blaadtitels, vrystellingsnotas, veranderinge, 0.8, 0.8.1, weergawe, nuwe funksies, taak, take, toegewys, agterstallig, kontroleer nou, wat verander het, hersienings, vergelyk, stemnota, besluit, rooilyn, antwoordlêer, tekenaar, assistent, mcp, probleme, tale, invoerapparate, trackpad, werkbalkrye, eienskapsrooster, opdatering
-from: aa3dfeb8
+from: 96d21dcb
 ---
 
 Dit is wat in MarkupCraft 0.9 verander het, vergeleke met 0.8.1. Die hoofidee is dat jou werksnotas van die bladsy af wegbly wat die kliënt kry, en dat 'n hele tekeningstel in een slag gekoppel kan word.
