@@ -6,9 +6,9 @@ Red-pen the set without the red pen.
 
 **[Website](https://getcadcraft.com/apps/markupcraft) | [Use it in your browser](https://getcadcraft.com/use/markupcraft) | [Download CadCraft Studio](https://getcadcraft.com/download#studio) | [Help and tutorials](https://getcadcraft.com/tutorials/markupcraft) | [News](https://getcadcraft.com/news) | [Suggest a feature](https://getcadcraft.com/suggest)**
 
-[![MarkupCraft 0.12.1](screenshots/paper.png)](https://getcadcraft.com/use/markupcraft)
+[![MarkupCraft 0.13](screenshots/paper.png)](https://getcadcraft.com/use/markupcraft)
 
-<sub>MarkupCraft 0.12.1 in the browser, dark theme. [A second view](screenshots/model.png).</sub>
+<sub>MarkupCraft 0.13 in the browser, dark theme. [A second view](screenshots/model.png).</sub>
 
 MarkupCraft is the drawing review & markup app in the [CadCraft](https://getcadcraft.com) family: Open a PDF plan set, mark it up from a saved tool chest, compare revisions and run punch lists with the whole team.
 
@@ -26,9 +26,9 @@ CadCraft Studio carries all eight apps on the desktop. The browser edition is th
 
 | Platform | Status |
 |---|---|
-| [Browser](web/) | 0.12.1: `markupcraft-browser-edition-v0.12.1.zip` in [Releases](https://github.com/getcadcraft/markupcraft/releases), or build it from a clone ([BUILDING.md](BUILDING.md#the-browser-edition)) |
-| Desktop: [Windows](windows/), [Linux](linux/) | In [CadCraft Studio 0.12.1](https://github.com/getcadcraft/studio/releases/tag/studio-v0.12.1) (installer, `.deb`, AppImage); not code-signed yet |
-| [macOS](macos/) | In [CadCraft Studio 0.12.1](https://github.com/getcadcraft/studio/releases/tag/studio-v0.12.1) (universal disk image, signed and notarized by Apple) |
+| [Browser](web/) | 0.13: `markupcraft-browser-edition-v0.13.0.zip` in [Releases](https://github.com/getcadcraft/markupcraft/releases), or build it from a clone ([BUILDING.md](BUILDING.md#the-browser-edition)) |
+| Desktop: [Windows](windows/), [Linux](linux/) | In [CadCraft Studio 0.13](https://github.com/getcadcraft/studio/releases/tag/studio-v0.13.0) (installer, `.deb`, AppImage); not code-signed yet |
+| [macOS](macos/) | In [CadCraft Studio 0.13](https://github.com/getcadcraft/studio/releases/tag/studio-v0.13.0) (universal disk image, signed and notarized by Apple) |
 | [Android](android/) | The Studio APK, on the [download page](https://getcadcraft.com/download#studio) |
 | [iPad](ios/) | From the App Store when it is released; not in the store yet |
 
