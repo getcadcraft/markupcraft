@@ -12,9 +12,17 @@ Red-pen the set without the red pen.
 
 MarkupCraft is the drawing review & markup app in the [CadCraft](https://getcadcraft.com) family: Open a PDF plan set, mark it up from a saved tool chest, compare revisions and run punch lists with the whole team.
 
-## Use it
+## Try it in a minute
 
-Use it now at https://getcadcraft.com/use/markupcraft, or install CadCraft Studio, which carries all eight apps. Your files stay on your computer either way.
+Nothing to install: it runs in the browser, and your files stay on your computer.
+
+1. Open [getcadcraft.com/use/markupcraft](https://getcadcraft.com/use/markupcraft).
+2. Click **Try a sample file** on the start screen to open a sample plan set, or **Open PDFs** to open your own.
+3. Press `C` for **Cloud**, drag a box around an area, and type your name if asked: a red revision cloud appears.
+
+## Get it
+
+CadCraft Studio carries all eight apps on the desktop. The browser edition is the same app as plain files for your own server.
 
 | Platform | Status |
 |---|---|
@@ -23,6 +31,10 @@ Use it now at https://getcadcraft.com/use/markupcraft, or install CadCraft Studi
 | [macOS](macos/) | In [CadCraft Studio 0.12.1](https://github.com/getcadcraft/studio/releases/tag/studio-v0.12.1) (universal disk image, signed and notarized by Apple) |
 | [Android](android/) | The Studio APK, on the [download page](https://getcadcraft.com/download#studio) |
 | [iPad](ios/) | From the App Store when it is released; not in the store yet |
+
+## The rest of the family
+
+MarkupCraft is one of eight apps that share one desktop program, [CadCraft Studio](https://github.com/getcadcraft/studio): [CadCraft](https://github.com/getcadcraft/cadcraft), [BimCraft](https://github.com/getcadcraft/bimcraft), [ModelCraft](https://github.com/getcadcraft/modelcraft), [TakeoffCraft](https://github.com/getcadcraft/takeoffcraft), [CivilCraft](https://github.com/getcadcraft/civilcraft), [DetailCraft](https://github.com/getcadcraft/detailcraft) and [PartCraft](https://github.com/getcadcraft/partcraft).
 
 ## Work on it
 
