@@ -2,7 +2,7 @@
 title: စာမျက်နှာ၏ ဧရိယာ သို့မဟုတ် overlay ကို ကူးရန်
 summary: rectangle၊ ellipse သို့မဟုတ် freeform ပုံသဏ္ဍာန်ဖြင့် စာရွက်အပိုင်းကို ကူးပြီး စာရွက်အခြား၊ CadCraft၊ BimCraft၊ DetailCraft သို့မဟုတ် မည်သည့်ပရိုဂရမ်တွင်မဆို ၎င်း၏ အရွယ်အစားဖြင့် ကူးထည့်ပါ; ဖောက်ထွင်းမြင်ရသော overlay အဖြစ် ကူးပါ၊ နှစ်ချက်ဖြင့် ပုံကို ညီအောင်ချိန်ပါ။
 keywords: ဧရိယာ ကူးရန်, ဧရိယာ, crop, snip, snapshot, clip, region, rectangle, ellipse, circle, freeform, lasso, picture, image, png, overlay, transparent, see-through, tint, opacity, ကူးထည့်, အမှန်အရွယ်, scale, ညီအောင်ချိန်, align, two points, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 {{ui:နောက်ထပ်}} › {{ui:စာမျက်နှာ၏ ဧရိယာကို ကူးရန်…}} ကို ရွေးပါ။ စာရွက်အပေါ်တွင် ဘား ဖွင့်လာသည်။

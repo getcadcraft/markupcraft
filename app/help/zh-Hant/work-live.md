@@ -2,7 +2,7 @@
 title: 與 Live TeamWork 一起審閱圖紙集
 summary: 在 CadCraft Studio 的 Live TeamWork 工作階段中使用 MarkupCraft 時會有哪些變化：每個人所在的位置、同一圖紙集上所有人的標記、回覆與狀態、自己的復原，以及從同一網路中的瀏覽器加入。
 keywords: Live, Live TeamWork, Studio Live, 一起, 協作, 一起審閱, 工作階段, 即時分享, 加入, 回覆, 狀態, 缺失, 復原, 主持人
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## 學習重點

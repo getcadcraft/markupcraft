@@ -2,7 +2,7 @@
 title: 页面尺寸和纸张名称
 summary: 查看每个 PDF 页面的尺寸（毫米和英寸）及其纸张名称（A、B、C 系列，ANSI，ARCH），并按尺寸对混合图纸集分组以找出异常页面。
 keywords: 页面尺寸, 图纸尺寸, 纸张名称, a0, a1, a2, a3, a4, B系列, C系列, ansi, arch, architectural, mm, 英寸, 自定义尺寸, 按尺寸, 异常尺寸, 混合图纸集, 检查PDF, 客户, 发布, mediabox, cropbox, 旋转
-from: 08e1354f
+from: b5b32b4a
 ---
 
 图纸集发给客户之前，请检查每张图纸的尺寸是否正确。{{ui:MarkupCraft}}直接从 PDF 中读取每个页面的尺寸，并为纸张命名。

@@ -2,7 +2,7 @@
 title: Seitenformate und Papiernamen
 summary: Sehen Sie die Größe jeder PDF-Seite in Millimetern und Zoll sowie ihren Papiernamen (A-, B- und C-Reihe, ANSI, ARCH) und gruppieren Sie einen gemischten Satz nach Größe, um die Ausreißerseiten zu finden.
 keywords: Seitengröße, Papierformat, Papiername, a0, a1, a2, a3, a4, B-Reihe, C-Reihe, ANSI, ARCH, architektonisch, mm, Zoll, benutzerdefinierte Größe, nach Größe, Ausreißergröße, gemischter Satz, PDF prüfen, Kunde, Ausgabe, MediaBox, CropBox, Drehung
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Bevor ein Satz an einen Kunden geht, prüfen Sie, ob jedes Blatt die richtige Größe hat. {{ui:MarkupCraft}} liest die Größe jeder Seite aus der PDF-Datei selbst und benennt das Papierformat.

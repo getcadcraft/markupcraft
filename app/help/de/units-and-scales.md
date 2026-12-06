@@ -2,7 +2,7 @@
 title: Einheiten, Längen und Maßstäbe
 summary: Alle Möglichkeiten, eine Länge einzugeben, die Einheiten, in denen Längen und Flächen angezeigt werden, die Rundung und die Liste der voreingestellten Maßstäbe.
 keywords: Einheiten, Fuß, Zoll, Fuß und Zoll, metrisch, Meter, Millimeter, Zentimeter, Maßstab, Voreinstellung, Architekturmaßstab, Ingenieurmaßstab, Verhältnis, Quadratfuß, Rundung, Brüche
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Eine Länge eingeben

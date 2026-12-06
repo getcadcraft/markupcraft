@@ -2,7 +2,7 @@
 title: Enote, dolžine in merila
 summary: Vsi načini vnosa dolžine, enote, v katerih so prikazane dolžine in površine, zaokroževanje ter seznam prednastavljenih meril.
 keywords: enote, čevlji, palci, čevlji in palci, metrično, metri, milimetri, centimetri, merilo, prednastavitev, arhitekturno merilo, inženirsko merilo, razmerje, kvadratni čevlji, zaokroževanje, ulomki
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Vnos dolžine

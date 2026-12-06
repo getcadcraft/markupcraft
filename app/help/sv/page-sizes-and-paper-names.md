@@ -2,7 +2,7 @@
 title: Sidstorlekar och pappersnamn
 summary: Se varje PDF-sidas storlek i millimeter och tum samt dess pappersnamn (A-, B- och C-serierna, ANSI, ARCH), och gruppera en blandad uppsättning efter storlek för att hitta de udda sidorna.
 keywords: sidstorlek, pappersstorlek, pappersnamn, a0, a1, a2, a3, a4, b-serien, c-serien, ansi, arch, arkitektur, mm, tum, anpassad storlek, efter storlek, udda storlek, blandad uppsättning, kontrollera pdf, kund, problem, mediabox, cropbox, rotation
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Innan en uppsättning går till en kund, kontrollera att varje blad har den storlek det ska ha. {{ui:MarkupCraft}} läser varje sidas storlek från själva PDF:en och namnger papperet.

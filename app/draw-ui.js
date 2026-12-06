@@ -4,7 +4,8 @@
  * mountDraw(ctx) is called once by init(); ctx carries what the closure shared with this code: values by name, and
  * accessors for the variables init() assigns (read and written as ctx.<name>, exactly as the closure's own variable was).
  */
-import { snap45, apply as applyT, pick, grips, moveBy, applyGrip, pickWindow, simplify } from './geom.js';
+import { snap45, apply as applyT, pick, grips, moveBy, applyGrip, pickWindow, simplify, outlineOf, boundsOf } from './geom.js';
+import { lassoSelect, lassoMode, thin } from './lasso-core.js';
 import { t } from './i18n.js';
 import { clone, stampLabel } from './model.js';
 import { measure, measureArea } from './units.js';
@@ -69,7 +70,42 @@ export function mountDraw(ctx) {
       return;
     }
     if (!e.shiftKey && ST.sel.size) { ST.sel = new Set(); refreshSelection(); }
+    // press and drag on an empty spot: the rectangle (default), an ellipse or a freehand lasso (the ▾ beside Select, Settings › Drag to select);
+    // the ellipse is a lasso whose outline is the ellipse inside the dragged box, so it selects by the same rules
+    if (settings.selDrag === 'lasso' || settings.selDrag === 'ellipse') { ST.drag = { kind: 'lasso', shape: settings.selDrag, start: { x: sx, y: sy }, a: p, pts: [p], mode: null, sx, sy, moved: false }; return; }
     ST.drag = { kind: 'window', a: [sx, sy], b: [sx, sy], sx, sy, moved: false };
+  }
+
+  /** The lasso's points so far, as screen points (lasso-core works in one space; the screen keeps its pixel rules). */
+  function lassoMove(sx, sy, p) {
+    const d = ST.drag;
+    d.moved = d.moved || Math.hypot(sx - d.sx, sy - d.sy) > 3;
+    if (d.shape === 'ellipse') d.pts = ellipsePts(d.a, p);
+    else {
+      const last = d.pts[d.pts.length - 1];
+      if (Math.hypot(p[0] - last[0], p[1] - last[1]) * view.z > 1.5) d.pts.push(p);
+    }
+    if (!d.mode) { d.mode = lassoMode(d.start, { x: sx, y: sy }); if (d.mode) status(t('select.' + (d.shape === 'ellipse' ? 'ellipse' : 'lasso') + '.mode.' + d.mode)); }
+  }
+  /** The ellipse inside the box from a to b (sheet points), as 48 points round it. */
+  function ellipsePts(a, b) {
+    const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, rx = Math.abs(b[0] - a[0]) / 2, ry = Math.abs(b[1] - a[1]) / 2;
+    return Array.from({ length: 48 }, (_, i) => [cx + rx * Math.cos(i * Math.PI / 24), cy + ry * Math.sin(i * Math.PI / 24)]);
+  }
+  function endLasso(d, add) {
+    if (!d.moved) return;
+    const mode = d.mode || 'window';
+    const pts = d.shape === 'ellipse' ? d.pts.map(([x, y]) => ({ x, y })) : thin(d.pts.map(([x, y]) => ({ x, y })), 1 / view.z);
+    if (pts.length < (mode === 'fence' ? 2 : 3)) return;
+    const hits = lassoSelect(pickable(), pts, mode, {
+      box: (m) => { const b = boundsOf(m, envOf(m)); return b ? { minX: b[0], minY: b[1], maxX: b[2], maxY: b[3] } : null; },
+      segs: (m) => outlineOf(m, envOf(m)).segs,
+      filled: (m) => outlineOf(m, envOf(m)).filled,
+    });
+    ST.sel = add ? new Set([...ST.sel, ...hits.map((m) => m.id)]) : new Set(hits.map((m) => m.id));
+    refreshSelection();
+    const sh = d.shape === 'ellipse' ? 'ellipse' : 'lasso';
+    status(hits.length ? t('select.window', { n: hits.length }) : t(mode === 'fence' ? 'select.' + sh + '.none_fence' : mode === 'crossing' ? 'select.' + sh + '.none_touch' : 'select.' + sh + '.none_inside'));
   }
 
   // live previews while dragging: originals hidden on the base canvas, moved copies on the overlay
@@ -276,5 +312,5 @@ export function mountDraw(ctx) {
     updateCursor();
   }
 
-  return { constrain, showCoords, hover, selectDown, liveMove, liveGrip, endMove, endGrip, endWindow, finishFree, finishTwo, finishBox, finishCallout, finishPoly, openSketch, startCutout, countClick, placeNote, cancelOps };
+  return { constrain, showCoords, hover, selectDown, liveMove, liveGrip, endMove, endGrip, endWindow, lassoMove, endLasso, finishFree, finishTwo, finishBox, finishCallout, finishPoly, openSketch, startCutout, countClick, placeNote, cancelOps };
 }

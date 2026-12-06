@@ -2,7 +2,7 @@
 title: Theo dõi người xem khác trong phiên Live
 summary: Trong phiên Live, theo dõi góc nhìn của một người để góc nhìn của bạn di chuyển theo họ, và cho phép người chủ phiên yêu cầu mọi người theo dõi.
 keywords: theo dõi, theo tôi, theo dõi giáo viên, góc nhìn lớp học, live, live teamwork, danh sách người, người thuyết trình, dẫn dắt, góc nhìn, phiên, học viên
-from: fce497ad
+from: be65f7ec
 ---
 
 Trong phiên Live, bạn có thể làm cho góc nhìn của mình theo sau góc nhìn của đồng nghiệp, chẳng hạn một giáo viên dẫn cả lớp xem một tờ. Trang này nói về việc theo dõi; việc bắt đầu và tham gia phiên được thực hiện trong CadCraft Studio, xem [Xem xét một bộ bản vẽ cùng nhau với Live TeamWork](topic:work-live).

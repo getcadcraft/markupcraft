@@ -2,7 +2,7 @@
 title: Vyplnenie formulára PDF
 summary: Píšte do polí formulára PDF, označujte jeho zaškrtávacie políčka a vyberajte z jeho zoznamov; hodnoty sa uložia priamo do formulára.
 keywords: formulár, formuláre, vyplniteľný, vyplniť, vyplnenie, acroform, pole, polia, textové pole, zaškrtávacie políčko, začiarknuť, prepínacie tlačidlo, rozbaľovací zoznam, zoznam, povolenie, žiadosť, kontrolný formulár, formulár predkladaného podkladu, schválenie
-from: ab366541
+from: aa61d0a2
 ---
 
 Mnohé PDF súbory obsahujú formulár: žiadosti o povolenie, kontrolné zoznamy, krycie listy predkladaných podkladov. MarkupCraft zobrazí polia formulára a ich hodnoty a umožní ich vyplniť. Hodnoty sa vložia do vlastných polí PDF, takže ich Acrobat aj každá iná čítačka PDF zobrazí a zachová.

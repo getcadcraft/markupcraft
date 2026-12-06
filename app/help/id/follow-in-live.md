@@ -2,7 +2,7 @@
 title: Ikuti peninjau lain dalam sesi Live
 summary: Dalam sesi Live, ikuti tampilan seseorang agar tampilan Anda bergerak bersama mereka, dan biarkan host meminta semua orang untuk mengikuti.
 keywords: ikuti, ikuti saya, ikuti guru, tampilan kelas, live, live teamwork, daftar orang, presenter, pemimpin, tampilan, sesi, siswa
-from: fce497ad
+from: be65f7ec
 ---
 
 Dalam sesi Live, Anda dapat membuat tampilan Anda mengikuti tampilan rekan, misalnya seorang guru yang memandu kelas melalui sebuah lembar. Halaman ini membahas tentang mengikuti; memulai dan bergabung ke sesi dilakukan di CadCraft Studio, lihat [Tinjau satu set rencana bersama Live TeamWork](topic:work-live).

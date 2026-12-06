@@ -2,7 +2,7 @@
 title: Gambar busur dengan sepuluh cara
 summary: Gambar busur dengan alat Busur dengan memilih salah satu dari sepuluh metode di kotak di atas halaman, lalu klik atau ketik sudut, panjang, radius, atau arah.
 keywords: busur, kurva, busur lingkaran, busur tiga titik, awal pusat akhir, pusat awal akhir, sudut, panjang tali busur, radius, arah, singgung, ketik angka, metode busur, gambar busur
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Alat {{ui:Busur}} ({{key:O}}) menggambar busur lingkaran. Selain tiga klik biasa, alat ini menawarkan sepuluh cara untuk mendefinisikan busur, untuk saat Anda mengetahui radius, sudut, atau pusat, bukan sebuah titik pada kurva.

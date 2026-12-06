@@ -2,7 +2,7 @@
 title: Sundan ang ibang reviewer sa Live session
 summary: Sa Live session, sundan ang view ng isang tao para gumalaw ang sa iyo kasabay ng kanya, at hayaan ang host na hilingin sa lahat na sumunod.
 keywords: sundan, sundan ako, sundan ang guro, class view, live, live teamwork, listahan ng tao, presenter, manguna, view, session, mga estudyante
-from: fce497ad
+from: be65f7ec
 ---
 
 Sa isang Live session, maaari mong gawing sundan ang view ng isang kasamahan, halimbawa ng guro na ginagabayan ang klase sa isang sheet. Tungkol sa pagsunod ang pahinang ito; ang pagsisimula at pagsali sa session ay ginagawa sa CadCraft Studio, tingnan ang [Sabay na suriin ang isang plan set gamit ang Live TeamWork](topic:work-live).

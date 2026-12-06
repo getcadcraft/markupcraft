@@ -2,7 +2,7 @@
 title: Narišite lok na deset načinov
 summary: Narišite lok z orodjem Lok tako, da izberete eno od desetih metod v oknu nad stranjo in kliknete ali vtipkate kot, dolžino, polmer ali smer.
 keywords: lok, krivulja, krožni lok, lok s tremi točkami, začetek središče konec, središče začetek konec, kot, dolžina tetive, polmer, smer, tangenta, vtipkajte število, način loka, nariši lok
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Orodje {{ui:Lok}} ({{key:O}}) riše krožni lok. Poleg običajnih treh klikov ponuja deset načinov za določitev loka, kadar poznate polmer, kot ali središče, ne pa točke na krivulji.

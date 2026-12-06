@@ -2,7 +2,7 @@
 title: ከLive TeamWork ጋር አንድ የንድፍ ስብስብ በጋራ መገምገም
 summary: በCadCraft Studio ውስጥ በLive TeamWork ክፍለ ጊዜ ሲሆኑ በMarkupCraft ውስጥ ምን ይለወጣል፦ ማን የት እንዳለ፣ የሁሉም ምልክቶች፣ መልሶችና ሁኔታዎች በተመሳሳይ ስብስብ ላይ፣ የራስዎ መቀልበስ፣ እና ከተመሳሳይ ኔትወርክ በአሳሽ መቀላቀል።
 keywords: ቀጥታ, live teamwork, studio live, አብሮ, በጋራ, በጋራ መገምገም, ክፍለ ጊዜ, ቀጥታ አጋራ, ተቀላቀል, መልሶች, ሁኔታ, ፓንች, መቀልበስ, አስተናጋጅ
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## የምትማሩት

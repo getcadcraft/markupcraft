@@ -45,6 +45,10 @@ export const COMMANDS = [
   C('pages.ocr', 'pages', 'bi-text-paragraph', A('ocr')),   // 0.7.1 71.10: Read text (OCR)
 
   C('tool.select', 'tools', 'bi-cursor', TL('select'), { defKeys: ['V'] }),
+  // owner 2026-12-04: Select's drag shape (the ▾ beside Select, ui.inc; settings-panel-ui.js)
+  C('select.box', 'tools', 'bi-square', '.mc-tools [data-seldrag="box"]'),
+  C('select.ellipse', 'tools', 'bi-circle', '.mc-tools [data-seldrag="ellipse"]'),
+  C('select.lasso', 'tools', 'bi-bezier2', '.mc-tools [data-seldrag="lasso"]'),
   C('tool.pan', 'tools', 'bi-hand-index-thumb', TL('pan'), { defKeys: ['H'] }),
   C('tool.content', 'tools', 'bi-vector-pen', TL('content'), { defKeys: ['B'] }),   // 0.6 DF.14
   C('tool.seltext', 'tools', 'bi-cursor-text', A('seltext')),   // 0.7.1 71.10: Select text (Edit › More)
@@ -146,7 +150,7 @@ const sm = (id) => ({ id, size: 'sm' });
 const rtab = (label, panels) => ({ label: 'input.m.' + label, panels: panels.map(([l, items]) => ({ label: 'input.m.' + l, items })) });
 const RIBBON_TABS = [
   rtab('r-markup', [
-    ['r-select', [lg('tool.select'), sm('tool.pan'), sm('tool.content'), sm('tool.seltext'), sm('tool.fill')]],
+    ['r-select', [{ split: ['tool.select', 'select.box', 'select.ellipse', 'select.lasso'], size: 'lg' }, sm('tool.pan'), sm('tool.content'), sm('tool.seltext'), sm('tool.fill')]],
     ['r-draw', [lg('tool.pen'), lg('tool.highlight'), sm('tool.line'), sm('tool.arrow'), sm('tool.arc'), sm('tool.rect'), sm('tool.ellipse'), sm('tool.polyline'), sm('tool.polygon')]],
     ['r-revise', [lg('tool.cloudrect'), lg('tool.cloud')]],
     ['r-annotate', [lg('tool.callout'), lg('tool.text'), sm('tool.note'), sm('tool.stamp')]],
@@ -213,7 +217,7 @@ export const STYLES = {
       m('edit', ['edit.undo', 'edit.redo', '-', 'edit.cut', 'edit.copy', 'edit.paste', 'edit.paste-in-place', 'edit.paste-picture', 'edit.insert-picture', 'edit.my-objects', 'edit.copy-area', 'edit.line-up', 'edit.duplicate', 'edit.delete', '-', 'edit.save-stamp', 'edit.clean-pen', '-', 'edit.select-all', 'edit.select-none', '-', 'edit.find']),
       m('view', ['view.prev', 'view.next', 'view.page-mode', 'view.notes-toggle', '-', 'view.zoom-in', 'view.zoom-out', 'view.fit-page', 'view.fit-width', '-', 'view.turn-ccw', 'view.turn-cw', '-', 'tool.pan']),
       m('document', ['pages.rotate-cw', 'pages.rotate-ccw', 'pages.move-up', 'pages.move-down', '-', 'pages.insert-pdf', 'pages.insert-blank', 'pages.delete', 'pages.extract', '-', 'pages.ocr', 'pages.slip-sheet', 'pages.batch-links', 'pages.client-review', 'view.takeoff']),
-      m('markup', ['tool.select', 'tool.content', 'tool.seltext', 'tool.fill', '-', 'tool.pen', 'tool.highlight', 'tool.line', 'tool.arrow', 'tool.arc', 'tool.rect', 'tool.ellipse', 'tool.polyline', 'tool.polygon', '-', 'tool.cloudrect', 'tool.cloud', '-', 'tool.callout', 'tool.text', 'tool.note', 'tool.stamp']),
+      m('markup', ['tool.select', 'select.box', 'select.ellipse', 'select.lasso', 'tool.content', 'tool.seltext', 'tool.fill', '-', 'tool.pen', 'tool.highlight', 'tool.line', 'tool.arrow', 'tool.arc', 'tool.rect', 'tool.ellipse', 'tool.polyline', 'tool.polygon', '-', 'tool.cloudrect', 'tool.cloud', '-', 'tool.callout', 'tool.text', 'tool.note', 'tool.stamp']),
       m('measure', ['tool.calibrate', '-', 'tool.measure', 'tool.angle', 'tool.area', 'tool.count']),
       m('review', REVIEW_MENU),
       m('window', ['panel.props', 'panel.list', 'panel.punch', 'panel.field', 'panel.chest', 'panel.compare']),

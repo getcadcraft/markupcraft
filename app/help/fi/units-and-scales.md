@@ -2,7 +2,7 @@
 title: Yksiköt, pituudet ja mittakaavat
 summary: Kaikki tavat kirjoittaa pituus, yksiköt, joissa pituudet ja pinta-alat näytetään, pyöristys ja valmiit mittakaavat.
 keywords: yksiköt, jalat, tuumat, jalat ja tuumat, metrinen, metrit, millimetrit, senttimetrit, mittakaava, valmis mittakaava, arkkitehtuurimittakaava, insinöörimittakaava, suhde, neliöjalat, pyöristys, murtoluvut
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Pituuden kirjoittaminen

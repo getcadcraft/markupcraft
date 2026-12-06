@@ -2,7 +2,7 @@
 title: Speld stemnotas en besluite op ’n blad vas
 summary: Neem ’n kort stemnota op, of skryf ’n besluit en wat dit vervang, neer, en hou dit op die plan vasgespeld.
 keywords: stemnota, neem op, mikrofoon, klank, besluit, besluit, vervang, terreinbesoek, speld vas, nota
-from: 55a142b2
+from: fe30ea92
 ---
 
 Albei is notas op die blad, dus wys hulle in die lys {{ui:Markups}}, in die draad en in ander PDF-programme as plaknotas.

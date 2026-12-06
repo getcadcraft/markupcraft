@@ -40,11 +40,12 @@
   ],
   "addons": "own",
   "input": "input-markupcraft.js",
+  "inputGroup": "keys",
   "workspaces": {
     "layouts": [
       "docked",
       "toolbox",
-      "autorev", "duncan", "vector", "sketch", "rhino", "pro-cad1", "pro-cad2", "pro-cad3", "pro-cad4", "drafting", "simple-markupcraft"
+      "autorev", "duncan", "vector", "sketch", "rhino", "pro-cad1", "pro-cad2", "pro-cad3", "pro-cad4", "drafting", "simple"
     ],
     "adapter": "workspace-markupcraft.js"
   },

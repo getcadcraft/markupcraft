@@ -2,7 +2,7 @@
 title: Kopieer 'n gebied van die bladsy, of 'n oorlegsel
 summary: Kopieer deel van 'n blad met 'n reghoek, 'n elips of 'n vrye vorm en plak dit in 'n ander blad, CadCraft, BimCraft, DetailCraft of enige program, op sy grootte; kopieer dit as 'n deursigtige oorlegsel, en belyn 'n prent met twee punte.
 keywords: kopieer gebied, gebied, uitsny, knip, momentopname, knipsel, streek, reghoek, elips, sirkel, vrye vorm, lasso, prent, beeld, png, oorlegsel, deursigtig, tint, deursigtigheid, plak, ware grootte, skaal, belyn, twee punte, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Kies {{ui:Meer}} › {{ui:Kopieer 'n gebied van die bladsy…}}. 'n Balk maak oor die blad oop.

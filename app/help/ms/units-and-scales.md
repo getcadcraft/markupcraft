@@ -2,7 +2,7 @@
 title: Unit, panjang dan skala
 summary: Setiap cara untuk menaip panjang, unit yang panjang dan luas dipaparkan dalamnya, pembundaran, dan senarai skala pratetap.
 keywords: unit, kaki, inci, kaki dan inci, metrik, meter, milimeter, sentimeter, skala, pratetap, skala seni bina, skala kejuruteraan, nisbah, kaki persegi, pembundaran, pecahan
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Menaip panjang

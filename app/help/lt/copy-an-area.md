@@ -2,7 +2,7 @@
 title: Nukopijuoti puslapio sritį arba perdangą
 summary: Nukopijuokite dalį lapo stačiakampiu, elipse arba laisvos formos figūra ir įklijuokite ją į kitą lapą, CadCraft, BimCraft, DetailCraft ar bet kurią programą jos dydžiu; nukopijuokite kaip permatomą perdangą ir sulygiuokite paveikslėlį dviem taškais.
 keywords: kopijuoti sritį, sritis, apkarpyti, iškirpti, momentinė nuotrauka, iškarpa, regionas, stačiakampis, elipsė, apskritimas, laisva forma, lasas, paveikslėlis, vaizdas, png, perdanga, permatoma, tonuoti, permatomumas, įklijuoti, tikras dydis, mastelis, sulygiuoti, du taškai, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Pasirinkite {{ui:Daugiau}} › {{ui:Nukopijuoti puslapio sritį…}}. Virš lapo atsidaro juosta.

@@ -2,7 +2,7 @@
 title: Vyplnění formuláře PDF
 summary: Vyplňte pole formuláře PDF, zaškrtněte jeho políčka a vyberte z jeho seznamů; hodnoty se uloží přímo do formuláře.
 keywords: formulář, formuláře, vyplnitelný, vyplnit, vyplňování, acroform, pole, textové pole, zaškrtávací políčko, zaškrtnout, přepínací tlačítko, rozbalovací seznam, seznam, povolení, žádost, kontrolní formulář, formulář předloženého podkladu, potvrdit
-from: ab366541
+from: aa61d0a2
 ---
 
 Mnoho PDF obsahuje formulář: žádosti o povolení, kontrolní seznamy, krycí listy předložených podkladů. MarkupCraft zobrazí pole formuláře a jejich hodnoty a umožní vám je vyplnit. Hodnoty jdou do vlastních polí PDF, takže je Acrobat a každá jiná čtečka PDF zobrazí a zachová.

@@ -2,7 +2,7 @@
 title: Listar o que mudou entre revisões
 summary: Compare dois conjuntos de desenhos e obtenha uma lista simples, folha a folha, de onde mudaram o desenho e as palavras, pronta a ler, copiar ou entregar ao seu assistente.
 keywords: o que mudou, alterações, lista de revisões, lista de comparação, lista simples, narrar, assistente, delta, resumo da revisão
-from: bab93d2e
+from: d6733eee
 ---
 
 As ferramentas de comparação mostram as alterações na folha. Esta escreve-as.

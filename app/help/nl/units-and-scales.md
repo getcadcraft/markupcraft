@@ -2,7 +2,7 @@
 title: Eenheden, lengten en schalen
 summary: Elke manier om een lengte in te typen, de eenheden waarin lengten en oppervlakten worden getoond, afronding en de lijst met vooraf ingestelde schalen.
 keywords: eenheden, voeten, inches, voeten en inches, metrisch, meter, millimeter, centimeter, schaal, vooraf ingesteld, architectonische schaal, engineeringschaal, verhouding, vierkante voet, afronding, breuken
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Een lengte typen

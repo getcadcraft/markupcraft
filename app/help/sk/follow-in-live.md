@@ -2,7 +2,7 @@
 title: Sledovanie iného revidujúceho v relácii naživo
 summary: V relácii naživo sledujte pohľad človeka, aby sa váš pohľad hýbal s jeho, a nechajte hostiteľa požiadať všetkých o sledovanie.
 keywords: sledovať, sledovať ma, sledovať učiteľa, pohľad triedy, naživo, live teamwork, zoznam ľudí, prezentujúci, viesť, pohľad, relácia, študenti
-from: fce497ad
+from: be65f7ec
 ---
 
 V relácii naživo môžete nechať svoj pohľad sledovať pohľad kolegu, napríklad učiteľ, ktorý prechádza triedou cez list. Táto stránka je o sledovaní; spustenie a pripojenie k relácii sa robí v CadCraft Studio, pozri [Spoločná revízia jednej sady plánov s Live TeamWork](topic:work-live).

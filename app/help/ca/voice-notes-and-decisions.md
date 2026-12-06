@@ -2,7 +2,7 @@
 title: Fixa notes de veu i decisions en un full
 summary: Enregistreu una nota de veu breu, o escriviu una decisió i el que substitueix, i mantingueu-la fixada al plànol.
 keywords: nota de veu, enregistra, micròfon, àudio, decisió, decidit, substituït, visita a obra, fixa, nota
-from: 55a142b2
+from: fe30ea92
 ---
 
 Totes dues són notes del full, de manera que es mostren a la llista de marques, al fil i en altres programes de PDF com a notes adhesives.

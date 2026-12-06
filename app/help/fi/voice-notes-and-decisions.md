@@ -2,7 +2,7 @@
 title: Kiinnitä äänimuistiinpanot ja päätökset arkille
 summary: Tallenna lyhyt äänimuistiinpano tai kirjoita päätös ja mitä se korvaa, ja pidä se kiinnitettynä suunnitelmalle.
 keywords: äänimuistiinpano, tallenna, mikrofoni, ääni, päätös, päätetty, korvattu, työmaakäynti, kiinnitä, muistiinpano
-from: 55a142b2
+from: fe30ea92
 ---
 
 Molemmat ovat muistiinpanoja arkilla, joten ne näkyvät merkintäluettelossa, ketjussa ja muissa PDF-ohjelmissa muistilappuina.

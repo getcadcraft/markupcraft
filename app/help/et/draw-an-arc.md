@@ -2,7 +2,7 @@
 title: Kaare joonistamine kümnel viisil
 summary: Joonista kaar tööriistaga Kaar, valides kastist üks kümnest meetodist, ning klõpsa või sisesta nurk, pikkus, raadius või suund.
 keywords: kaar, kõver, ringikaar, kolmepunktiline kaar, algus keskpunkt lõpp, keskpunkt algus lõpp, nurk, kõõlu pikkus, raadius, suund, puutuja, sisesta number, kaare meetod, joonista kaar
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Tööriist {{ui:Kaar}} ({{key:O}}) joonistab ringjoone kaare. Tavaliste kolme klõpsu kõrval pakub see kümmet viisi kaare määramiseks, kui tead raadiust, nurka või keskpunkti, mitte kõvera punkti.

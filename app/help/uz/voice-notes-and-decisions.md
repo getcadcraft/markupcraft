@@ -2,7 +2,7 @@
 title: Ovozli izohlar va qarorlarni varaqqa biriktirish
 summary: Qisqa ovozli izoh yozing yoki qaror va u almashtiradigan narsani yozib qoʻying hamda rejada biriktirib qoʻying.
 keywords: ovozli izoh, yozib olish, qaror, qaror qilingan, almashtirilgan, obyektga tashrif, biriktirish, izoh, mikrofon, audio, ovoz
-from: 55a142b2
+from: fe30ea92
 ---
 
 Ikkalasi ham varaqdagi izohlar, shuning uchun ular {{ui:Belgilar}} roʻyxatida, oqimda va boshqa PDF dasturlarida yopishqoq izohlar sifatida koʻrinadi.

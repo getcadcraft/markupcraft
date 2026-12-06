@@ -2,7 +2,7 @@
 title: Uzskaitīt izmaiņas starp versijām
 summary: Salīdziniet divus plānu komplektus un iegūstiet vienkāršu sarakstu pa lapām ar to, kur mainījās rasējums un teksts. Sarakstu var izlasīt, kopēt vai nodot savam palīgam.
 keywords: kas mainījās, izmaiņas, versiju saraksts, salīdzināšanas saraksts, vienkāršs saraksts, izklāstīt, palīgs, delta, versijas kopsavilkums
-from: bab93d2e
+from: d6733eee
 ---
 
 Salīdzināšanas rīki parāda izmaiņas uz lapas. Šis rīks tās uzraksta.

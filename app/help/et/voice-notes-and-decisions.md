@@ -2,7 +2,7 @@
 title: Häälmärkuste ja otsuste kinnitamine lehele
 summary: Salvesta lühike häälmärkus või kirjuta üles otsus ja see, mida see asendab, ning hoia see lehel kinnitatuna.
 keywords: häälmärkus, salvesta, mikrofon, heli, otsus, otsustatud, asendatud, objekti külastus, kinnita, märkus
-from: 55a142b2
+from: fe30ea92
 ---
 
 Mõlemad on märkused lehel, nii et need kuvatakse loendis Märgistused, lõimes ja teistes PDF-programmides kleepuvate märkmetena.

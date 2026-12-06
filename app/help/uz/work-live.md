@@ -2,7 +2,7 @@
 title: Live TeamWork bilan bitta chizmalar toʻplamini birga koʻrib chiqish
 summary: CadCraft Studioda Live TeamWork seansi davomida MarkupCraftda nima oʻzgaradi: kim qayerda, hammaning belgilari, javoblari va holatlari bir xil toʻplamda, sizning bekor qilishingiz va brauzerdan tarmoq ichida qoʻshilish.
 keywords: live, live teamwork, studio live, birga, birgalikda ishlash, birga koʻrib chiqish, seans, jonli ulashish, qoʻshilish, javoblar, holat, punch, bekor qilish, egasi
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Nima oʻrganasiz

@@ -2,7 +2,7 @@
 title: Følg en annen gjennomgåer i en Live-økt
 summary: I en Live-økt følger du en persons visning, slik at din beveger seg med deres, og verten kan be alle om å følge.
 keywords: følg, følg meg, følg læreren, klassevisning, live, live teamwork, deltakerliste, presentør, leder, visning, økt, elever
-from: fce497ad
+from: be65f7ec
 ---
 
 I en Live-økt kan du få visningen din til å følge en kollegas, for eksempel en lærer som går en klasse gjennom et ark. Denne siden handler om å følge; å starte og bli med i økten gjøres i CadCraft Studio, se [Gjennomgå ett plansett sammen med Live TeamWork](topic:work-live).

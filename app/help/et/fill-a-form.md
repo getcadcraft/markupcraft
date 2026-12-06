@@ -2,7 +2,7 @@
 title: Täida PDF-vorm
 summary: Sisesta teksti PDF-i vormiväljadesse, märgi ruudud ja vali loenditest; väärtused salvestatakse vormi enda sisse.
 keywords: vorm, vormid, täidetav, täida, täida välja, acroform, väli, väljad, tekstiväli, märkeruut, märgi, raadionupp, rippmenüü, loend, luba, taotlus, kontrollvorm, esitusvorm, allkirjasta
-from: ab366541
+from: aa61d0a2
 ---
 
 Paljud PDF-id sisaldavad vormi: ehitusloa taotlused, kontrollnimekirjad, esituste kaanelehed. MarkupCraft näitab vormi välju ja nende väärtusi ning laseb neid täita. Väärtused lähevad PDF-i enda väljadesse, nii et Acrobat ja iga teine PDF-lugeja näitab ja hoiab need alles.

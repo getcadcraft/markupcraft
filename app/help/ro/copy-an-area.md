@@ -2,7 +2,7 @@
 title: Copierea unei zone din pagină sau a unei suprapuneri
 summary: Copiați o parte a unei foi cu un dreptunghi, o elipsă sau o formă liberă și lipiți-o într-o altă foaie, în CadCraft, BimCraft, DetailCraft sau în orice program, la dimensiunea sa; copiați-o ca suprapunere transparentă și aliniați o imagine după două puncte.
 keywords: copiere zonă, zonă, decupare, captură, instantaneu, clip, regiune, dreptunghi, elipsă, cerc, formă liberă, lasou, imagine, png, suprapunere, transparent, tentă, opacitate, lipire, dimensiune reală, scară, aliniere, două puncte, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Alegeți {{ui:Mai multe}} › {{ui:Copiere a unei zone din pagină…}}. Se deschide o bară peste foaie.

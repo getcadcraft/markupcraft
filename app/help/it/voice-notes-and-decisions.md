@@ -2,7 +2,7 @@
 title: Fissare note vocali e decisioni su una tavola
 summary: Registra una breve nota vocale, oppure annota una decisione e ciò che sostituisce, e tienila fissata sulla tavola.
 keywords: nota vocale, registra, microfono, audio, decisione, decisa, sostituita, sopralluogo, fissa, nota
-from: 55a142b2
+from: fe30ea92
 ---
 
 Entrambe sono note sulla tavola, quindi compaiono nell'elenco {{ui:Annotazioni}}, nel filo e negli altri programmi PDF come note adesive.

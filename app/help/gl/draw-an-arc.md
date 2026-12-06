@@ -2,7 +2,7 @@
 title: Debuxar un arco de dez xeitos
 summary: Debuxe un arco coa ferramenta Arco escollendo un dos dez métodos na caixa sobre a páxina, e prema ou escriba o ángulo, a lonxitude, o radio ou a dirección.
 keywords: arco, curva, arco circular, arco de tres puntos, inicio centro fin, centro inicio fin, ángulo, lonxitude de corda, radio, dirección, tanxente, escribir un número, método do arco, debuxar arco
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 A ferramenta {{ui:Arco}} ({{key:O}}) debuxa un arco circular. Ademais dos tres clics habituais, ofrece dez xeitos de definir o arco, para cando coñece o radio, o ángulo ou o centro en vez dun punto da curva.

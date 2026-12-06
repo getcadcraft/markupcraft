@@ -2,7 +2,7 @@
 title: Reviseu un conjunt de plànols junts amb Live TeamWork
 summary: Què canvia a MarkupCraft mentre sou en una sessió de Live TeamWork des de CadCraft Studio: qui és on, les marques de tothom, respostes i estats del mateix conjunt, el vostre propi desfer, i unir-se des d'un navegador de la mateixa xarxa.
 keywords: en directe, live teamwork, studio en directe, junts, col·laborar, revisar junts, sessió, compartir en directe, unir-se, respostes, estat, deficiència, desfer, amfitrió
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Què aprendreu

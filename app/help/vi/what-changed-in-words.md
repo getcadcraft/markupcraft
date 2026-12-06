@@ -2,7 +2,7 @@
 title: Liệt kê những thay đổi giữa các bản sửa đổi
 summary: So sánh hai bộ bản vẽ và nhận danh sách rõ ràng, tờ theo tờ, cho biết nét vẽ và chữ đã thay đổi ở đâu, sẵn sàng để đọc, sao chép hoặc gửi cho trợ lý của bạn.
 keywords: những thay đổi, thay đổi, danh sách sửa đổi, danh sách so sánh, danh sách rõ ràng, diễn giải, trợ lý, delta, tóm tắt sửa đổi
-from: bab93d2e
+from: d6733eee
 ---
 
 Các công cụ so sánh hiển thị thay đổi trên tờ. Chức năng này ghi chúng thành danh sách.

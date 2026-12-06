@@ -28,7 +28,7 @@ export function mountSave(ctx) {
     if (!ctx.sheets.length) { status(t('need.pdf')); return null; }
     commitEdit(); cancelOps();
     // (1) sheet numbers and names, fixed by hand where the title block was wrong or empty
-    const fromLabel = (f) => t('blink.from.' + ({ manual: 'manual', label: 'label', 'title block': 'tb', file: 'file' }[f] || 'file'));
+    const fromLabel = (f) => t('blink.from.' + ({ manual: 'manual', label: 'label', 'title block': 'tb', file: 'file' }[f] || 'file'));   // i18n-ignore: stored source id of a sheet title, compared as written
     const rowsS = ctx.sheets.map((s, i) => el('tr', { dataset: { key: s.page.key } },
       el('td', {}, el('input', { type: 'text', className: 'mc-input', maxlength: '40', id: 'mc-bl-no-' + i, dataset: { blNo: s.page.key }, value: s.page.sheetNo || '', 'aria-label': t('blink.sheets.no_for', { sheet: s.page.title }), placeholder: t('blink.sheets.no_ph') })),
       el('td', {}, el('input', { type: 'text', className: 'mc-input', maxlength: '200', dataset: { blName: s.page.key }, value: s.page.name || '', 'aria-label': t('blink.sheets.name_for', { sheet: s.page.title }) })),

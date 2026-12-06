@@ -2,7 +2,7 @@
 title: Seguir la vista de otro revisor en una sesión Live
 summary: En una sesión Live, seguí la vista de una persona para que la tuya se mueva con la suya, ha dejá que el anfitrión pida a todos seguirlo.
 keywords: seguir, seguirme, seguir al profesor, vista de clase, live, live teamwork, lista de personas, presentador, guía, vista, sesión, estudiantes
-from: fce497ad
+from: be65f7ec
 ---
 
 En sesión Live podés hacer que tu vista siga la de un colega, por ejemplo profesor cuando guía la clase por un plano. Esta página trata de seguir; empezar ha unirse a la sesión oñemboguejy CadCraft Studio-pe, ehecha [Revisar un conjunto de planos junto con Live TeamWork](topic:work-live).

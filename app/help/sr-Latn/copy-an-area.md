@@ -2,7 +2,7 @@
 title: Kopirajte oblast strane ili preklop
 summary: Kopirajte deo lista pravougaonikom, elipsom ili slobodnom formom i nalepite ga u drugi list, CadCraft, BimCraft, DetailCraft ili bilo koji program, u njegovoj veličini; kopirajte ga kao providan preklop i poravnajte sliku po dve tačke.
 keywords: kopiraj oblast, oblast, isecanje, isečak, snimak, klip, region, pravougaonik, elipsa, krug, slobodna forma, lasso, slika, png, preklop, providno, nijansa, neprovidnost, nalepi, prava veličina, razmera, poravnaj, dve tačke, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Izaberite {{ui:More}} › {{ui:Copy an area of the page…}}. Traka se otvara preko lista.

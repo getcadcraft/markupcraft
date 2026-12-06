@@ -2,7 +2,7 @@
 title: Unidades, comprimentos e escalas
 summary: Todas as formas de digitar um comprimento, as unidades em que comprimentos e áreas são mostrados, o arredondamento e a lista de escalas predefinidas.
 keywords: unidades, pés, polegadas, pés e polegadas, métrico, metros, milímetros, centímetros, escala, predefinida, escala arquitetônica, escala de engenharia, razão, pés quadrados, arredondamento, frações
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Digitar um comprimento

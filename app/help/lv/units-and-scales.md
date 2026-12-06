@@ -2,7 +2,7 @@
 title: Mērvienības, garumi un mērogi
 summary: Visi veidi, kā ierakstīt garumu, mērvienības, kādās rāda garumus un laukumus, noapaļošana un iepriekš iestatīto mērogu saraksts.
 keywords: mērvienības, pēdas, collas, pēdas un collas, metriskās, metri, milimetri, centimetri, mērogs, iepriekš iestatīts, arhitektūras mērogs, inženieru mērogs, attiecība, kvadrātpēdas, noapaļošana, daļas
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Garuma ievadīšana

@@ -2,7 +2,7 @@
 title: Navedi šta se promenilo između revizija
 summary: Uporedite dva seta planova i dobijte običan spisak, list po list, gde su se promenili crtež i reči, spreman za čitanje, kopiranje ili predavanje asistentu.
 keywords: šta se promenilo, promene, spisak revizija, spisak poređenja, običan spisak, opisati, asistent, razlika, pregled revizije
-from: bab93d2e
+from: d6733eee
 ---
 
 Alatke za poređenje prikazuju promene na listu. Ova alatka ih zapisuje.

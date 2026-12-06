@@ -2,7 +2,7 @@
 title: Gumuhit ng arko sa sampung paraan
 summary: Gumuhit ng arko gamit ang Arko tool sa pagpili ng isa sa sampung paraan sa kahong nasa ibabaw ng pahina, at i-click o i-type ang anggulo, haba, radius o direksyon.
 keywords: arc, arko, curve, kurba, circular arc, three point arc, start center end, center start end, anggulo, chord length, radius, direksyon, tangent, mag-type ng numero, paraan ng arko, gumuhit ng arko
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Gumuguhit ng pabilog na arko ang {{ui:Arko}} tool ({{key:O}}). Bukod sa karaniwang tatlong click, nag-aalok ito ng sampung paraan para tukuyin ang arko, para sa mga pagkakataong alam mo ang radius, anggulo o gitna sa halip na isang punto sa kurba.

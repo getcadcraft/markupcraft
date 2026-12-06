@@ -2,7 +2,7 @@
 title: Lag en liste over hva som er endret mellom revisjoner
 summary: Sammenlign to planssett og få en enkel liste, ark for ark, over hvor tegning og ord er endret, klar til å lese, kopiere eller gi til assistenten din.
 keywords: hva er endret, endringer, revisjonsliste, sammenligningsliste, enkel liste, fortell, assistent, delta, revisjonsoppsummering
-from: bab93d2e
+from: d6733eee
 ---
 
 Sammenligningsverktøyene viser endringene på arket. Dette verktøyet skriver dem ned.

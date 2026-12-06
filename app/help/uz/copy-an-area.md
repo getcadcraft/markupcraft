@@ -2,7 +2,7 @@
 title: Sahifa sohasini yoki qoplamani nusxalash
 summary: Varaqning bir qismini toʻrtburchak, ellips yoki erkin shakl bilan nusxalang va uni boshqa varaqqa, CadCraft, BimCraft, DetailCraft yoki istalgan dasturga oʻz oʻlchamida qoʻying; uni shaffof qoplama sifatida nusxalang va rasmni ikki nuqta bilan tekislang.
 keywords: sohani nusxalash, soha, kesish, surat, klip, mintaqa, toʻrtburchak, ellips, aylana, erkin shakl, lasso, rasm, png, qoplama, shaffof, tiniq, boʻyash, shaffoflik, qoʻyish, haqiqiy oʻlcham, masshtab, tekislash, ikki nuqta, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 {{ui:Yana}} › {{ui:Sahifa sohasini nusxalash…}} ni tanlang. Varaq ustida panel ochiladi.

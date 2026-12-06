@@ -2,7 +2,7 @@
 title: Užpildykite PDF formą
 summary: Įrašykite tekstą į PDF formos laukus, pažymėkite langelius ir pasirinkite iš sąrašų; reikšmės įrašomos į pačią formą.
 keywords: forma, formos, užpildoma, užpildyti, pildyti, acroform, laukas, laukai, teksto laukas, žymimasis langelis, pažymėti, radijo mygtukas, iškrentantis sąrašas, sąrašas, leidimas, prašymas, patikros forma, pateikimo forma, pasirašyti
-from: ab366541
+from: aa61d0a2
 ---
 
 Daugelis PDF failų pateikiami su forma: leidimų prašymai, patikros kontroliniai sąrašai, pateikimų viršelio lapai. MarkupCraft rodo formos laukus ir jų reikšmes bei leidžia juos užpildyti. Reikšmės įrašomos į paties PDF laukus, todėl Acrobat ir kiekviena kita PDF skaitykle jas rodo ir išsaugo.

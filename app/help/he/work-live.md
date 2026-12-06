@@ -2,7 +2,7 @@
 title: סקירה משותפת של סט תוכניות אחד עם Live TeamWork
 summary: מה משתנה ב-MarkupCraft כשאתם בסשן Live TeamWork מ-CadCraft Studio: מי נמצא היכן, הסימונים, התגובות והמצבים של כולם באותו סט, הביטול שלכם, והצטרפות מדפדפן באותה רשת.
 keywords: live, live teamwork, studio live, יחד, לעבוד יחד, סקירה משותפת, סשן, שיתוף live, הצטרפות, תגובות, מצב, ליקוי, ביטול, מארח
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## מה תלמדו

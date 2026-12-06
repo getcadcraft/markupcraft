@@ -2,7 +2,7 @@
 title: Prikvačivanje glasovnih bilješki i odluka na list
 summary: Snimite kratku glasovnu bilješku ili zapišite odluku i što ona zamjenjuje te je zadržite prikvačenu na planu.
 keywords: glasovna bilješka, snimi, mikrofon, zvuk, odluka, odlučeno, zamijenjeno, posjet terenu, prikvači, bilješka
-from: 55a142b2
+from: fe30ea92
 ---
 
 Obje su bilješke na listu, pa se prikazuju na popisu {{ui:Markups}}, u raspravi i u drugim PDF programima kao ljepljive bilješke.

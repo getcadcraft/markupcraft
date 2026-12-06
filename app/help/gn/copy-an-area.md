@@ -2,7 +2,7 @@
 title: Copiar un área de la página, o una superposición
 summary: Copiá parte de hoja rectángulo, elipse térã mano alzada forma ndive ha pegá ambue hoja, CadCraft, BimCraft, DetailCraft térã ambue programa-pe, tamaño jave; copiá transparente superposición-pe, ha alineá imagen mokõi punto ndive.
 keywords: copiar área, área, recortar, captura, clip, región, rectángulo, elipse, círculo, mano alzada, lazo, imagen, png, superposición, transparente, tinte, opacidad, pegar, tamaño real, escala, alinear, mokõi punto, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Eiporavo {{ui:Más}} › {{ui:Copiar un área de la página…}}. Barra oñepyrũ hoja-pe.

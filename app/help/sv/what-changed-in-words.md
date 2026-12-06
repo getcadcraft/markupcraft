@@ -2,7 +2,7 @@
 title: Lista vad som ändrats mellan revisioner
 summary: Jämför två ritningssatser och få en enkel lista, blad för blad, över var ritningen och orden ändrats, redo att läsa, kopiera eller ge till din assistent.
 keywords: vad ändrats, ändringar, revisionslista, jämförelselista, enkel lista, berätta, assistent, delta, revisionssammanfattning
-from: bab93d2e
+from: d6733eee
 ---
 
 Jämförelseverktygen visar ändringarna på bladet. Det här verktyget skriver ner dem.

@@ -2,7 +2,7 @@
 title: Encher un formulario PDF
 summary: Escriba nos campos de formulario dun PDF, marque as súas caixas e escolla das súas listas; os valores gárdanse no propio formulario.
 keywords: formulario, formularios, cubrible, encher, cubrir, acroform, campo, campos, campo de texto, caixa de verificación, marcar, botón de opción, lista despregable, despregable, lista, licenza, solicitude, formulario de inspección, formulario de achega, dar o visto bo
-from: ab366541
+from: aa61d0a2
 ---
 
 Moitos PDF inclúen un formulario: solicitudes de licenza, listas de comprobación de inspección, follas de portada de achegas. MarkupCraft amosa os campos do formulario e os seus valores, e permítelle cubrilos. Os valores van aos propios campos do PDF, de modo que Acrobat e calquera outro lector de PDF os amosan e os conservan.

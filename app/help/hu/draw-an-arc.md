@@ -2,7 +2,7 @@
 title: Ív rajzolása tízféleképpen
 summary: Rajzoljon ívet az Ív eszközzel: válasszon az oldal fölötti dobozban tíz módszer egyikét, majd kattintással vagy beírt szöggel, hosszúsággal, sugárral vagy iránnyal határozza meg.
 keywords: ív, görbe, körív, háromponttal rajzolt ív, kezdőpont, középpont, végpont, szög, húrhossz, sugár, irány, érintő, szám beírása, ívmódszer, ív rajzolása
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Az {{ui:Ív}} eszköz ({{key:O}}) körívet rajzol. A szokásos három kattintás mellett tíz módszert kínál az ív meghatározására, arra az esetre, ha a sugarat, a szöget vagy a középpontot ismeri, nem pedig a görbe egy pontját.

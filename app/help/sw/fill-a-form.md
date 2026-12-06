@@ -2,7 +2,7 @@
 title: Jaza fomu ya PDF
 summary: Andika kwenye sehemu za fomu ya PDF, weka alama kwenye visanduku na uchague kutoka kwenye orodha; thamani huhifadhiwa ndani ya fomu yenyewe.
 keywords: fomu, inayoweza kujazwa, jaza, jaza kikamilifu, acroform, uwanja, sehemu, sehemu ya maandishi, kisanduku cha kuteua, weka alama, kitufe cha redio, orodha kunjuzi, orodha, kibali, maombi, fomu ya ukaguzi, fomu ya wasilisho, thibitisha
-from: ab366541
+from: aa61d0a2
 ---
 
 PDF nyingi huja na fomu: maombi ya vibali, orodha za ukaguzi, karatasi za kifuniko za wasilisho. MarkupCraft huonyesha sehemu za fomu na thamani zake, na inakuwezesha kuzijaza. Thamani huingia kwenye sehemu za PDF yenyewe, kwa hiyo Acrobat na kila kisomaji kingine cha PDF zinaziona na kuzihifadhi.

@@ -2,7 +2,7 @@
 title: Afixar notas de voz e decisões numa folha
 summary: Grave uma nota de voz curta, ou escreva uma decisão e aquilo que substitui, e mantenha-a afixada na planta.
 keywords: nota de voz, gravar, microfone, áudio, decisão, decidido, substituído, visita à obra, afixar, nota
-from: 55a142b2
+from: fe30ea92
 ---
 
 Ambas são notas na folha, por isso aparecem na lista de Anotações, na conversa e noutros programas de PDF como notas adesivas.

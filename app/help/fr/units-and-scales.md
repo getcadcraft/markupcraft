@@ -2,7 +2,7 @@
 title: Unités, longueurs et échelles
 summary: Toutes les façons de saisir une longueur, les unités d'affichage des longueurs et des surfaces, l'arrondi et la liste des échelles prédéfinies.
 keywords: unités, pieds, pouces, pieds et pouces, métrique, mètres, millimètres, centimètres, échelle, prédéfinie, échelle architecturale, échelle ingénieur, rapport, pieds carrés, arrondi, fractions
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Saisir une longueur

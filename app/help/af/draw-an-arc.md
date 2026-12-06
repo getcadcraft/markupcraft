@@ -2,7 +2,7 @@
 title: Teken 'n boog op tien maniere
 summary: Teken 'n boog met die Boog-gereedskap deur een van tien metodes in die kassie oor die bladsy te kies, en klik of tik die hoek, lengte, radius of rigting.
 keywords: boog, kromme, sirkelboog, driepuntboog, begin middelpunt einde, middelpunt begin einde, hoek, koordlengte, radius, rigting, raaklyn, tik 'n getal, boogmetode, teken boog
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Die {{ui:Boog}}-gereedskap ({{key:O}}) teken 'n sirkelboog. Benewens die gewone drie klikke, bied dit tien maniere om die boog te bepaal, vir wanneer jy die radius, die hoek of die middelpunt ken eerder as 'n punt op die kromme.

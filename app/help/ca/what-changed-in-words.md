@@ -2,7 +2,7 @@
 title: Llista què ha canviat entre revisions
 summary: Compara dos conjunts de plànols i obté una llista simple, full per full, de on han canviat el dibuix i les paraules, a punt per llegir, copiar o donar al vostre assistent.
 keywords: què ha canviat, canvis, llista de revisions, llista de comparació, llista simple, narrar, assistent, delta, resum de revisió
-from: bab93d2e
+from: d6733eee
 ---
 
 Les eines de comparació mostren els canvis al full. Aquesta els escriu.

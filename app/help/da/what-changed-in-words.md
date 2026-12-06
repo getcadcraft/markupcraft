@@ -2,7 +2,7 @@
 title: Lav en liste over ændringer mellem revisioner
 summary: Sammenlign to plansæt og få en almindelig liste, ark for ark, over hvor tegning og tekst er ændret, klar til at læse, kopiere eller give til din assistent.
 keywords: hvad er ændret, ændringer, revisionsliste, sammenligningsliste, almindelig liste, fortæl, assistent, delta, revisionsoversigt
-from: bab93d2e
+from: d6733eee
 ---
 
 Sammenligningsværktøjerne viser ændringerne på arket. Dette værktøj skriver dem ned.

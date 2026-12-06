@@ -2,7 +2,7 @@
 title: Mga laki ng pahina at pangalan ng papel
 summary: Tingnan ang laki ng bawat pahina ng PDF sa millimetres at inches at ang pangalan ng papel nito (A, B at C series, ANSI, ARCH), at pagpangkatin ang halo-halong set ayon sa laki para mahanap ang mga kakaibang pahina.
 keywords: page size, paper size, paper name, a0, a1, a2, a3, a4, b series, c series, ansi, arch, architectural, mm, inches, custom size, ayon sa laki, kakaibang laki, halo-halong set, suriin ang pdf, client, isyu, mediabox, cropbox, rotation
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Bago ipadala ang set sa client, tiyaking tama ang laki ng bawat sheet. Binabasa ng {{ui:MarkupCraft}} ang laki ng bawat pahina mula mismo sa PDF at pinangalanan ang papel.

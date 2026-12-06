@@ -2,7 +2,7 @@
 title: Sawir qaanso toban siyaabood
 summary: Sawir qaanso adigoo qalabka Arc isticmaalaya, adigoo doorta mid ka mid ah toban habab ee sanduuqa bogga ku yaal, oo guji ama qor xagalka, dherarka, radius-ka ama jihada.
 keywords: qaanso, qaanso wareeg, qaanso saddex-bar, bilow dhexe dhammaad, dhexe bilow dhammaad, xagal, dherarka qaansada, radius, jihada, tangent, qor lambar, habka qaansada, sawir qaanso
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Qalabka {{ui:Arc}} ({{key:O}}) wuxuu sawiraa qaanso wareeg. Marka laga reebo saddex guji ee caadiga ah, wuxuu bixiyaa toban siyaabood oo lagu qeexo qaansada, marka aad radius-ka, xagalka ama dhexda ka yaqaanno halkii aad barta qalloocanka ku taal ka yaqaanno.

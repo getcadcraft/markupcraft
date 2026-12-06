@@ -2,7 +2,7 @@
 title: Cabbirrada bogagga iyo magacyada warqadda
 summary: Eeg cabbirka bog kasta oo PDF ah ee millimetre iyo inch-ka, iyo magaciisa warqadda (A, B iyo C, ANSI, ARCH), oo kooxeey set isku dhafan cabbir si aad u hesho bogagga aan isku mid ahayn.
 keywords: cabbirka bogga, cabbirka warqadda, magaca warqadda, a0, a1, a2, a3, a4, b series, c series, ansi, arch, architectural, mm, inches, cabbir gaar ah, by size, cabbir aan caadi ahayn, set isku dhafan, check pdf, macmiil, dhibaato, mediabox, cropbox, rotation
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Kahor intaan set loo diro macmiil, hubi in xaashi kasta yahay cabbirka ay tahay. {{ui:MarkupCraft}} wuxuu akhriyaa cabbirka bog kasta PDF-ka laftiisa, wuxuuna magacaabaa warqadda.

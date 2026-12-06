@@ -2,7 +2,7 @@
 title: Zīmēt loku desmit veidos
 summary: Zīmējiet loku ar Loka rīku, izvēloties vienu no desmit metodēm lodziņā virs lapas, un noklikšķiniet vai ierakstiet leņķi, garumu, rādiusu vai virzienu.
 keywords: loks, līkne, apļveida loks, trīs punktu loks, sākums centrs beigas, centrs sākums beigas, leņķis, stīgas garums, rādiuss, virziens, tangenss, ierakstīt skaitli, loka metode, zīmēt loku
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Rīks {{ui:Loks}} ({{key:O}}) zīmē apļveida loku. Papildus parastajiem trim klikšķiem tas piedāvā desmit veidus, kā definēt loku, kad zināt rādiusu, leņķi vai centru, nevis punktu uz līknes.

@@ -2,7 +2,7 @@
 title: Lijst van wijzigingen tussen revisies
 summary: Vergelijk twee tekensets en krijg per blad een gewone lijst van waar tekening en tekst zijn veranderd, klaar om te lezen, te kopiëren of aan uw assistent te geven.
 keywords: wat er veranderd is, wijzigingen, revisielijst, vergelijkingslijst, gewone lijst, vertellen, assistent, delta, revisieoverzicht
-from: bab93d2e
+from: d6733eee
 ---
 
 De vergelijkingshulpmiddelen tonen de wijzigingen op het blad. Deze schrijft ze op.

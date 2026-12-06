@@ -2,7 +2,7 @@
 title: Dessiner un arc de dix façons
 summary: Dessinez un arc avec l'outil Arc en choisissant l'une de dix méthodes dans la boîte au-dessus de la page, puis cliquez ou saisissez l'angle, la longueur, le rayon ou la direction.
 keywords: arc, courbe, arc de cercle, arc à trois points, début centre fin, centre début fin, angle, longueur de corde, rayon, direction, tangente, saisir un nombre, méthode de l'arc, dessiner un arc
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 L'outil {{ui:Arc}} ({{key:O}}) dessine un arc de cercle. Outre les trois clics habituels, il propose dix façons de définir l'arc, lorsque vous connaissez le rayon, l'angle ou le centre plutôt qu'un point de la courbe.

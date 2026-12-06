@@ -2,7 +2,7 @@
 title: Buyekeza isethi yamapulani ndawonye ne-Live TeamWork
 summary: Okushintsha ku-MarkupCraft lapho usesikhathini se-Live TeamWork se-CadCraft Studio: ubani onjani, okumakiwe kwabo bonke, izimpendulo nezimo esethini elifanayo, ukuhlehlisa kwakho, nokujoyina kusiphequluli esinethiwekhini elifanayo.
 keywords: live, live teamwork, studio live, ndawonye, sebenzisana, buyekeza ndawonye, isikhathi, yabelana ngokuphilayo, joyina, izimpendulo, isimo, ipunch, hlehlisa, umphathi
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Okuzofunda

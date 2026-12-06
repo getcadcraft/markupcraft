@@ -14,7 +14,7 @@ Follow one person, stop following, and (as host) ask everyone to follow you.
 
 ## Steps
 
-1. In a Live session, open the list of people. It shows each person's colour and name.
+1. In a Live session, open the list of people. It shows each person's color and name.
 2. Choose {{ui:Follow}} beside the name of the person to follow. The status line reads {{ui:Following}} and their name, and your view moves with theirs.
 3. To stop, choose {{ui:Stop following}}, or just pan or zoom your own view: following stops by itself.
 4. As host, choose {{ui:Ask everyone to follow me}} to ask the whole group to follow you. Choose {{ui:Stop asking everyone to follow me}} to end it.

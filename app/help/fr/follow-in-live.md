@@ -2,7 +2,7 @@
 title: Suivre un autre relecteur dans une session Live
 summary: Dans une session Live, suivez la vue d'une personne pour que la vôtre se déplace avec la sienne, et laissez l'hôte demander à tous de suivre.
 keywords: suivre, me suivre, suivre le professeur, vue de classe, live, live teamwork, liste des personnes, présentateur, meneur, vue, session, élèves
-from: fce497ad
+from: be65f7ec
 ---
 
 Dans une session Live, vous pouvez faire suivre votre vue à celle d'un collègue, par exemple un professeur qui fait parcourir une feuille à toute une classe. Cette page traite du suivi ; démarrer et rejoindre la session se fait dans CadCraft Studio, voir [Réviser un jeu de plans ensemble avec Live TeamWork](topic:work-live).

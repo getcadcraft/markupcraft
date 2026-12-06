@@ -2,7 +2,7 @@
 title: Bandika noti za sauti na maamuzi kwenye karatasi
 summary: Rekodi noti fupi ya sauti, au andika uamuzi na kile unachokibadilisha, kisha uuweke umebandikwa kwenye mpango.
 keywords: noti ya sauti, rekodi, maikrofoni, sauti, uamuzi, uliamuliwa, uliobadilishwa, ziara ya eneo, bandika, dokezo
-from: 55a142b2
+from: fe30ea92
 ---
 
 Zote mbili ni noti kwenye karatasi, kwa hivyo zinaonekana katika orodha ya {{ui:Alama}}, katika uzi, na katika programu nyingine za PDF kama dokezo za kunata.

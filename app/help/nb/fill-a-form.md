@@ -2,7 +2,7 @@
 title: Fyll ut et PDF-skjema
 summary: Skriv i feltene i et PDF-skjema, kryss av i boksene og velg fra listene; verdiene lagres i selve skjemaet.
 keywords: skjema, skjemaer, utfyllbar, fyll inn, fyll ut, acroform, felt, tekstfelt, avkrysningsboks, kryss av, alternativknapp, rullegardin, liste, tillatelse, søknad, inspeksjonsskjema, innleveringsskjema, godkjenning
-from: ab366541
+from: aa61d0a2
 ---
 
 Mange PDF-filer følger med et skjema: byggesøknader, inspeksjonssjekklister, forsider til innleveringer. MarkupCraft viser skjemaets felt og verdiene deres, og lar deg fylle dem ut. Verdiene går inn i PDF-filens egne felt, så Acrobat og alle andre PDF-lesere viser og tar vare på dem.

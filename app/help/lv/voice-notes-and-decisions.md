@@ -2,7 +2,7 @@
 title: Piespraust balss piezīmes un lēmumus uz lapas
 summary: Ierakstiet īsu balss piezīmi vai uzrakstiet lēmumu un to, ko tas aizstāj, un turiet to piespraustu plānā.
 keywords: balss piezīme, ierakstīt, mikrofons, audio, lēmums, nolemts, aizstāts, objekta apmeklējums, piespraust, piezīme
-from: 55a142b2
+from: fe30ea92
 ---
 
 Abas ir piezīmes uz lapas, tāpēc tās rādās sarakstā {{ui:Atzīmes}}, diskusijā un citās PDF programmās kā līmlapiņas.

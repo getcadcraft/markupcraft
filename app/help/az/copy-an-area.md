@@ -2,7 +2,7 @@
 title: Səhifənin sahəsini və ya üst təbəqəni kopyalayın
 summary: Vərəqin bir hissəsini düzbucaqlı, ellips və ya sərbəst forma ilə kopyalayın və başqa vərəqə, CadCraft, BimCraft, DetailCraft və ya istənilən proqrama öz ölçüsündə yapışdırın; onu şəffaf üst təbəqə kimi kopyalayın və şəkli iki nöqtə ilə düzləşdirin.
 keywords: sahəni kopyala, sahə, kəsmə, kəs, anlıq görüntü, klip, bölgə, düzbucaqlı, ellips, dairə, sərbəst forma, lasso, şəkil, png, üst təbəqə, şəffaf, rəng, şəffaflıq, yapışdır, həqiqi ölçü, miqyas, düzləşdir, iki nöqtə, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 {{ui:Digər}} › {{ui:Səhifənin sahəsini kopyalayın…}} seçin. Vərəqin üzərində bir zolaq açılır.

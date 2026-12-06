@@ -417,6 +417,17 @@ select.mc-ff { padding: 0; }
 }
 .mc-dialog.is-wide { width: min(40rem, calc(100vw - 2rem)); }
 .mc-dialog::backdrop { background: color-mix(in srgb, var(--ink) 35%, transparent); }
+/* Compact type in every dialog, the shell Settings size (owner 2026-12-03, after CivilCraft FX.806): labels, fields and buttons
+   took the page's base size (up to 125% on wide screens). Touch screens keep finger-sized buttons. */
+.mc-dialog { font-size: .8125rem; line-height: 1.4; }
+.mc-dialog :is(label, input, select, textarea) { font-size: .8125rem; }
+@media (pointer: fine) { .mc-dialog .btn-sm-cc { min-height: 2rem; padding: .3rem .75rem; font-size: .8125rem; } }
+/* One close button size in every dialog's title bar (owner 2026-12-03: "not consistent ... the same universal size"):
+   a 1.5rem square with a .8125rem x (owner: "large and ugly", made smaller), wherever the app drew it; finger-sized on touch screens. */
+.mc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.5rem; height: 1.5rem; min-width: 1.5rem; min-height: 1.5rem; padding: 0; margin: 0 -.25rem 0 auto; font-size: .8125rem; line-height: 1; color: var(--ink); background: transparent; border: var(--pen-1) solid transparent; border-radius: var(--radius); cursor: pointer; }
+.mc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child):hover { border-color: var(--line); background: var(--sheet); }
+.mc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) > .bi { font-size: .8125rem; line-height: 1; }
+@media (pointer: coarse) { .mc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) { width: 2.25rem; height: 2.25rem; min-width: 2.25rem; min-height: 2.25rem; } }
 .mc-dlg-head, .mc-dlg-foot { display: flex; align-items: center; gap: .6rem; padding: .65rem 1rem; }
 .mc-dlg-head { border-bottom: var(--pen-1) solid var(--line); }
 .mc-dlg-head .mc-h { margin: 0; }
@@ -664,3 +675,12 @@ select.mc-ff { padding: 0; }
 .mc-sec-head[data-af="closed"] .mc-linkbtn { font-size: 0; text-decoration: none; padding: .15rem .3rem; border-radius: var(--radius); line-height: 1; }
 .mc-sec-head[data-af="closed"] .mc-linkbtn .bi { font-size: 1rem; }
 .mc-sec-head[data-af="closed"] .mc-linkbtn:hover { background: var(--sheet); }
+
+/* Select's drag shape (owner 2026-12-04): a slim ▾ right beside Select (no tool-button frame or fill), the shapes listed icon first with a
+   tick on the one in use (ui.inc data-seldrag-menu, settings-panel-ui.js) */
+.mc-seldrag { align-self: stretch; display: flex; }
+.mc-seldrag > summary.mc-tool-caret { min-width: 0; width: 1.1rem; padding: 0; margin-left: -.15rem; display: flex; align-items: center; justify-content: center; color: var(--ink-2); background: none; border: var(--pen-1) solid transparent; }
+.mc-seldrag > summary.mc-tool-caret > .bi { font-size: .625rem; }
+.mc-seldrag > summary.mc-tool-caret:hover, .mc-seldrag[open] > summary.mc-tool-caret { color: var(--ink); background: var(--sheet); border-color: var(--line); }
+.mc-seldrag .mc-menu-list button { justify-content: flex-start; gap: .5rem; padding-right: 2rem; position: relative; }
+.mc-seldrag .mc-menu-list button[aria-checked="true"]::after { content: "\2713"; position: absolute; right: .7rem; color: var(--action, currentColor); font-weight: 700; }

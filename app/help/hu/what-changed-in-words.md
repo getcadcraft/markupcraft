@@ -2,7 +2,7 @@
 title: Változások listázása revíziók között
 summary: Hasonlítson össze két rajzlapkészletet, és kapjon rajzlaponként egy egyszerű listát arról, hol változott a rajz és a szöveg, amelyet el lehet olvasni, másolni vagy átadni az asszisztensnek.
 keywords: mi változott, változások, revíziólista, összehasonlítási lista, egyszerű lista, szöveges leírás, asszisztens, különbség, revízió összegzés
-from: bab93d2e
+from: d6733eee
 ---
 
 Az összehasonlító eszközök a változásokat a rajzlapon mutatják. Ez az eszköz leírja őket.

@@ -2,7 +2,7 @@
 title: Lukis lengkok dengan sepuluh cara
 summary: Lukis lengkok dengan alat Lengkok dengan memilih salah satu daripada sepuluh kaedah dalam kotak di atas halaman, dan klik atau taip sudut, panjang, jejari atau arah.
 keywords: lengkok, lengkung, lengkok bulatan, lengkok tiga titik, mula pusat akhir, pusat mula akhir, sudut, panjang korda, jejari, arah, tangen, taip nombor, kaedah lengkok, lukis lengkok
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Alat {{ui:Lengkok}} ({{key:O}}) melukis lengkok bulatan. Selain tiga klik biasa, ia menawarkan sepuluh cara untuk mentakrifkan lengkok, untuk apabila anda tahu jejari, sudut atau pusat dan bukannya titik pada lengkung.

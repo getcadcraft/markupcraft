@@ -2,7 +2,7 @@
 title: Shqyrto një set planimetrish së bashku me Live TeamWork
 summary: Çfarë ndryshon në MarkupCraft kur je në një seancë Live TeamWork nga CadCraft Studio: kush është ku, shënimet e të gjithëve, përgjigjet dhe statuset në të njëjtin set, zhbërja jote, dhe bashkimi nga një shfletues në të njëjtin rrjet.
 keywords: live, live teamwork, studio live, bashkë, punë e përbashkët, shqyrto së bashku, seancë, ndaj live, bashkohu, përgjigje, status, punch, zhbëj, pronari
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Çfarë do të mësosh

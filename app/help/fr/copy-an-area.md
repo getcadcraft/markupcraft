@@ -2,7 +2,7 @@
 title: Copier une zone de la page, ou une superposition
 summary: Copiez une partie d'une feuille avec un rectangle, une ellipse ou une forme libre et collez-la dans une autre feuille, CadCraft, BimCraft, DetailCraft ou tout autre programme, à sa taille ; copiez-la comme superposition transparente, et alignez une image sur deux points.
 keywords: copier une zone, zone, recadrer, capture, instantané, presse-papiers, région, rectangle, ellipse, cercle, forme libre, lasso, image, png, superposition, transparent, translucide, teinte, opacité, coller, taille réelle, échelle, aligner, deux points, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Choisissez {{ui:Plus}} › {{ui:Copier une zone de la page…}}. Une barre s'ouvre au-dessus de la feuille.

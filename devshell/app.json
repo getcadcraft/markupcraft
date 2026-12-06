@@ -19,6 +19,7 @@
         "partcraft": "PartCraft"
     },
     "vendor": {
+        "cpython-wasi": "3.14.7",
         "noble-ciphers": "2.4.0",
         "noble-curves": "2.4.0",
         "noble-hashes": "2.4.0",
@@ -29,7 +30,7 @@
     },
     "origin": "https://getcadcraft.com",
     "packed": {
-        "at": "2026-11-30T22:15:48Z",
+        "at": "2026-12-06T19:38:28Z",
         "build": "dev"
     }
 }

@@ -2,7 +2,7 @@
 title: Đơn vị, độ dài và tỷ lệ
 summary: Mọi cách gõ một độ dài, các đơn vị mà độ dài và diện tích được hiển thị, cách làm tròn, và danh sách tỷ lệ đặt sẵn.
 keywords: đơn vị, feet, inch, feet và inch, hệ mét, mét, milimét, centimét, tỷ lệ, đặt sẵn, tỷ lệ kiến trúc, tỷ lệ kỹ thuật, tỷ số, feet vuông, làm tròn, phân số
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Gõ một độ dài

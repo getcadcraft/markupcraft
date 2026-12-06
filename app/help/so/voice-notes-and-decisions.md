@@ -2,7 +2,7 @@
 title: Ku dhig qoraallada cod iyo go'aamada xaashida
 summary: Duub qoraal cod gaaban, ama qor go'aan iyo waxa uu beddelayo, oo ku hay xaashida.
 keywords: qoraal cod, duub, microphone, cod, go'aan, la go'aamay, beddelay, booqashada goobta, ku dhig, qoraal
-from: 55a142b2
+from: fe30ea92
 ---
 
 Labaduba waa qoraallo xaashida ku jira, sidaas darteed waxay ku muuqdaan liiska {{ui:Calaamadaha}}, khaydka iyo barnaamijyada kale ee PDF sida qoraallo yar.

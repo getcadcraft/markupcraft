@@ -2,7 +2,7 @@
 title: Kopírování oblasti stránky nebo překryvu
 summary: Zkopírujte část listu obdélníkem, elipsou nebo volným tvarem a vložte ji do jiného listu, CadCraftu, BimCraftu, DetailCraftu nebo jakéhokoli programu ve správné velikosti; zkopírujte ji jako průhledný překryv a zarovnejte obrázek podle dvou bodů.
 keywords: kopírovat oblast, oblast, oříznutí, výstřižek, snímek, schránka, region, obdélník, elipsa, kruh, volný tvar, lasso, obrázek, obraz, png, překryv, průhledný, prosvítající, zabarvení, krytí, vložit, skutečná velikost, měřítko, zarovnat, dva body, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Zvolte {{ui:Více}} › {{ui:Kopírovat oblast stránky…}}. Nad listem se otevře lišta.

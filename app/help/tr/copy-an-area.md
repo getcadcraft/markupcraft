@@ -2,7 +2,7 @@
 title: Sayfanın bir alanını veya bir üst üste bindirmeyi kopyalayın
 summary: Bir dikdörtgen, bir elips veya serbest biçimli bir şekille sayfanın bir bölümünü kopyalayın ve başka bir sayfaya, CadCraft'a, BimCraft'a, DetailCraft'a veya herhangi bir programa, kendi boyutunda yapıştırın; saydam bir üst üste bindirme olarak kopyalayın ve iki noktayla bir resmi hizalayın.
 keywords: alanı kopyala, alan, kırp, kes, anlık görüntü, klip, bölge, dikdörtgen, elips, daire, serbest biçim, lasso, resim, görüntü, png, üst üste bindirme, saydam, şeffaf, tonlama, opaklık, yapıştır, gerçek boyut, ölçek, hizala, iki nokta, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 {{ui:More}} › {{ui:Sayfanın bir alanını kopyala…}} seçin. Sayfanın üstünde bir çubuk açılır.

@@ -2,7 +2,7 @@
 title: Kopeeri lehe ala või kate
 summary: Kopeeri osa lehest ristküliku, ellipsi või vabakujuga ja kleebi see teise lehte, programmi CadCraft, BimCraft või DetailCraft või mis tahes muusse programmi tegelikus suuruses; kopeeri see läbipaistva katena ja joonda pilt kahe punktiga.
 keywords: kopeeri ala, ala, kärpimine, väljalõige, hetktõmmis, klamber, piirkond, ristkülik, ellips, ring, vabakuju, lasso, pilt, kujutis, png, kate, läbipaistev, läbipaistmatu, toon, läbipaistmatus, kleepimine, tegelik suurus, mõõtkava, joonda, kahe punktiga, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Vali {{ui:Veel}} › {{ui:Kopeeri lehe ala…}}. Lehe kohale avaneb riba.

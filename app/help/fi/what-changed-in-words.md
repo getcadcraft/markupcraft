@@ -2,7 +2,7 @@
 title: Luettele muutokset revisioiden välillä
 summary: Vertaa kahta arkkisarjaa ja saat arkki kerrallaan selkeän luettelon siitä, missä piirustus ja sanat muuttuivat. Luettelon voi lukea, kopioida tai antaa avustajalle.
 keywords: mitä muuttui, muutokset, revisioluettelo, vertailuluettelo, selkeä luettelo, kerro, avustaja, delta, revisioyhteenveto
-from: bab93d2e
+from: d6733eee
 ---
 
 Vertailutyökalut näyttävät muutokset arkilla. Tämä työkalu kirjoittaa ne muistiin.

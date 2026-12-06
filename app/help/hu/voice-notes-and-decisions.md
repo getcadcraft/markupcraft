@@ -2,7 +2,7 @@
 title: Hangjegyzetek és döntések kitűzése a rajzlapon
 summary: Rögzítsen egy rövid hangjegyzetet, vagy írjon le egy döntést és azt, amit helyettesít, és tartsa kitűzve a terven.
 keywords: hangjegyzet, rögzítés, mikrofon, hang, döntés, eldöntött, felülírt, helyszíni bejárás, kitűzés, megjegyzés
-from: 55a142b2
+from: fe30ea92
 ---
 
 Mindkettő a rajzlapon lévő jegyzet, így megjelennek a {{ui:Markups}} listában, a láncban, és más PDF-programokban ragasztott jegyzetként.

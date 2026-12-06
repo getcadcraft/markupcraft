@@ -2,7 +2,7 @@
 title: Een gebied van de pagina kopiëren, of een overlay
 summary: Kopieer een deel van een blad met een rechthoek, een ellips of een vrije vorm en plak het in een ander blad, CadCraft, BimCraft, DetailCraft of elk programma, op zijn formaat; kopieer het als doorzichtige overlay, en lijn een afbeelding uit met twee punten.
 keywords: gebied kopiëren, gebied, bijsnijden, knippen, snapshot, klem, regio, rechthoek, ellips, cirkel, vrije vorm, lasso, afbeelding, beeld, png, overlay, transparant, doorzichtig, tint, dekking, plakken, ware grootte, schaal, uitlijnen, twee punten, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Kies {{ui:More}} › {{ui:Copy an area of the page…}}. Een balk opent over het blad.

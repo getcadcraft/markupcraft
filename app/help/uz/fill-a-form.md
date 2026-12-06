@@ -2,7 +2,7 @@
 title: PDF shaklini toʻldirish
 summary: PDF shaklining maydonlariga yozing, katakchalarga belgi qoʻying va roʻyxatlardan tanlang; qiymatlar shaklning oʻzida saqlanadi.
 keywords: shakl, shakllar, toʻldiriladigan, toʻldirish, acroform, maydon, maydonlar, matn maydoni, belgi katakchasi, katakcha, belgilash, radio tugma, ochiladigan roʻyxat, roʻyxat, ruxsat, ariza, tekshiruv shakli, taqdim etish shakli, imzolash
-from: ab366541
+from: aa61d0a2
 ---
 
 Koʻp PDF lar shakl bilan keladi: ruxsat arizalari, tekshiruv roʻyxatlari, taqdim etish qopqoq varaqlari. MarkupCraft shakl maydonlarini va ularning qiymatlarini koʻrsatadi hamda ularni toʻldirishga imkon beradi. Qiymatlar PDF ning oʻz maydonlariga yoziladi, shuning uchun Acrobat va boshqa barcha PDF oʻquvchilar ularni koʻrsatadi va saqlaydi.

@@ -2,7 +2,7 @@
 title: Följ en annan granskare i en Live-session
 summary: I en Live-session följer du en persons vy så att din rör sig med deras, och värden kan be alla följa.
 keywords: följ, följ mig, följ läraren, klassvy, live, live teamwork, deltagarlista, presentatör, leda, vy, session, elever
-from: fce497ad
+from: be65f7ec
 ---
 
 I en Live-session kan du låta din vy följa en kollegas, till exempel en lärare som går igenom ett blad med sin klass. Den här sidan handlar om att följa; att starta och ansluta till sessionen görs i CadCraft Studio, se [Granska en plansats tillsammans med Live TeamWork](topic:work-live).

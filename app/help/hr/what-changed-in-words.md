@@ -2,7 +2,7 @@
 title: Popis promjena između revizija
 summary: Usporedite dva skupa planova i dobijete običan popis, list po list, gdje su se promijenili crtež i riječi, spreman za čitanje, kopiranje ili predaju vašem pomoćniku.
 keywords: što se promijenilo, promjene, popis revizija, popis usporedbe, običan popis, opisivanje, pomoćnik, delta, sažetak revizije
-from: bab93d2e
+from: d6733eee
 ---
 
 Alati za usporedbu prikazuju promjene na listovima. Ovaj ih zapisuje.

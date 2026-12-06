@@ -2,7 +2,7 @@
 title: Listo ndryshimet mes revizioneve
 summary: Krahaso dy setet e planimetrive dhe merr një listë të thjeshtë, fletë për fletë, se ku vizatimi dhe fjalët kanë ndryshuar, gati për t'u lexuar, kopjuar ose dhënë asistentit tënd.
 keywords: çfarë ndryshoi, ndryshime, listë revizioni, listë krahasimi, listë e thjeshtë, tregim, asistent, delta, përmbledhje revizioni
-from: bab93d2e
+from: d6733eee
 ---
 
 Mjetet e krahasimit tregojnë ndryshimet në fletë. Ky mjet i shkruan ato.

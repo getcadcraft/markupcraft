@@ -2,7 +2,7 @@
 title: Seuraa toista katselijaa Live-istunnossa
 summary: Seuraa Live-istunnossa jonkun henkilön näkymää, jolloin oma näkymäsi liikkuu hänen mukanaan, ja anna isännän pyytää kaikkia seuraamaan.
 keywords: seuraa, seuraa minua, seuraa opettajaa, luokkanäkymä, live, live teamwork, henkilöluettelo, esittäjä, johtaa, näkymä, istunto, opiskelijat
-from: fce497ad
+from: be65f7ec
 ---
 
 Live-istunnossa voit saada oman näkymäsi seuraamaan kollegan näkymää, esimerkiksi opettajan, joka käy luokan kanssa läpi arkin. Tämä sivu koskee seuraamista; istunnon aloittaminen ja siihen liittyminen tehdään CadCraft Studiossa, ks. [Tarkastele yhtä suunnitelmasarjaa yhdessä (Live TeamWork)](topic:work-live).

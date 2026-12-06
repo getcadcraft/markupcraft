@@ -2,7 +2,7 @@
 title: 複製頁面區域或疊加圖
 summary: 以矩形、橢圓或自由形狀複製圖紙的一部分，並依原始大小貼到另一張圖紙、CadCraft、BimCraft、DetailCraft 或任何程式中；也可複製為透明疊加，並以兩點對齊圖片。
 keywords: 複製區域, 區域, 裁切, 截取, 快照, 剪貼, 範圍, 矩形, 橢圓, 圓, 自由形狀, 套索, 圖片, 影像, png, 疊加, 透明, 透視, 色調, 不透明度, 貼上, 實際尺寸, 比例, 對齊, 兩點, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 選擇{{ui:More}} › {{ui:Copy an area of the page…}}。圖紙上方會開啟一個工具列。

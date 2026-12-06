@@ -2,7 +2,7 @@
 title: Buuxi foom PDF ah
 summary: Ku qor goobaha foomka PDF-ka, calaamadi sanduuqyadiisa oo dooro liisaska; qiimayaasha waxa lagu kaydiyaa foomka laftiisa.
 keywords: foom, foomar, la buuxin karo, buuxi, buuxi oo dhig, acroform, goob, goobaha, goob qoraal, sanduuq calaamad, calaamad, calaamadi, badhanka raadiyaha, liiska hoos u dhaca, dropdown, liis, ogolaansho, codsi, foomka baaritaanka, foomka soo-gudbinta, saxeex
-from: ab366541
+from: aa61d0a2
 ---
 
 PDF badan waxay leeyihiin foom: codsiyada ogolaanshaha, liisaska baaritaanka, xaashiyada hordhaca soo-gudbinta. MarkupCraft waxa uu muujiyaa goobaha foomka iyo qiimayaashooda, wuxuuna kuu ogolaanayaa inaad buuxiso. Qiimayaashu waxay galaan goobaha PDF-ka laftiisa, sidaas darteed Acrobat iyo akhristayaasha kale ee PDF-ka oo dhan way muujiyaan oo way hayaan.

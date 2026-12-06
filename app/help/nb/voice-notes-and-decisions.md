@@ -2,7 +2,7 @@
 title: Fest talenotater og beslutninger på arket
 summary: Ta opp et kort talenotat, eller skriv ned en beslutning og hva den erstatter, og behold den festet på planen.
 keywords: talenotat, ta opp, mikrofon, lyd, beslutning, besluttet, erstattet, besøk på stedet, fest, notat
-from: 55a142b2
+from: fe30ea92
 ---
 
 Begge er notater på arket, så de vises i listen over {{ui:Markeringer}}, i tråden og i andre PDF-programmer som klistrenotater.

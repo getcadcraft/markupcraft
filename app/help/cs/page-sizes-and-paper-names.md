@@ -2,7 +2,7 @@
 title: Formáty stran a názvy papíru
 summary: Zobrazte velikost každé stránky PDF v milimetrech a palcích a její název papíru (řady A, B a C, ANSI, ARCH) a seskupte smíšenou sadu podle velikosti, abyste našli odlišné stránky.
 keywords: velikost stránky, formát papíru, název papíru, a0, a1, a2, a3, a4, řada b, řada c, ansi, arch, architektonický, mm, palce, vlastní velikost, podle velikosti, neobvyklá velikost, smíšená sada, zkontrolovat pdf, klient, vydání, mediabox, cropbox, otočení
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Než sadu odešlete klientovi, zkontrolujte, že každý list má správnou velikost. {{ui:MarkupCraft}} čte velikost každé stránky přímo z PDF a pojmenovává papír.

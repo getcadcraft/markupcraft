@@ -2,7 +2,7 @@
 title: Sahifa oʻlchamlari va qogʻoz nomlari
 summary: Har bir PDF sahifaning millimetrda va dyuymda oʻlchamini hamda qogʻoz nomini (A, B va C seriyalari, ANSI, ARCH) koʻring va aralash toʻplamni oʻlchami boʻyicha guruhlab, noodatiy sahifalarni toping.
 keywords: sahifa oʻlchami, qogʻoz oʻlchami, qogʻoz nomi, a0, a1, a2, a3, a4, b seriyasi, c seriyasi, ansi, arch, arxitektura, mm, dyuym, maxsus oʻlcham, oʻlcham boʻyicha, noodatiy oʻlcham, aralash toʻplam, pdf ni tekshirish, mijoz, nashr, mediabox, cropbox, aylantirish
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Toʻplam mijozga yuborilishidan oldin har bir varaq kerakli oʻlchamda ekanini tekshiring. {{ui:MarkupCraft}} har bir sahifaning oʻlchamini PDF faylning oʻzidan oʻqiydi va qogʻoz nomini aniqlaydi.

@@ -14,7 +14,7 @@ Both are notes on the sheet, so they show in the Markups list, in the thread and
 2. Choose {{ui:Record a voice note}}. The browser asks to use the microphone the first time.
 3. Choose {{ui:Stop recording}}. Recordings stop by themselves at two minutes.
 
-The note is pinned at the centre of the sheet: drag it where it belongs, and type a caption in {{ui:Properties}}. {{ui:Play}} in the list plays it. The recording is saved inside the PDF.
+The note is pinned at the center of the sheet: drag it where it belongs, and type a caption in {{ui:Properties}}. {{ui:Play}} in the list plays it. The recording is saved inside the PDF.
 
 This is recording only. MarkupCraft does not turn speech into text, and neither does an assistant connected through the tools: it can see that a voice note exists, how long it is, who made it and its caption, but it cannot hear it. Type the words that matter into the caption.
 

@@ -2,7 +2,7 @@
 title: Mga unit, haba at scale
 summary: Lahat ng paraan ng pag-type ng haba, ang mga unit kung saan ipinapakita ang haba at lawak, pag-round, at listahan ng mga preset na scale.
 keywords: units, feet, inches, feet and inches, metric, meters, millimeters, centimeters, scale, preset, architectural scale, engineering scale, ratio, square feet, pag-round, mga fraction
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Pag-type ng haba

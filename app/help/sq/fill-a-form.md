@@ -2,7 +2,7 @@
 title: Plotëso një formular PDF
 summary: Shkruaj në fushat e formularit të një PDF-je, shëno kutitë dhe zgjidh nga listat; vlerat ruhen brenda vetë formularit.
 keywords: formular, formularë, i plotësueshëm, plotëso, plotëso formularin, fushë, fusha, fushë teksti, kuti kontrolli, shëno, buton radio, menu rënëse, listë, leje, kërkesë, formular inspektimi, formular dorëzimi, miratim, acroform
-from: ab366541
+from: aa61d0a2
 ---
 
 Shumë PDF-të vijnë me një formular: aplikime për leje, lista kontrolli inspektimi, faqe mbulimi dorëzimi. MarkupCraft shfaq fushat e formularit dhe vlerat e tyre, dhe të lejon t'i plotësosh. Vlerat hyjnë në fushat e vetë PDF-së, kështu që Acrobat dhe çdo lexues tjetër PDF i shfaqin dhe i mbajnë.

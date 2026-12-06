@@ -2,7 +2,7 @@
 title: Copiar unha área da páxina, ou unha superposición
 summary: Copie parte dunha folla cun rectángulo, unha elipse ou unha forma libre e péguea noutra folla, en CadCraft, BimCraft, DetailCraft ou calquera programa, ao seu tamaño; cópiea como superposición transparente, e aliñe unha imaxe con dous puntos.
 keywords: copiar área, área, recortar, captura, instantánea, portapapeis, rexión, rectángulo, elipse, círculo, forma libre, lazo, imaxe, png, superposición, transparente, translúcido, tinguir, opacidade, pegar, tamaño real, escala, aliñar, dous puntos, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Escolla {{ui:Máis}} › {{ui:Copiar unha área da páxina…}}. Abrirase unha barra sobre a folla.

@@ -15,7 +15,7 @@
  *   mcPos       the status bar's position on the sheet in inches or millimeters (markupcraft.settings.posUnit)
  */
 ?>
-<fieldset class="shell-set" data-mc-settings>
+<fieldset class="shell-set" data-mc-settings data-sec-group="markups" data-sec-group-label="<?= Lang::e('set.group.markups') ?>">
   <legend><?= Lang::e('set.name.h') ?></legend>
   <div data-mc-author-account hidden>
     <p class="shell-hint-text" data-mc-author-from></p>
@@ -28,7 +28,7 @@
   </div>
   <p class="shell-hint-text"><?= Lang::e('set.name.hint') ?></p>
 </fieldset>
-<fieldset class="shell-set">
+<fieldset class="shell-set" data-sec-group="markups">
   <legend><?= Lang::e('set.new.h') ?></legend>
   <div class="shell-row">
     <label for="mc-set-color"><?= Lang::e('set.color') ?></label>
@@ -41,7 +41,24 @@
   </div>
   <p class="shell-hint-text"><?= Lang::e('set.new.hint') ?></p>
 </fieldset>
-<fieldset class="shell-set">
+<fieldset class="shell-set" data-sec-group="markups">
+  <legend><?= Lang::e('set.paste.h') ?></legend>
+  <div class="shell-seg mc-set-seg2" role="radiogroup" aria-label="<?= Lang::e('set.paste.label') ?>">
+    <label><input type="radio" name="mcPaste" value="pointer"> <i class="bi bi-cursor" aria-hidden="true"></i> <?= Lang::e('set.paste.pointer') ?></label>
+    <label><input type="radio" name="mcPaste" value="offset"> <i class="bi bi-intersect" aria-hidden="true"></i> <?= Lang::e('set.paste.offset') ?></label>
+  </div>
+  <p class="shell-hint-text"><?= Lang::e('set.paste.hint') ?></p>
+</fieldset>
+<fieldset class="shell-set" data-sec-group="markups">
+  <legend><?= Lang::e('set.seldrag.h') ?></legend>
+  <div class="shell-seg mc-set-seg2" role="radiogroup" aria-label="<?= Lang::e('set.seldrag.label') ?>">
+    <label><input type="radio" name="mcSelDrag" value="box"> <i class="bi bi-square" aria-hidden="true"></i> <?= Lang::e('set.seldrag.box') ?></label>
+    <label><input type="radio" name="mcSelDrag" value="ellipse"> <i class="bi bi-circle" aria-hidden="true"></i> <?= Lang::e('set.seldrag.ellipse') ?></label>
+    <label><input type="radio" name="mcSelDrag" value="lasso"> <i class="bi bi-bezier2" aria-hidden="true"></i> <?= Lang::e('set.seldrag.lasso') ?></label>
+  </div>
+  <p class="shell-hint-text"><?= Lang::e('set.seldrag.hint') ?></p>
+</fieldset>
+<fieldset class="shell-set" data-sec-group="view" data-sec-group-label="<?= Lang::e('set.group.view') ?>">
   <legend><?= Lang::e('set.contrast.h') ?></legend>
   <div class="shell-seg mc-set-seg2" role="radiogroup" aria-label="<?= Lang::e('set.contrast.label') ?>">
     <?php foreach (['normal', 'stronger', 'strongest'] as $__c): ?>
@@ -50,15 +67,7 @@
   </div>
   <p class="shell-hint-text"><?= Lang::e('set.contrast.hint') ?></p>
 </fieldset>
-<fieldset class="shell-set">
-  <legend><?= Lang::e('set.paste.h') ?></legend>
-  <div class="shell-seg mc-set-seg2" role="radiogroup" aria-label="<?= Lang::e('set.paste.label') ?>">
-    <label><input type="radio" name="mcPaste" value="pointer"> <i class="bi bi-cursor" aria-hidden="true"></i> <?= Lang::e('set.paste.pointer') ?></label>
-    <label><input type="radio" name="mcPaste" value="offset"> <i class="bi bi-intersect" aria-hidden="true"></i> <?= Lang::e('set.paste.offset') ?></label>
-  </div>
-  <p class="shell-hint-text"><?= Lang::e('set.paste.hint') ?></p>
-</fieldset>
-<fieldset class="shell-set">
+<fieldset class="shell-set" data-sec-group="view">
   <legend><?= Lang::e('set.measure.h') ?></legend>
   <div class="shell-row">
     <label for="mc-set-unit"><?= Lang::e('set.unit') ?></label>
@@ -78,4 +87,4 @@
   <p class="shell-hint-text"><?= Lang::e('set.measure.hint') ?></p>
 </fieldset>
 <?php /* AI assistants and scripts (0.4 part 2 X.7, session agents): host.js fills this with Settings › Assistants (off by default) */ ?>
-<div data-assistants-settings></div>
+<div data-assistants-settings data-sec-group="help" data-sec-group-label="<?= Lang::e('set.group.help') ?>"></div>

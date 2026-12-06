@@ -2,7 +2,7 @@
 title: Satuan, panjang, dan skala
 summary: Setiap cara mengetik panjang, satuan tempat panjang dan luas ditampilkan, pembulatan, dan daftar skala prasetel.
 keywords: satuan, kaki, inci, kaki dan inci, metrik, meter, milimeter, sentimeter, skala, prasetel, skala arsitektural, skala teknik, rasio, kaki persegi, pembulatan, pecahan
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Mengetik panjang

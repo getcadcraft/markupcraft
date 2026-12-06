@@ -2,7 +2,7 @@
 title: Copia una àrea de la pàgina, o una superposició
 summary: Copieu una part d'un full amb un rectangle, una el·lipse o una forma lliure i enganxeu-la en un altre full, a CadCraft, BimCraft, DetailCraft o qualsevol programa, a la seva mida; copieu-la com a superposició transparent, i alineeu una imatge amb dos punts.
 keywords: copia àrea, àrea, talla, recorta, instantània, porta-retalls, regió, rectangle, el·lipse, cercle, forma lliure, lasso, imatge, png, superposició, transparent, opacitat, enganxa, mida real, escala, alinea, dos punts, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Trieu {{ui:Més}} › {{ui:Copia una àrea de la pàgina…}}. S'obre una barra sobre el full.

@@ -2,7 +2,7 @@
 title: Elenca le modifiche tra le revisioni
 summary: Confronta due set di tavole e ottieni un elenco semplice, tavola per tavola, di dove sono cambiati disegno e testo, pronto da leggere, copiare o passare all'assistente collegato.
 keywords: cosa è cambiato, modifiche, elenco delle revisioni, elenco di confronto, elenco semplice, descrivere, assistente, delta, riepilogo delle revisioni
-from: bab93d2e
+from: d6733eee
 ---
 
 Gli strumenti di confronto mostrano le modifiche sulla tavola. Questo strumento invece le registra per iscritto.

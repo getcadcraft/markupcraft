@@ -2,7 +2,7 @@
 title: Sesli notları ve kararları sayfaya iğneleyin
 summary: Kısa bir sesli not kaydedin ya da bir kararı ve neyin yerine geçtiğini yazın, ardından planda iğneli tutun.
 keywords: sesli not, kaydet, mikrofon, ses, karar, karara bağlandı, yerine geçti, saha ziyareti, iğne, not
-from: 55a142b2
+from: fe30ea92
 ---
 
 Her ikisi de sayfadaki notlardır; bu yüzden {{ui:İşaretlemeler}} listesinde, dizide ve diğer PDF programlarında yapışkan notlar olarak görünürler.

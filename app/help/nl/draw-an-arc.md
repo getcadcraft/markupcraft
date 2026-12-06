@@ -2,7 +2,7 @@
 title: Een boog op tien manieren tekenen
 summary: Teken een boog met het gereedschap Boog door een van de tien methoden te kiezen in het vak over de pagina, en klik of typ de hoek, lengte, straal of richting.
 keywords: boog, kromme, cirkelboog, driepuntsboog, start middelpunt eind, middelpunt start eind, hoek, koordlengte, straal, richting, raaklijn, getal typen, boogmethode, boog tekenen
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Het gereedschap {{ui:Arc}} ({{key:O}}) tekent een cirkelboog. Naast de gebruikelijke drie klikken biedt het tien manieren om de boog te bepalen, voor wanneer u de straal, de hoek of het middelpunt kent in plaats van een punt op de kromme.

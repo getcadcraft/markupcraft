@@ -2,7 +2,7 @@
 title: Paginaformaten en papiernamen
 summary: Bekijk het formaat van elke pdf-pagina in millimeters en inch en de papiernaam (A-, B- en C-reeks, ANSI, ARCH), en groepeer een gemengde set op formaat om de afwijkende pagina's te vinden.
 keywords: paginaformaat, papierformaat, papiernaam, a0, a1, a2, a3, a4, b-reeks, c-reeks, ansi, arch, architectonisch, mm, inch, aangepast formaat, op formaat, afwijkend formaat, gemengde set, pdf controleren, opdrachtgever, issue, mediabox, cropbox, rotatie
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Voordat een set naar de opdrachtgever gaat, controleert u of elk blad het juiste formaat heeft. {{ui:MarkupCraft}} leest het formaat van elke pagina uit de pdf zelf en noemt het papier.

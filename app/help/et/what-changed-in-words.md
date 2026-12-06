@@ -2,7 +2,7 @@
 title: Muudatuste loend redaktsioonide vahel
 summary: Võrdle kahte plaanikomplekti ja saa lehe kaupa lihtne loend, kus joonis ja sõnad muutusid, valmis lugemiseks, kopeerimiseks või oma abilisele andmiseks.
 keywords: mis muutus, muudatused, redaktsioonide loend, võrdluse loend, lihtne loend, jutustamine, abiline, delta, redaktsiooni kokkuvõte
-from: bab93d2e
+from: d6733eee
 ---
 
 Võrdlustööriistad näitavad muudatusi lehel. See tööriist kirjutab need kirja.

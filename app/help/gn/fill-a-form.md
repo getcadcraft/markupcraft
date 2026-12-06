@@ -2,7 +2,7 @@
 title: Completar un formulario PDF
 summary: Escribí campos de formulario PDF-gui, marcá casillas ha elegí de lista-kuéra; valor-kuéra oguardá formulario mismo-pe.
 keywords: formulario, formularios, completable, completar, llenar, acroform, campo, campos, campo de texto, casilla, marcar, botón de radio, desplegable, lista, permiso, solicitud, formulario de inspección, formulario de submittal, firmar
-from: ab366541
+from: aa61d0a2
 ---
 
 Heta PDF oguereko formulario: solicitud de permiso, lista de inspección, portada de submittal. MarkupCraft omoĩ campo formulario ha valor-kuéra ha ndéve ombohasa completa. Valor-kuéra oiko campo PDF propio-pe, upéicha Acrobat ha ambue lector PDF ohechauka ha omombyta.

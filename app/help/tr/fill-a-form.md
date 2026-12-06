@@ -2,7 +2,7 @@
 title: PDF formunu doldurun
 summary: PDF'in form alanlarına yazın, kutucukları işaretleyin ve listelerden seçim yapın; değerler formun kendisine kaydedilir.
 keywords: form, formlar, doldurulabilir, doldurun, form alanı, alan, metin alanı, onay kutusu, işaret, radyo düğmesi, açılır liste, liste, izin, başvuru, inceleme formu, onay dosyası formu, imza
-from: ab366541
+from: aa61d0a2
 ---
 
 Birçok PDF bir formla gelir: izin başvuruları, inceleme kontrol listeleri, onay dosyası kapak sayfaları. MarkupCraft formun alanlarını ve değerlerini gösterir ve bunları doldurmanıza izin verir. Değerler PDF'in kendi alanlarına yazılır; böylece Acrobat ve diğer her PDF okuyucu bunları gösterir ve saklar.

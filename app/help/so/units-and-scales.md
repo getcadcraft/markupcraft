@@ -2,7 +2,7 @@
 title: Cutubyada, dherarka iyo miisaanka
 summary: Habka kasta oo lagu qoro dherer, cutubyada dherarka iyo aagga lagu muujiyo, wareegga, iyo liiska miisaanka la dejiyay.
 keywords: cutubyo, fut, inji, fut iyo inji, metrik, mitir, millimitir, sentimitir, miisaan, la dejiyay, miisaanka naqshadda, nisbad, fut laba-jibbaaran, wareeg, jajab
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Qorista dherer

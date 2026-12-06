@@ -2,7 +2,7 @@
 title: Copiare un'area della pagina, o una sovrapposizione
 summary: Copiare una parte di una tavola con un rettangolo, un'ellisse o una forma a mano libera e incollarla in un'altra tavola, CadCraft, BimCraft, DetailCraft o qualsiasi programma, alla sua dimensione; copiarla come sovrapposizione trasparente, e allineare un'immagine con due punti.
 keywords: copia area, area, ritaglia, istantanea, appunti, regione, rettangolo, ellisse, cerchio, mano libera, lazo, immagine, png, sovrapposizione, trasparente, tinta, opacità, incolla, grandezza reale, scala, allinea, due punti, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Scegliere {{ui:Altro}} › {{ui:Copia un'area della pagina…}}. Si apre una barra sopra la tavola.

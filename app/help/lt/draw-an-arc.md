@@ -2,7 +2,7 @@
 title: Nubraižyti lanką dešimt būdų
 summary: Nubraižykite lanką lanko įrankiu, pasirinkdami vieną iš dešimties būdų lange virš puslapio, ir spustelėkite arba įveskite kampą, ilgį, spindulį ar kryptį.
 keywords: lankas, kreivė, apskritiminis lankas, trijų taškų lankas, pradžia centras pabaiga, centras pradžia pabaiga, kampas, stygos ilgis, spindulys, kryptis, liestinė, įvesti skaičių, lanko būdas, nubraižyti lanką
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Įrankis {{ui:Lankas}} ({{key:O}}) brėžia apskritiminį lanką. Be įprastų trijų spustelėjimų, jis siūlo dešimt būdų apibrėžti lanką – tada, kai žinote spindulį, kampą ar centrą, o ne tašką ant kreivės.

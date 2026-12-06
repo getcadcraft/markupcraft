@@ -2,7 +2,7 @@
 title: Live TeamWork ဖြင့် ပုံဆွဲစာရွက်အစုတစ်ခုကို အတူတကွ သုံးသပ်ခြင်း
 summary: CadCraft Studio မှ Live TeamWork session တွင် ရှိနေစဉ် MarkupCraft တွင် ပြောင်းလဲသွားမည့်အရာများ- လူတိုင်း ဘယ်မှာရှိသလဲ၊ လူတိုင်း၏ markup များ၊ စာပြန်များနှင့် အခြေအနေများ၊ သင်၏ကိုယ်ပိုင် undo နှင့် browser မှ ကွန်ရက်တူညီသည့်နေရာမှ ဝင်ခြင်း။
 keywords: live, live teamwork, studio live, အတူတကွ, အတူလုပ်ရန်, ပူးတွဲသုံးသပ်ရန်, session, live မျှဝေရန်, ဝင်ရန်, စာပြန်များ, အခြေအနေ, punch, undo, host
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## သင်လေ့လာရမည့်အရာ

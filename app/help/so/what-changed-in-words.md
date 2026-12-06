@@ -2,7 +2,7 @@
 title: Liiska wax isbeddelay dhexdooda dib-u-eegista
 summary: Isbarbardhig labo qorshe oo hel liis fudud, xaashi xaashi, meesha naqshadda iyo qoraalku isbeddelay, oo diyaar u ah in la akhriyo, la koobiyeeyo ama la siiyo caawiyahaaga.
 keywords: wixii isbeddelay, isbeddelada, liiska dib-u-eegista, liiska isbarbardhigga, liis fudud, sheeg, caawiye, delta, koobaad dib-u-eegis
-from: bab93d2e
+from: d6733eee
 ---
 
 Qalabyada isbarbardhigga waxay muujiyaan isbeddelada xaashida. Kan wuxuu qoraa.

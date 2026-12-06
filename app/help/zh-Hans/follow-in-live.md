@@ -2,7 +2,7 @@
 title: 在 Live 会话中跟随其他审阅者
 summary: 在 Live 会话中跟随某人的视图，使你的视图随其移动，并允许主持人请所有人跟随。
 keywords: 跟随, 跟随我, 跟随老师, 课堂视图, live, live teamwork, 人员列表, 主持人, 主讲人, 视图, 会话, 学生
-from: fce497ad
+from: be65f7ec
 ---
 
 在 Live 会话中，你可以让自己的视图跟随同事的视图，例如老师带领全班浏览某张图纸。本页介绍跟随功能；开始和加入会话的操作请在 CadCraft Studio 中进行，参见[与 Live TeamWork 一起审阅图纸集](topic:work-live)。

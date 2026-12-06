@@ -2,7 +2,7 @@
 title: Een andere reviewer volgen in een Live-sessie
 summary: Volg in een Live-sessie de weergave van een persoon, zodat uw weergave met die van hem of haar meebeweegt, en laat de host iedereen vragen u te volgen.
 keywords: volgen, volg mij, volg de docent, klasweergave, live, live teamwork, lijst met personen, presentator, leiden, weergave, sessie, studenten, follow, follow me, follow the teacher, class view, people list, presenter, lead, view, session, students
-from: fce497ad
+from: be65f7ec
 ---
 
 In een Live-sessie kunt u uw weergave laten volgen op die van een collega, bijvoorbeeld een docent die een klas door een blad leidt. Deze pagina gaat over volgen; het starten en deelnemen aan de sessie gebeurt in CadCraft Studio, zie [Eén planset samen beoordelen met Live TeamWork](topic:work-live).

@@ -2,7 +2,7 @@
 title: Birimler, uzunluklar ve ölçekler
 summary: Bir uzunluğu yazmanın her yolu, uzunluk ve alanların gösterildiği birimler, yuvarlama ve hazır ölçeklerin listesi.
 keywords: birimler, fit, inç, fit ve inç, metrik, metre, milimetre, santimetre, ölçek, hazır ölçek, mimari ölçek, mühendislik ölçeği, oran, kare fit, yuvarlama, kesirler
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Bir uzunluk yazma

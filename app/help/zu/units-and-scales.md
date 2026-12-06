@@ -2,7 +2,7 @@
 title: Amayunithi, ubude namasikali
 summary: Zonke izindlela zokuthayipha ubude, amayunithi ubude nendawo okuboniswa ngawo, ukuzungezwa, nohlu lwamasikali amiswe kusengaphambili.
 keywords: amayunithi, amafiti, amayintshi, amafiti namayintshi, metric, amamitha, amamilimitha, amasentimitha, isikali, amasikali amiswe kusengaphambili, isikali sezakhiwo, isikali sobunjiniyela, isilinganiso, amafiti esikwele, ukuzungeza, izingxenye
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Ukuthayipha ubude

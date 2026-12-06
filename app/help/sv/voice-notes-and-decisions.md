@@ -2,7 +2,7 @@
 title: Fäst röstanteckningar och beslut på ett blad
 summary: Spela in en kort röstanteckning, eller skriv ner ett beslut och vad det ersätter, och behåll det fäst på planen.
 keywords: röstanteckning, spela in, mikrofon, ljud, beslut, beslutat, ersatt, platsbesök, fäst, anteckning
-from: 55a142b2
+from: fe30ea92
 ---
 
 Båda är anteckningar på bladet, så de visas i markeringslistan, i tråden och i andra PDF-program som klisterlappar.

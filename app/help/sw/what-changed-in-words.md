@@ -2,7 +2,7 @@
 title: Orodhesha mabadiliko kati ya marekebisho
 summary: Linganisha seti mbili za michoro na upate orodha rahisi, karatasi kwa karatasi, ya mahali ambapo mchoro na maneno yalibadilika, tayari kusomwa, kunakiliwa au kumkabidhi msaidizi wako.
 keywords: nini kimebadilika, mabadiliko, orodha ya marekebisho, orodha ya kulinganisha, orodha rahisi, eleza, msaidizi, delta, muhtasari wa marekebisho
-from: bab93d2e
+from: d6733eee
 ---
 
 Zana za kulinganisha zinaonyesha mabadiliko kwenye karatasi. Hii inayaandika.

@@ -10,7 +10,7 @@ import { t } from './i18n.js';
 import { PadDetector } from './wheel-pad.js';
 
 export function mountPointer(ctx) {
-  const { ST, view, cmp, envOf, pickable, tolerance, status, startEdit, commitEdit, finishPoly, selectDown, finishTwo, constrain, placeNote, countClick, showCoords, hover, liveMove, liveGrip, finishFree, finishBox, finishCallout, endMove, endGrip, endWindow, setTool, updateCursor, lineUpClick, over, localXY, openCtxMenu, root } = ctx;
+  const { ST, view, cmp, envOf, pickable, tolerance, status, startEdit, commitEdit, finishPoly, selectDown, finishTwo, constrain, placeNote, countClick, showCoords, hover, liveMove, liveGrip, finishFree, finishBox, finishCallout, endMove, endGrip, endWindow, lassoMove, endLasso, setTool, updateCursor, lineUpClick, over, localXY, openCtxMenu, root } = ctx;
 
   // ---- touch: one finger draws and selects (the handlers below); two fingers pinch-zoom about their
   // middle and pan. Tools that act on a press (count, note, polyline points, the second click of a
@@ -208,6 +208,7 @@ export function mountPointer(ctx) {
         break;
       case 'grip': if (moved || ST.drag.moved) { ST.drag.moved = true; ST.drag.p = p; ST.drag.shift = e.shiftKey; liveGrip(); } break;
       case 'window': ST.drag.b = [sx, sy]; ST.drag.moved = ST.drag.moved || moved; break;
+      case 'lasso': lassoMove(sx, sy, p); break;
       default: break;
     }
     view.invalidate();
@@ -235,6 +236,7 @@ export function mountPointer(ctx) {
       case 'move': endMove(d); break;
       case 'grip': endGrip(d); break;
       case 'window': endWindow(d, e.shiftKey); break;
+      case 'lasso': endLasso(d, e.shiftKey); break;
       default: break;
     }
     view.hidden = null;

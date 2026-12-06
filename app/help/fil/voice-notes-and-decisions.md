@@ -2,7 +2,7 @@
 title: I-pin ang voice note at desisyon sa sheet
 summary: Mag-record ng maikling voice note, o magsulat ng desisyon at kung ano ang pinapalitan nito, at panatilihin itong naka-pin sa plano.
 keywords: voice note, record, mikropono, audio, desisyon, napagpasyahan, pinalitan, site visit, pin, note
-from: 55a142b2
+from: fe30ea92
 ---
 
 Parehong notes sa sheet ang mga ito, kaya lumalabas sila sa listahan ng {{ui:Mga markup}}, sa thread, at sa ibang PDF program bilang sticky notes.

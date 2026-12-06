@@ -2,7 +2,7 @@
 title: 頁面尺寸與紙張名稱
 summary: 以公釐與英吋查看每一頁 PDF 的尺寸及其紙張名稱（A、B、C 系列，ANSI，ARCH），並依尺寸將混合的圖紙集分組，找出尺寸異常的頁面。
 keywords: 頁面尺寸, 紙張尺寸, 紙張名稱, a0, a1, a2, a3, a4, B 系列, C 系列, ansi, arch, 建築, mm, 英吋, 自訂尺寸, 依尺寸, 異常尺寸, 混合圖紙集, 檢查 PDF, 客戶, 發行, mediabox, cropbox, 旋轉
-from: 08e1354f
+from: b5b32b4a
 ---
 
 送出一組圖紙給客戶前，請確認每張圖紙都是應有的尺寸。{{ui:MarkupCraft}}會從 PDF 本身讀取每一頁的尺寸，並為紙張命名。

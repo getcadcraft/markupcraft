@@ -2,7 +2,7 @@
 title: Ukubwa wa kurasa na majina ya karatasi
 summary: Ona ukubwa wa kila ukurasa wa PDF kwa milimita na inchi pamoja na jina lake la karatasi (mfululizo wa A, B na C, ANSI, ARCH), na upange seti iliyochanganyika kwa ukubwa ili kupata kurasa zisizo za kawaida.
 keywords: ukubwa wa ukurasa, ukubwa wa karatasi, jina la karatasi, a0, a1, a2, a3, a4, mfululizo wa b, mfululizo wa c, ansi, arch, usanifu, mm, inchi, ukubwa maalum, kwa ukubwa, ukubwa usio wa kawaida, seti iliyochanganyika, kagua pdf, mteja, tatizo, mediabox, cropbox, mzunguko
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Kabla ya seti kwenda kwa mteja, hakikisha kila karatasi ina ukubwa unaopaswa kuwa. {{ui:MarkupCraft}} husoma ukubwa wa kila ukurasa kutoka kwenye PDF yenyewe na kutaja karatasi.

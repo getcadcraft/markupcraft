@@ -2,7 +2,7 @@
 title: Isi borang PDF
 summary: Taip dalam medan borang PDF, tanda kotaknya dan pilih daripada senarai; nilai disimpan ke dalam borang itu sendiri.
 keywords: borang, borang, boleh diisi, isi, isi lengkap, acroform, medan, medan, medan teks, kotak semak, kotak semak, tanda, butang radio, senarai juntai, senarai juntai, senarai, permit, permohonan, borang pemeriksaan, borang penyerahan, sahkan
-from: ab366541
+from: aa61d0a2
 ---
 
 Banyak PDF datang dengan borang: permohonan permit, senarai semak pemeriksaan dan helaian penutup penyerahan. MarkupCraft memaparkan medan borang dan nilainya, dan membolehkan anda mengisinya. Nilai dimasukkan ke dalam medan PDF itu sendiri, jadi Acrobat dan setiap pembaca PDF lain memaparkan dan mengekalkannya.

@@ -2,7 +2,7 @@
 title: Kopiowanie obszaru strony lub nakładki
 summary: Skopiuj część arkusza prostokątem, elipsą lub dowolnym kształtem i wklej ją do innego arkusza, CadCraft, BimCraft, DetailCraft lub dowolnego programu w jej rozmiarze; skopiuj ją jako przezroczystą nakładkę i wyrównaj obraz przez dwa punkty.
 keywords: kopiuj obszar, obszar, przycinanie, wycinek, migawka, schowek, region, prostokąt, elipsa, okrąg, dowolny, lasso, obraz, zdjęcie, png, nakładka, przezroczysty, prześwitujący, odcień, krycie, wklej, prawdziwy rozmiar, skala, wyrównaj, wyrównanie, dwa punkty, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Wybierz {{ui:Więcej}} › {{ui:Kopiuj obszar strony…}}. Nad arkuszem otwiera się pasek.

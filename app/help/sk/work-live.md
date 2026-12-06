@@ -2,7 +2,7 @@
 title: Spoločná kontrola jednej sady výkresov v Live TeamWork
 summary: Čo sa mení v MarkupCraft, keď ste v relácii Live TeamWork z CadCraft Studio: kto je kde, poznámky, odpovede a stavy všetkých na tej istej sade, vaše vlastné vrátenie späť a pripojenie z prehliadača v tej istej sieti.
 keywords: naživo, live teamwork, studio naživo, spolu, spolupracovať, kontrolovať spolu, relácia, zdieľať naživo, pripojiť sa, odpovede, stav, nedostatok, späť, hostiteľ
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Čo sa naučíte

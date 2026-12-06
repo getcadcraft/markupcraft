@@ -27,7 +27,7 @@ Drag again to start over, or press {{key:Esc}}.
 
 ## Copy as overlay
 
-{{ui:Copy as overlay}} also makes the white paper see-through, so only the lines are left. {{ui:Colour}} gives every line one colour (red, blue, green, orange or purple) so the overlay stands out from the drawing under it; {{ui:Own colours}} keeps them. {{ui:Strength}} is how strong it starts when pasted in our apps (50% unless you change it).
+{{ui:Copy as overlay}} also makes the white paper see-through, so only the lines are left. {{ui:Color}} gives every line one color (red, blue, green, orange or purple) so the overlay stands out from the drawing under it; {{ui:Own colors}} keeps them. {{ui:Strength}} is how strong it starts when pasted in our apps (50% unless you change it).
 
 ## Paste it
 

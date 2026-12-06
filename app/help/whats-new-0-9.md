@@ -27,7 +27,7 @@ This is what changed in MarkupCraft 0.9, compared with 0.8.1. The main idea is t
 
 ### Working together
 
-- **Follow a reviewer.** In a Live session choose {{ui:Follow}} beside a person's name and your view moves with theirs; panning or zooming yourself stops it. The host can choose {{ui:Ask everyone to follow me}}. The people list shows each person's colour, name, the sheet they are on and when their last edit was. See [Follow another reviewer in a Live session](topic:follow-in-live).
+- **Follow a reviewer.** In a Live session choose {{ui:Follow}} beside a person's name and your view moves with theirs; panning or zooming yourself stops it. The host can choose {{ui:Ask everyone to follow me}}. The people list shows each person's color, name, the sheet they are on and when their last edit was. See [Follow another reviewer in a Live session](topic:follow-in-live).
 
 ## In every app
 

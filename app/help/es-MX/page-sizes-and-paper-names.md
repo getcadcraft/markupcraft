@@ -2,7 +2,7 @@
 title: Tamaños de página y nombres de papel
 summary: Vea el tamaño de cada página PDF en milímetros y pulgadas, y su nombre de papel (series A, B y C, ANSI, ARCH), y agrupe un juego mixto por tamaño para encontrar las páginas atípicas.
 keywords: tamaño de página, tamaño de papel, nombre de papel, a0, a1, a2, a3, a4, serie b, serie c, ansi, arch, arquitectónico, mm, pulgadas, tamaño personalizado, por tamaño, tamaño atípico, juego mixto, revisar pdf, cliente, emisión, mediabox, cropbox, rotación
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Antes de enviar un juego al cliente, compruebe que cada hoja tenga el tamaño que debe tener. {{ui:MarkupCraft}} lee el tamaño de cada página desde el propio PDF y nombra el papel.

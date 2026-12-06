@@ -2,7 +2,7 @@
 title: Nakili eneo la ukurasa, au mwekeleo
 summary: Nakili sehemu ya karatasi kwa mstatili, duaradufu au umbo huru na ubandike kwenye karatasi nyingine, CadCraft, BimCraft, DetailCraft au programu yoyote, kwa ukubwa wake; nakili kama mwekeleo wenye uwazi, na panga picha kwa nukta mbili.
 keywords: nakili eneo, eneo, punguza, nasa, picha ya skrini, klipu, mkoa, mstatili, duaradufu, duara, umbo huru, kiteuzi huru, picha, png, mwekeleo, wenye uwazi, tia rangi, uwazi, bandika, ukubwa halisi, skeli, panga, nukta mbili, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Chagua {{ui:Zaidi}} › {{ui:Nakili eneo la ukurasa…}}. Upau unafunguka juu ya karatasi.

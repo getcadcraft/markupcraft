@@ -2,7 +2,7 @@
 title: Pripnutie hlasových poznámok a rozhodnutí na list
 summary: Nahrajte krátku hlasovú poznámku alebo zapíšte rozhodnutie a to, čo nahrádza, a nechajte ho pripnuté na pláne.
 keywords: hlasová poznámka, nahrať, mikrofón, zvuk, rozhodnutie, rozhodnuté, nahradené, obhliadka na mieste, pripnúť, poznámka
-from: 55a142b2
+from: fe30ea92
 ---
 
 Obe sú poznámky na liste, takže sa zobrazujú v zozname {{ui:Poznámky}}, vo vlákne a v iných programoch na PDF ako lepiace poznámky.

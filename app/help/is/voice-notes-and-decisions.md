@@ -2,7 +2,7 @@
 title: Festa raddathugasemdir og ákvarðanir á blaði
 summary: Taktu upp stutta raddathugasemd, eða skrifaðu niður ákvörðun og það sem hún kemur í stað, og haltu henni festri á teikningunni.
 keywords: raddathugasemd, taka upp, hljóðnemi, hljóð, ákvörðun, ákveðið, kemur í stað, vettvangsheimsókn, festa, athugasemd
-from: 55a142b2
+from: fe30ea92
 ---
 
 Báðar eru athugasemdir á blaðinu, svo þær birtast í listanum Merkingar, í þræðinum og í öðrum PDF-forritum sem límmiðar.

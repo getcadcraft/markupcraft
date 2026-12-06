@@ -2,7 +2,7 @@
 title: Popiši promjene između revizija
 summary: Uporedi dva seta planova i dobij jednostavan spisak, list po list, gdje su se promijenili crtež i riječi, spreman za čitanje, kopiranje ili predaju tvom asistentu.
 keywords: šta se promijenilo, promjene, spisak revizija, spisak poređenja, jednostavan spisak, opiši, asistent, razlika, sažetak revizije
-from: bab93d2e
+from: d6733eee
 ---
 
 Alati za poređenje prikazuju promjene na listu. Ovaj ih zapisuje.

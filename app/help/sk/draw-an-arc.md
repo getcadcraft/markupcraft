@@ -2,7 +2,7 @@
 title: Kreslenie oblúka desiatimi spôsobmi
 summary: Nakreslite oblúk nástrojom Oblúk tak, že v okne nad stranou vyberiete jednu z desiatich metód a kliknete alebo zadáte uhol, dĺžku, polomer alebo smer.
 keywords: oblúk, krivka, kruhový oblúk, oblúk troma bodmi, začiatok stred koniec, stred začiatok koniec, uhol, dĺžka tetivy, polomer, smer, dotyčnica, zadať číslo, metóda oblúka, kreslenie oblúka
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Nástroj {{ui:Oblúk}} ({{key:O}}) kreslí kruhový oblúk. Okrem obvyklých troch kliknutí ponúka desať spôsobov, ako oblúk určiť, keď poznáte polomer, uhol alebo stred namiesto bodu na krivke.

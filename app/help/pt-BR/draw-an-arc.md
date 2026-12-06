@@ -2,7 +2,7 @@
 title: Desenhar um arco de dez formas
 summary: Desenhe um arco com a ferramenta Arco escolhendo um dos dez métodos na caixa sobre a página, e clique ou digite o ângulo, o comprimento, o raio ou a direção.
 keywords: arco, curva, arco circular, arco de três pontos, início centro fim, centro início fim, ângulo, comprimento da corda, raio, direção, tangente, digitar um número, método do arco, desenhar arco
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 A ferramenta {{ui:Arco}} ({{key:O}}) desenha um arco circular. Além dos três cliques habituais, ela oferece dez formas de definir o arco, para quando você conhece o raio, o ângulo ou o centro, em vez de um ponto na curva.

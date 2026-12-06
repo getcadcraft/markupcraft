@@ -2,7 +2,7 @@
 title: Ein PDF-Formular ausfüllen
 summary: Text in die Formularfelder einer PDF eingeben, Kästchen ankreuzen und aus Listen wählen; die Werte werden im Formular selbst gespeichert.
 keywords: formular, formulare, ausfüllbar, eintragen, ausfüllen, feld, felder, textfeld, kontrollkästchen, ankreuzen, optionsfeld, dropdown, liste, genehmigung, antrag, prüfformular, einreichungsformular, freigeben
-from: ab366541
+from: aa61d0a2
 ---
 
 Viele PDFs enthalten ein Formular: Genehmigungsanträge, Prüflisten, Deckblätter für Einreichungen. MarkupCraft zeigt die Felder des Formulars und ihre Werte und lässt Sie sie ausfüllen. Die Werte gehen in die eigenen Felder der PDF, sodass Acrobat und jeder andere PDF-Reader sie anzeigt und behält.

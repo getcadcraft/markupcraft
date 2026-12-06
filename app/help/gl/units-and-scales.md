@@ -2,7 +2,7 @@
 title: Unidades, lonxitudes e escalas
 summary: Todas as formas de escribir unha lonxitude, as unidades en que se amosan lonxitudes e superficies, o redondeo e a lista de escalas predefinidas.
 keywords: unidades, pés, polgadas, pés e polgadas, métrico, metros, milímetros, centímetros, escala, predefinida, escala arquitectónica, escala de enxeñaría, relación, pés cadrados, redondeo, fraccións
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Escribir unha lonxitude

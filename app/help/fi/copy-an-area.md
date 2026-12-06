@@ -2,7 +2,7 @@
 title: Kopioi sivun alue tai peite
 summary: Kopioi osa arkista suorakulmiolla, ellipsillä tai vapaamuotoisella muodolla ja liitä se toiseen arkkiin, CadCraftiin, BimCraftiin, DetailCraftiin tai mihin tahansa ohjelmaan oikeassa koossa. Kopioi se läpinäkyvänä peitteenä ja kohdista kuva kahdella pisteellä.
 keywords: kopioi alue, alue, rajaa, leikkaa kuva, kuvakaappaus, leikepöytä, alue, suorakulmio, ellipsi, ympyrä, vapaamuotoinen, lasso, kuva, png, peite, läpinäkyvä, sävy, peittävyys, liitä, todellinen koko, mittakaava, kohdista, kaksi pistettä, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Valitse {{ui:Lisää}} › {{ui:Kopioi sivun alue…}}. Arkin päälle aukeaa palkki.

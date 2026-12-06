@@ -2,7 +2,7 @@
 title: Ikut pengulas lain dalam sesi Live
 summary: Dalam sesi Live, ikut paparan seseorang supaya paparan anda bergerak bersama mereka, dan benarkan hos meminta semua orang mengikut.
 keywords: ikut, ikut saya, ikut guru, paparan kelas, live, live teamwork, senarai orang, pembentang, pemimpin, paparan, sesi, pelajar
-from: fce497ad
+from: be65f7ec
 ---
 
 Dalam sesi Live, anda boleh menjadikan paparan anda mengikut paparan rakan sekerja, contohnya seorang guru yang membawa kelas melalui satu helaian. Halaman ini membincangkan cara mengikut; memulakan dan menyertai sesi dilakukan dalam CadCraft Studio, lihat [Semak satu set pelan bersama Live TeamWork](topic:work-live).

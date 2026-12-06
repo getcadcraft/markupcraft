@@ -2,7 +2,7 @@
 title: Eén set tekeningen samen beoordelen met Live TeamWork
 summary: Wat er in MarkupCraft verandert terwijl u in een Live TeamWork-sessie van CadCraft Studio zit: wie waar is, alle markups, reacties en statussen op dezelfde set, uw eigen ongedaan maken, en deelnemen vanuit een browser op hetzelfde netwerk.
 keywords: live, live teamwork, studio live, samen, samenwerken, samen beoordelen, sessie, live delen, deelnemen, reacties, status, opleverpunt, ongedaan maken, host
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Wat u leert

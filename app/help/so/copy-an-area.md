@@ -2,7 +2,7 @@
 title: Nuqul qayb bog ama overlay
 summary: Nuqul qayb xaashi oo leh laydh, ellipse ama qaab xor ah oo ku dhig xaashi kale, CadCraft, BimCraft, DetailCraft ama barnaamij kasta, cabbirkiisa; nuqul sida overlay hufnaan leh, oo ku toosi sawir laba barood.
 keywords: nuqul qayb, qayb, goyn, snip, snapshot, clip, gobol, laydh, ellipse, wareeg, xor ah, lasso, sawir, png, overlay, hufnaan, tint, opacity, ku dhig, cabbir dhab ah, cabbir, ku toosi, laba barood, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Dooro {{ui:Wax badan}} › {{ui:Nuqul qayb bogga ka mid ah…}}. Bar ayaa furmaa xaashida korkeeda.

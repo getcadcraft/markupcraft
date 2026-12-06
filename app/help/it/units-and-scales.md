@@ -2,7 +2,7 @@
 title: Unità, lunghezze e scale
 summary: Ogni modo per digitare una lunghezza, le unità in cui sono mostrate lunghezze e aree, l'arrotondamento e l'elenco delle scale predefinite.
 keywords: unità, piedi, pollici, piedi e pollici, metrico, metri, millimetri, centimetri, scala, predefinita, scala architettonica, scala ingegneristica, rapporto, piedi quadrati, arrotondamento, frazioni
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Digitare una lunghezza

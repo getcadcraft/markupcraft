@@ -2,7 +2,7 @@
 title: Een PDF-formulier invullen
 summary: Typ in de formuliervelden van een PDF, vink de vakjes aan en kies uit de lijsten; de waarden worden in het formulier zelf opgeslagen.
 keywords: formulier, formulieren, invulbaar, invullen, veld, velden, tekstveld, selectievakje, aanvinken, keuzerondje, keuzelijst, lijst, vergunning, aanvraag, inspectieformulier, submittalformulier, aftekenen, acroform, fill in, fill out, fillable, form, forms, field, fields
-from: ab366541
+from: aa61d0a2
 ---
 
 Veel PDF's bevatten een formulier: vergunningsaanvragen, inspectiechecklists, dekbladen van submittals. MarkupCraft toont de velden van het formulier en hun waarden, en laat u ze invullen. De waarden gaan naar de eigen velden van de PDF, zodat Acrobat en elke andere PDF-lezer ze tonen en bewaren.

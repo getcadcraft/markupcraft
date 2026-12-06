@@ -56,6 +56,7 @@ export function cleanTool(t, i = 0) {
       fillOpacity: num(s.fillOpacity, 0, 1, 0.25),
       opacity: num(s.opacity, 0.05, 1, 1),
       fontSize: num(s.fontSize, 4, 144, 12),
+      ...(s.labelBack === false ? { labelBack: false } : {}),
     },
     subject: str(t.subject, 120),
   };

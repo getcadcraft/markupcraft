@@ -2,7 +2,7 @@
 title: Plan dəstini Live TeamWork ilə birlikdə nəzərdən keçirin
 summary: CadCraft Studio-da Live TeamWork sessiyasında MarkupCraft-da nə dəyişir: kim harada olur, hamının markup-ları, cavabları və statusları eyni dəstdə, öz geri qaytarmanız və eyni şəbəkədə brauzerdən qoşulmaq.
 keywords: live, live teamwork, studio live, birlikdə, birgə iş, birlikdə nəzərdən keçirmə, sessiya, canlı paylaşım, qoşulmaq, cavablar, status, punch, geri qaytar, host
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Öyrənəcəkləriniz

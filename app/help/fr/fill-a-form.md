@@ -2,7 +2,7 @@
 title: Remplir un formulaire PDF
 summary: Saisissez du texte dans les champs de formulaire d'un PDF, cochez ses cases et choisissez dans ses listes ; les valeurs sont enregistrées dans le formulaire lui-même.
 keywords: formulaire, formulaires, remplissable, remplir, compléter, acroform, champ, champs, champ de texte, case à cocher, cocher, bouton radio, liste déroulante, liste, permis, demande, formulaire d'inspection, formulaire de soumission, valider
-from: ab366541
+from: aa61d0a2
 ---
 
 Beaucoup de PDF contiennent un formulaire : demandes de permis, listes de contrôle d'inspection, pages de garde de soumission. MarkupCraft affiche les champs du formulaire et leurs valeurs, et vous permet de les remplir. Les valeurs entrent dans les champs propres au PDF, afin qu'Acrobat et tout autre lecteur PDF les affichent et les conservent.

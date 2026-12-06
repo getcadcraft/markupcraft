@@ -2,7 +2,7 @@
 title: Kagua seti moja ya mipango pamoja na Live TeamWork
 summary: Kinachobadilika katika MarkupCraft unapokuwa kwenye kipindi cha Live TeamWork kutoka CadCraft Studio: nani yuko wapi, alama za kila mtu, majibu na hali kwenye seti ile ile, kutendua kwako mwenyewe, na kujiunga kutoka kivinjari kwenye mtandao uleule.
 keywords: moja kwa moja, live teamwork, studio live, pamoja, shirikiana, kagua pamoja, kipindi, shiriki moja kwa moja, jiunge, majibu, hali, punch, tendua, mwenyeji
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Utajifunza nini

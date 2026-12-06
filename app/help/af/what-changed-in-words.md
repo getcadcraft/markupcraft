@@ -2,7 +2,7 @@
 title: Lys wat tussen hersienings verander het
 summary: Vergelyk twee planstelle en kry 'n gewone lys, blad vir blad, van waar tekening en woorde verander het, gereed om te lees, te kopieer of aan jou assistent te gee.
 keywords: wat verander het, veranderinge, hersieningslys, vergelyklys, gewone lys, vertel, assistent, delta, hersieningsopsomming
-from: bab93d2e
+from: d6733eee
 ---
 
 Die vergelykinstrumente wys die veranderinge op die blad. Hierdie een skryf dit neer.

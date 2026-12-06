@@ -83,6 +83,21 @@ export function installAgents(app) {
   C.configure({ title: 'MarkupCraft', rollback: stackRollback(() => app.store), info: () => ({ sheets: app.sheets().length, markups: app.store.all().length, sheet: app.current() ? title(app.current()) : null }) });
   C.tool({ name: 'app_info', group: 'read', title: 'About this window', description: 'MarkupCraft\'s window: the PDF sets open, the sheet shown, how many markups, the reviewer name, and the permissions the person allowed.',
     run: async () => ({ app: 'markupcraft', title: 'MarkupCraft', allowed: C.groups, sheets: app.sheets().length, markups: app.store.all().length, sheet: app.current() ? title(app.current()) : null, author: app.author() || null }) });
+  C.tool({ name: 'pdf_open', group: 'read', untrusted: true, title: 'Open a PDF', description: 'Open a PDF from the folders the person allowed (Settings › Assistants › Folders; Studio started with --root gives them) in this window, as File › Open does: its sheets are added to the ones already open. Returns the sheets it brought (number from 1, title, size in inches) and how many sheets are open now.',
+    inputSchema: obj({ path: { description: 'A .pdf file inside the allowed folders (a relative path is inside the first one).', type: 'string', minLength: 1, maxLength: 4096 } }, ['path']),
+    run: async (a) => {
+      if (!/\.pdf$/i.test(a.path)) throw new Error('MarkupCraft opens .pdf files here.');
+      const F = C.files;
+      if (!F.available) throw new Error('File paths work only in CadCraft Studio (the desktop app).');
+      const before = new Set(app.sheets().map((x) => x.key));
+      const full = await F.open(a.path);
+      const t0 = Date.now();
+      let fresh = app.sheets().filter((x) => !before.has(x.key));
+      while (!fresh.length && Date.now() - t0 < 15000) { await new Promise((r) => setTimeout(r, 100)); fresh = app.sheets().filter((x) => !before.has(x.key)); }
+      if (!fresh.length) throw new Error(full.replace(/^.*[\\/]/, '') + ' did not open: it may not be a readable PDF.');
+      const all = app.sheets();
+      return { path: full, opened: fresh.map((s) => ({ n: all.indexOf(s) + 1, sheet: s.title, file: s.file || null, sizeIn: [Math.round(s.width / 72 * 100) / 100, Math.round(s.height / 72 * 100) / 100] })), sheets: all.length };
+    } });
   C.tool({ name: 'sheets_list', group: 'read', untrusted: true, title: 'List sheets', description: 'The sheets of the open PDFs (number from 1, title, file, size in inches) with their markup counts.',
     run: async () => ({ sheets: app.sheets().map((s, i) => ({ n: i + 1, sheet: s.title, file: s.file || null, sizeIn: [Math.round(s.width / 72 * 100) / 100, Math.round(s.height / 72 * 100) / 100], markups: app.store.onSheet(s.key).length, shown: s.key === app.current() })) }) });
   C.tool({ name: 'markups_list', group: 'read', untrusted: true, title: 'List markups', description: 'Markups (type, sheet, text, comment, measurement, status, author, dates, punch item, replies), filtered by sheet, status, type or author, paged.',

@@ -2,7 +2,7 @@
 title: Mides de pàgina i noms de paper
 summary: Consulteu la mida de cada pàgina PDF en mil·límetres i polzades i el seu nom de paper (sèries A, B i C, ANSI, ARCH), i agrupeu un joc barrejat per mida per trobar les pàgines que no encaixen.
 keywords: mida de pàgina, mida del paper, nom del paper, a0, a1, a2, a3, a4, sèrie b, sèrie c, ansi, arch, arquitectònic, mm, polzades, mida personalitzada, per mida, mida atípica, joc barrejat, comprova pdf, client, incidència, mediabox, cropbox, rotació
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Abans d'enviar un joc a un client, comproveu que cada full tingui la mida que ha de tenir. {{ui:MarkupCraft}} llegeix la mida de cada pàgina del mateix PDF i n'anomena el paper.

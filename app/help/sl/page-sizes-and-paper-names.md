@@ -2,7 +2,7 @@
 title: Velikosti strani in imena papirja
 summary: Oglejte si velikost vsake strani PDF v milimetrih in palcih ter ime papirja (serije A, B in C, ANSI, ARCH), in razvrstite mešan nabor po velikosti, da najdete odstopajoče strani.
 keywords: velikost strani, velikost papirja, ime papirja, a0, a1, a2, a3, a4, serija b, serija c, ansi, arch, arhitekturna, mm, palci, velikost po meri, po velikosti, nenavadna velikost, mešan nabor, preveri pdf, stranka, izdaja, mediabox, cropbox, rotacija
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Preden set gre stranki, preverite, ali je vsak list prave velikosti. {{ui:MarkupCraft}} prebere velikost vsake strani iz samega PDF in poimenuje papir.

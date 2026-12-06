@@ -2,7 +2,7 @@
 title: Dib-u-eeg hal set qorshe wada oo leh Live TeamWork
 summary: Waxa isbeddela MarkupCraft markaad ku jirto fadhiga Live TeamWork ee CadCraft Studio: qofkasta meesha uu joogo, calaamadaha kulligood, jawaabaha iyo xaaladaha isla set-ka, noqoshadaada gaarka ah, iyo ku biirista browser-ka isla shabakadda.
 keywords: live, live teamwork, studio live, wada, wada dib-u-eeg, isku-shaqee, fadhi, wadaag live, ku biir, jawaabaha, xaalad, punch, ka noqod, martigeliye
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Waxa aad baran doontid

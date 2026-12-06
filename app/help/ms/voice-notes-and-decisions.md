@@ -2,7 +2,7 @@
 title: Lekatkan nota suara dan keputusan pada helaian
 summary: Rakam nota suara pendek, atau tulis keputusan dan apa yang digantikannya, dan simpan ia dilekatkan pada pelan.
 keywords: nota suara, rakam, mikrofon, audio, keputusan, diputuskan, digantikan, lawatan tapak, lekat, nota
-from: 55a142b2
+from: fe30ea92
 ---
 
 Kedua-duanya ialah nota pada helaian, jadi ia dipaparkan dalam senarai Markup, dalam utas dan dalam program PDF lain sebagai nota melekit.

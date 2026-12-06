@@ -2,7 +2,7 @@
 title: Mértékegységek, hosszúságok és léptékek
 summary: A hosszúságok beírásának minden módja, a hosszúságok és területek megjelenítési egységei, a kerekítés, és az előre beállított léptékek listája.
 keywords: mértékegységek, láb, hüvelyk, láb és hüvelyk, metrikus, méter, milliméter, centiméter, lépték, előre beállított, építészeti lépték, mérnöki lépték, arány, négyzetláb, kerekítés, törtek
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Hossz beírása

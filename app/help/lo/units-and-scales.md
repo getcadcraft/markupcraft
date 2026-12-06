@@ -2,7 +2,7 @@
 title: ຫົວໜ່ວຍ, ຄວາມຍາວ ແລະມາດຕາສ່ວນ
 summary: ທຸກວິທີພິມຄວາມຍາວ ຫົວໜ່ວຍທີ່ຄວາມຍາວ ແລະເນື້ອທີ່ສະແດງ, ການປັດເລກ, ແລະລາຍການມາດຕາສ່ວນທີ່ຕັ້ງໄວ້.
 keywords: ຫົວໜ່ວຍ, units, ຟຸດ, feet, ນິ້ວ, inches, ຟຸດ ແລະ ນິ້ວ, feet and inches, ເມຕຣິກ, metric, ແມັດ, meters, ມິນລິແມັດ, millimeters, ເຊັນຕິແມັດ, centimeters, ມາດຕາສ່ວນ, scale, ຄ່າທີ່ຕັ້ງໄວ້, preset, ມາດຕາສ່ວນສະຖາປັດຕະຍະກຳ, architectural scale, ມາດຕາສ່ວນວິສະວະ, engineering scale, ອັດຕາສ່ວນ, ratio, ຟຸດກຳລັງສອງ, square feet, ການປັດເລກ, rounding, ເສດສ່ວນ, fractions
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## ການພິມຄວາມຍາວ

@@ -2,7 +2,7 @@
 title: Prati drugog recenzenta u Live sesiji
 summary: U Live sesiji prati pogled neke osobe da se tvoj pomjera s njenim, a domaćin može zamoliti sve da prate.
 keywords: prati, prati mene, prati nastavnika, pogled na čas, live, live teamwork, spisak osoba, prezenter, vodi, pogled, sesija, studenti
-from: fce497ad
+from: be65f7ec
 ---
 
 U Live sesiji možeš učiniti da tvoj pogled prati pogled kolege, na primjer nastavnika koji vodi razred kroz list. Ova stranica je o praćenju; početak i pridruživanje sesiji se radi u CadCraft Studio, vidi [Pregledaj jedan set planova zajedno uz Live TeamWork](topic:work-live).

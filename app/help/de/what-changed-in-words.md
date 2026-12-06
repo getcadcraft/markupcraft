@@ -2,7 +2,7 @@
 title: Änderungen zwischen Revisionen auflisten
 summary: Zwei Plansätze vergleichen und pro Blatt eine einfache Liste erhalten, wo sich Zeichnung und Text geändert haben, zum Lesen, Kopieren oder zur Weitergabe an Ihren Assistenten.
 keywords: was sich geändert hat, Änderungen, Revisionsliste, Vergleichsliste, einfache Liste, beschreiben, Assistent, Delta, Revisionszusammenfassung
-from: bab93d2e
+from: d6733eee
 ---
 
 Die Vergleichswerkzeuge zeigen die Änderungen auf dem Blatt. Dieses Werkzeug hält sie schriftlich fest.

@@ -2,7 +2,7 @@
 title: Tamanhos de página e nomes de papel
 summary: Veja o tamanho de cada página do PDF em milímetros e polegadas e o nome do papel (séries A, B e C, ANSI, ARCH), e agrupe um conjunto misto por tamanho para encontrar as páginas fora do padrão.
 keywords: tamanho de página, tamanho do papel, nome do papel, a0, a1, a2, a3, a4, série b, série c, ansi, arch, arquitetônico, mm, polegadas, tamanho personalizado, por tamanho, tamanho atípico, conjunto misto, verificar pdf, cliente, problema, mediabox, cropbox, rotação
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Antes de um conjunto ir para um cliente, confira se cada folha tem o tamanho que deveria ter. {{ui:MarkupCraft}} lê o tamanho de cada página no próprio PDF e nomeia o papel.

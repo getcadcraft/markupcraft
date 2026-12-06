@@ -2,7 +2,7 @@
 title: PDF formasını doldurun
 summary: PDF-in forma sahələrinə yazın, qutularını işarələyin və siyahılarından seçin; dəyərlər formanın özünə yazılır.
 keywords: forma, formalar, doldurula bilən, doldurun, tamamlayın, acroform, sahə, sahələr, mətn sahəsi, onay qutusu, işarə, seçim düyməsi, açılan siyahı, siyahı, icazə, ərizə, yoxlama forması, təqdimat forması, təsdiq et
-from: ab366541
+from: aa61d0a2
 ---
 
 Çox PDF-lər forma ilə gəlir: icazə ərizələri, yoxlama siyahıları, təqdimat üz vərəqləri. MarkupCraft formanın sahələrini və onların dəyərlərini göstərir və onları doldurmağa imkan verir. Dəyərlər PDF-in öz sahələrinə yazılır, buna görə Acrobat və hər digər PDF oxucusu onları göstərir və saxlayır.

@@ -2,7 +2,7 @@
 title: Tinjau satu set gambar bersama Live TeamWork
 summary: Yang berubah di MarkupCraft saat Anda berada dalam sesi Live TeamWork dari CadCraft Studio: siapa berada di mana, markup semua orang, balasan dan status pada set yang sama, urungkan milik Anda sendiri, dan bergabung dari peramban di jaringan yang sama.
 keywords: live, live teamwork, live studio, bersama, berkolaborasi, tinjau bersama, sesi, bagikan live, gabung, balasan, status, punch, urungkan, host
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Yang akan Anda pelajari

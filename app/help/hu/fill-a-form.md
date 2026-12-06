@@ -2,7 +2,7 @@
 title: PDF-űrlap kitöltése
 summary: Írjon be a PDF űrlapmezőibe, jelöljön be négyzeteket, és válasszon a listákból; az értékek magába az űrlapba mentődnek.
 keywords: űrlap, űrlapok, kitölthető, kitöltés, kitölt, acroform, mező, mezők, szövegmező, jelölőnégyzet, rádiógomb, legördülő, lista, engedély, kérelem, ellenőrzési űrlap, beadványi űrlap, jóváhagyás
-from: ab366541
+from: aa61d0a2
 ---
 
 Sok PDF-hez tartozik űrlap: építési engedélykérelmek, ellenőrzési listák, beadványok fedőlapjai. A MarkupCraft megmutatja az űrlap mezőit és azok értékeit, és lehetővé teszi a kitöltésüket. Az értékek a PDF saját mezőibe kerülnek, így az Acrobat és minden más PDF-olvasó megjeleníti és megőrzi őket.

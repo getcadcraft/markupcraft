@@ -2,7 +2,7 @@
 title: Salin area halaman, atau overlay
 summary: Salin sebagian lembar dengan persegi panjang, elips, atau bentuk bebas, lalu tempelkan ke lembar lain, CadCraft, BimCraft, DetailCraft, atau program apa pun, pada ukurannya; salin sebagai overlay tembus pandang, dan sejajarkan gambar dengan dua titik.
 keywords: salin area, area, pangkas, cuplik, snapshot, klip, wilayah, persegi panjang, elips, lingkaran, bentuk bebas, laso, gambar, png, overlay, transparan, tembus pandang, rona, opasitas, tempel, ukuran sebenarnya, skala, sejajarkan, dua titik, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Pilih {{ui:Lainnya}} › {{ui:Salin area halaman…}}. Sebuah bilah terbuka di atas lembar.

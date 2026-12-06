@@ -197,6 +197,21 @@ for (const m of all) {
   const lab = shapesM.shapes(all[14], { cal: quarter }).find((i) => i.k === 'text');
   ok(lab.lines[0] === `16'-0"`, 'measure label from the sheet scale', lab.lines);
   ok(shapesM.shapes(all[14], {}).find((i) => i.k === 'text').lines[0] === 'Not calibrated', 'measure without a scale says so');
+  {   // FX.715: a value with no paper patch behind it (style.labelBack false)
+    const withBack = shapesM.shapes(all[14], { cal: quarter });
+    const bare = shapesM.shapes({ ...all[14], style: { ...all[14].style, labelBack: false } }, { cal: quarter });
+    const patch = (l) => l.filter((i) => i.k === 'path' && i.fill === 'paper');
+    const tb = bare.find((i) => i.k === 'text'), tw = withBack.find((i) => i.k === 'text');
+    ok(patch(withBack).length === 1 && patch(bare).length === 0, 'measure: the paper patch is drawn by default and left out with labelBack false');
+    ok(tb.lines[0] === tw.lines[0] && (tw.box[1] + tw.box[3]) / 2 === 640, 'measure: same value; with the patch the value sits on the line', [tb.box, tw.box]);
+    ok(tb.box[1] > 640 && tb.box[0] === tw.box[0], 'measure: with no patch the value sits above the line, clear of it (page y grows upward)', tb.box);
+    const up = shapesM.shapes(model.makeMarkup({ sheet: S, type: 'measure', pts: [[100, 100], [100, 300]], author, style: { labelBack: false } }), { cal: quarter }).find((i) => i.k === 'text');
+    ok(up.box[2] < 100 || up.box[0] > 100, 'measure: beside an upright line, not across it', up.box);
+    const ar = model.makeMarkup({ sheet: S, type: 'area', pts: [[0, 0], [200, 0], [200, 200], [0, 200]], author });
+    ok(patch(shapesM.shapes(ar, { cal: quarter })).length === 1 && patch(shapesM.shapes({ ...ar, style: { ...ar.style, labelBack: false } }, { cal: quarter })).length === 0, 'area: the patch follows labelBack too');
+    const an = model.makeMarkup({ sheet: S, type: 'angle', pts: [[100, 0], [0, 0], [0, 100]], author });
+    ok(patch(shapesM.shapes(an, {})).length === 1 && patch(shapesM.shapes({ ...an, style: { ...an.style, labelBack: false } }, {})).length === 0, 'angle: the patch follows labelBack too');
+  }
   ok(shapesM.shapes(all[2], { badge: 9 }).some((i) => i.badge && i.k === 'text' && i.lines[0] === '1'), 'punch number drawn with the markup');
   const t0 = shapesM.placeText({ lines: ['a', 'b'], box: [0, 0, 100, 50], size: 10, rot: 0, align: 'left', valign: 'top', pad: 2 });
   ok(t0.angle === 0 && near(t0.lines[0].x, 2) && t0.lines[0].y < 50 && t0.lines[1].y < t0.lines[0].y, 'text reads down the box (rot 0)', t0);
@@ -956,6 +971,8 @@ section('Bad input');
   ok(/could not be read as a PDF/.test(msg), 'not a PDF → plain-language error', msg);
   ok(reader.fromPrivate('{"v":1,"type":"rect","rect":[0,0,"x",1]}', null, 's') === null, 'private data with bad geometry ignored');
   ok(reader.fromPrivate('{"v":1,"type":"foreign","rect":[0,0,1,1]}', null, 's') === null, 'private data cannot make a read-only type');
+  ok(reader.fromPrivate('{"v":1,"type":"measure","pts":[[0,0],[10,0]],"style":{"labelBack":false}}', null, 's').style.labelBack === false, 'labelBack false comes back from a saved file (FX.715)');
+  ok(reader.fromPrivate('{"v":1,"type":"measure","pts":[[0,0],[10,0]],"style":{"labelBack":"no"}}', null, 's').style.labelBack === undefined, 'any other labelBack value is dropped');
   ok(reader.fromPrivate('{"v":1,"type":"rect","rect":[0,0,10,10],"style":{"color":"red;x"}}', null, 's').style.color === '#d0021b', 'bad color in private data replaced');
   ok(reader.pdfDate("D:20261010123000-05'00'") === '2026-10-10T17:30:00Z' && reader.pdfDate('nope') === '', 'PDF dates with offsets');
   ok(reader.calFromMeasure({ Subtype: 'RL', X: [{ U: 'ft', C: 0.0555 }], R: '1/4 in = 1 ft' })?.unit === 'ft-in' && reader.calFromMeasure({ Subtype: 'RL', X: [{ U: 'parsec', C: 1 }] }) === null, "another program's /Measure scale read when the unit is known");
@@ -2063,7 +2080,8 @@ section('Language files (0.4 item 0.5)');
   const used = new Map();
   const scan = (dir) => { for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, f.name);
-    if (f.isDirectory()) { if (!['help', 'lang'].includes(f.name)) scan(p); continue; }
+    // an add-on package carries its own lang/ (api.t keys resolve there, not in the app's en.json)
+    if (f.isDirectory()) { if (!['help', 'lang'].includes(f.name) && !(dir !== APP && fs.existsSync(path.join(p, 'lang', 'en.json')) && fs.existsSync(path.join(p, 'addon.json')))) scan(p); continue; }
     if (!/\.(js|inc)$/.test(f.name) || ['i18n.js', 'app-autosave.js', 'host.js', 'addons.js', 'handoff.js'].includes(f.name)) continue;
     const src = fs.readFileSync(p, 'utf8');
     for (const m of src.matchAll(/(?:\b(?:t|tr)\(|Lang::(?:e|t)\()\s*'([a-z0-9][a-z0-9._-]*)'/g)) if (!m[1].endsWith('.')) used.set(m[1], path.relative(APP, p));

@@ -2,7 +2,7 @@
 title: Jednostki, długości i skale
 summary: Wszystkie sposoby wpisywania długości, jednostki, w jakich pokazywane są długości i pola, zaokrąglanie oraz lista ustawionych skal.
 keywords: jednostki, stopy, cale, stopy i cale, metryczne, metry, milimetry, centymetry, skala, ustawiona, skala architektoniczna, skala inżynierska, proporcja, stopy kwadratowe, zaokrąglanie, ułamki
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Wpisywanie długości

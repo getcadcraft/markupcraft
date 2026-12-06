@@ -2,7 +2,7 @@
 title: Kopiera ett område på sidan, eller ett överlägg
 summary: Kopiera en del av ett blad med en rektangel, en ellips eller en frihandsform och klistra in den i ett annat blad, CadCraft, BimCraft, DetailCraft eller valfritt program, i sin storlek; kopiera den som ett genomskinligt överlägg och rikta in en bild med två punkter.
 keywords: kopiera område, område, beskär, klipp, ögonblicksbild, urklipp, region, rektangel, ellips, cirkel, frihand, lasso, bild, png, överlägg, transparent, genomskinlig, tona, opacitet, klistra in, verklig storlek, skala, rikta in, passa in, två punkter, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Välj {{ui:Mer}} › {{ui:Kopiera ett område på sidan…}}. En rad öppnas över bladet.

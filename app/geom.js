@@ -5,7 +5,7 @@
  * two sheets. All in PDF user space. No DOM.
  */
 
-import { shapes, listBounds, listDistance, NOTE_SIZE } from './shapes.js';
+import { shapes, listBounds, listDistance, flatten, NOTE_SIZE } from './shapes.js';
 import { normRect } from './model.js';
 
 /** Types whose geometry is a box (rect) that resizes from 8 grips. */
@@ -181,6 +181,34 @@ export function pickWindow(list, r, crossing, envOf) {
     if (crossing) return b[0] <= x1 && b[2] >= x0 && b[1] <= y1 && b[3] >= y0;
     return b[0] >= x0 && b[2] <= x1 && b[1] >= y0 && b[3] <= y1;
   });
+}
+
+const boxSegs = ([x0, y0, x1, y1]) => [[x0, y0, x1, y0], [x1, y0, x1, y1], [x1, y1, x0, y1], [x0, y1, x0, y0]];
+
+/**
+ * A markup's drawing for the lasso (lasso-core.js): segs = [[x1, y1, x2, y2], …] in user space (paths flattened, a text or
+ * picture box as its four sides, a lone point as one zero-length segment) and filled = an area a lasso drawn inside it
+ * touches (a filled shape, a text box, a picture, a note, a foreign annotation). Cached with the display list.
+ */
+export function outlineOf(m, env) {
+  if (m.type === 'foreign' || m.type === 'note') { const b = boundsOf(m, env); return b ? { segs: boxSegs(b), filled: true } : { segs: [], filled: false }; }
+  const c = displayOf(m, env);
+  if (c.outline) return c.outline;
+  const segs = [];
+  let filled = false;
+  for (const it of c.list) {
+    if (it.k === 'text' || it.k === 'image') { segs.push(...boxSegs(it.box)); filled = true; continue; }
+    if (it.k !== 'path') continue;
+    for (const sp of flatten(it.d)) {
+      const p = sp.pts;
+      if (p.length === 1) segs.push([p[0][0], p[0][1], p[0][0], p[0][1]]);
+      for (let i = 1; i < p.length; i++) segs.push([p[i - 1][0], p[i - 1][1], p[i][0], p[i][1]]);
+      if (sp.closed && p.length > 2) segs.push([p[p.length - 1][0], p[p.length - 1][1], p[0][0], p[0][1]]);
+      if (sp.closed && it.fill && it.falpha > 0.02 && !it.nopick) filled = true;
+    }
+  }
+  c.outline = { segs, filled };
+  return c.outline;
 }
 
 // ---- 2-D affine transforms [a, b, c, d, e, f]: x' = a x + c y + e, y' = b x + d y + f ----

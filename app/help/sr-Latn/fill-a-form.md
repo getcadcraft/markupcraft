@@ -2,7 +2,7 @@
 title: Popunjavanje PDF obrasca
 summary: Unosite tekst u polja PDF obrasca, štiklirajte polja za potvrdu i birajte sa lista; vrednosti se čuvaju u samom obrascu.
 keywords: obrazac, obrasci, popunjiv, popuni, popunjavanje, acroform, polje, polja, tekstualno polje, polje za potvrdu, potvrda, dugme opcije, padajuća lista, lista, dozvola, zahtev, obrazac za inspekciju, obrazac za dokumentaciju za odobrenje, overa
-from: ab366541
+from: aa61d0a2
 ---
 
 Mnogi PDF-ovi dolaze sa obrascem: zahtevi za dozvolu, kontrolne liste za inspekciju, naslovne strane dokumentacije za odobrenje. MarkupCraft prikazuje polja obrasca i njihove vrednosti i omogućava vam da ih popunite. Vrednosti idu u sopstvena polja PDF-a, pa ih Acrobat i svaki drugi čitač PDF-a prikazuju i čuvaju.

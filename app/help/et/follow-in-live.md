@@ -2,7 +2,7 @@
 title: Jälgi teist ülevaatajat Live-seansil
 summary: Live-seansil jälgi inimese vaadet nii, et sinu vaade liigub tema omaga, ja lase hostil paluda kõigil jälgida.
 keywords: jälgi, jälgi mind, jälgi õpetajat, klassi vaade, live, live teamwork, osalejate loend, esitleja, juht, vaade, seanss, õpilased
-from: fce497ad
+from: be65f7ec
 ---
 
 Live-seansil saad panna oma vaate jälgima kolleegi vaadet, näiteks õpetaja, kes juhatab klassi läbi lehe. See leht käsitleb jälgimist; seansi alustamine ja sellega liitumine toimub rakenduses CadCraft Studio, vt [Ühe plaanikomplekti ülevaatamine koos Live TeamWorkiga](topic:work-live).

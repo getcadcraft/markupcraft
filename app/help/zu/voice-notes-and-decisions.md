@@ -2,7 +2,7 @@
 title: Phina amanothi ezwi nezinqumo eshidini
 summary: Rekhoda inothi lezwi elifushane, noma bhala phansi isinqumo nalokho esikhipha, bese usiphina eshidini.
 keywords: inothi lezwi, rekhoda, imakrofoni, umsindo, isinqumo, sinqumile, esikhipha, ukuvakasha esiteshini, phina, inothi
-from: 55a142b2
+from: fe30ea92
 ---
 
 Zombili ziyinothi eshidini, ngakho zibonakala ohlwini lwe-{{ui:Okumakiwe}}, emugqeni wamaphendulo nakwezinye izinhlelo ze-PDF njengamanothi okunamathela.

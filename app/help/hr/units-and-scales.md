@@ -2,7 +2,7 @@
 title: Jedinice, duljine i mjerila
 summary: Svi načini upisivanja duljine, jedinice u kojima se prikazuju duljine i površine, zaokruživanje te popis unaprijed postavljenih mjerila.
 keywords: jedinice, stope, inči, stope i inči, metrički, metri, milimetri, centimetri, mjerilo, unaprijed postavljeno, arhitektonsko mjerilo, inženjersko mjerilo, omjer, kvadratne stope, zaokruživanje, razlomci
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Upisivanje duljine

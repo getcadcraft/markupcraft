@@ -2,7 +2,7 @@
 title: Daftar apa yang berubah antar revisi
 summary: Bandingkan dua set gambar dan dapatkan daftar biasa, lembar demi lembar, tentang di mana gambar dan kata-kata berubah, siap dibaca, disalin, atau diserahkan ke asisten Anda.
 keywords: apa yang berubah, perubahan, daftar revisi, daftar perbandingan, daftar biasa, narasi, asisten, delta, ringkasan revisi
-from: bab93d2e
+from: d6733eee
 ---
 
 Alat perbandingan menampilkan perubahan pada lembar. Halaman ini mencatatnya.

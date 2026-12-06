@@ -2,7 +2,7 @@
 title: Sao chép một vùng của trang, hoặc một lớp phủ
 summary: Sao chép một phần của tờ bằng hình chữ nhật, elip hoặc hình tự do và dán vào tờ khác, CadCraft, BimCraft, DetailCraft hoặc chương trình bất kỳ, ở kích thước thật; sao chép dưới dạng lớp phủ xuyên thấu, và căn chỉnh hình ảnh theo hai điểm.
 keywords: sao chép vùng, vùng, cắt xén, chụp, ảnh chụp, clip, khu vực, hình chữ nhật, elip, vòng tròn, hình tự do, lasso, hình ảnh, ảnh, png, lớp phủ, trong suốt, xuyên thấu, nhuộm màu, độ đục, dán, kích thước thật, tỷ lệ, căn chỉnh, hai điểm, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Chọn {{ui:Thêm}} › {{ui:Sao chép vùng của trang…}}. Một thanh mở ra phía trên tờ.

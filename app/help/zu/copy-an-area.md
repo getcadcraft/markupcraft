@@ -2,7 +2,7 @@
 title: Kopisha indawo yekhasi, noma i-overlay
 summary: Kopisha ingxenye yeshidi ngerektangela, i-ellipse noma isakhiwo esikhululekile bese uyinamathisela eshidini elilandelayo, ku-CadCraft, ku-BimCraft, ku-DetailCraft noma kunoma yiluphi uhlelo, ngobukhulu bayo; yikopishe njenge-overlay ebonakala ngaphakathi, bese uhlanganisa isithombe ngamaphoyinti amabili.
 keywords: kopisha indawo, indawo, sika, snip, isithombe-sikhashana, clip, isifunda, unxande, ellipse, indilinga, ukwakheka okukhululekile, lasso, isithombe, umfanekiso, png, overlay, obonakalayo, see-through, umbala omncane, ukukhanya, namathisela, usayizi wangempela, isikali, hlanganisa, ukulingana, amaphoyinti amabili, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Khetha {{ui:Okwengeziwe}} › {{ui:Kopisha isigaba sekhasi…}}. Ibha iyavula phezu kweshidi.

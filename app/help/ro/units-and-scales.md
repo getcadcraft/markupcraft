@@ -2,7 +2,7 @@
 title: Unități, lungimi și scări
 summary: Toate modurile de a tasta o lungime, unitățile în care sunt afișate lungimile și ariile, rotunjirea și lista scărilor presetate.
 keywords: unități, picioare, inci, picioare și inci, metric, metri, milimetri, centimetri, scară, presetată, scară arhitecturală, scară de inginerie, raport, picioare pătrate, rotunjire, fracții
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Tastarea unei lungimi

@@ -2,7 +2,7 @@
 title: Sledenje drugemu pregledovalcu v seji v živo
 summary: V seji v živo sledite pogledu osebe, da se vaš pogled premika z njenim, in dovolite gostitelju, da vse pozove k sledenju.
 keywords: sledi, sledi meni, sledi učitelju, pogled razreda, v živo, live teamwork, seznam oseb, predstavitelj, vodi, pogled, seja, učenci
-from: fce497ad
+from: be65f7ec
 ---
 
 V seji v živo lahko svoj pogled uskladite s sodelavčevim, na primer učitelj, ki vodi razred po listu. Ta stran govori o sledenju; začetek in pridružitev seji se izvedeta v CadCraft Studio, glejte [Skupni pregled enega nabora risb z Live TeamWork](topic:work-live).

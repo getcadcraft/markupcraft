@@ -2,7 +2,7 @@
 title: Bladsygroottes en papiernaamme
 summary: Sien elke PDF-bladsy se grootte in millimeter en duim en sy papiernaam (A-, B- en C-reeks, ANSI, ARCH), en groepeer 'n gemengde stel volgens grootte om die vreemde bladsye te vind.
 keywords: bladsygrootte, papiergrootte, papiernaam, a0, a1, a2, a3, a4, b-reeks, c-reeks, ansi, arch, argitektoniese, mm, duim, pasgemaakte grootte, volgens grootte, vreemde grootte, gemengde stel, kontroleer pdf, kliënt, uitgawe, mediabox, cropbox, rotasie
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Voordat 'n stel na 'n kliënt gaan, kontroleer dat elke blad die grootte is wat dit moet wees. {{ui:MarkupCraft}} lees elke bladsy se grootte uit die PDF self en noem die papier.

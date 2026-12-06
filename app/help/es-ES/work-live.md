@@ -2,7 +2,7 @@
 title: Revisar un juego de planos en conjunto con Live TeamWork
 summary: Qué cambia en MarkupCraft mientras está en una sesión Live TeamWork desde CadCraft Studio: quién está dónde, las anotaciones de todos, respuestas y estados en el mismo juego, su propio deshacer, y unirse desde un navegador en la misma red.
 keywords: live, live teamwork, studio live, juntos, colaborar, revisar juntos, sesión, compartir en directo, unirse, respuestas, estado, pendiente, deshacer, anfitrión
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Lo que aprenderá

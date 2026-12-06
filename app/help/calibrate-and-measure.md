@@ -50,6 +50,15 @@ Result: a dimension line with ticks and the length written on it. The status bar
 
 If the sheet has no scale yet, choosing {{ui:Length}} switches to {{ui:Calibrate}} and the status bar explains: "Calibrate this sheet first: pick two points a known distance apart, or choose its scale. Then measure." After you set the scale, {{ui:Length}} comes back.
 
+## Show the value with no background
+
+A measurement's value normally sits on a small patch in the paper's color, so the dimension line does not run through the digits. On a crowded plan that patch can hide the linework or text under it.
+
+1. Select the measurement (or pick the tool first, to set it for every new one).
+2. In {{ui:Properties}}, under "Style", clear {{ui:Label background}}.
+
+Result: the patch is gone and the drawing shows around the digits. A length's value moves just above its line, so the line does not cross it. This works for {{ui:Length}}, {{ui:Angle}}, {{ui:Area}} and {{ui:Count}}, is saved in the PDF, and MarkupCraft remembers the tool's setting in this browser. Tick {{ui:Label background}} again to bring the patch back.
+
 ## Sketch to scale
 
 On a calibrated sheet you can type real lengths while you draw a {{ui:Line}}, {{ui:Arrow}}, {{ui:Length}}, {{ui:Polyline}}, {{ui:Polygon}}, {{ui:Free cloud}}, {{ui:Area}} or a space:

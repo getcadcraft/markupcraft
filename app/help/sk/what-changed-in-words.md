@@ -2,7 +2,7 @@
 title: Zoznam zmien medzi revíziami
 summary: Porovnajte dve sady výkresov a získajte prostý zoznam, list po liste, kde sa zmenili kresba a text. Je pripravený na čítanie, kopírovanie alebo odovzdanie vášmu asistentovi.
 keywords: čo sa zmenilo, zmeny, zoznam revízií, zoznam porovnania, prostý zoznam, opísať, asistent, rozdiel, súhrn revízie
-from: bab93d2e
+from: d6733eee
 ---
 
 Nástroje na porovnanie zobrazujú zmeny na liste. Tento nástroj ich zapíše.

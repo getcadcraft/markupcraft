@@ -2,7 +2,7 @@
 title: Raac qof kale kalfadhi Live ah
 summary: Kalfadhi Live ah, raac aragtida qof si aragtidaadu ula dhaqaaqdo, oo u oggolow martiqaadka inuu kooxda oo dhan ku dalbado inay raacaan.
 keywords: raac, raac i, raac macalinka, aragtida fasalka, live, live teamwork, liiska dadka, soo bandhigaha, hogaamiye, aragtida, kalfadhi, ardayda
-from: fce497ad
+from: be65f7ec
 ---
 
 Kalfadhi Live ah waxaad ku samayn kartaa in aragtidaadu raacdo tan saaxiibkaa, tusaale ahaan macallin oo fasalka ku hagaya xaashi. Bogaggan waa ku saabsan raacidda; bilaabidda iyo ku biirista kalfadhiga waxa lagu sameeyaa CadCraft Studio, eeg [Dib u eeg qorshe-kooxeed oo Live TeamWork ah](topic:work-live).

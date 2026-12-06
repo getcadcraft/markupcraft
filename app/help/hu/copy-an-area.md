@@ -2,7 +2,7 @@
 title: Lap egy területének vagy fedvénynek a másolása
 summary: Másoljon a lap egy részét téglalappal, ellipszissel vagy szabad formával, és illessze be másik lapba, a CadCraft-ba, a BimCraft-ba, a DetailCraft-ba vagy bármely programba, valódi méretben; másolja át átlátszó fedvényként, és igazítson képet két ponttal.
 keywords: területmásolás, terület, kivágás, pillanatkép, levágás, régió, téglalap, ellipszis, kör, szabad forma, lasszó, kép, png, fedvény, átlátszó, áttetsző, színezés, átlátszatlanság, beillesztés, valódi méret, méretarány, igazítás, két pont, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Válassza a {{ui:Továbbiak}} › {{ui:Lap területének másolása…}} lehetőséget. Sáv nyílik a lap fölött.

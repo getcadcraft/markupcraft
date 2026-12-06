@@ -2,7 +2,7 @@
 title: Išvardyti, kas pasikeitė tarp revizijų
 summary: Palyginkite du brėžinių rinkinius ir gaukite paprastą sąrašą, lapas po lapo, kur pasikeitė brėžinys ir tekstas, paruoštą skaityti, kopijuoti ar perduoti asistentui.
 keywords: kas pasikeitė, pakeitimai, revizijų sąrašas, palyginimo sąrašas, paprastas sąrašas, pasakoti, asistentas, skirtumas, revizijos santrauka
-from: bab93d2e
+from: d6733eee
 ---
 
 Palyginimo įrankiai parodo pakeitimus lape. Šis įrankis juos surašo.

@@ -2,7 +2,7 @@
 title: Kích thước trang và tên khổ giấy
 summary: Xem kích thước của mỗi trang PDF theo milimét và inch cùng tên khổ giấy (dãy A, B và C, ANSI, ARCH), và nhóm một bộ hỗn hợp theo kích thước để tìm các trang lạc.
 keywords: kích thước trang, khổ giấy, tên khổ giấy, a0, a1, a2, a3, a4, dãy b, dãy c, ansi, arch, kiến trúc, mm, inch, kích thước tùy chỉnh, theo kích thước, kích thước lạ, bộ hỗn hợp, kiểm tra pdf, khách hàng, vấn đề, mediabox, cropbox, xoay
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Trước khi một bộ được gửi cho khách hàng, hãy kiểm tra mọi tờ có đúng kích thước không. {{ui:MarkupCraft}} đọc kích thước của từng trang từ chính tệp PDF và gọi tên khổ giấy.

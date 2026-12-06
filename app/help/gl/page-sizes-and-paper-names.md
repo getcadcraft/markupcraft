@@ -2,7 +2,7 @@
 title: Tamaños de páxina e nomes do papel
 summary: Vexa o tamaño de cada páxina PDF en milímetros e polgadas e o seu nome de papel (series A, B e C, ANSI, ARCH), e agrupe un conxunto mixto por tamaño para atopar as páxinas raras.
 keywords: tamaño de páxina, tamaño do papel, nome do papel, a0, a1, a2, a3, a4, serie B, serie C, ansi, arch, arquitectónico, mm, polgadas, tamaño personalizado, por tamaño, tamaño raro, conxunto mixto, comprobar pdf, cliente, incidencia, mediabox, cropbox, rotación
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Antes de enviar un conxunto ao cliente, comprobe que cada folla ten o tamaño que debe ter. {{ui:MarkupCraft}} le o tamaño de cada páxina do propio PDF e dálle nome ao papel.

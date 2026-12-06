@@ -2,7 +2,7 @@
 title: Täytä PDF-lomake
 summary: Kirjoita PDF-lomakkeen kenttiin, rastita sen ruudut ja valitse sen luetteloista; arvot tallentuvat itse lomakkeeseen.
 keywords: lomake, lomakkeet, täytettävä, täytä, täytä loppuun, acroform, kenttä, kentät, tekstikenttä, valintaruutu, rastita, valintanappi, pudotusvalikko, luettelo, lupa, hakemus, tarkastuslomake, toimitusasiakirjan lomake, hyväksy
-from: ab366541
+from: aa61d0a2
 ---
 
 Monet PDF-tiedostot tulevat lomakkeena: rakennuslupahakemukset, tarkastuslistat, toimitusasiakirjojen saatekannet. MarkupCraft näyttää lomakkeen kentät ja niiden arvot ja antaa täyttää ne. Arvot menevät PDF:n omiin kenttiin, joten Acrobat ja jokainen muu PDF-lukija näyttää ja säilyttää ne.

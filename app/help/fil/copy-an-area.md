@@ -2,7 +2,7 @@
 title: Kopyahin ang bahagi ng pahina, o overlay
 summary: Kopyahin ang bahagi ng sheet gamit ang rectangle, ellipse o freeform na hugis at i-paste sa ibang sheet, CadCraft, BimCraft, DetailCraft o anumang program, sa tamang laki nito; kopyahin bilang see-through na overlay, at i-line up ang larawan sa dalawang punto.
 keywords: copy area, area, crop, snip, snapshot, clip, region, rectangle, ellipse, circle, freeform, lasso, picture, image, png, overlay, transparent, see-through, tint, opacity, paste, true size, scale, line up, align, two points, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Piliin ang {{ui:Iba pa}} › {{ui:Kopyahin ang bahagi ng pahina…}}. Bubukas ang bar sa ibabaw ng sheet.

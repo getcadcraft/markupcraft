@@ -14,7 +14,7 @@ What happens to markups while several people review one plan set at the same tim
 
 The host's PDFs come to everyone who joins, so all of you look at the same sheets. Draw, move, restyle and delete markups as usual. Your own changes show at once; other people's appear a moment after they make them.
 
-- **Two people change one markup:** different things (one the colour, the other the line weight) are both kept. The same thing goes to the later change.
+- **Two people change one markup:** different things (one the color, the other the line weight) are both kept. The same thing goes to the later change.
 - **Replies:** everyone's replies stay on the thread, in the order they were written. Statuses travel the same way.
 - **Scales and sheet names** set by anyone apply for everyone.
 - **Punch numbers** never repeat: if two people add a punch item at the same moment, one of them is taken back and can add it again.
@@ -23,11 +23,11 @@ What stays yours alone: layers you hide or lock, custom columns, the view, your 
 
 ## See who is where
 
-Each reviewer has a colour. On the sheet you are looking at you see the others' pointers with their names, and a dashed box in their colour around the markups they have picked. A strip of the reviewers sits at the top right of the sheet: it says which sheet each one is on, and clicking a name takes you to that sheet.
+Each reviewer has a color. On the sheet you are looking at you see the others' pointers with their names, and a dashed box in their color around the markups they have picked. A strip of the reviewers sits at the top right of the sheet: it says which sheet each one is on, and clicking a name takes you to that sheet.
 
-In the markup list, a dot in the reviewer's colour sits beside the author's name, so you can tell at a glance who wrote what. The author filter finds one reviewer's markups. Save the PDF and every markup carries its author, so the reviewed set shows who wrote what.
+In the markup list, a dot in the reviewer's color sits beside the author's name, so you can tell at a glance who wrote what. The author filter finds one reviewer's markups. Save the PDF and every markup carries its author, so the reviewed set shows who wrote what.
 
-Pointers and colours are for the session only: they are not saved in the PDF.
+Pointers and colors are for the session only: they are not saved in the PDF.
 
 ## When a change is taken back
 

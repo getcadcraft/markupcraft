@@ -2,7 +2,7 @@
 title: Skrá breytingar milli endurskoðana
 summary: Berðu saman tvö teikningasett og fáðu einfaldan lista, blað fyrir blað, yfir hvar teikning og texti breyttust, tilbúinn til lestrar, afritunar eða sendingar til aðstoðarmannsins.
 keywords: hvað breyttist, breytingar, listi yfir endurskoðun, samanburðarlisti, einfaldur listi, lýsa, aðstoðarmaður, mismunur, samantekt endurskoðunar
-from: bab93d2e
+from: d6733eee
 ---
 
 Samanburðarverkfærin sýna breytingarnar á blaðinu. Þetta verkfæri skrifar þær niður.

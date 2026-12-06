@@ -2,7 +2,7 @@
 title: Revizyonlar arasında neyin değiştiğini listeleyin
 summary: İki plan takımını karşılaştırın ve çizimin ve sözcüklerin nerede değiştiğini sayfa sayfa gösteren düz bir liste alın; okumaya, kopyalamaya veya asistanınıza vermeye hazır.
 keywords: neyin değiştiği, değişiklikler, revizyon listesi, karşılaştırma listesi, düz liste, anlatma, asistan, fark, revizyon özeti
-from: bab93d2e
+from: d6733eee
 ---
 
 Karşılaştırma araçları sayfadaki değişiklikleri gösterir. Bu araç ise bunları yazıya döker.

@@ -2,7 +2,7 @@
 title: Pārskatīt vienu plānu kopu kopā ar Live TeamWork
 summary: Kas mainās MarkupCraft, kad esat Live TeamWork sesijā no CadCraft Studio: kas kur atrodas, visu atzīmes, atbildes un statusi vienā plānu kopā, jūsu pašu atsaukšana un pievienošanās no pārlūka tajā pašā tīklā.
 keywords: live, live teamwork, studio live, kopā, sadarboties, pārskatīt kopā, sesija, kopīgot live, pievienoties, atbildes, statuss, punch, atsaukt, vadītājs
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Ko jūs uzzināsiet

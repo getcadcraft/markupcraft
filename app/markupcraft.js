@@ -117,7 +117,7 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); retu
 // 71.12 Page contrast (user69q: pale text from other programs, faint scans): a view-only filter on the sheet; saved files are untouched.
 const CONTRAST = { normal: '', stronger: 'contrast(1.35) brightness(0.92)', strongest: 'contrast(1.8) brightness(0.8)' };
 // pageMode (0.8): 'tabs' = one page at a time (a tab per page in a workspace layout), 'scroll' = the file's pages in one column
-const SET_DEFAULTS = { markColor: '', weight: 'normal', pasteAt: 'pointer', unit: 'ft-in', posUnit: 'in', contrast: 'normal', pageMode: 'tabs', arcMethod: '3P' };
+const SET_DEFAULTS = { markColor: '', weight: 'normal', pasteAt: 'pointer', selDrag: 'box', unit: 'ft-in', posUnit: 'in', contrast: 'normal', pageMode: 'tabs', arcMethod: '3P' };
 const COLOR_TYPES = new Set(['pen', 'line', 'arrow', 'rect', 'ellipse', 'polyline', 'polygon', 'cloudrect', 'cloud', 'callout', 'text']);
 const WEIGHTS = { thin: 0.5, normal: 1, heavy: 1.5 };
 const PASTE_STEP = 12;        // screen pixels down and right for "beside the copy" (each paste of the same copy steps again)
@@ -190,6 +190,7 @@ function init(root) {
     if (/^#[0-9a-f]{6}$/i.test(v.markColor)) out.markColor = v.markColor.toLowerCase();
     if (Object.hasOwn(WEIGHTS, v.weight)) out.weight = v.weight;
     if (v.pasteAt === 'pointer' || v.pasteAt === 'offset') out.pasteAt = v.pasteAt;
+    if (['box', 'ellipse', 'lasso'].includes(v.selDrag)) out.selDrag = v.selDrag;   // press and drag with Select: a rectangle (default, owner 2026-12-04), an ellipse or a lasso (lasso-core.js)
     if (UNITS.some(([u]) => u === v.unit)) out.unit = v.unit;
     else out.unit = defaultUnit('length', { offer: UNITS.map(([u]) => u), fallback: out.unit });   // 0.7 UNITS: the starred unit (ids as in the shared table)
     if (v.posUnit === 'in' || v.posUnit === 'mm') out.posUnit = v.posUnit;
@@ -212,7 +213,7 @@ function init(root) {
   const filters = { sheet: '', author: '', status: '', type: '', layer: '', space: '', field: '' };
 
   const saveSettings = () => lsSet(LS.settings, { styles: settings.styles, stamp: settings.stamp, countLabel: settings.countLabel,
-    markColor: settings.markColor, weight: settings.weight, pasteAt: settings.pasteAt, unit: settings.unit, posUnit: settings.posUnit, contrast: settings.contrast, pageMode: settings.pageMode, arcMethod: settings.arcMethod });
+    markColor: settings.markColor, weight: settings.weight, pasteAt: settings.pasteAt, selDrag: settings.selDrag, unit: settings.unit, posUnit: settings.posUnit, contrast: settings.contrast, pageMode: settings.pageMode, arcMethod: settings.arcMethod });
   ST.afterCalibrate = 'measure';
 
   // the menu styles (0.5 IP.3, input-markupcraft.js + the shell's app-input-ui.js): messages to the status bar; letters stay
@@ -483,7 +484,7 @@ function init(root) {
     get DRAW_TOOLS() { return DRAW_TOOLS; },
     get KIND() { return KIND; },
   });
-  const { constrain, showCoords, hover, selectDown, liveMove, liveGrip, endMove, endGrip, endWindow, finishFree, finishTwo, finishBox, finishCallout, finishPoly, openSketch, startCutout, countClick, placeNote, cancelOps } = mountDraw({
+  const { constrain, showCoords, hover, selectDown, liveMove, liveGrip, endMove, endGrip, endWindow, lassoMove, endLasso, finishFree, finishTwo, finishBox, finishCallout, finishPoly, openSketch, startCutout, countClick, placeNote, cancelOps } = mountDraw({
     ST, ui, store, view, settings, cmp, curSheet, curKey, envOf, pickable, tolerance, styleFor, status, followLink, startEdit, currentPicture, placePicture, setTool, updateCursor, newMarkup, commitNew, stampBox, refreshAll, refreshSelection,
     get over() { return over; },
     get calibrateDialog() { return calibrateDialog; },
@@ -614,7 +615,7 @@ function init(root) {
   });
 
   const { longPress } = mountPointer({
-    ST, view, cmp, envOf, pickable, tolerance, status, startEdit, commitEdit, finishPoly, selectDown, finishTwo, constrain, placeNote, countClick, showCoords, hover, liveMove, liveGrip, finishFree, finishBox, finishCallout, endMove, endGrip, endWindow, setTool, updateCursor, lineUpClick, over, localXY, openCtxMenu, root,
+    ST, view, cmp, envOf, pickable, tolerance, status, startEdit, commitEdit, finishPoly, selectDown, finishTwo, constrain, placeNote, countClick, showCoords, hover, liveMove, liveGrip, finishFree, finishBox, finishCallout, endMove, endGrip, endWindow, lassoMove, endLasso, setTool, updateCursor, lineUpClick, over, localXY, openCtxMenu, root,
     get alignClick() { return alignClick; },
     get baseUi() { return baseUi; },
     get finishThree() { return finishThree; },
@@ -1060,6 +1061,7 @@ function init(root) {
 
   const { syncSettingsForm } = mountSettingsPanel({
     ST, applyContrast, settings, saveSettings, status, renderAuthor, host, renderProps,
+    get setTool() { return setTool; },
     get lsSet() { return lsSet; },
     get LS() { return LS; },
     get WEIGHTS() { return WEIGHTS; },

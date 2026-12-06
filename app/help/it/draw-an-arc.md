@@ -2,7 +2,7 @@
 title: Disegnare un arco in dieci modi
 summary: Disegnare un arco con lo strumento Arco scegliendo uno dei dieci metodi nella finestra sopra la pagina, e fare clic o digitare angolo, lunghezza, raggio o direzione.
 keywords: arco, curva, arco circolare, arco a tre punti, inizio centro fine, centro inizio fine, angolo, lunghezza della corda, raggio, direzione, tangente, digitare un numero, metodo arco, disegna arco
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Lo strumento {{ui:Arco}} ({{key:O}}) disegna un arco circolare. Oltre ai soliti tre clic, offre dieci modi per definire l'arco, utili quando si conoscono il raggio, l'angolo o il centro anziché un punto sulla curva.

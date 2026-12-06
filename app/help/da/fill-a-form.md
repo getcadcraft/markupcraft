@@ -2,7 +2,7 @@
 title: Udfyld en PDF-formular
 summary: Skriv i en PDF's formularfelter, sæt kryds i felterne og vælg fra dens lister; værdierne gemmes i selve formularen.
 keywords: formular, formularer, kan udfyldes, udfyld, udfyldning, acroform, felt, felter, tekstfelt, afkrydsningsfelt, sæt kryds, radioknap, rullemenu, liste, tilladelse, ansøgning, kontrolformular, indsendelsesformular, godkend
-from: ab366541
+from: aa61d0a2
 ---
 
 Mange PDF'er kommer med en formular: tilladelsesansøgninger, kontrolskemaer, forsidesider til indsendelser. MarkupCraft viser formularens felter og deres værdier og lader dig udfylde dem. Værdierne går ind i PDF'ens egne felter, så Acrobat og enhver anden PDF-læser viser og bevarer dem.

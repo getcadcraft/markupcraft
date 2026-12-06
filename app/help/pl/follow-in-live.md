@@ -2,7 +2,7 @@
 title: Podążaj za innym recenzentem w sesji Live
 summary: W sesji Live podążaj za widokiem danej osoby, aby Twój widok przesuwał się razem z jej widokiem, a gospodarz może poprosić wszystkich o podążanie.
 keywords: podążaj, podążaj za mną, podążaj za nauczycielem, widok klasy, live, live teamwork, lista osób, prezenter, prowadzący, widok, sesja, uczniowie
-from: fce497ad
+from: be65f7ec
 ---
 
 W sesji Live możesz sprawić, że Twój widok będzie podążał za widokiem kolegi, na przykład nauczyciel prowadzący klasę przez arkusz. Ta strona dotyczy podążania; rozpoczęcie i dołączanie do sesji odbywa się w CadCraft Studio, zob. [Wspólny przegląd jednego zestawu planów w Live TeamWork](topic:work-live).

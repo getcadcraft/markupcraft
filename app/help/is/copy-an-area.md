@@ -2,7 +2,7 @@
 title: Afrita svæði á síðunni, eða yfirlag
 summary: Afritaðu hluta blaðs með ferhyrningi, sporbaug eða frjálsu formi og límdu það inn í annað blað, CadCraft, BimCraft, DetailCraft eða hvaða forrit sem er, í réttri stærð; afritaðu það sem gegnsætt yfirlag, og jafnaðu mynd eftir tveimur punktum.
 keywords: afrita svæði, klippa, skyndimynd, úrklippa, ferhyrningur, sporbaugur, hringur, frjálst form, lasso, mynd, png, yfirlag, gegnsætt, lita, ógegnsæi, líma, rétt stærð, mælikvarði, jafna, tveir punktar, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Veldu {{ui:Meira}} › {{ui:Afrita svæði á síðunni…}}. Stika opnast yfir blaðinu.

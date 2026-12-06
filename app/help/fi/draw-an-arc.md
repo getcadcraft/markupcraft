@@ -2,7 +2,7 @@
 title: Piirrä kaari kymmenellä tavalla
 summary: Piirrä kaari Kaari-työkalulla valitsemalla yksi kymmenestä menetelmästä sivun päällä olevasta ruudusta. Napsauta tai kirjoita kulma, pituus, säde tai suunta.
 keywords: kaari, käyrä, ympyränkaari, kolmen pisteen kaari, alku keskipiste loppu, keskipiste alku loppu, kulma, jänteen pituus, säde, suunta, tangentti, kirjoita numero, kaaren menetelmä, piirrä kaari
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 {{ui:Kaari}}-työkalu ({{key:O}}) piirtää ympyrän kaaren. Tavallisten kolmen napsautuksen lisäksi se tarjoaa kymmenen tapaa määrittää kaari. Niitä voi käyttää, kun tiedät säteen, kulman tai keskipisteen eikä vain käyrän pistettä.

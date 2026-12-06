@@ -2,7 +2,7 @@
 title: Veľkosti strán a názvy papiera
 summary: Pozrite si veľkosť každej strany PDF v milimetroch a palcoch a názov papiera (rady A, B a C, ANSI, ARCH) a zoskupte zmiešanú sadu podľa veľkosti, aby ste našli nezvyčajné strany.
 keywords: veľkosť strany, veľkosť papiera, názov papiera, a0, a1, a2, a3, a4, rad b, rad c, ansi, arch, architektonický, mm, palce, vlastná veľkosť, podľa veľkosti, nezvyčajná veľkosť, zmiešaná sada, skontrolovať pdf, klient, problém, mediabox, cropbox, otočenie
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Pred odoslaním sady klientovi skontrolujte, či má každý list správnu veľkosť. {{ui:MarkupCraft}} číta veľkosť každej strany priamo z PDF a pomenúva papier.

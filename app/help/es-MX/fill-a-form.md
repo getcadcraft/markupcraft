@@ -2,7 +2,7 @@
 title: Llenar un formulario PDF
 summary: Escriba en los campos de formulario de un PDF, marque sus casillas y elija de sus listas; los valores se guardan en el propio formulario.
 keywords: formulario, formularios, llenable, llenar, completar, acroform, campo, campos, campo de texto, casilla, casilla de verificación, marcar, botón de opción, lista desplegable, desplegable, lista, permiso, solicitud, formulario de inspección, formulario de entrega, aprobación
-from: ab366541
+from: aa61d0a2
 ---
 
 Muchos PDF incluyen un formulario: solicitudes de permiso, listas de verificación de inspección, portadas de entregas. MarkupCraft muestra los campos del formulario y sus valores, y le permite llenarlos. Los valores van a los propios campos del PDF, así que Acrobat y cualquier otro lector de PDF los muestran y los conservan.

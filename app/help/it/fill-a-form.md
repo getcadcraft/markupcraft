@@ -2,7 +2,7 @@
 title: Compilare un modulo PDF
 summary: Digitare nei campi di modulo di un PDF, spuntare le caselle e scegliere dagli elenchi; i valori vengono salvati nel modulo stesso.
 keywords: modulo, moduli, compilabile, compilare, riempire, acroform, campo, campi, campo di testo, casella di controllo, spunta, pulsante di opzione, elenco a discesa, elenco, permesso, domanda, modulo di ispezione, modulo di consegna documenti, firma di approvazione
-from: ab366541
+from: aa61d0a2
 ---
 
 Molti PDF contengono un modulo: domande di autorizzazione, liste di controllo per ispezioni, frontespizi di documenti da approvare. MarkupCraft mostra i campi del modulo e i loro valori, e permette di compilarli. I valori finiscono nei campi del PDF stesso, quindi Acrobat e ogni altro lettore PDF li mostrano e li conservano.

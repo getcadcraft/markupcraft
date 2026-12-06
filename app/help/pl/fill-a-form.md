@@ -2,7 +2,7 @@
 title: Wypełnij formularz PDF
 summary: Wpisuj tekst w polach formularza PDF, zaznaczaj pola wyboru i wybieraj z list; wartości zapisują się w samym formularzu.
 keywords: formularz, formularze, do wypełnienia, wypełnij, wypełnij formularz, acroform, pole, pola, pole tekstowe, pole wyboru, zaznacz, przycisk opcji, lista rozwijana, lista, pozwolenie, wniosek, formularz kontroli, formularz zgłoszenia do akceptacji, zatwierdź
-from: ab366541
+from: aa61d0a2
 ---
 
 Wiele plików PDF ma formularz: wnioski o pozwolenie, listy kontrolne odbiorów, strony tytułowe zgłoszeń do akceptacji. MarkupCraft pokazuje pola formularza i ich wartości oraz pozwala je wypełnić. Wartości trafiają do własnych pól PDF, więc Acrobat i każdy inny czytnik PDF je wyświetlą i zachowają.

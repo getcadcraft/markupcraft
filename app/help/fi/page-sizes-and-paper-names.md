@@ -2,7 +2,7 @@
 title: Sivukoot ja paperinimet
 summary: Katso kunkin PDF-sivun koko millimetreinä ja tuumina sekä sen paperinimi (A-, B- ja C-sarja, ANSI, ARCH) ja ryhmitä sekoitettu sarja koon mukaan, jotta löydät poikkeavat sivut.
 keywords: sivukoko, paperikoko, paperin nimi, a0, a1, a2, a3, a4, b-sarja, c-sarja, ansi, arch, arkkitehtuuri, mm, tuumat, mukautettu koko, koon mukaan, poikkeava koko, sekalainen sarja, tarkista pdf, asiakas, julkaisu, mediabox, cropbox, kierto
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Ennen kuin sarja lähtee asiakkaalle, tarkista, että jokainen arkki on oikean kokoinen. {{ui:MarkupCraft}} lukee kunkin sivun koon itse PDF-tiedostosta ja nimeää paperin.

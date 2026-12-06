@@ -2,7 +2,7 @@
 title: Fijar notas de voz y decisiones en una hoja
 summary: Grabe una nota de voz breve, o escriba una decisión y lo que sustituye, y manténgala fijada en el plano.
 keywords: nota de voz, grabar, micrófono, audio, decisión, decidido, sustituido, visita a obra, fijar, nota
-from: 55a142b2
+from: fe30ea92
 ---
 
 Ambas son notas en la hoja, así que aparecen en la lista de anotaciones, en el hilo y en otros programas de PDF como notas adhesivas.

@@ -2,7 +2,7 @@
 title: Peržiūrėkite vieną brėžinių rinkinį kartu su Live TeamWork
 summary: Kas keičiasi MarkupCraft, kai esate CadCraft Studio Live TeamWork sesijoje: kas kur yra, visų žymėjimai, atsakymai ir būsenos tame pačiame rinkinyje, jūsų pačių atšaukimas ir prisijungimas iš naršyklės tame pačiame tinkle.
 keywords: live, live teamwork, studio live, kartu, bendradarbiauti, peržiūrėti kartu, sesija, bendrinti live, prisijungti, atsakymai, būsena, defektas, atšaukti, vedėjas
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Ko sužinosite

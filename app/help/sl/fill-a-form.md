@@ -2,7 +2,7 @@
 title: Izpolnjevanje obrazca PDF
 summary: Vpisujte v polja obrazca PDF, označujte kvadratke in izbirajte s seznamov; vrednosti se shranijo v sam obrazec.
 keywords: obrazec, obrazci, izpolnljivo, izpolni, izpolnjevanje, acroform, polje, polja, besedilno polje, potrditveno polje, kljukica, izbirni gumb, spustni seznam, seznam, dovoljenje, vloga, obrazec za pregled, obrazec za predložitev, potrditev
-from: ab366541
+from: aa61d0a2
 ---
 
 Številni PDF-ji imajo obrazec: vloge za dovoljenja, kontrolne sezname pregledov, naslovne liste predložitev. MarkupCraft pokaže polja obrazca in njihove vrednosti ter jih omogoči izpolniti. Vrednosti gredo v lastna polja PDF-ja, zato jih Acrobat in vsak drug bralnik PDF prikažeta in ohranita.

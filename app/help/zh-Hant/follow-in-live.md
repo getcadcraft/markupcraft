@@ -2,7 +2,7 @@
 title: 在 Live 工作階段中跟隨其他審閱者
 summary: 在 Live 工作階段中跟隨某人的檢視，讓自己的檢視隨其移動，並讓主持人要求所有人跟隨。
 keywords: 跟隨, 跟我, 跟隨老師, 班級檢視, live, live teamwork, 人員清單, 簡報者, 主導, 檢視, 工作階段, 學生
-from: fce497ad
+from: be65f7ec
 ---
 
 在 Live 工作階段中，可讓自己的檢視跟隨同事的檢視，例如老師帶領全班逐步檢視某張圖紙。本頁說明跟隨功能；開始與加入工作階段是在 CadCraft Studio 中進行，請參閱[與 Live TeamWork 一起審閱一組平面圖](topic:work-live)。

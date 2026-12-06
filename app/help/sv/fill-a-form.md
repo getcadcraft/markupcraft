@@ -2,7 +2,7 @@
 title: Fyll i ett PDF-formulär
 summary: Skriv i en PDF:s formulärfält, bocka i dess rutor och välj från dess listor; värdena sparas i själva formuläret.
 keywords: formulär, ifyllbart, fyll i, fyll i, acroform, fält, textfält, kryssruta, bocka, alternativknapp, rullgardinslista, lista, bygglov, ansökan, besiktningsformulär, inlämningsformulär, signera
-from: ab366541
+from: aa61d0a2
 ---
 
 Många PDF-filer kommer med ett formulär: bygglovsansökningar, besiktningschecklistor, försättsblad för inlämning. MarkupCraft visar formulärets fält och deras värden och låter dig fylla i dem. Värdena läggs i PDF-filens egna fält, så Acrobat och alla andra PDF-läsare visar och behåller dem.

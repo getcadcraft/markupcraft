@@ -2,7 +2,7 @@
 title: Zakači glasovne bilješke i odluke na list
 summary: Snimi kratku glasovnu bilješku, ili zapiši odluku i šta zamjenjuje, i zadrži je zakačenu na planu.
 keywords: glasovna bilješka, snimi, mikrofon, audio, odluka, odlučeno, zamijenjeno, posjeta na terenu, zakači, bilješka
-from: 55a142b2
+from: fe30ea92
 ---
 
 Obje su bilješke na listu, pa se prikazuju na listi oznaka, u niti i u drugim PDF programima kao ljepljive bilješke.

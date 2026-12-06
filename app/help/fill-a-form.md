@@ -26,7 +26,7 @@ To hand in a form nobody can change, choose {{ui:Pages}}, then {{ui:Save a flatt
 
 ## Good to know
 
-- A field the PDF locks (read-only) can't be changed. Its box is grey.
+- A field the PDF locks (read-only) can't be changed. Its box is gray.
 - Text up to the field's own length limit is kept; extra characters are not typed.
 - Some forms come without a drawn picture of their boxes and buttons, and other programs show them blank. MarkupCraft draws them, and when you save it adds the picture, so they show everywhere.
 - Undo in a field is the field's own: press {{key:Ctrl+Z}} while you are typing in it. The markup undo doesn't undo form values.

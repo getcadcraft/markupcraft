@@ -2,7 +2,7 @@
 title: Fikso shënime zanore dhe vendime në një fletë
 summary: Regjistro një shënim të shkurtër zanor, ose shkruaj një vendim dhe atë që zëvendëson, dhe mbaje të fiksuar në planimetri.
 keywords: shënim zanor, regjistro, mikrofon, audio, vendim, vendosur, zëvendësuar, vizitë në terren, fikso, shënim
-from: 55a142b2
+from: fe30ea92
 ---
 
 Të dyja janë shënime në fletë, kështu shfaqen në listën {{ui:Shënimet}}, në fill dhe në programe të tjera PDF si shënime ngjitëse.

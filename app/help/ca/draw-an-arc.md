@@ -2,7 +2,7 @@
 title: Dibuixa un arc de deu maneres
 summary: Dibuixeu un arc amb l'eina Arc triant un dels deu mètodes a la caixa sobre la pàgina, i feu clic o escriviu l'angle, la longitud, el radi o la direcció.
 keywords: arc, corba, arc circular, arc de tres punts, inici centre final, centre inici final, angle, longitud de corda, radi, direcció, tangent, escriure un nombre, mètode d'arc, dibuixa arc
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 L'eina {{ui:Arc}} ({{key:O}}) dibuixa un arc circular. A més dels tres clics habituals, ofereix deu maneres de definir l'arc, per quan coneixeu el radi, l'angle o el centre en lloc d'un punt de la corba.

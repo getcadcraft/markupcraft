@@ -30,7 +30,7 @@ A browser tab can't open a connection for an assistant: in the browser apps the 
 
 ## You stay in charge
 
-- **Every change is one undo step**, labelled with the assistant's name for it (for example "Assistant: add cloudrect"). {{key:Mod+Z}} takes back the assistant's last change as a whole.
+- **Every change is one undo step**, labeled with the assistant's name for it (for example "Assistant: add cloudrect"). {{key:Mod+Z}} takes back the assistant's last change as a whole.
 - **You know when one is connected.** A button in the app bar names the assistant while it is connected; click it to see what it may do, or to **Disconnect** it.
 - **Activity.** {{ui:Settings}} › {{ui:MarkupCraft}} › {{ui:Assistants}} › {{ui:Activity}} lists every call: when, which tool, done or refused. {{ui:Save the log}} keeps a copy.
 
@@ -38,6 +38,7 @@ A browser tab can't open a connection for an assistant: in the browser apps the 
 
 | Tool | Permission | What it does |
 |---|---|---|
+| `pdf_open` | Read | Opens a PDF by `path` from an allowed folder, as {{ui:File}} › {{ui:Open}} does, and says which sheets it brought |
 | `app_info`, `sheets_list` | Read | The sets open, their sheets and how many markups each has |
 | `markups_list` | Read | The markups with type, sheet, text, comment, measurement, status, author and replies, filtered by sheet, status, type or author |
 | `markup_add` | Edit | Adds a rectangle, cloud, ellipse, text box, note, line or arrow to a sheet |
@@ -53,6 +54,10 @@ A browser tab can't open a connection for an assistant: in the browser apps the 
 A markup an assistant adds names it as the author: the name the assistant program gives itself, followed by "(assistant)", or by "(assistant for <your name>)" once you have set your reviewer name. Its status changes and replies are signed the same way. Each is one undo step. Saving the marked-up PDF stays with you: use {{ui:Save}} as usual.
 
 Without opening MarkupCraft, the CadCraft MCP server lists the markups of a PDF in a folder you name (`markups_list`), and `cadcraft info Set.pdf` prints them on the command line.
+
+## On a server with no display
+
+Studio can run on a Linux computer with no screen: `cadcraft-studio --headless --root ~/sheets --allow read,edit,save,export`. Settings do not need to be opened and no folder needs picking: the apps come on by themselves. Your assistant opens MarkupCraft with `studio_apps_open`, opens a PDF from the `--root` folder (`pdf_open`), lists the sheets and markups, adds and answers markups, and writes them as CSV or BCF into the `--root` folder (`markups_export`). It can reach only that folder, and only what `--allow` names. The full steps, the command line and how an assistant connects are in Studio's help: **Run Studio on a server with no display** (on Studio's home window, press {{key:F1}}).
 
 ## If something doesn't work
 

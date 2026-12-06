@@ -6,6 +6,7 @@
  */
 import { t } from './i18n.js';
 import { moveBy } from './geom.js';
+import { nextMode } from './lasso-core.js';
 import { pictureKind } from './imagestamp.js';
 
 export function mountKeys(ctx) {
@@ -19,6 +20,7 @@ export function mountKeys(ctx) {
     const k = e.key;
     if (e.target.closest?.('button, a, summary') /* i18n-ignore */ && (k.startsWith('Arrow') || k === ' ' || k === 'Enter')) return;
     const mod = e.ctrlKey || e.metaKey;
+    if (k === ' ' && !mod && ST.drag?.kind === 'lasso') { e.preventDefault(); if (!e.repeat) { ST.drag.mode = nextMode(ST.drag.mode || 'window'); status(t('select.' + (ST.drag.shape === 'ellipse' ? 'ellipse' : 'lasso') + '.mode.' + ST.drag.mode)); view.invalidate(); } return; }
     if (k === ' ' && !mod) { if (!ST.spaceDown) { ST.spaceDown = true; updateCursor(); } e.preventDefault(); return; }
     if (ST.tool === 'content' && ctx.baseUi.key(e)) return;
     if (ST.tool === 'seltext' && ST.textSel?.key(e)) return;

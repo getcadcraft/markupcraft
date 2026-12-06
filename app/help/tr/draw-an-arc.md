@@ -2,7 +2,7 @@
 title: Yayı on yolla çizin
 summary: Sayfanın üstündeki kutudan on yöntemden birini seçerek Yay aracıyla bir yay çizin ve açıyı, uzunluğu, yarıçapı veya yönü tıklayarak ya da yazarak girin.
 keywords: yay, eğri, dairesel yay, üç noktalı yay, başlangıç merkez bitiş, merkez başlangıç bitiş, açı, kiriş uzunluğu, yarıçap, yön, teğet, sayı yaz, yay yöntemi, yay çiz
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 {{ui:Yay}} aracı ({{key:O}}) dairesel bir yay çizer. Olağan üç tıklamanın yanında, yayı tanımlamanın on yolunu sunar; eğri üzerindeki bir nokta yerine yarıçapı, açıyı veya merkezi biliyorsanız işinize yarar.

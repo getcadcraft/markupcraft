@@ -25,6 +25,7 @@ export function mountPropsStyle(ctx) {
     const hasText = types.some((t) => ctx.TEXT_TYPES.has(t));
     const fillable = types.some((t) => ['rect', 'ellipse', 'polygon', 'cloud', 'cloudrect', 'text', 'callout', 'area'].includes(t));
     const lineless = types.every((t) => t === 'note');
+    const labelled = types.some((t) => t === 'measure' || t === 'angle' || t === 'area' || t === 'count');   // kinds that draw their value on a paper patch (FX.715)
     if (window.ccPropGrid) {   // 0.8 PANEL-COMPACT: the style fields in the shared property grid (the form below stays where the shell has no grid)
       const S = t('props.style'), num = (v) => Math.round(v * 1000) / 1000;
       const rows = [{ id: 'color', category: S, label: t('props.color'), type: 'color', value: st.color }];
@@ -36,6 +37,7 @@ export function mountPropsStyle(ctx) {
       }
       rows.push({ id: 'opacity', category: S, label: t('props.opacity'), type: 'slider', value: Math.round((st.opacity ?? 1) * 100), min: 5, max: 100, step: 5, unit: '%' });
       if (hasText || types.some((t) => t === 'measure' || t === 'area' || t === 'count')) rows.push({ id: 'fontSize', category: S, label: t('props.text_size'), type: 'number', value: num(st.fontSize), min: 4, max: 144, step: 1 });
+      if (labelled) rows.push({ id: 'labelBack', category: S, label: t('props.label_back'), type: 'checkbox', value: st.labelBack !== false });
       const host = el('div', { className: 'mc-grid span' });
       ccPropGrid.create(host, { label: S, key: 'style', rows, onChange: (id, v, info) => {
         if (info && info.live) return;   // a slider applies where it settles, like the range box it replaces
@@ -45,6 +47,7 @@ export function mountPropsStyle(ctx) {
         else if (id === 'fillColor') apply({ fill: v });
         else if (id === 'fillOpacity') apply({ fillOpacity: Number(v) / 100 });
         else if (id === 'opacity') apply({ opacity: Number(v) / 100 });
+        else if (id === 'labelBack') apply({ labelBack: v ? undefined : false });
         else if (id === 'fontSize' && Number(v) >= 4 && Number(v) <= 144) apply({ fontSize: Number(v) });
       } });
       return [host];
@@ -70,6 +73,10 @@ export function mountPropsStyle(ctx) {
     if (hasText || types.some((t) => t === 'measure' || t === 'area' || t === 'count')) {
       id = fid();
       out.push(...field(t('props.text_size'), el('input', { type: 'number', id, className: 'mc-input mc-num', min: '4', max: '144', step: '1', value: String(st.fontSize), onchange: (e) => { const v = parseFloat(e.target.value); if (v >= 4 && v <= 144) apply({ fontSize: v }); } }), id));
+    }
+    if (labelled) {
+      id = fid();
+      out.push(el('label', { for: id, className: 'mc-k' }, t('props.label_back')), el('span', { className: 'mc-row' }, el('input', { type: 'checkbox', id, checked: st.labelBack !== false, onchange: (e) => apply({ labelBack: e.target.checked ? undefined : false }) })));
     }
     return out;
   }

@@ -2,7 +2,7 @@
 title: Səhifə ölçüləri və kağız adları
 summary: Hər PDF səhifəsinin ölçüsünü millimetrlə və düymlə, və kağız adını (A, B və C seriyaları, ANSI, ARCH) görün və qarışıq dəsti ölçüyə görə qruplaşdırıb fərqli səhifələri tapın.
 keywords: səhifə ölçüsü, kağız ölçüsü, kağız adı, a0, a1, a2, a3, a4, b seriyası, c seriyası, ansi, arch, memarlıq, mm, düym, fərdi ölçü, ölçüyə görə, qeyri-adi ölçü, qarışıq dəst, pdf-i yoxla, müştəri, məsələ, mediabox, cropbox, fırlanma
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Dəst müştəriyə göndərilməzdən əvvəl hər vərəqin düzgün ölçüdə olduğunu yoxlayın. {{ui:MarkupCraft}} hər səhifənin ölçüsünü PDF-in özündən oxuyur və kağızın adını verir.

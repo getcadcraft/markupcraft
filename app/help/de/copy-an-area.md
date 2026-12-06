@@ -2,7 +2,7 @@
 title: Einen Bereich der Seite oder eine Überlagerung kopieren
 summary: Kopieren Sie einen Teil eines Blatts mit einem Rechteck, einer Ellipse oder einer Freihandform und fügen Sie ihn in ein anderes Blatt, CadCraft, BimCraft, DetailCraft oder ein beliebiges Programm in seiner Größe ein; kopieren Sie ihn als durchsichtige Überlagerung und richten Sie ein Bild über zwei Punkte aus.
 keywords: Bereich kopieren, Bereich, zuschneiden, Ausschnitt, Schnappschuss, Region, Rechteck, Ellipse, Kreis, Freihand, Lasso, Bild, Grafik, png, Überlagerung, transparent, durchsichtig, Tönung, Deckkraft, einfügen, Originalgröße, Maßstab, ausrichten, zwei Punkte, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Wählen Sie {{ui:Mehr}} › {{ui:Bereich der Seite kopieren…}}. Eine Leiste öffnet sich über dem Blatt.

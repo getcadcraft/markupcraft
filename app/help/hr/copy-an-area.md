@@ -2,7 +2,7 @@
 title: Kopirajte područje stranice ili overlay
 summary: Kopirajte dio lista pravokutnikom, elipsom ili slobodnim oblikom i zalijepite ga na drugi list, u programe CadCraft, BimCraft, DetailCraft ili bilo koji drugi, u njegovoj veličini; kopirajte ga kao prozirni overlay i poravnajte sliku po dvije točke.
 keywords: kopiraj područje, područje, izreži, isječak, snimka, međuspremnik, regija, pravokutnik, elipsa, kružnica, slobodni oblik, laso, slika, png, overlay, prozirno, providnost, nijansa, neprozirnost, zalijepi, stvarna veličina, mjerilo, poravnaj, dvije točke, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Odaberite {{ui:Više}} › {{ui:Kopiraj područje stranice…}}. Iznad lista otvara se traka.

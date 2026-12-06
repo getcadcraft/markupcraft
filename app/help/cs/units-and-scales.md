@@ -2,7 +2,7 @@
 title: Jednotky, délky a měřítka
 summary: Všechny způsoby zadání délky, jednotky, v nichž se zobrazují délky a plochy, zaokrouhlování a seznam předvolených měřítek.
 keywords: jednotky, stopy, palce, stopy a palce, metrické, metry, milimetry, centimetry, měřítko, předvolba, architektonické měřítko, inženýrské měřítko, poměr, čtvereční stopy, zaokrouhlování, zlomky
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Zadání délky

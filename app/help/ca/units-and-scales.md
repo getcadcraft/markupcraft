@@ -2,7 +2,7 @@
 title: Unitats, longituds i escales
 summary: Totes les maneres d'escriure una longitud, les unitats en què es mostren les longituds i les àrees, l'arrodoniment i la llista d'escales predefinides.
 keywords: unitats, peus, polzades, peus i polzades, mètric, metres, mil·límetres, centímetres, escala, predefinida, escala arquitectònica, escala d'enginyeria, raó, peus quadrats, arrodoniment, fraccions
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Escriure una longitud

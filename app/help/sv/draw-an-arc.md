@@ -2,7 +2,7 @@
 title: Rita en båge på tio sätt
 summary: Rita en båge med bågverktyget genom att välja en av tio metoder i rutan över sidan och klicka eller skriva in vinkeln, längden, radien eller riktningen.
 keywords: båge, kurva, cirkelbåge, trepunktsbåge, start centrum slut, centrum start slut, vinkel, kordlängd, radie, riktning, tangent, skriv ett tal, bågmetod, rita båge
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Verktyget {{ui:Båge}} ({{key:O}}) ritar en cirkelbåge. Utöver de vanliga tre klicken erbjuder det tio sätt att definiera bågen, för när du känner till radien, vinkeln eller mittpunkten snarare än en punkt på kurvan.

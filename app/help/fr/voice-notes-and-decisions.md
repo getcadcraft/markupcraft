@@ -2,7 +2,7 @@
 title: Épingler des notes vocales et des décisions sur une feuille
 summary: Enregistrez une courte note vocale, ou notez une décision et ce qu'elle remplace, puis gardez-la épinglée sur le plan.
 keywords: note vocale, enregistrer, microphone, audio, décision, décidé, remplacé, visite de chantier, épingler, note
-from: 55a142b2
+from: fe30ea92
 ---
 
 Les deux sont des notes sur la feuille : elles apparaissent donc dans la liste {{ui:Annotations}}, dans le fil et dans les autres programmes PDF sous forme de notes adhésives.

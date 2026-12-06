@@ -2,7 +2,7 @@
 title: Tegn en bue på ti måder
 summary: Tegn en bue med buværktøjet ved at vælge en af ti metoder i boksen over siden, og klik eller skriv vinklen, længden, radius eller retningen.
 keywords: bue, kurve, cirkelbue, trepunktsbue, start centrum slut, centrum start slut, vinkel, korde-længde, radius, retning, tangent, skriv et tal, buemetode, tegn bue
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Buværktøjet ({{key:O}}) tegner en cirkelbue. Ud over de sædvanlige tre klik tilbyder det ti måder at definere buen på, til når du kender radius, vinklen eller centrum i stedet for et punkt på kurven.

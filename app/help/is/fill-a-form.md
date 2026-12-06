@@ -2,7 +2,7 @@
 title: Fylltu út PDF-eyðublað
 summary: Skrifaðu í reiti PDF-eyðublaðs, hakaðu við reiti og veldu úr listum; gildin eru vistuð í eyðublaðinu sjálfu.
 keywords: eyðublað, eyðublöð, fylla út, fylla inn, útfylla, acroform, reitur, reitir, textareitur, gátreitur, hakað, valhnappur, fellilisti, listi, leyfi, umsókn, skoðunareyðublað, samþykktareyðublað, samþykkja
-from: ab366541
+from: aa61d0a2
 ---
 
 Mörg PDF-skjöl fylgja eyðublaði: leyfisumsóknir, skoðunargátlistar, forsíður samþykktarbeiðna. MarkupCraft sýnir reiti eyðublaðsins og gildi þeirra og leyfir þér að fylla þá út. Gildin fara í eigin reiti PDF-skjalsins, þannig að Acrobat og hver annar PDF-lesari sýnir þau og geymir.

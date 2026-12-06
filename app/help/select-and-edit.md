@@ -15,6 +15,7 @@ Choose {{ui:Select}} ({{key:V}}) first. Pressing {{key:Esc}} also gets you there
 - **Add or remove one:** hold {{key:Shift}} and click.
 - **Fully inside a window:** drag from left to right on an empty part of the sheet. Only markups entirely inside the box are picked (solid outline).
 - **Touching a window:** drag from right to left. Anything the box touches is picked (green, dashed outline).
+- **Ellipse or lasso instead of a box:** the arrow beside {{ui:Select}} picks what a drag draws: {{ui:Rectangle}} (the box, as above), {{ui:Ellipse}} (an ellipse inside the box you drag) or {{ui:Lasso}} (a freehand loop). The same left-to-right and right-to-left rule applies; with the ellipse or lasso, {{key:Space}} while dragging switches between inside, touching and a fence (only what the line crosses). {{ui:Settings}} › {{ui:Drag to select}} keeps the same choice.
 - **Everything on this sheet:** {{key:Mod+A}}, or {{ui:More}} then {{ui:Select all}} in the toolbar's {{ui:Edit}} group.
 - **Nothing:** click an empty spot, press {{key:Esc}}, or {{ui:More}} then {{ui:Select none}}.
 :::

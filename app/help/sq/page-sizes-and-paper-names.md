@@ -2,7 +2,7 @@
 title: Madhësitë e faqeve dhe emrat e letrës
 summary: Shiko madhësinë e secilës faqe PDF në milimetra dhe inç dhe emrin e saj të letrës (seritë A, B dhe C, ANSI, ARCH), dhe grupo një set të përzier sipas madhësisë për të gjetur faqet e çuditshme.
 keywords: madhësia e faqes, madhësia e letrës, emri i letrës, a0, a1, a2, a3, a4, seria b, seria c, ansi, arch, arkitekturore, mm, inç, madhësi e personalizuar, sipas madhësisë, madhësi e çuditshme, set i përzier, kontrollo pdf, klient, çështje, mediabox, cropbox, rrotullim
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Para se një set të shkojë te klienti, kontrollo që çdo fletë të jetë madhësia që duhet. {{ui:MarkupCraft}} lexon madhësinë e çdo faqeje nga vetë PDF-ja dhe emëron letrën.

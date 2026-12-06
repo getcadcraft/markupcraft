@@ -2,7 +2,7 @@
 title: Lista zmian między rewizjami
 summary: Porównaj dwa zestawy arkuszy i otrzymaj zwykłą listę, arkusz po arkuszu, miejsc, w których zmienił się rysunek i tekst, gotową do przeczytania, skopiowania lub przekazania asystentowi.
 keywords: co się zmieniło, zmiany, lista rewizji, lista porównania, prosta lista, opowiedz, asystent, delta, podsumowanie rewizji
-from: bab93d2e
+from: d6733eee
 ---
 
 Narzędzia porównania pokazują zmiany na arkuszu. Ta funkcja zapisuje je na liście.

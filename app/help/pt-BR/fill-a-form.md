@@ -2,7 +2,7 @@
 title: Preencher um formulário em PDF
 summary: Digite nos campos de formulário de um PDF, marque as suas caixas e escolha nas suas listas; os valores são salvos no próprio formulário.
 keywords: formulário, formulários, preenchível, preencher, preenchimento, acroform, campo, campos, campo de texto, caixa de seleção, marcar, botão de opção, lista suspensa, lista, licença, requerimento, formulário de inspeção, formulário de submittal, assinar
-from: ab366541
+from: aa61d0a2
 ---
 
 Muitos PDFs vêm com um formulário: pedidos de licença, listas de verificação de inspeção, folhas de rosto de submittals. O MarkupCraft mostra os campos do formulário e os seus valores, e permite preenchê-los. Os valores vão para os campos do próprio PDF, então o Acrobat e qualquer outro leitor de PDF os mostram e os mantêm.

@@ -2,7 +2,7 @@
 title: Revizyonlar arasında dəyişiklikləri siyahıya salın
 summary: İki plan dəstini müqayisə edin və vərəq-vərəq düz siyahı alın: çertyojun və mətnin harada dəyişdiyini. Oxumaq, kopyalamaq və köməkçinizə vermək üçün hazırdır.
 keywords: nə dəyişdi, dəyişikliklər, revizyon siyahısı, müqayisə siyahısı, düz siyahı, izah et, köməkçi, fərq, revizyon xülasəsi
-from: bab93d2e
+from: d6733eee
 ---
 
 Müqayisə alətləri dəyişiklikləri vərəqdə göstərir. Bu isə onları yazır.

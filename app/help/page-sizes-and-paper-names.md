@@ -1,6 +1,6 @@
 ---
 title: Page sizes and paper names
-summary: See each PDF page's size in millimetres and inches and its paper name (A, B and C series, ANSI, ARCH), and group a mixed set by size to find the odd pages.
+summary: See each PDF page's size in millimeters and inches and its paper name (A, B and C series, ANSI, ARCH), and group a mixed set by size to find the odd pages.
 section: tasks
 order: 141
 keywords: page size, paper size, paper name, a0, a1, a2, a3, a4, b series, c series, ansi, arch, architectural, mm, inches, custom size, by size, odd size, mixed set, check pdf, client, issue, mediabox, cropbox, rotation
@@ -15,7 +15,7 @@ Look at one sheet's size, then group the whole set by size.
 ## Steps
 
 1. Open the PDFs ({{ui:Open}}), then press {{key:Esc}} until nothing is selected and {{ui:Select}} is on.
-2. Look at {{ui:Properties}}. {{ui:Paper}} says the name and the way up, for example "A4, portrait". {{ui:Size}} gives millimetres and inches.
+2. Look at {{ui:Properties}}. {{ui:Paper}} says the name and the way up, for example "A4, portrait". {{ui:Size}} gives millimeters and inches.
 3. Every row of the {{ui:Sheets}} list has a size line under the sheet name.
 4. Choose {{ui:By size}} in the {{ui:Sheets}} header. The list gathers the sheets under one heading per size, the biggest group first. A size with only a few sheets is marked as an odd one out.
 5. Choose {{ui:By size}} again to go back to the set's own order.

@@ -2,7 +2,7 @@
 title: Unidades, longitudes y escalas
 summary: Todas las formas de escribir una longitud, las unidades en que se muestran longitudes y áreas, el redondeo y la lista de escalas predefinidas.
 keywords: unidades, pies, pulgadas, pies y pulgadas, métrico, metros, milímetros, centímetros, escala, predefinida, escala arquitectónica, escala de ingeniería, proporción, pies cuadrados, redondeo, fracciones
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Escribir una longitud

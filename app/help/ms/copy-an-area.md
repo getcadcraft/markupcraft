@@ -2,7 +2,7 @@
 title: Salin kawasan halaman, atau tindihan
 summary: Salin sebahagian helaian dengan segi empat tepat, elips atau bentuk bebas dan tampalkannya ke helaian lain, CadCraft, BimCraft, DetailCraft atau mana-mana program, pada saiznya; salin sebagai tindihan lut sinar, dan jajarkan gambar dengan dua titik.
 keywords: salin kawasan, kawasan, pangkas, gunting, syot kilat, klip, rantau, segi empat tepat, elips, bulatan, bentuk bebas, lasso, gambar, imej, png, tindihan, lut sinar, tona, kelegapan, tampal, saiz sebenar, skala, jajar, dua titik, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Pilih {{ui:Lagi}} › {{ui:Salin kawasan halaman…}}. Bar dibuka di atas helaian.

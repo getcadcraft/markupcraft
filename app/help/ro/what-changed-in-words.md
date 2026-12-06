@@ -2,7 +2,7 @@
 title: Listarea modificărilor dintre revizii
 summary: Compară două seturi de planșe și obține o listă simplă, foaie cu foaie, a locurilor în care s-au schimbat desenul și cuvintele, gata de citit, de copiat sau de trimis asistentului tău.
 keywords: ce s-a schimbat, modificări, listă de revizii, listă de comparare, listă simplă, narațiune, asistent, delta, rezumat revizie
-from: bab93d2e
+from: d6733eee
 ---
 
 Instrumentele de comparare arată modificările de pe foaie. Acest instrument le notează.

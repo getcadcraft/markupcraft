@@ -3,7 +3,7 @@ title: MarkupCraft settings
 summary: Change your name, the color and line weight of new markups, where paste puts copies, and the units for lengths and the sheet position.
 section: reference
 order: 65
-keywords: settings, preferences, options, name, author, color, colour, default color, line weight, line width, thick, thin, paste, paste at pointer, offset, units, metric, millimeters, inches, feet, reset
+keywords: settings, preferences, options, name, author, color, colour, default color, line weight, line width, thick, thin, paste, paste at pointer, offset, units, metric, millimeters, inches, feet, reset, search settings, find a setting
 ---
 
 Open {{ui:Settings}} with the gear in the bar at the top, or press {{key:Mod+,}}. The first tab, {{ui:MarkupCraft}}, holds the settings that belong to this app; {{ui:General}} holds the ones every CadCraft app shares (theme, toolbar, panels). MarkupCraft's settings exist only in the app: you change them here, and this browser remembers them (see [What stays in this browser](topic:browser-storage)). A change takes effect at once; there is nothing to save.
@@ -36,3 +36,7 @@ The {{ui:Paste}} button and {{key:Mod+Shift+V}} ({{ui:Paste in place}}) work the
 ## Reset
 
 {{ui:Reset MarkupCraft settings}} at the bottom of the dialog puts these settings, and the panel and toolbar settings on {{ui:General}}, back to how they start. It keeps your name, since that says who you are rather than how you like to work, and it keeps the colors you picked in each tool's own panel.
+
+## Search the settings
+
+Type in the **Search settings** box at the top of {{ui:Settings}} (or press {{key:Ctrl+F}} while Settings is open) to find a setting without knowing which tab or section it is in. The search looks at the setting's name, its help text and the name of the section it sits in, on both tabs. Each word you type narrows the list; a section whose own name matches shows everything in it. While you search, the list of sections steps aside and every match is shown one after the other, with folded parts that hold a match opened. If nothing matches, Settings says "No settings match". Press {{key:Esc}} to clear the box (press it again to close Settings), or pick a tab to go back to the normal view.

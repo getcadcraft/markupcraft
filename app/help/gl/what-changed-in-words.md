@@ -2,7 +2,7 @@
 title: Listar o que cambiou entre revisións
 summary: Compare dous conxuntos de planos e obteña unha lista simple, folla por folla, de onde cambiaron o debuxo e as palabras, lista para ler, copiar ou entregar ao seu asistente.
 keywords: o que cambiou, cambios, lista de revisión, lista de comparación, lista simple, narrar, asistente, delta, resumo de revisión
-from: bab93d2e
+from: d6733eee
 ---
 
 As ferramentas de comparación mostran os cambios na folla. Esta escríbeos.

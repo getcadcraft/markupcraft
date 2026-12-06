@@ -2,7 +2,7 @@
 title: Gcwalisa ifomu le-PDF
 summary: Thayipha ezinkundleni zefomu le-PDF, thikitha amabhokisi wayo bese ukhetha kuma-uhlu wayo; amanani agcinwa ngaphakathi kwefomu ngokwalo.
 keywords: ifomu, amafomu, angagcwaliswa, gcwalisa, gcwalisa ngokuphelele, acroform, inkundla, izinkundla, inkundla yombhalo, ibhokisi lokuthikitha, thikitha, inkinobho yomsakazo, uhlu lokwehla, uhlu, imvume, isicelo, ifomu lokuhlola, ifomu lokuthumela, vuma
-from: ab366541
+from: aa61d0a2
 ---
 
 Ama-PDF amaningi afika nefomu: izicelo zemvume, uhlu lokuhlola, amakhava okuthumela. I-MarkupCraft ibonisa izinkundla zefomu namanani azo, futhi ikuvumela ukuzigcwalisa. Amanani angena ezinkundleni ze-PDF ngokwazo, ngakho i-Acrobat nawo wonke amanye amafunda e-PDF ayawabonisa futhi ayagcina.

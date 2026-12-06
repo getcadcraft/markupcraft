@@ -2,7 +2,7 @@
 title: Revize jedné sady výkresů společně v Live TeamWork
 summary: Co se mění v MarkupCraftu, když jste v relaci Live TeamWork z CadCraft Studio: kdo je kde, poznámky všech, odpovědi a stavy u stejné sady, vlastní krok zpět a připojení z prohlížeče ve stejné síti.
 keywords: live, live teamwork, studio live, společně, spolupracovat, revidovat společně, relace, sdílet živě, připojit, odpovědi, stav, závada, zpět, hostitel
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Co se naučíte

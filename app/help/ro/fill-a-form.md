@@ -2,7 +2,7 @@
 title: Completarea unui formular PDF
 summary: Scrieți în câmpurile de formular ale unui PDF, bifați casetele și alegeți din liste; valorile se salvează în formularul în sine.
 keywords: formular, formulare, completabil, completare, completare formular, acroform, câmp, câmpuri, câmp de text, casetă de bifare, bifare, buton radio, meniu derulant, listă, autorizație, cerere, formular de inspecție, formular de aprobare, semnare
-from: ab366541
+from: aa61d0a2
 ---
 
 Multe PDF-uri vin cu un formular: cereri de autorizație, liste de verificare pentru inspecție, pagini de gardă pentru documente de aprobare. MarkupCraft afișează câmpurile formularului și valorile lor și vă lasă să le completați. Valorile merg în câmpurile PDF-ului, deci Acrobat și orice alt cititor PDF le arată și le păstrează.

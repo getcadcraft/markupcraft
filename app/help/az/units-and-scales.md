@@ -2,7 +2,7 @@
 title: Vahidlər, uzunluqlar və miqyaslar
 summary: Uzunluğu yazmağın hər yolu, uzunluqların və sahələrin göstərildiyi vahidlər, yuvarlaqlaşdırma və hazır miqyasların siyahısı.
 keywords: vahidlər, futlar, düymlər, futlar və düymlər, metrik, metrlər, millimetrlər, santimetrlər, miqyas, hazır miqyas, memarlıq miqyası, mühəndislik miqyası, nisbət, kvadrat futlar, yuvarlaqlaşdırma, kəsrlər
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Uzunluq yazmaq

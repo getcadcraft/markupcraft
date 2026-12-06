@@ -2,7 +2,7 @@
 title: ページの領域またはオーバーレイをコピーする
 summary: 長方形、楕円、自由形で図面の一部をコピーし、別のシート、CadCraft、BimCraft、DetailCraft、またはほかのプログラムに実寸で貼り付けます。透過オーバーレイとしてコピーし、2 点で画像を位置合わせします。
 keywords: 領域コピー, 領域, 切り抜き, スナップショット, クリップ, 範囲, 長方形, 楕円, 円, 自由形, 投げ縄, 画像, png, オーバーレイ, 透過, 色合い, 不透明度, 貼り付け, 実寸, 縮尺, 位置合わせ, 2点, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 {{ui:More}} › {{ui:Copy an area of the page…}} を選びます。シートの上にバーが開きます。

@@ -18,7 +18,7 @@ When you calibrate from two points, you type the real distance. MarkupCraft read
 | `6"` or `1/2"` | inches |
 | `12.5'` or `12.5 ft` | 12½ feet |
 | `3 ft 6 in` | 3 feet 6 inches (also feet, foot, inch, inches) |
-| `3.5 m`, `90 cm`, `900 mm` | metric (also meter, metre, millimeter, centimetre…) |
+| `3.5 m`, `90 cm`, `900 mm` | metric (also meter, meter, millimeter, centimeter…) |
 | `24` | a bare number, in the unit chosen under {{ui:Show lengths in}} |
 
 Curly quotes (’ ”) and two apostrophes ('') for inches work too. Zero and negative lengths are refused.

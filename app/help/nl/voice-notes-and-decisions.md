@@ -2,7 +2,7 @@
 title: Spraaknotities en besluiten op een blad pinnen
 summary: Neem een korte spraaknotitie op, of schrijf een besluit op en wat het vervangt, en hou het vastgepind op het plan.
 keywords: spraaknotitie, opnemen, microfoon, audio, besluit, besloten, vervangen, bezoek ter plaatse, pinnen, notitie
-from: 55a142b2
+from: fe30ea92
 ---
 
 Beide zijn notities op het blad, dus ze verschijnen in de lijst Markups, in de draad en in andere PDF-programma's als plaknotities.

@@ -2,7 +2,7 @@
 title: Jonli seansda boshqa koʻrib chiquvchini kuzatish
 summary: Jonli seansda birovning koʻrinishini kuzatib, uning koʻrinishi bilan birga harakatlaning va xostga hammani kuzatishga chaqirishga ruxsat bering.
 keywords: kuzatish, meni kuzatish, oʻqituvchini kuzatish, sinf koʻrinishi, jonli, live teamwork, ishtirokchilar roʻyxati, taqdim etuvchi, yetakchi, koʻrinish, seans, oʻquvchilar
-from: fce497ad
+from: be65f7ec
 ---
 
 Jonli seansda koʻrinishingizni hamkasbingiznikiga ergashtirishingiz mumkin, masalan, oʻqituvchi sinfni varaq boʻylab olib yurganda. Bu sahifa kuzatish haqida; seansni boshlash va unga qoʻshilish CadCraft Studio da bajariladi, qarang: [Live TeamWork bilan bitta reja toʻplamini birgalikda koʻrib chiqish](topic:work-live).

@@ -2,7 +2,7 @@
 title: Síðustærðir og pappírsheiti
 summary: Sjáðu stærð hverrar PDF-síðu í millimetrum og tommum og pappírsheiti hennar (A-, B- og C-röð, ANSI, ARCH), og flokkaðu blandað sett eftir stærð til að finna einstakar síður.
 keywords: stærð síðu, pappírsstærð, pappírsheiti, a0, a1, a2, a3, a4, b-röð, c-röð, ansi, arch, arkitektúr, mm, tommur, sérsniðin stærð, eftir stærð, einstök stærð, blandað sett, athuga pdf, viðskiptavinur, útgáfa, mediabox, cropbox, snúningur
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Áður en sett fer til viðskiptavinar skaltu athuga að hvert blað sé af réttri stærð. {{ui:MarkupCraft}} les stærð hverrar síðu úr PDF-skránni sjálfri og nefnir pappírinn.

@@ -146,6 +146,24 @@ export function mountPaint(mc) {
       ctx.strokeRect(Math.min(ax, bx) + 0.5, Math.min(ay, by) + 0.5, Math.abs(bx - ax), Math.abs(by - ay));
       ctx.restore();
     }
+    if (ST.drag?.kind === 'lasso' && ST.drag.moved && ST.drag.pts.length > 1) {   // the lasso: blue = wholly inside, green dashed = touching, open line = fence
+      const mode = ST.drag.mode || 'window', crossing = mode !== 'window';
+      ctx.save();
+      ctx.beginPath();
+      ST.drag.pts.forEach((q, i) => { const [x, y] = view.toScreen(q); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+      if (mode !== 'fence') {
+        ctx.closePath();
+        ctx.fillStyle = mix(crossing ? view.colors.green : view.colors.action, view.colors.sheet, 0.85);
+        ctx.globalAlpha = 0.35;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+      ctx.strokeStyle = crossing ? view.colors.green : view.colors.action;
+      ctx.lineWidth = mode === 'fence' ? 2 : 1;
+      ctx.setLineDash(crossing ? [5, 3] : []);
+      ctx.stroke();
+      ctx.restore();
+    }
     if (cmp.aligning) {
       for (const [i, p] of cmp.aligning.pts.entries()) {
         const [x, y] = view.toScreen(p.screenUser);

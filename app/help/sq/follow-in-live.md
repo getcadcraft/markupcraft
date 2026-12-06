@@ -2,7 +2,7 @@
 title: Ndiq një shqyrtues tjetër në një sesion Live
 summary: Në një sesion Live, ndiq pamjen e një personi që pamja jote të lëvizë me të, dhe lër pronarin e sesionit të kërkojë që të gjithë të ndjekin.
 keywords: ndiq, më ndiq, ndiq mësuesin, pamje klase, live, live teamwork, lista e njerëzve, prezantues, udhëheqës, pamje, sesion, studentë
-from: fce497ad
+from: be65f7ec
 ---
 
 Në një sesion Live mund ta bësh pamjen tënde të ndjekë atë të një kolegu, për shembull një mësues që e udhëheq një klasë nëpër një fletë. Kjo faqe flet për ndjekjen; nisja dhe bashkimi në sesion bëhen në CadCraft Studio, shih [Shqyrto një set planimetrish së bashku me Live TeamWork](topic:work-live).

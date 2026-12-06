@@ -2,7 +2,7 @@
 title: Điền biểu mẫu PDF
 summary: Nhập vào các trường biểu mẫu của tệp PDF, đánh dấu ô chọn và chọn từ danh sách; các giá trị được lưu vào chính biểu mẫu.
 keywords: biểu mẫu, form, điền, điền vào, điền đầy đủ, acroform, trường, ô nhập, ô đánh dấu, đánh dấu, nút chọn, danh sách thả xuống, danh sách, giấy phép, hồ sơ đề nghị, biểu mẫu kiểm tra, biểu mẫu trình duyệt, ký xác nhận
-from: ab366541
+from: aa61d0a2
 ---
 
 Nhiều tệp PDF đi kèm biểu mẫu: đơn xin giấy phép, danh mục kiểm tra, trang bìa hồ sơ trình duyệt. MarkupCraft hiển thị các trường của biểu mẫu cùng giá trị của chúng, và cho phép bạn điền vào. Các giá trị được đưa vào chính các trường của PDF, nên Acrobat và mọi trình đọc PDF khác đều hiển thị và giữ lại chúng.

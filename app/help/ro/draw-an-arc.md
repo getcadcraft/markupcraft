@@ -2,7 +2,7 @@
 title: Desenarea unui arc în zece moduri
 summary: Desenați un arc cu instrumentul Arc alegând una din zece metode din caseta de deasupra paginii și faceți clic sau introduceți unghiul, lungimea, raza sau direcția.
 keywords: arc, curbă, arc circular, arc prin trei puncte, început centru sfârșit, centru început sfârșit, unghi, lungime de coardă, rază, direcție, tangentă, introduceți un număr, metodă arc, desenare arc
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Instrumentul {{ui:Arc}} ({{key:O}}) desenează un arc de cerc. Pe lângă cele trei clicuri obișnuite, oferă zece moduri de a defini arcul, pentru cazurile în care se cunosc raza, unghiul sau centrul, nu un punct de pe curbă.

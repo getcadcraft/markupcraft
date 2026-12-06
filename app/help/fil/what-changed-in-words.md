@@ -2,7 +2,7 @@
 title: Ilista ang mga pagbabago sa pagitan ng mga revision
 summary: Ihambing ang dalawang plan set at makakuha ng simpleng listahan, sheet por sheet, ng kung saan nagbago ang drawing at ang mga salita, handang basahin, kopyahin o ibigay sa iyong assistant.
 keywords: ano ang nagbago, mga pagbabago, listahan ng revision, listahan ng paghahambing, simpleng listahan, isalaysay, assistant, delta, buod ng revision
-from: bab93d2e
+from: d6733eee
 ---
 
 Ipinapakita ng mga compare tool ang mga pagbabago sa sheet. Ito ang nagsusulat ng mga ito.

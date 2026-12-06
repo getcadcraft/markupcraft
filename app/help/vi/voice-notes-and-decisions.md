@@ -2,7 +2,7 @@
 title: Ghim ghi chú giọng nói và quyết định lên bản vẽ
 summary: Ghi một ghi chú giọng nói ngắn, hoặc viết ra một quyết định và nó thay thế cái gì, rồi giữ nó được ghim trên bản vẽ.
 keywords: ghi chú giọng nói, ghi âm, micrô, âm thanh, quyết định, đã quyết định, thay thế, thăm công trường, ghim, ghi chú
-from: 55a142b2
+from: fe30ea92
 ---
 
 Cả hai đều là ghi chú trên tờ, nên chúng hiển thị trong danh sách {{ui:Markups}}, trong chuỗi và trong các chương trình PDF khác như ghi chú dán.

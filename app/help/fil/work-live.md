@@ -2,7 +2,7 @@
 title: Suriin ang isang plan set nang sabay-sabay sa Live TeamWork
 summary: Ano ang nagbabago sa MarkupCraft habang nasa Live TeamWork session ka mula sa CadCraft Studio: sino ang nasaan, ang markup ng lahat, mga reply at status sa parehong set, ang sarili mong undo, at pagsali mula sa browser sa parehong network.
 keywords: live, live teamwork, studio live, magkasama, mag-collaborate, suriin nang magkasama, session, i-share ang live, sumali, replies, status, punch, undo, host
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Ano ang matututunan mo

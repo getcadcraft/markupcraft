@@ -2,7 +2,7 @@
 title: Rysowanie łuku na dziesięć sposobów
 summary: Narysuj łuk narzędziem Łuk, wybierając jedną z dziesięciu metod w oknie nad stroną, i kliknij lub wpisz kąt, długość, promień albo kierunek.
 keywords: łuk, krzywa, łuk kołowy, łuk trzypunktowy, początek środek koniec, środek początek koniec, kąt, długość cięciwy, promień, kierunek, styczna, wpisz liczbę, metoda łuku, rysuj łuk
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Narzędzie {{ui:Łuk}} ({{key:O}}) rysuje łuk kołowy. Oprócz zwykłych trzech kliknięć oferuje dziesięć sposobów określenia łuku, na wypadek gdy znasz promień, kąt albo środek, a nie punkt na krzywej.

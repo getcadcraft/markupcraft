@@ -2,7 +2,7 @@
 title: Formati strana i nazivi papira
 summary: Pogledaj veličinu svake strane PDF-a u milimetrima i inčima i njen naziv papira (serije A, B i C, ANSI, ARCH), a mešani skup grupiši po veličini da nađeš neobične strane.
 keywords: veličina strane, veličina papira, naziv papira, a0, a1, a2, a3, a4, serija b, serija c, ansi, arch, arhitektonski, mm, inči, prilagođena veličina, po veličini, neobična veličina, mešani skup, proveri pdf, klijent, problem, mediabox, cropbox, rotacija
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Pre nego što skup ode klijentu, proveri da je svaki list one veličine koju treba da ima. {{ui:MarkupCraft}} čita veličinu svake strane iz samog PDF-a i imenuje papir.

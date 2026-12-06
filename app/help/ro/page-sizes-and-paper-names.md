@@ -2,7 +2,7 @@
 title: Dimensiuni de pagină și denumirile hârtiei
 summary: Vedeți dimensiunea fiecărei pagini PDF în milimetri și inci, precum și denumirea hârtiei (seriile A, B și C, ANSI, ARCH), și grupați un set amestecat după dimensiune pentru a găsi paginile ieșite din comun.
 keywords: dimensiune pagină, dimensiune hârtie, denumire hârtie, a0, a1, a2, a3, a4, serie b, serie c, ansi, arch, arhitectural, mm, inci, dimensiune personalizată, după dimensiune, dimensiune neobișnuită, set amestecat, verificare pdf, client, problemă, mediabox, cropbox, rotație
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Înainte ca un set să ajungă la client, verificați că fiecare foaie are dimensiunea corectă. {{ui:MarkupCraft}} citește dimensiunea fiecărei pagini din PDF însuși și denumește hârtia.

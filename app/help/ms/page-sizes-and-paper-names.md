@@ -2,7 +2,7 @@
 title: Saiz halaman dan nama kertas
 summary: Lihat saiz setiap halaman PDF dalam milimeter dan inci serta nama kertasnya (siri A, B dan C, ANSI, ARCH), dan kumpulkan set bercampur mengikut saiz untuk mencari halaman yang ganjil.
 keywords: saiz halaman, saiz kertas, nama kertas, a0, a1, a2, a3, a4, siri b, siri c, ansi, arch, architectural, mm, inci, saiz tersuai, mengikut saiz, saiz ganjil, set bercampur, semak pdf, klien, isu, mediabox, cropbox, putaran
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Sebelum satu set dihantar kepada klien, semak bahawa setiap helaian mempunyai saiz yang sepatutnya. {{ui:MarkupCraft}} membaca saiz setiap halaman daripada PDF itu sendiri dan menamakan kertasnya.

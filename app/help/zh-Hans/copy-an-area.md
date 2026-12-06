@@ -2,7 +2,7 @@
 title: 复制页面区域或叠加层
 summary: 用矩形、椭圆或自由形状复制图纸的一部分，并以原尺寸粘贴到其他图纸、CadCraft、BimCraft、DetailCraft 或任何程序中；也可复制为透明叠加层，并通过两点对齐图片。
 keywords: 复制区域, 区域, 裁剪, 截取, 快照, 剪贴, 范围, 矩形, 椭圆, 圆, 自由形状, 套索, 图像, 图片, png, 叠加, 透明, 透视, 着色, 不透明度, 粘贴, 实际大小, 比例, 对齐, 两点, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 选择{{ui:More}} › {{ui:Copy an area of the page…}}。页面上方会打开一个工具栏。

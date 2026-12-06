@@ -2,7 +2,7 @@
 title: Kopier et område av siden, eller et overlegg
 summary: Kopier en del av et ark med et rektangel, en ellipse eller en frihåndsform og lim det inn i et annet ark, i CadCraft, BimCraft, DetailCraft eller et hvilket som helst program, i riktig størrelse. Kopier det som et gjennomsiktig overlegg, og rett inn et bilde med to punkter.
 keywords: kopier område, område, beskjær, klipp, øyeblikksbilde, utklipp, region, rektangel, ellipse, sirkel, frihånd, lasso, bilde, bilde, png, overlegg, gjennomsiktig, gjennomsyn, toning, opasitet, lim inn, virkelig størrelse, målestokk, rett inn, justere, to punkter, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Velg {{ui:Mer}} › {{ui:Kopier et område av siden…}}. En linje åpnes over arket.

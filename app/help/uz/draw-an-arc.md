@@ -2,7 +2,7 @@
 title: Yoyni oʻn usulda chizish
 summary: Yoy asbobi bilan sahifa ustidagi oynada oʻn usuldan birini tanlab yoy chizing; burchak, uzunlik, radius yoki yoʻnalishni bosib yoki yozib kiriting.
 keywords: yoy, egri, doiraviy yoy, uch nuqtali yoy, boshlanish markaz tugash, markaz boshlanish tugash, burchak, vatar uzunligi, radius, yoʻnalish, urinma, raqam yozish, yoy usuli, yoy chizish
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 {{ui:Yoy}} asbobi ({{key:O}}) doiraviy yoy chizadi. Odatdagi uchta bosishdan tashqari, yoyni aniqlashning oʻn usuli bor — radius, burchak yoki markazni bilganingizda, egri chiziqdagi nuqtani emas.

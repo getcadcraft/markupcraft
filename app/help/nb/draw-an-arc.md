@@ -2,7 +2,7 @@
 title: Tegn en bue på ti måter
 summary: Tegn en bue med Bue-verktøyet ved å velge en av ti metoder i boksen over siden, og klikk eller skriv inn vinkelen, lengden, radiusen eller retningen.
 keywords: bue, kurve, sirkelbue, trepunktsbue, start senter slutt, senter start slutt, vinkel, korde-lengde, radius, retning, tangent, skriv inn et tall, buemetode, tegn bue
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 {{ui:Bue}}-verktøyet ({{key:O}}) tegner en sirkelbue. I tillegg til de vanlige tre klikkene tilbyr det ti måter å definere buen på, for når du kjenner radiusen, vinkelen eller senteret i stedet for et punkt på kurven.

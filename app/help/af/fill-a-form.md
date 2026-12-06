@@ -2,7 +2,7 @@
 title: Vul 'n PDF-vorm in
 summary: Tik in 'n PDF se vormvelde, merk sy blokkies en kies uit sy lyste; die waardes word in die vorm self gestoor.
 keywords: vorm, vorms, invulbaar, invul, uitvul, acroform, veld, velde, teksveld, merkblokkie, keuseblokkie, merk, radioknoppie, aftreklys, keuselys, permit, aansoek, inspeksievorm, insendingsvorm, goedkeur
-from: ab366541
+from: aa61d0a2
 ---
 
 Baie PDF's kom met 'n vorm: permitaansoeke, inspeksiekontrolelyste, omslagblaaie vir insendings. MarkupCraft wys die vorm se velde en hul waardes, en laat jou toe om hulle in te vul. Die waardes gaan in die PDF se eie velde, sodat Acrobat en elke ander PDF-leser hulle wys en behou.

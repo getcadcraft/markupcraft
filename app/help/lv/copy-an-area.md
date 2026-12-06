@@ -2,7 +2,7 @@
 title: Kopēt lapas apgabalu vai pārklājumu
 summary: Nokopējiet daļu no lapas ar taisnstūri, elipsi vai brīvroku formu un ievietojiet to citā lapā, CadCraft, BimCraft, DetailCraft vai jebkurā programmā tās izmērā; kopējiet to kā caurspīdīgu pārklājumu un izlīdziniet attēlu ar diviem punktiem.
 keywords: kopēt apgabalu, apgabals, apgriezt, izgriezt, momentuzņēmums, klips, reģions, taisnstūris, elipse, aplis, brīvroka, lasso, attēls, bilde, png, pārklājums, caurspīdīgs, nokrāsot, necaurredzamība, ievietot, īstais izmērs, mērogs, izlīdzināt, divi punkti, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Izvēlieties {{ui:Vēl}} › {{ui:Kopēt lapas apgabalu…}}. Virs lapas atveras josla.

@@ -2,7 +2,7 @@
 title: Lehe suurused ja paberinimed
 summary: Vaata iga PDF-lehe suurust millimeetrites ja tollides ning selle paberinime (A-, B- ja C-seeria, ANSI, ARCH) ning rühmita segakomplekt suuruse järgi, et leida kõrvalekaldelised lehed.
 keywords: lehe suurus, paberisuurus, paberinimi, a0, a1, a2, a3, a4, b-seeria, c-seeria, ansi, arch, arhitektuuriline, mm, tollid, kohandatud suurus, suuruse järgi, kummaline suurus, segakomplekt, pdf-i kontroll, klient, probleem, mediabox, cropbox, pööre
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Enne komplekti saatmist kliendile kontrolli, et iga leht oleks õiges suuruses. {{ui:MarkupCraft}} loeb iga lehe suuruse PDF-ist endast ja nimetab paberi.

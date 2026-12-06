@@ -2,7 +2,7 @@
 title: Enheter, längder och skalor
 summary: Alla sätt att skriva en längd, enheterna längder och ytor visas i, avrundning och listan över förinställda skalor.
 keywords: enheter, fot, tum, fot och tum, metriskt, meter, millimeter, centimeter, skala, förinställd, arkitektskala, teknisk skala, förhållande, kvadratfot, avrundning, bråk
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Skriva en längd

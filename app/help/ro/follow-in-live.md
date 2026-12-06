@@ -2,7 +2,7 @@
 title: Urmărirea altui revizuitor într-o sesiune Live
 summary: Într-o sesiune Live, urmăriți vederea unei persoane, astfel încât vederea proprie să se miște odată cu a ei, iar gazda poate cere tuturor să urmărească.
 keywords: urmărire, urmărește-mă, urmărește profesorul, vedere de clasă, live, live teamwork, listă de persoane, prezentator, conducere, vedere, sesiune, elevi, studenți
-from: fce497ad
+from: be65f7ec
 ---
 
 Într-o sesiune Live, vederea proprie poate urmări vederea unui coleg, de exemplu a unui profesor care parcurge o foaie cu o clasă. Această pagină este despre urmărire; pornirea și alăturarea la sesiune se fac în CadCraft Studio, vezi [Revizuirea unui set de planuri împreună cu Live TeamWork](topic:work-live).

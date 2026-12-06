@@ -2,7 +2,7 @@
 title: Punan ang PDF form
 summary: I-type sa mga field ng form ng PDF, lagyan ng tsek ang mga kahon at pumili mula sa mga listahan; ang mga value ay ini-save sa mismong form.
 keywords: form, mga form, fillable, punan, i-fill out, acroform, field, mga field, text field, check box, checkbox, tsek, radio button, drop-down, dropdown, listahan, permit, aplikasyon, inspection form, submittal form, pag-apruba
-from: ab366541
+from: aa61d0a2
 ---
 
 Maraming PDF ang may kasamang form: mga aplikasyon ng permit, checklist ng inspeksyon, cover sheet ng submittal. Ipinapakita ng MarkupCraft ang mga field ng form at ang mga value nito, at pinapayagan kang punan ang mga ito. Napupunta ang mga value sa sariling field ng PDF, kaya ipinapakita at pinananatili ito ng Acrobat at ng alinmang PDF reader.

@@ -2,7 +2,7 @@
 title: Przypinanie notatek głosowych i decyzji na arkuszu
 summary: Nagraj krótką notatkę głosową albo zapisz decyzję i to, co zastępuje, a następnie zachowaj ją przypiętą na planie.
 keywords: notatka głosowa, nagrywanie, mikrofon, audio, decyzja, zdecydowano, zastąpiona, wizja na budowie, przypnij, notatka
-from: 55a142b2
+from: fe30ea92
 ---
 
 Obie są notatkami na arkuszu, więc widać je na liście {{ui:Markups}}, w wątku i w innych programach PDF jako notatki przylepne.

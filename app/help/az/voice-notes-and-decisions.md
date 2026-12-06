@@ -2,7 +2,7 @@
 title: Səsli qeydləri və qərarları vərəqdə bərkidin
 summary: Qısa səsli qeyd yazın, və ya qərarı və onun əvəz etdiyi şeyi yazın və onu planda bərkidilmiş saxlayın.
 keywords: səsli qeyd, yazmaq, mikrofon, audio, qərar, qərar verildi, əvəz edilib, sayt ziyarəti, bərkitmək, qeyd
-from: 55a142b2
+from: fe30ea92
 ---
 
 Hər ikisi vərəqdəki qeyddir, buna görə {{ui:Markups}} siyahısında, zəncirdə və digər PDF proqramlarında yapışqan qeyd kimi görünürlər.

@@ -2,7 +2,7 @@
 title: Anotar notas de voz e decisións nunha folla
 summary: Grave unha nota de voz breve, ou escriba unha decisión e o que substitúe, e manteña todo fixado no plano.
 keywords: nota de voz, gravar, micrófono, audio, decisión, decidido, substituído, visita á obra, fixar, nota
-from: 55a142b2
+from: fe30ea92
 ---
 
 Ambas son notas na folla, así que aparecen na lista de {{ui:Anotacións}}, no fío e noutros programas de PDF como notas adhesivas.

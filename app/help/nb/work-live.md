@@ -2,7 +2,7 @@
 title: Gjennomgå ett planssett sammen med Live TeamWork
 summary: Hva som endrer seg i MarkupCraft når du er i en Live TeamWork-økt fra CadCraft Studio: hvem som er hvor, alles markeringer, svar og statuser på samme sett, din egen angring, og å bli med fra en nettleser på samme nettverk.
 keywords: live, live teamwork, studio live, sammen, samarbeid, gjennomgå sammen, økt, del live, bli med, svar, status, avvik, angre, vert
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Hva du lærer

@@ -2,7 +2,7 @@
 title: Fixare note vocale și decizii pe o foaie
 summary: Înregistrați o notă vocală scurtă sau notați o decizie și ce înlocuiește, și păstrați-le fixate pe plan.
 keywords: notă vocală, înregistrare, microfon, audio, decizie, decis, înlocuit, vizită pe șantier, fixare, notă
-from: 55a142b2
+from: fe30ea92
 ---
 
 Ambele sunt note pe foaie, deci apar în lista {{ui:Markups}}, în fir și în alte programe PDF, ca note adezive.

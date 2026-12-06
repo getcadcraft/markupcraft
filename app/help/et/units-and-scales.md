@@ -2,7 +2,7 @@
 title: Ühikud, pikkused ja mõõtkavad
 summary: Kõik viisid pikkuse sisestamiseks, ühikud, milles pikkusi ja pindalu kuvatakse, ümardamine ning eelseadistatud mõõtkavade loend.
 keywords: ühikud, jalad, tollid, jalad ja tollid, meetriline, meetrid, millimeetrid, sentimeetrid, mõõtkava, eelseadistatud, arhitektuurne mõõtkava, inseneri mõõtkava, suhe, ruutjalad, ümardamine, murdarvud
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Pikkuse sisestamine

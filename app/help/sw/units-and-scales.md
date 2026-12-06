@@ -2,7 +2,7 @@
 title: Vipimo, urefu na skeli
 summary: Kila njia ya kuandika urefu, vitengo ambavyo urefu na maeneo vinaonyeshwa, kuzungusha, na orodha ya skeli zilizowekwa tayari.
 keywords: vipimo, futi, inchi, futi na inchi, metriki, mita, milimita, sentimita, skeli, iliyowekwa tayari, skeli ya usanifu, skeli ya uhandisi, uwiano, futi za mraba, kuzungusha, sehemu
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Kuandika urefu

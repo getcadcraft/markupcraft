@@ -2,7 +2,7 @@
 title: Eenhede, lengtes en skale
 summary: Elke manier om ’n lengte te tik, die eenhede waarin lengtes en oppervlaktes gewys word, afronding, en die lys vooraf-ingestelde skale.
 keywords: eenhede, voet, duim, voet en duim, metries, meter, millimeter, sentimeter, skaal, vooraf ingestel, argitektoniese skaal, ingenieurskaal, verhouding, vierkante voet, afronding, breuke
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## ’n Lengte tik

@@ -160,6 +160,7 @@ export function fromPrivate(json, a, sheet) {
     fontSize: Number.isFinite(style.fontSize) ? Math.max(2, Math.min(300, style.fontSize)) : undefined,
     textColor: /^#[0-9a-f]{6}$/i.test(style.textColor) ? style.textColor : undefined,
     bold: style.bold === true ? true : undefined,
+    labelBack: style.labelBack === false ? false : undefined,
   };
   for (const k of Object.keys(clean)) if (clean[k] === undefined) delete clean[k];
   const mk = makeMarkup({
@@ -415,7 +416,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
     record.replyCount++;
     const review = rp.model.toLowerCase() === 'review';
     const raw = rp.state.charAt(0).toUpperCase() + rp.state.slice(1).toLowerCase();
-    const st = STATUSES.includes(raw) ? raw : review && (raw === 'None' || raw === 'Cancelled') ? 'Open' : '';
+    const st = STATUSES.includes(raw) ? raw : review && (raw === 'None' || raw === 'Canceled') ? 'Open' : '';
     if (review && st && (!m.modified || !rp.date || rp.date >= m.modified || m.src?.subtype && !m.fromPrivate)) m.status = st;
     if (rp.nm && rp.nm === m.id + '-state') continue;   // the plain status note written for a markup with no thread
     const r = cleanReply({ id: rp.nm || undefined, author: rp.author, date: rp.date || m.modified, text: rp.text || (st ? statusText(st) : ''), kind: review && st ? 'status' : 'comment', status: st, photo: rp.photo });

@@ -2,7 +2,7 @@
 title: Popuni PDF obrazac
 summary: Upisuj u polja PDF obrasca, označavaj kvadratiće i biraj sa spiskova; vrijednosti se spašavaju u sam obrazac.
 keywords: obrazac, obrasci, popunjiv, popuni, popunjavanje, polje, polja, tekstualno polje, potvrdni kvadratić, označi, radio dugme, padajuća lista, spisak, dozvola, zahtjev, obrazac za inspekciju, obrazac podneska, potpiši
-from: ab366541
+from: aa61d0a2
 ---
 
 Mnogi PDF-ovi dolaze sa obrascem: zahtjevi za dozvole, kontrolne liste za inspekciju, naslovne strane podnesaka. MarkupCraft prikazuje polja obrasca i njihove vrijednosti i omogućava da ih popuniš. Vrijednosti idu u vlastita polja PDF-a, pa ih Acrobat i svaki drugi PDF čitač prikazuju i čuvaju.

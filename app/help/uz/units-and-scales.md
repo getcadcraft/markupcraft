@@ -2,7 +2,7 @@
 title: Birliklar, uzunliklar va masshtablar
 summary: Uzunlikni yozishning barcha usullari, uzunliklar va maydonlar koʻrsatiladigan birliklar, yaxlitlash hamda oldindan belgilangan masshtablar roʻyxati.
 keywords: birliklar, futlar, dyuymlar, futlar va dyuymlar, metrik, metrlar, millimetrlar, santimetrlar, masshtab, oldindan belgilangan, arxitektura masshtabi, muhandislik masshtabi, nisbat, kvadrat futlar, yaxlitlash, kasrlar
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Uzunlikni kiritish

@@ -2,7 +2,7 @@
 title: Listar los cambios entre revisiones
 summary: Compare dos juegos de planos y obtenga una lista sencilla, hoja por hoja, de dónde cambiaron el dibujo y las palabras, lista para leer, copiar o entregar a su asistente.
 keywords: qué cambió, cambios, lista de revisión, lista de comparación, lista sencilla, narrar, asistente, delta, resumen de revisión
-from: bab93d2e
+from: d6733eee
 ---
 
 Las herramientas de comparación muestran los cambios en la hoja. Esta herramienta los pone por escrito.

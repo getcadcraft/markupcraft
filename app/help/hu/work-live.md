@@ -2,7 +2,7 @@
 title: Egy rajzlapkészlet áttekintése közösen Live TeamWork-ben
 summary: Mi változik a MarkupCraftban, amíg a CadCraft Studio Live TeamWork-munkamenetében van: ki hol van, mindenki jelölései, válaszai és állapotai ugyanazon a készleten, a saját visszavonás, és csatlakozás böngészőből ugyanazon a hálózaton.
 keywords: live, live teamwork, studio live, együtt, együttműködés, közös áttekintés, munkamenet, Live megosztása, csatlakozás, válaszok, állapot, hibaszám, visszavonás, házigazda
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Ebben a témakörben

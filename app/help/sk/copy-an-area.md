@@ -2,7 +2,7 @@
 title: Kopírovanie oblasti strany alebo prekrytia
 summary: Skopírujte časť listu obdĺžnikom, elipsou alebo voľným tvarom a vložte ju do iného listu, do CadCraft, BimCraft, DetailCraft alebo ľubovoľného programu, v jej veľkosti; skopírujte ju ako priesvitné prekrytie a zarovnajte obrázok podľa dvoch bodov.
 keywords: kopírovať oblasť, oblasť, orezať, vystrihnúť, snímka, schránka, región, obdĺžnik, elipsa, kružnica, voľný tvar, laso, obrázok, obraz, png, prekrytie, priesvitný, priesvitnosť, odtieň, krytie, vložiť, skutočná veľkosť, mierka, zarovnať, zarovnanie, dva body, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Vyberte {{ui:Viac}} › {{ui:Skopírovať oblasť stránky…}}. Nad listom sa otvorí panel.

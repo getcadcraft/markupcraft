@@ -2,7 +2,7 @@
 title: Seguir a otro revisor en una sesión en vivo
 summary: En una sesión en vivo, siga la vista de una persona para que la suya se mueva con la suya, y deje que el anfitrión pida a todos que la sigan.
 keywords: seguir, seguirme, seguir al profesor, vista de clase, en vivo, live teamwork, lista de personas, presentador, dirigir, vista, sesión, alumnos
-from: fce497ad
+from: be65f7ec
 ---
 
 En una sesión en vivo puede hacer que su vista siga la de un colega, por ejemplo un profesor que recorre con una clase una hoja. Esta página trata de seguir; iniciar la sesión y unirse a ella se hace en CadCraft Studio, véase [Revisar un conjunto de planos juntos con Live TeamWork](topic:work-live).

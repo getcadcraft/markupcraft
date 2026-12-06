@@ -2,7 +2,7 @@
 title: Nacrtaj luk na deset načina
 summary: Nacrtaj luk alatom Luk tako što izabereš jednu od deset metoda u okviru preko stranice, pa klikni ili upiši ugao, dužinu, radijus ili smjer.
 keywords: luk, krivina, kružni luk, luk s tri tačke, početak centar kraj, centar početak kraj, ugao, dužina tetive, radijus, smjer, tangenta, upiši broj, metoda luka, nacrtaj luk
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Alat {{ui:Luk}} ({{key:O}}) crta kružni luk. Osim uobičajena tri klika, nudi deset načina da se luk definira, za slučajeve kad znaš radijus, ugao ili centar, a ne tačku na krivini.

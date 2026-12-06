@@ -2,7 +2,7 @@
 title: Live TeamWork کے ساتھ ایک پلان سیٹ کا مل کر جائزہ لیں
 summary: CadCraft Studio میں Live TeamWork سیشن کے دوران MarkupCraft میں کیا بدلتا ہے: کون کہاں ہے، سب کے مارک اپس، جوابات اور حالتیں ایک ہی سیٹ پر، آپ کا اپنا undo، اور ایک ہی نیٹ ورک پر براؤزر سے جڑنا۔
 keywords: live, live teamwork, studio live, مل کر, ساتھ, تعاون, مل کر جائزہ, سیشن, لائیو شیئر, جوڑیں, جوابات, حالت, پنچ, کالعدم, میزبان, undo
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## آپ کیا سیکھیں گے

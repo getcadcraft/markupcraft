@@ -2,7 +2,7 @@
 title: Mba'épa oñemoambue revisiones apytépe
 summary: Comparar mokõi juego de plano ha ejuhu lista mbyky, hoja hoja, mba'éichapa oñemoambue ko dibujo ha ko palabra-kuéra, listo para ñaneñe'ẽ, ñemboja térã emoĩ ne asistente-pe.
 keywords: mba'épa oñemoambue, cambios, lista de revisión, lista de comparación, lista mbyky, narrar, asistente, delta, resumen de revisión
-from: bab93d2e
+from: d6733eee
 ---
 
 Ko herramienta-kuéra de comparación ohechauka cambio-kuéra hoja-pe. Ko ohai chupe.

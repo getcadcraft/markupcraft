@@ -8,6 +8,8 @@ import { t } from './i18n.js';
 import { limitSelect, onUnitsChange } from './unit-prefs.js';
 import { UNITS } from './units.js';
 
+const SEL_DRAG = ['box', 'ellipse', 'lasso'];
+
 export function mountSettingsPanel(ctx) {
   const { ST, applyContrast, settings, saveSettings, status, renderAuthor, host, renderProps } = ctx;
 
@@ -35,10 +37,23 @@ export function mountSettingsPanel(ctx) {
     if (f('mcColor')) f('mcColor').value = settings.markColor || '#d0021b';
     radios('mcWeight', settings.weight);
     radios('mcPaste', settings.pasteAt);
+    radios('mcSelDrag', settings.selDrag);
+    for (const b of document.querySelectorAll('[data-seldrag]')) b.setAttribute('aria-checked', String(b.dataset.seldrag === settings.selDrag));
     radios('mcContrast', settings.contrast);
     if (f('mcUnit')) { limitSelect(f('mcUnit'), 'length', { keep: [settings.unit] }); f('mcUnit').value = settings.unit; }   // 0.7 UNITS
     if (f('mcPos')) { limitSelect(f('mcPos'), 'length', { keep: [settings.posUnit] }); f('mcPos').value = settings.posUnit; }
   }
+  // Select's drag shape (owner 2026-12-04: "you probably need a dropdown option of rectangle, ellipse or lasso"): the ▾ beside Select
+  // (ui.inc), the ribbon's arrow and the menus (input-markupcraft.js select.box / .ellipse / .lasso click these buttons) and Settings
+  // share settings.selDrag; picking one also starts Select.
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest?.('[data-seldrag]');
+    if (!b || !SEL_DRAG.includes(b.dataset.seldrag)) return;
+    settings.selDrag = b.dataset.seldrag;
+    b.closest('details')?.removeAttribute('open');
+    if (ST.tool !== 'select') ctx.setTool?.('select');
+    settingsChanged(t('seldrag.done.' + settings.selDrag));
+  });
   onUnitsChange(() => syncSettingsForm());   // 0.7 UNITS: Settings › General › Units changed
   function settingsChanged(say) {
     saveSettings();
@@ -62,6 +77,7 @@ export function mountSettingsPanel(ctx) {
         case 'mcColor': settings.markColor = /^#[0-9a-f]{6}$/i.test(tg.value) && tg.value.toLowerCase() !== '#d0021b' ? tg.value.toLowerCase() : ''; settingsChanged(t('set.color.done')); break;
         case 'mcWeight': if (Object.hasOwn(ctx.WEIGHTS, tg.value)) { settings.weight = tg.value; settingsChanged(); } break;
         case 'mcPaste': settings.pasteAt = tg.value === 'offset' ? 'offset' : 'pointer'; settingsChanged(); break;
+        case 'mcSelDrag': if (SEL_DRAG.includes(tg.value)) { settings.selDrag = tg.value; settingsChanged(); } break;
         case 'mcUnit': if (UNITS.some(([u]) => u === tg.value)) { settings.unit = tg.value; settingsChanged(); } break;
         case 'mcContrast': if (Object.hasOwn(ctx.CONTRAST, tg.value)) { settings.contrast = tg.value; settingsChanged(); } break;
         case 'mcPos': settings.posUnit = tg.value === 'mm' ? 'mm' : 'in'; settingsChanged(); break;

@@ -2,7 +2,7 @@
 title: Kreslení oblouku desetorým způsobem
 summary: Nakreslete oblouk nástrojem Oblouk tak, že v okně nad stránkou vyberete jednu z deseti metod a klepnutím nebo zadáním zadáte úhel, délku, poloměr nebo směr.
 keywords: oblouk, křivka, kruhový oblouk, oblouk ze tří bodů, počátek střed konec, střed počátek konec, úhel, délka tětivy, poloměr, směr, tečna, zadání čísla, metoda oblouku, kreslení oblouku
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Nástroj {{ui:Oblouk}} ({{key:O}}) kreslí kruhový oblouk. Kromě obvyklých tří kliknutí nabízí deset způsobů, jak oblouk určit, pro případy, kdy znáte poloměr, úhel nebo střed a ne bod na křivce.

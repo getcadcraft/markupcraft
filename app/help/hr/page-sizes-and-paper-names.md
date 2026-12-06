@@ -2,7 +2,7 @@
 title: Veličine stranica i nazivi papira
 summary: Pogledajte veličinu svake stranice PDF-a u milimetrima i palcima te naziv papira (serije A, B i C, ANSI, ARCH), i grupirajte mješoviti set po veličini kako biste pronašli neobične stranice.
 keywords: veličina stranice, veličina papira, naziv papira, a0, a1, a2, a3, a4, serija b, serija c, ansi, arch, arhitektonski, mm, palci, prilagođena veličina, po veličini, neobična veličina, mješoviti set, provjera pdf, klijent, izdanje, mediabox, cropbox, rotacija
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Prije nego set ode klijentu, provjerite je li svaki list one veličine kakva treba biti. {{ui:MarkupCraft}} čita veličinu svake stranice iz samog PDF-a i imenuje papir.

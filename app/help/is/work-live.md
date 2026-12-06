@@ -2,7 +2,7 @@
 title: Yfirfarðu eitt teikningasett saman með Live TeamWork
 summary: Hvað breytist í MarkupCraft meðan þú ert í Live TeamWork-lotu úr CadCraft Studio: hver er hvar, merkingar allra, svör og stöður á sama setti, þín eigin afturköllun og innskráning úr vafra á sama neti.
 keywords: live, live teamwork, studio live, saman, vinna saman, yfirfara saman, lota, deila í beinni, taka þátt, svör, staða, verklið, afturkalla, gestgjafi
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Það sem þú lærir

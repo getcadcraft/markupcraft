@@ -2,7 +2,7 @@
 title: Sidestørrelser og papirnavn
 summary: Se størrelsen på hver PDF-side i millimeter og tommer, og papirnavnet (A-, B- og C-serien, ANSI, ARCH), og grupper et blandet sett etter størrelse for å finne de avvikende sidene.
 keywords: sidestørrelse, papirstørrelse, papirnavn, a0, a1, a2, a3, a4, b-serien, c-serien, ansi, arch, arkitektur, mm, tommer, egendefinert størrelse, etter størrelse, avvikende størrelse, blandet sett, sjekk pdf, kunde, problem, mediabox, cropbox, rotasjon
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Før et sett sendes til en kunde, kontroller at hvert ark har den størrelsen det skal ha. {{ui:MarkupCraft}} leser størrelsen på hver side fra selve PDF-en og gir papiret et navn.

@@ -2,7 +2,7 @@
 title: Enheter, lengder og målestokker
 summary: Alle måter å skrive inn en lengde på, enhetene lengder og arealer vises i, avrunding og listen over forhåndsinnstilte målestokker.
 keywords: enheter, fot, tommer, fot og tommer, metrisk, meter, millimeter, centimeter, målestokk, forhåndsinnstilt, arkitektmålestokk, ingeniørmålestokk, forhold, kvadratfot, avrunding, brøker
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Skrive inn en lengde

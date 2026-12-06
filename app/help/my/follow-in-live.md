@@ -2,7 +2,7 @@
 title: Live session တွင် အခြား reviewer ကို လိုက်ရန်
 summary: Live session တွင် တစ်ဦး၏ မြင်ကွင်းကို လိုက်ပါ၊ သင့်မြင်ကွင်း ၎င်းနှင့်အတူ ရွှေ့ပါ၊ host က အားလုံးကို လိုက်ရန် တောင်းဆိုနိုင်သည်။
 keywords: လိုက်ရန်၊ follow me၊ follow the teacher၊ class view၊ live၊ live teamwork၊ လူစာရင်း၊ presenter၊ lead၊ view၊ session၊ ကျောင်းသားများ
-from: fce497ad
+from: be65f7ec
 ---
 
 Live session တွင် သင့်မြင်ကွင်းကို လုပ်ဖော်ကိုင်ဖက်တစ်ဦး၏ မြင်ကွင်းကို လိုက်စေနိုင်သည်၊ ဥပမာ ဆရာတစ်ဦးက ကျောင်းသားများကို စာရွက်တစ်ခုတွင် လမ်းညွှန်သည့်အခါ။ ဤစာမျက်နှာသည် လိုက်ခြင်းအကြောင်း ဖြစ်သည်; session ကို စတင်ခြင်းနှင့် ဝင်ရောက်ခြင်းကို CadCraft Studio တွင် လုပ်ပြီး [Review one plan set together with Live TeamWork](topic:work-live) ကို ကြည့်ပါ။

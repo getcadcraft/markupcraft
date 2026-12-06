@@ -2,7 +2,7 @@
 title: Einingar, lengdir og mælikvarðar
 summary: Allar leiðir til að skrifa lengd, einingarnar sem lengdir og flatarmál eru sýnd í, námundun og listi yfir forstillta mælikvarða.
 keywords: einingar, fet, tommur, fet og tommur, metrar, millimetrar, sentimetrar, mælikvarði, forstilling, arkitektamælikvarði, verkfræðimælikvarði, hlutfall, ferfet, námundun, brot
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Að skrifa lengd

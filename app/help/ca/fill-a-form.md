@@ -2,7 +2,7 @@
 title: Emplena un formulari PDF
 summary: Escriviu als camps de formulari d'un PDF, marqueu les seves caselles i trieu d'entre les seves llistes; els valors es desen dins del mateix formulari.
 keywords: formulari, formularis, emplenable, emplena, omple, acroform, camp, camps, camp de text, casella de verificació, casella, marca, botó d'opció, desplegable, llista, permís, sol·licitud, formulari d'inspecció, formulari d'aprovació de materials, validar
-from: ab366541
+from: aa61d0a2
 ---
 
 Molts PDF duen un formulari: sol·licituds de permís, llistes de comprovació d'inspecció, fulls de portada d'aprovació de materials. MarkupCraft mostra els camps del formulari i els seus valors, i us deixa emplenar-los. Els valors van als camps propis del PDF, de manera que Acrobat i qualsevol altre lector de PDF els mostren i els conserven.

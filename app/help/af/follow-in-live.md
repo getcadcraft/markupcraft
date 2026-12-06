@@ -2,7 +2,7 @@
 title: Volg 'n ander hersiener in 'n Live-sessie
 summary: In 'n Live-sessie, volg 'n persoon se aansig sodat joune met hulle s'n beweeg, en laat die gasheer almal vra om te volg.
 keywords: volg, volg my, volg die onderwyser, klasaansig, live, live teamwork, mensellys, aanbieder, leier, aansig, sessie, studente
-from: fce497ad
+from: be65f7ec
 ---
 
 In 'n Live-sessie kan jy jou aansig laat volg dié van 'n kollega, byvoorbeeld 'n onderwyser wat 'n klas deur 'n blad lei. Hierdie bladsy gaan oor volg; om die sessie te begin en aan te sluit, doen jy dit in CadCraft Studio, sien [Hersien een planstel saam met Live TeamWork](topic:work-live).

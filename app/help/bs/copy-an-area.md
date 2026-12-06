@@ -2,7 +2,7 @@
 title: Kopiraj dio stranice ili preklop
 summary: Kopiraj dio lista pravougaonikom, elipsom ili slobodnim oblikom i zalijepi ga u drugi list, CadCraft, BimCraft, DetailCraft ili bilo koji program, u njegovoj veličini; kopiraj ga kao providan preklop i poravnaj sliku s dvije tačke.
 keywords: kopiraj područje, područje, obrezivanje, isječak, snimak, region, pravougaonik, elipsa, krug, slobodno, lasso, slika, picture, png, preklop, providno, prozirno, nijansa, neprozirnost, zalijepi, stvarna veličina, razmjera, poravnaj, dvije tačke, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Izaberi {{ui:Više}} › {{ui:Kopiraj dio stranice…}}. Na listu se otvara traka.

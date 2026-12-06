@@ -2,7 +2,7 @@
 title: Vienetai, ilgiai ir mastelis
 summary: Visi būdai įvesti ilgį, vienetai, kuriais rodomi ilgiai ir plotai, apvalinimas bei iš anksto nustatytų mastelių sąrašas.
 keywords: vienetai, pėdos, coliai, pėdos ir coliai, metrinė sistema, metrai, milimetrai, centimetrai, mastelis, iš anksto nustatytas, architektūrinis mastelis, inžinerinis mastelis, santykis, kvadratinės pėdos, apvalinimas, trupmenos
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Ilgio įvedimas

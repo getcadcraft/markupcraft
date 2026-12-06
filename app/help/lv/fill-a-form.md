@@ -2,7 +2,7 @@
 title: PDF veidlapas aizpildīšana
 summary: Ierakstiet PDF veidlapas laukus, atzīmējiet tās izvēles rūtiņas un izvēlieties no sarakstiem; vērtības tiek saglabātas pašā veidlapā.
 keywords: veidlapa, veidlapas, aizpildāms, aizpildīt, aizpildīt līdz galam, acroform, lauks, lauki, teksta lauks, izvēles rūtiņa, atzīmēt, radio poga, nolaižamais saraksts, saraksts, atļauja, pieteikums, pārbaudes veidlapa, iesnieguma veidlapa, parakstīt
-from: ab366541
+from: aa61d0a2
 ---
 
 Daudziem PDF failiem ir veidlapa: atļauju pieteikumi, pārbaudes kontrolsaraksti, iesniegumu vāka lapas. MarkupCraft parāda veidlapas laukus un to vērtības un ļauj tos aizpildīt. Vērtības tiek ieliktas paša PDF laukos, tāpēc Acrobat un visi citi PDF lasītāji tās parāda un saglabā.

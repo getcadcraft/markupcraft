@@ -2,7 +2,7 @@
 title: Usayizi wamakhasi namagama ephepha
 summary: Bona usayizi wekhasi ngalinye le-PDF ngamamilimitha namainshi negama lalo lephepha (uchungechunge lwe-A, lwe-B nolwe-C, i-ANSI, i-ARCH), futhi uhlele isethi exubile ngosayizi ukuze uthole amakhasi angavamile.
 keywords: usayizi wekhasi, usayizi wephepha, igama lephepha, a0, a1, a2, a3, a4, uchungechunge b, uchungechunge c, ansi, arch, wezakhiwo, mm, amainshi, usayizi wezifiso, ngosayizi, usayizi ongavamile, isethi exubile, hlola i-pdf, ikliyenti, ukukhishwa, mediabox, cropbox, ukujikeleza
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Ngaphambi kokuthi isethi iye kukliyenti, hlola ukuthi yonke ishidi ingusayizi okufanele ube wona. {{ui:MarkupCraft}} ifunda usayizi wekhasi ngalinye kusuka ku-PDF ngokwayo futhi iqamba iphepha.

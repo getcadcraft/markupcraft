@@ -2,7 +2,7 @@
 title: Dibujar un arco de diez maneras
 summary: Dibujá arco herramienta ndive peteĩ diez método elegí caja página-pe, ha eclick térã escribí ángulo, longitud, radio térã dirección.
 keywords: arco, curva, arco circular, arco de tres puntos, inicio centro final, centro inicio final, ángulo, longitud de cuerda, radio, dirección, tangente, escribir número, método de arco, dibujar arco
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 {{ui:Arco}} herramienta ({{key:O}}) dibujá arco circular. Usual tres clic-gui ojeporu ambue, diez manera oguereko arco definí, radio, ángulo térã centro oikuaáramo, punto curva-pe ndaha'éi.

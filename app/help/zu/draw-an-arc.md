@@ -2,7 +2,7 @@
 title: Dweba ijika ngezindlela eziyishumi
 summary: Dweba ijika ngethuluzi lejika ngokukhetha enye yezindlela eziyishumi ebhokisini phezu kwekhasi, bese uchofoza noma uthayipha i-engeli, ubude, iradiyasi noma isiqondiso.
 keywords: ijika, igophe, ijika lesiyingi, ijika lamaphoyinti amathathu, qala isikhungo ukuphela, isikhungo qala ukuphela, i-engeli, ubude besigxobo, iradiyasi, isiqondiso, thanjenti, thayipha inani, indlela yomnsalo, dweba ijika
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Ithuluzi {{ui:Ijika}} ({{key:O}}) lidweba ijika lesiyingi. Ngaphezu kwezinkinobho ezintathu ezijwayelekile, linikeza izindlela eziyishumi zokuchaza ijika, lapho wazi iradiyasi, i-engeli noma isikhungo kunephoyinti ejikeni.

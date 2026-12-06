@@ -2,7 +2,7 @@
 title: Kopjo një zonë të faqes, ose një mbivendosje
 summary: Kopjo një pjesë të një fletë me një drejtkëndësh, një elips ose një formë të lirë dhe ngjite në një fletë tjetër, CadCraft, BimCraft, DetailCraft ose çdo program, në madhësinë e saj; kopjoje si mbivendosje transparente, dhe rreshto një figurë me dy pika.
 keywords: kopjo zonën, zonë, prerje, shënim, pamje, klip, rajon, drejtkëndësh, elips, rreth, formë e lirë, lasso, figurë, imazh, png, mbivendosje, transparent, i dukshëm, nuancë, opaciteti, ngjit, madhësi reale, shkallë, rreshto, dy pika, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Zgjidh {{ui:Më shumë}} › {{ui:Kopjo një zonë të faqes…}}. Mbi fletë hapet një shirit.

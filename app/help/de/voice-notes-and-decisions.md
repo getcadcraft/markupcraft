@@ -2,7 +2,7 @@
 title: Sprachnotizen und Entscheidungen auf einem Blatt anheften
 summary: Nehmen Sie eine kurze Sprachnotiz auf oder schreiben Sie eine Entscheidung und auf, was sie ersetzt, und heften Sie sie auf dem Plan fest.
 keywords: Sprachnotiz, aufnehmen, Mikrofon, Audio, Entscheidung, entschieden, ersetzt, Ortstermin, anheften, Notiz
-from: 55a142b2
+from: fe30ea92
 ---
 
 Beides sind Notizen auf dem Blatt, daher erscheinen sie in der Liste {{ui:Markierungen}}, im Verlauf und in anderen PDF-Programmen als Haftnotizen.

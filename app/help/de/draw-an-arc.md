@@ -2,7 +2,7 @@
 title: Einen Bogen auf zehn Arten zeichnen
 summary: Zeichnen Sie einen Bogen mit dem Bogenwerkzeug, indem Sie eine von zehn Methoden im Feld über der Seite wählen und den Winkel, die Länge, den Radius oder die Richtung anklicken oder eintippen.
 keywords: Bogen, Kurve, Kreisbogen, Dreipunktbogen, Anfang Mittelpunkt Ende, Mittelpunkt Anfang Ende, Winkel, Sehnenlänge, Radius, Richtung, Tangente, Zahl eingeben, Bogenmethode, Bogen zeichnen
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Das Werkzeug {{ui:Bogen}} ({{key:O}}) zeichnet einen Kreisbogen. Neben den üblichen drei Klicks bietet es zehn Möglichkeiten, den Bogen festzulegen, für den Fall, dass Sie den Radius, den Winkel oder den Mittelpunkt kennen, statt eines Punktes auf der Kurve.

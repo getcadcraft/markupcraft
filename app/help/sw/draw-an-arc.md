@@ -2,7 +2,7 @@
 title: Chora tao kwa njia kumi
 summary: Chora tao kwa zana ya Tao kwa kuchagua mojawapo ya mbinu kumi kwenye kisanduku juu ya ukurasa, kisha bofya au andika pembe, urefu, radiasi au mwelekeo.
 keywords: tao, mkunjo, tao la duara, tao la nukta tatu, mwanzo katikati mwisho, katikati mwanzo mwisho, pembe, urefu wa chord, radiasi, mwelekeo, tangenti, andika namba, mbinu ya tao, chora tao
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Zana ya {{ui:Tao}} ({{key:O}}) inachora tao la duara. Mbali na mibofyo mitatu ya kawaida, inatoa njia kumi za kufafanua tao, kwa wakati unapojua radiasi, pembe au katikati badala ya nukta kwenye mkunjo.

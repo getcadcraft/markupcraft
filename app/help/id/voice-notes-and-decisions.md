@@ -2,7 +2,7 @@
 title: Sematkan catatan suara dan keputusan pada lembar
 summary: Rekam catatan suara singkat, atau tuliskan keputusan dan apa yang digantikannya, lalu biarkan tersemat di denah.
 keywords: catatan suara, rekam, mikrofon, audio, keputusan, diputuskan, digantikan, kunjungan lokasi, sematkan, catatan
-from: 55a142b2
+from: fe30ea92
 ---
 
 Keduanya adalah catatan pada lembar, sehingga keduanya tampil di daftar Markup, di utas, dan di program PDF lain sebagai catatan tempel.

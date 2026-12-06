@@ -2,7 +2,7 @@
 title: Isi formulir PDF
 summary: Ketik di kolom formulir PDF, centang kotaknya, dan pilih dari daftarnya; nilainya disimpan ke dalam formulir itu sendiri.
 keywords: formulir, isian, dapat diisi, isi, lengkapi, acroform, kolom, kolom isian, kotak teks, kotak centang, centang, tombol radio, daftar tarik-turun, izin, permohonan, formulir inspeksi, formulir submittal, tanda tangan
-from: ab366541
+from: aa61d0a2
 ---
 
 Banyak PDF hadir dengan formulir: permohonan izin, daftar periksa inspeksi, sampul submittal. MarkupCraft menampilkan kolom formulir beserta nilainya, dan membiarkan Anda mengisinya. Nilai masuk ke kolom milik PDF itu sendiri, sehingga Acrobat dan setiap pembaca PDF lain menampilkan dan menyimpannya.

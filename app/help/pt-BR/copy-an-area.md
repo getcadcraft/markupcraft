@@ -2,7 +2,7 @@
 title: Copiar uma área da página, ou uma sobreposição
 summary: Copie parte de uma folha com um retângulo, uma elipse ou uma forma livre e cole em outra folha, no CadCraft, BimCraft, DetailCraft ou em qualquer programa, no tamanho real; copie como sobreposição transparente e alinhe uma imagem com dois pontos.
 keywords: copiar área, área, recortar, captura, instantâneo, clipe, região, retângulo, elipse, círculo, forma livre, laço, imagem, png, sobreposição, transparente, tonalidade, opacidade, colar, tamanho real, escala, alinhar, dois pontos, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Escolha {{ui:Mais}} › {{ui:Copiar uma área da página…}}. Uma barra se abre sobre a folha.

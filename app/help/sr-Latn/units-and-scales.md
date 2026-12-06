@@ -2,7 +2,7 @@
 title: Jedinice, dužine i razmere
 summary: Svi načini unosa dužine, jedinice u kojima se prikazuju dužine i površine, zaokruživanje i spisak unapred zadatih razmera.
 keywords: jedinice, stope, inči, stope i inči, metričke, metri, milimetri, centimetri, razmera, unapred zadata, arhitektonska razmera, inženjerska razmera, odnos, kvadratne stope, zaokruživanje, razlomci
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Unos dužine

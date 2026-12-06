@@ -2,7 +2,7 @@
 title: Enheder, længder og målestok
 summary: Alle måder at skrive en længde på, de enheder længder og arealer vises i, afrunding og listen over forudindstillede målestoksforhold.
 keywords: enheder, fod, tommer, fod og tommer, metrisk, meter, millimeter, centimeter, målestok, forudindstillet, arkitektmålestok, ingeniørmålestok, forhold, kvadratfod, afrunding, brøker
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Skrivning af en længde

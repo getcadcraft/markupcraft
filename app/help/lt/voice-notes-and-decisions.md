@@ -2,7 +2,7 @@
 title: Prisekite balso pastabas ir sprendimus ant lapo
 summary: Įrašykite trumpą balso pastabą arba užrašykite sprendimą ir, ką jis pakeičia, bei laikykite jį prisegtą plane.
 keywords: balso pastaba, įrašyti, mikrofonas, garsas, sprendimas, nuspręsta, pakeistas, objekto apžiūra, prisegti, pastaba
-from: 55a142b2
+from: fe30ea92
 ---
 
 Abu yra lapo pastabos, todėl jos rodomos žymėjimų sąraše, gijoje ir kitose PDF programose kaip lipnios pastabos.

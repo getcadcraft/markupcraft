@@ -2,7 +2,7 @@
 title: Qövsü on üsulla çəkin
 summary: Qövs aləti ilə qövs çəkin: səhifənin üzərindəki qutuda on üsuldan birini seçin və bucağı, uzunluğu, radiusu və ya istiqaməti klik edərək və ya yazaraq təyin edin.
 keywords: qövs, əyri, dairəvi qövs, üç nöqtəli qövs, başlanğıc mərkəz son, mərkəz başlanğıc son, bucaq, vətər uzunluğu, radius, istiqamət, toxunan, ədəd yazın, qövs üsulu, qövs çək
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 {{ui:Qövs}} aləti ({{key:O}}) dairəvi qövs çəkir. Adi üç klikdən başqa, qövsü təyin etmək üçün on üsul təklif edir; radiusu, bucağı və ya mərkəzi bildiyiniz, əyri üzərindəki nöqtəni yox, hallar üçündür.

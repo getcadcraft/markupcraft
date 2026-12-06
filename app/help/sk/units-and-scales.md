@@ -2,7 +2,7 @@
 title: Jednotky, dĺžky a mierky
 summary: Všetky spôsoby zápisu dĺžky, jednotky, v ktorých sa dĺžky a plochy zobrazujú, zaokrúhľovanie a zoznam predvolených mierok.
 keywords: jednotky, stopy, palce, stopy a palce, metrické, metre, milimetre, centimetre, mierka, predvoľba, architektonická mierka, inžinierska mierka, pomer, štvorcové stopy, zaokrúhľovanie, zlomky
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Zápis dĺžky

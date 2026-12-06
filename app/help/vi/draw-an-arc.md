@@ -2,7 +2,7 @@
 title: Vẽ cung tròn theo mười cách
 summary: Vẽ cung tròn bằng công cụ Cung tròn, chọn một trong mười phương pháp trong hộp trên trang, rồi nhấp hoặc nhập góc, chiều dài, bán kính hoặc hướng.
 keywords: cung tròn, đường cong, cung tròn đường tròn, cung ba điểm, điểm đầu tâm cuối, góc, chiều dài dây cung, bán kính, hướng, tiếp tuyến, nhập số, phương pháp cung tròn, vẽ cung tròn
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Công cụ {{ui:Cung tròn}} ({{key:O}}) vẽ một cung tròn. Ngoài ba lần nhấp thông thường, nó có mười cách để xác định cung, dùng khi bạn biết bán kính, góc hoặc tâm thay vì một điểm trên đường cong.

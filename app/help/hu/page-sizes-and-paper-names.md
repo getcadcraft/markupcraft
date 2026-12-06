@@ -2,7 +2,7 @@
 title: Oldalméretek és papírnevek
 summary: Minden PDF-oldal mérete milliméterben és hüvelykben, valamint papírneve (A-, B- és C-sorozat, ANSI, ARCH), és a vegyes készlet méret szerinti csoportosítása a szokatlan oldalak megtalálásához.
 keywords: oldalméret, papírméret, papírnév, a0, a1, a2, a3, a4, b-sorozat, c-sorozat, ansi, arch, építészeti, mm, hüvelyk, egyedi méret, méret szerint, furcsa méret, vegyes készlet, pdf ellenőrzése, ügyfél, probléma, mediabox, cropbox, forgatás
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Mielőtt a készletet az ügyfélnek küldi, ellenőrizze, hogy minden lap a megfelelő méretű. A {{ui:MarkupCraft}} minden oldal méretét magából a PDF-ből olvassa ki, és megnevezi a papírt.

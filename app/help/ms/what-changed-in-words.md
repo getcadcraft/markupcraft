@@ -2,7 +2,7 @@
 title: Senaraikan perubahan antara semakan
 summary: Bandingkan dua set pelan dan dapatkan senarai ringkas, helaian demi helaian, tentang di mana lukisan dan perkataan berubah, sedia untuk dibaca, disalin atau diserahkan kepada pembantu anda.
 keywords: apa yang berubah, perubahan, senarai semakan, senarai perbandingan, senarai ringkas, naratif, pembantu, delta, ringkasan semakan
-from: bab93d2e
+from: d6733eee
 ---
 
 Alat perbandingan menunjukkan perubahan pada helaian. Yang ini pula menuliskannya.

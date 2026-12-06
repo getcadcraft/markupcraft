@@ -2,7 +2,7 @@
 title: Puslapių dydžiai ir popieriaus pavadinimai
 summary: Sužinokite kiekvieno PDF puslapio dydį milimetrais ir coliais bei jo popieriaus pavadinimą (A, B ir C serijos, ANSI, ARCH), o mišrų rinkinį sugrupuokite pagal dydį, kad rastumėte keistus puslapius.
 keywords: puslapio dydis, popieriaus dydis, popieriaus pavadinimas, a0, a1, a2, a3, a4, b serija, c serija, ansi, arch, architektūrinis, mm, coliai, pasirinktinis dydis, pagal dydį, keistas dydis, mišrus rinkinys, patikrinti pdf, klientas, problema, mediabox, cropbox, sukimas
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Prieš siunčiant rinkinį klientui, patikrinkite, ar kiekvienas lapas yra toks dydis, koks turi būti. {{ui:MarkupCraft}} nuskaito kiekvieno puslapio dydį pačiame PDF faile ir pavadina popierių.

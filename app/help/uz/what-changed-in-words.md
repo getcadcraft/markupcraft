@@ -2,7 +2,7 @@
 title: Revizyalar orasidagi oʻzgarishlar roʻyxati
 summary: Ikki chizmalar toʻplamini solishtiring va varaqma-varaq chizma hamda soʻzlar qayerda oʻzgarganini oddiy roʻyxat koʻrinishida oling: oʻqish, nusxalash yoki yordamchingizga topshirishga tayyor.
 keywords: nima oʻzgargani, oʻzgarishlar, revizya roʻyxati, solishtirish roʻyxati, oddiy roʻyxat, izohlash, yordamchi, delta, revizya xulosasi
-from: bab93d2e
+from: d6733eee
 ---
 
 Solishtirish vositalari varaqdagi oʻzgarishlarni koʻrsatadi. Bu vosita esa ularni yozib qoldiradi.

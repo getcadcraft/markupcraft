@@ -2,7 +2,7 @@
 title: Formati pagina e nomi della carta
 summary: Vedere la dimensione di ogni pagina PDF in millimetri e pollici e il suo nome di carta (serie A, B e C, ANSI, ARCH), e raggruppare un set misto per dimensione per trovare le pagine anomale.
 keywords: dimensione pagina, formato carta, nome carta, a0, a1, a2, a3, a4, serie b, serie c, ansi, arch, architettonico, mm, pollici, dimensione personalizzata, per formato, dimensione anomala, set misto, controllo pdf, cliente, problema, mediabox, cropbox, rotazione
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Prima di inviare un set al cliente, controllare che ogni tavola abbia la dimensione giusta. {{ui:MarkupCraft}} legge la dimensione di ogni pagina dal PDF stesso e ne attribuisce il nome alla carta.

@@ -2,7 +2,7 @@
 title: Formats de page et noms de papier
 summary: Voir la taille de chaque page PDF en millimètres et en pouces ainsi que son nom de papier (séries A, B et C, ANSI, ARCH), et regrouper un ensemble mixte par format pour repérer les pages atypiques.
 keywords: format de page, format de papier, nom de papier, a0, a1, a2, a3, a4, série b, série c, ansi, arch, architectural, mm, pouces, format personnalisé, par format, format atypique, ensemble mixte, vérifier pdf, client, problème, mediabox, cropbox, rotation
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Avant qu'un ensemble soit envoyé à un client, vérifiez que chaque feuille a le format qu'elle doit avoir. {{ui:MarkupCraft}} lit la taille de chaque page dans le PDF lui-même et nomme le papier.

@@ -2,7 +2,7 @@
 title: Pripnite glasovne opombe in odločitve na list
 summary: Posnemite kratko glasovno opombo ali zapišite odločitev in to, kar nadomešča, ter jo pripnite na načrt.
 keywords: glasovna opomba, posnemi, mikrofon, zvok, odločitev, odločeno, nadomeščeno, obisk na terenu, pripni, opomba
-from: 55a142b2
+from: fe30ea92
 ---
 
 Obe sta opombi na listu, zato se prikažeta v seznamu {{ui:Označbe}}, v niti in v drugih programih PDF kot lepljive opombe.

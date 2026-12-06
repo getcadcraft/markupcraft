@@ -2,7 +2,7 @@
 title: Rozmiary stron i nazwy papieru
 summary: Sprawdź rozmiar każdej strony PDF w milimetrach i calach oraz jej nazwę papieru (serie A, B i C, ANSI, ARCH), a w mieszanym zestawie pogrupuj strony według rozmiaru, aby znaleźć te nietypowe.
 keywords: rozmiar strony, rozmiar papieru, nazwa papieru, a0, a1, a2, a3, a4, seria b, seria c, ansi, arch, architektoniczny, mm, cale, rozmiar niestandardowy, według rozmiaru, nietypowy rozmiar, mieszany zestaw, sprawdź pdf, klient, problem, mediabox, cropbox, obrót
-from: 08e1354f
+from: b5b32b4a
 ---
 
 Zanim zestaw trafi do klienta, sprawdź, czy każdy arkusz ma właściwy rozmiar. {{ui:MarkupCraft}} odczytuje rozmiar każdej strony z samego PDF i nazywa papier.

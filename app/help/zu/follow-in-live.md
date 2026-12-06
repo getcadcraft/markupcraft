@@ -2,7 +2,7 @@
 title: Landela omunye umbuyekezi kuseshini ye-Live
 summary: Kuseshini ye-Live, landela ukubuka komuntu ukuze ukubuka kwakho kunyakaze kanye nakwakhe, bese uvumela umphathi acele wonke umuntu ukuthi amlandele.
 keywords: landela, landela mina, landela uthisha, ukubuka kwekilasi, live, live teamwork, uhlu lwabantu, umethuli, umholi, ukubuka, iseshini, abafundi
-from: fce497ad
+from: be65f7ec
 ---
 
 Kuseshini ye-Live ungenza ukubuka kwakho kulandele okomunye umsebenzisi, njengothisha ehamba nekilasi eshidini. Lesi sihloko sikhuluma ngokulandela; ukuqala nokujoyina iseshini kwenziwa ku-CadCraft Studio, bona [Buyekeza isethi eyodwa yamapulani ndawonye ne-Live TeamWork](topic:work-live).

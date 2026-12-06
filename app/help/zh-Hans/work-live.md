@@ -2,7 +2,7 @@
 title: 在 Live TeamWork 中共同审阅一套图纸
 summary: 在 CadCraft Studio 的 Live TeamWork 会话中，MarkupCraft 会有哪些变化：每个人所在的位置、所有人的批注、同一图纸集上的回复和状态、你自己的撤销，以及通过同一网络的浏览器加入。
 keywords: 实时, Live TeamWork, Studio 实时, 一起, 协作, 共同审阅, 会话, 共享, 加入, 回复, 状态, 整改, 撤销, 主持人
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## 本页内容

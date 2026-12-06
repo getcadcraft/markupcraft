@@ -2,7 +2,7 @@
 title: Seznam změn mezi revizemi
 summary: Porovnejte dvě sady výkresů a získejte prostý seznam, list po listu, kde se změnily výkresy a slova. Je připravený ke čtení, kopírování nebo předání vašemu asistentovi.
 keywords: co se změnilo, změny, seznam revizí, seznam porovnání, prostý seznam, vyprávění, asistent, delta, shrnutí revize
-from: bab93d2e
+from: d6733eee
 ---
 
 Nástroje pro porovnání zobrazují změny na listu. Tento nástroj je zapisuje.

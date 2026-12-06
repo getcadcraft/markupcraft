@@ -2,7 +2,7 @@
 title: Rivedere un set di tavole insieme con Live TeamWork
 summary: Cosa cambia in MarkupCraft mentre si è in una sessione Live TeamWork da CadCraft Studio: chi si trova dove, annotazioni, risposte e stati di tutti sullo stesso set, il proprio annullamento e l'accesso da un browser sulla stessa rete.
 keywords: live, live teamwork, studio live, insieme, collaborare, rivedere insieme, sessione, condividi live, unirsi, risposte, stato, punch, annulla, host
-from: 319d85da
+from: cbc8f2c1
 ---
 
 ## Di cosa si tratta

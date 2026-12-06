@@ -2,7 +2,7 @@
 title: Vizato një hark në dhjetë mënyra
 summary: Vizato një hark me veglën Hark duke zgjedhur një nga dhjetë metodat në kutinë mbi faqe, dhe kliko ose shkruaj këndin, gjatësinë, rrezen ose drejtimin.
 keywords: hark, kurbë, hark rrethor, hark me tre pika, fillim qendër fund, qendër fillim fund, kënd, gjatësi kordë, rreze, drejtim, tangjente, shkruaj një numër, metoda e harkut, vizato hark
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Vegla {{ui:Hark}} ({{key:O}}) vizaton një hark rrethor. Përveç tre klikimeve të zakonshme, ofron dhjetë mënyra për ta përcaktuar harkun, kur di rrezen, këndin ose qendrën në vend të një pike mbi kurbë.

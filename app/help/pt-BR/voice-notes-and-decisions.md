@@ -2,7 +2,7 @@
 title: Fixar notas de voz e decisões em uma folha
 summary: Grave uma nota de voz curta, ou registre uma decisão e o que ela substitui, e mantenha-a fixada no plano.
 keywords: nota de voz, gravar, microfone, áudio, decisão, decidido, substituído, visita à obra, fixar, nota
-from: 55a142b2
+from: fe30ea92
 ---
 
 Ambas são notas na folha, então aparecem na lista de {{ui:Marcações}}, na conversa e em outros programas de PDF como notas adesivas.

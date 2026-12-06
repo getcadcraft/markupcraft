@@ -2,7 +2,7 @@
 title: Másik átnéző követése Live-munkamenetben
 summary: Live-munkamenetben kövesse valaki nézetét, hogy a saját nézete vele együtt mozogjon, a házigazda pedig megkérhet mindenkit a követésre.
 keywords: követés, kövess engem, kövesse a tanárt, osztálynézet, live, live teamwork, résztvevők listája, előadó, vezetés, nézet, munkamenet, diákok
-from: fce497ad
+from: be65f7ec
 ---
 
 Live-munkamenetben a saját nézetét egy kolléga nézetéhez igazíthatja, például amikor a tanár végigvezeti az osztályt egy rajzlapon. Ez az oldal a követésről szól; a munkamenet indítása és a csatlakozás a CadCraft Studio-ban történik, lásd: [Egy tervkészlet közös átnézése a Live TeamWork segítségével](topic:work-live).

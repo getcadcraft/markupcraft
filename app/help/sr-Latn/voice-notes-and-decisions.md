@@ -2,7 +2,7 @@
 title: Zakačite glasovne beleške i odluke na list
 summary: Snimite kratku glasovnu belešku, ili zapišite odluku i šta zamenjuje, i zadržite je zakačenu na planu.
 keywords: glasovna beleška, snimi, mikrofon, zvuk, odluka, odlučeno, zamenjeno, poseta lokaciji, zakači, beleška
-from: 55a142b2
+from: fe30ea92
 ---
 
 Oba su beleške na listu, pa se prikazuju u spisku {{ui:Označavanja}}, u niti i u drugim PDF programima kao samolepljive beleške.

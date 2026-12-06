@@ -2,7 +2,7 @@
 title: Seznam sprememb med revizijami
 summary: Primerjajte dva kompleta risb in dobite navaden seznam po listih, kje so se spremenile risba in besedila, pripravljen za branje, kopiranje ali predajo vašemu pomočniku.
 keywords: kaj se je spremenilo, spremembe, seznam revizij, primerjalni seznam, navaden seznam, opis sprememb, pomočnik, razlika, povzetek revizije
-from: bab93d2e
+from: d6733eee
 ---
 
 Orodja za primerjavo prikažejo spremembe na listu. Ta orodje jih zapiše.

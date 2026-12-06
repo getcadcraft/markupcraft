@@ -2,7 +2,7 @@
 title: Kopirajte območje strani ali prekrivanje
 summary: Kopirajte del lista s pravokotnikom, elipso ali prosto obliko in ga prilepite v drug list, CadCraft, BimCraft, DetailCraft ali kateri koli program v njegovi velikosti; kopirajte ga kot prosojno prekrivanje in poravnajte sliko z dvema točkama.
 keywords: kopiraj območje, območje, obreži, izreži, posnetek, odložišče, regija, pravokotnik, elipsa, krog, prosta oblika, lasso, slika, png, prekrivanje, prosojno, tonirano, neprosojnost, prilepi, dejanska velikost, merilo, poravnaj, dve točki, cadcraft, bimcraft, detailcraft
-from: 8bdf6580
+from: 51d909b6
 ---
 
 Izberite {{ui:Več}} › {{ui:Kopiraj območje strani…}}. Nad listom se odpre vrstica.

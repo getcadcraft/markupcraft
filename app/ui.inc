@@ -66,6 +66,16 @@ $__k = static fn (string $s): string => str_replace([':', '-'], ['_', '_'], $s);
             <button type="button" class="mc-tool" <?= $__isAct ? 'data-act="' . e(substr($__key, 4)) . '"' : 'data-tool="' . e($__key) . '" aria-pressed="false"' ?> title="<?= Lang::e($__lk . '.title') ?>">
               <i class="bi bi-<?= e($__icon) ?>" aria-hidden="true"></i><span><?= Lang::e($__lk) ?></span>
             </button>
+            <?php if (!$__isAct && $__key === 'select'): /* i18n-ignore (tool key). Owner 2026-12-04: Select's drag shape, rectangle / ellipse / lasso (settings-panel-ui.js) */ ?>
+            <details class="mc-menu mc-seldrag" data-seldrag-menu>
+              <summary class="mc-tool mc-tool-caret" title="<?= Lang::e('seldrag.menu.title') ?>" aria-label="<?= Lang::e('seldrag.menu.title') ?>"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></summary>
+              <div class="mc-menu-list" role="menu">
+                <?php foreach ([['box', 'square'], ['ellipse', 'circle'], ['lasso', 'bezier2']] as [$__sd, $__si]): ?>
+                <button type="button" role="menuitemradio" aria-checked="false" data-seldrag="<?= e($__sd) ?>" data-input-only><i class="bi bi-<?= e($__si) ?>" aria-hidden="true"></i> <?= Lang::e('set.seldrag.' . $__sd) ?></button>
+                <?php endforeach; ?>
+              </div>
+            </details>
+            <?php endif; ?>
           <?php endforeach; ?>
           <?php if ($__group === 'File'): /* i18n-ignore (group key) */ ?>
             <details class="mc-menu" data-pages-menu>

@@ -152,6 +152,7 @@ export function shapes(m, env = {}) {
   const s = m.style;
   const out = [];
   const pts = m.pts || [];
+  const labelBack = s.labelBack !== false;   // false = the value drawn with no paper patch behind it (FX.715)
   const fillItem = (d) => (s.fill ? { k: 'path', d, stroke: null, fill: s.fill, w: 0, alpha: 1, falpha: (s.fillOpacity ?? 1) * (s.opacity ?? 1), cap: 'butt', join: 'miter', blend: null } : null);
   const textItem = (box, lines, size, extra = {}) => ({ k: 'text', lines, box, size, bold: false, color: s.color, rot: m.rot || 0, align: 'left', valign: 'top', pad: 4, lh: LINE_H, alpha: s.opacity ?? 1, ...extra });
   const wrapIn = (box, text, size, pad) => {
@@ -235,7 +236,7 @@ export function shapes(m, env = {}) {
       const w = textWidth(label, size) + 6, h = size * 1.3;
       const rot = ((m.rot || 0) % 180 + 180) % 180;
       const box = rot === 90 ? [cx - h / 2, cy - w / 2, cx + h / 2, cy + w / 2] : [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
-      out.push({ k: 'path', d: P.rect(box), stroke: null, fill: 'paper', w: 0, alpha: 1, falpha: 1, cap: 'butt', join: 'miter', blend: null });
+      if (labelBack) out.push({ k: 'path', d: P.rect(box), stroke: null, fill: 'paper', w: 0, alpha: 1, falpha: 1, cap: 'butt', join: 'miter', blend: null });
       out.push(textItem(box, [label], size, { align: 'center', valign: 'middle', pad: 0 }));
       break;
     }
@@ -339,7 +340,7 @@ export function shapes(m, env = {}) {
       const v = measureArea(pts, env.cal, m.holes);
       const lines = env.cal ? [v.area, t('area.perimeter', { v: v.perimeter })] : [m.text || t('status.scale.none')];
       const c = centroid(pts);
-      out.push(...labelItems(c, lines, s.fontSize, m.rot || 0, s.color, s.opacity ?? 1));
+      out.push(...labelItems(c, lines, s.fontSize, m.rot || 0, s.color, s.opacity ?? 1, labelBack));
       break;
     }
     case 'count': {
@@ -356,7 +357,7 @@ export function shapes(m, env = {}) {
         const tag = t('count.tag', { group: m.label || t('count.default'), n: pts.length });
         const off = r * 1.4 + (textWidth(tag, s.fontSize) + 6) / 2;
         const c = [pts[0][0] + f.u[0] * off - f.v[0] * r * 1.4, pts[0][1] + f.u[1] * off - f.v[1] * r * 1.4];
-        out.push(...labelItems(c, [tag], s.fontSize, m.rot || 0, s.color, s.opacity ?? 1));
+        out.push(...labelItems(c, [tag], s.fontSize, m.rot || 0, s.color, s.opacity ?? 1, labelBack));
       }
       break;
     }
@@ -373,10 +374,18 @@ export function shapes(m, env = {}) {
       const label = env.cal ? measure(len, env.cal) : (m.text || t('status.scale.none'));
       const size = s.fontSize;
       const w = textWidth(label, size) + 6, h = size * 1.3;
-      const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2;
+      let cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2;
       const rot = ((m.rot || 0) % 180 + 180) % 180;
+      if (!labelBack) {
+        // no patch to hide the line behind the digits, so the value sits beside the line: above it as the page reads
+        const f = frame(m.rot || 0, [0, 0, 1, 1]);
+        let nx = -uy, ny = ux;
+        if (nx * f.v[0] + ny * f.v[1] > 1e-9 || (Math.abs(nx * f.v[0] + ny * f.v[1]) <= 1e-9 && nx * f.u[0] + ny * f.u[1] > 0)) { nx = -nx; ny = -ny; }
+        const off = Math.abs(nx * f.u[0] + ny * f.u[1]) * w / 2 + Math.abs(nx * f.v[0] + ny * f.v[1]) * h / 2 + Math.max(1, s.width);
+        cx += nx * off; cy += ny * off;
+      }
       const box = rot === 90 ? [cx - h / 2, cy - w / 2, cx + h / 2, cy + w / 2] : [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
-      out.push({ k: 'path', d: P.rect(box), stroke: null, fill: 'paper', w: 0, alpha: 1, falpha: 1, cap: 'butt', join: 'miter', blend: null });
+      if (labelBack) out.push({ k: 'path', d: P.rect(box), stroke: null, fill: 'paper', w: 0, alpha: 1, falpha: 1, cap: 'butt', join: 'miter', blend: null });
       out.push(textItem(box, [label], size, { align: 'center', valign: 'middle', pad: 0 }));
       break;
     }
@@ -411,14 +420,12 @@ export function centroid(pts) {
 }
 
 /** A small label centered on c: a paper patch and the lines on it, upright for the page rotation. */
-export function labelItems(c, lines, size, rot, color, alpha = 1) {
+export function labelItems(c, lines, size, rot, color, alpha = 1, back = true) {
   const w = Math.max(...lines.map((l) => textWidth(l, size))) + 6, h = size * (1 + (lines.length - 1) * LINE_H) + size * 0.4;
   const side = ((rot % 180) + 180) % 180 === 90;
   const box = side ? [c[0] - h / 2, c[1] - w / 2, c[0] + h / 2, c[1] + w / 2] : [c[0] - w / 2, c[1] - h / 2, c[0] + w / 2, c[1] + h / 2];
-  return [
-    { k: 'path', d: P.rect(box), stroke: null, fill: 'paper', w: 0, alpha: 1, falpha: 0.92, cap: 'butt', join: 'miter', blend: null },
-    { k: 'text', lines, box, size, bold: false, color, rot, align: 'center', valign: 'middle', pad: 0, lh: LINE_H, alpha },
-  ];
+  const text = { k: 'text', lines, box, size, bold: false, color, rot, align: 'center', valign: 'middle', pad: 0, lh: LINE_H, alpha };
+  return back ? [{ k: 'path', d: P.rect(box), stroke: null, fill: 'paper', w: 0, alpha: 1, falpha: 0.92, cap: 'butt', join: 'miter', blend: null }, text] : [text];
 }
 
 // ---- flattening, bounds, hit-testing ----

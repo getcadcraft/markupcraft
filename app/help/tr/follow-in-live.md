@@ -2,7 +2,7 @@
 title: Canlı oturumda başka bir gözden geçiren kişiyi takip edin
 summary: Canlı oturumda bir kişinin görünümünü takip edin, böylece sizinki onunkiyle birlikte hareket eder; ev sahibinin herkesin takip etmesini istemesine izin verin.
 keywords: takip et, beni takip et, öğretmeni takip et, sınıf görünümü, canlı, canlı teamwork, kişi listesi, sunucu, lider, görünüm, oturum, öğrenciler
-from: fce497ad
+from: be65f7ec
 ---
 
 Canlı bir oturumda, bir meslektaşınızın görünümünü takip edebilirsiniz; örneğin bir öğretmen sınıfa bir sayfada yol gösteriyor olabilir. Bu sayfa takip etme ile ilgilidir; oturumu başlatmak ve oturuma katılmak CadCraft Studio'da yapılır, bkz. [Canlı TeamWork ile bir plan takımını birlikte gözden geçirin](topic:work-live).

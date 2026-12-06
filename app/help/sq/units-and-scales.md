@@ -2,7 +2,7 @@
 title: Njësitë, gjatësitë dhe shkallët
 summary: Çdo mënyrë për të shkruar një gjatësi, njësitë në të cilat shfaqen gjatësitë dhe sipërfaqet, rrumbullimi dhe lista e shkallëve të paracaktuara.
 keywords: njësi, këmbë, inç, këmbë dhe inç, metrik, metra, milimetra, centimetra, shkallë, e paracaktuar, shkallë arkitekturore, shkallë inxhinierike, raport, këmbë katrore, rrumbullim, thyesa
-from: 574b0291
+from: 2b086b1f
 ---
 
 ## Shkrimi i një gjatësie

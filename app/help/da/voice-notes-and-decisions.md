@@ -2,7 +2,7 @@
 title: Fastgør talebeskeder og beslutninger på et ark
 summary: Optag en kort talebesked, eller skriv en beslutning ned og hvad den erstatter, og hold den fastgjort på planen.
 keywords: talebesked, optag, mikrofon, lyd, beslutning, besluttet, erstattet, stedbesøg, fastgør, notat
-from: 55a142b2
+from: fe30ea92
 ---
 
 Begge er noter på arket, så de vises i listen {{ui:Markeringer}}, i tråden og i andre PDF-programmer som klæbenotater.

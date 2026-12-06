@@ -2,7 +2,7 @@
 title: Lister les modifications entre les révisions
 summary: Comparez deux jeux de plans et obtenez une liste simple, feuille par feuille, des endroits où le dessin et les mots ont changé, prête à être lue, copiée ou transmise à votre assistant.
 keywords: ce qui a changé, modifications, liste des révisions, liste de comparaison, liste simple, raconter, assistant, delta, résumé des révisions
-from: bab93d2e
+from: d6733eee
 ---
 
 Les outils de comparaison montrent les modifications sur la feuille. Celui-ci les consigne par écrit.

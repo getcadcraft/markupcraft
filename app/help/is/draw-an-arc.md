@@ -2,7 +2,7 @@
 title: Teikna boga á tíu vegu
 summary: Teiknaðu boga með Bogaverkfærinu með því að velja eina af tíu aðferðum í reitnum yfir síðunni, og smelltu eða skrifaðu inn hornið, lengdina, radíusinn eða stefnuna.
 keywords: bogi, kúrfa, hringbogi, þriggja punkta bogi, upphaf miðja endir, miðja upphaf endir, horn, lengd strengs, radíus, stefna, snertill, skrifa tölu, aðferð boga, teikna boga
-from: 0a5d904f
+from: 3f5cf1ab
 ---
 
 Verkfærið {{ui:Bogi}} ({{key:O}}) teiknar hringboga. Auk venjulegu þriggja smellanna býður það upp á tíu leiðir til að skilgreina bogann, fyrir þegar þú þekkir radíusinn, hornið eða miðjuna frekar en punkt á ferlinum.

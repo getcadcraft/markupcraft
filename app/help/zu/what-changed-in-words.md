@@ -2,7 +2,7 @@
 title: Dweba uhlu lwezinguquko phakathi kwezinguqulo
 summary: Qhathanisa amasethi amapulani amabili uthole uhlu olulula, ishidi ngeshidi, lokuthi umdwebo nemibhalo kushintshe kuphi, olungafundeka, olungakopishwa noma olungadluliselwa kumsizi wakho.
 keywords: yini eshintshile, izinguquko, uhlu lokubuyekezwa, uhlu lokuqhathanisa, uhlu olulula, chaza, umsizi, umehluko, isifinyezo sokubuyekezwa
-from: bab93d2e
+from: d6733eee
 ---
 
 Amathuluzi okuqhathanisa abonisa izinguquko ebhodini. Lona lubhala zona phansi.
