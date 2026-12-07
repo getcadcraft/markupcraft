@@ -20,6 +20,8 @@ Nothing to install: it runs in the browser, and your files stay on your computer
 2. Click **Try a sample file** on the start screen to open a sample plan set, or **Open PDFs** to open your own.
 3. Press `C` for **Cloud**, drag a box around an area, and type your name if asked: a red revision cloud appears.
 
+Want something to run? [EXAMPLES.md](EXAMPLES.md) has 3 examples with the file, the steps and what you should see ([set a sheet's scale and measure a length](examples/markup-measure-a-length/) is a good first one).
+
 ## Get it
 
 CadCraft Studio carries all eight apps on the desktop. The browser edition is the same app as plain files for your own server.
