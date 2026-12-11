@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Faka isitembu",
   "myobj.use.stamp.title": "Beka umdwebo wento ekhasini elivuliwe njengomaka wesithombe",
   "myobj.use.nopicture": "Le nto ayinawo umdwebo wokufaka isitembu.",
-  "input.cmd.app.about": "Mayelana ne-MarkupCraft"
+  "input.cmd.app.about": "Mayelana ne-MarkupCraft",
+  "pages.page_replace": "Shintsha amakhasi asuka ku-PDF…",
+  "input.cmd.pages.replace": "Shintsha amakhasi asuka ku-PDF…",
+  "input.lbl.ribbon.replace": "Shintsha",
+  "replace.title": "Shintsha amakhasi asuka ku-PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "amakhasi {n} (“{first}” kuya “{last}”)",
+  "replace.grid": "Amakhasi wesinye i-PDF",
+  "replace.page": "Ikhasi {n}",
+  "replace.none": "Khetha okungenani ikhasi elilodwa.",
+  "replace.sum": {
+    "one": "Ifayela {file}: ikhasi {n} lishintsha {what}.",
+    "other": "Ifayela {file}: amakhasi {n} ashintsha {what}."
+  },
+  "replace.all": "Onke amakhasi",
+  "replace.keep": "Gcina ukumaka kwekhasi elishintshiwe ekhasini elisha",
+  "replace.keep.same": "Ikhasi elisha linosayizi ofanayo, ngakho ukumaka nesikali kuhambisana nomdwebo.",
+  "replace.keep.diff": "Osayizi bayahlukile ({a} ishintshwa: {b}), ngakho ukumaka kususiwe. Vula lokhu ukuze ukumaka kuthathwe noma kunjalo; isikali asithathwa.",
+  "replace.keep.diff_on": "Osayizi bayahlukile ({a} ishintshwa: {b}): ukumaka kuthathwe lapho kwakukhona, kungase kungahlali kahle. Isikali asithathwa.",
+  "replace.ok": "Shintsha",
+  "replace.err.run": "Khetha amakhasi aseduze komunye ku-PDF, bese uzama futhi.",
+  "replace.undo": {
+    "one": "Shintsha ikhasi",
+    "other": "Shintsha amakhasi"
+  },
+  "replace.undone": "Buyisela amakhasi ashintshiwe.",
+  "replace.redone": "Ashintshe amakhasi futhi.",
+  "replace.done": {
+    "one": "Ifayela {file}: ikhasi {n} lishintshe {what}.",
+    "other": "Ifayela {file}: amakhasi {n} ashintshe {what}."
+  },
+  "replace.done_kept": {
+    "one": "Ifayela {file}: ikhasi {n} lishintshe {what}; ukumaka kuthuthelwe ekhasini elisha.",
+    "other": "Ifayela {file}: amakhasi {n} ashintshe {what}; ukumaka kuthuthelwe ekhasini lokuqala elisha."
+  },
+  "replace.undo_hint": "Hlehlisa kuwabuyisela.",
+  "sheets.picked": "Amakhasi {n} akhethiwe. Chofoza ngenkinobho yesokudla ukuwashintsha.",
+  "sheets.ctx.label": "Imiyalo yekhasi",
+  "sheets.ctx.replace": "Shintsha ikhasi kusuka ku-PDF…",
+  "sheets.ctx.replace_many": "Shintsha amakhasi {n} asuka ku-PDF…",
+  "replace.intro": "Ifayela {file}: khetha amakhasi ({n} wonke) azoshintsha {what}."
 }

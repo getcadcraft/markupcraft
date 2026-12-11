@@ -22,7 +22,7 @@
  * ids. Personal and never sent: layers' shown / locked state, custom columns, the view, the tool, the author name.
  */
 
-import { pack, unpack } from './live-client.js';
+import { pack, unpack, joinPageInvite } from './live-client.js';
 import { geometryOk } from './model.js';
 import { t } from './i18n.js';
 import { attachUi } from './live-ui.js';
@@ -319,23 +319,5 @@ export function createLiveAdapter({ host } = {}) {
 
 /** A browser opening a link with #live=<code> (a page a host serves on the LAN) or ?live=<ROOM>#<secret> joins. */
 export async function joinFromPage(app, fileHost, w = globalThis) {
-  const lv = fileHost && fileHost.live;
-  if (!lv || !app) return false;
-  let code = null, link = null, url;
-  try { code = lv.pageCode(); } catch { code = null; }
-  if (!code && w.location) {
-    const q = new URLSearchParams(w.location.search), room = (q.get('live') || '').toUpperCase(), secret = (w.location.hash || '').slice(1);
-    if (/^[0-9A-Z]{8}$/.test(room) && /^[A-Za-z0-9_-]{22,43}$/.test(secret)) {
-      link = { room, secret };
-      url = (w.location.protocol === 'https:' ? 'wss://' : 'ws://') + w.location.host + '/live/relay/join/' + room;
-      q.delete('live');
-      try { w.history.replaceState(w.history.state, '', w.location.pathname + (q.toString() ? '?' + q : '')); } catch { /* no history */ }
-    }
-  }
-  if (!code && !link) return false;
-  const adapter = createLiveAdapter({ host: fileHost });
-  if (!adapter) return false;
-  const name = (app.author && String(app.author)) || t('live.guest');
-  await lv.join({ adapter, name, code: code || undefined, link: link || undefined, url });
-  return true;
+  return joinPageInvite(app, fileHost, w, createLiveAdapter, () => (app.author && String(app.author)) || t('live.guest'));
 }

@@ -2833,5 +2833,45 @@
   "myobj.use.stamp": "Bélyegzés",
   "myobj.use.stamp.title": "Az objektum rajzának elhelyezése a megnyitott oldalon képjelölésként",
   "myobj.use.nopicture": "Ehhez az objektumhoz nincs bélyegezhető rajz.",
-  "input.cmd.app.about": "Névjegy: MarkupCraft"
+  "input.cmd.app.about": "Névjegy: MarkupCraft",
+  "pages.page_replace": "Oldalak cseréje PDF-ből…",
+  "input.cmd.pages.replace": "Oldalak cseréje PDF-ből…",
+  "input.lbl.ribbon.replace": "Csere",
+  "replace.title": "Oldalak cseréje PDF-ből",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} oldal (“{first}” – “{last}”)",
+  "replace.grid": "A másik PDF oldalai",
+  "replace.page": "Oldal {n}",
+  "replace.none": "Válasszon legalább egy oldalt.",
+  "replace.sum": {
+    "one": "A(z) {file} fájl {n} oldala helyettesíti ezt: {what}.",
+    "other": "A(z) {file} fájl {n} oldala helyettesíti ezt: {what}."
+  },
+  "replace.all": "Összes oldal",
+  "replace.keep": "A cserélt oldal jelöléseinek megtartása az új oldalon",
+  "replace.keep.same": "Az új oldal mérete megegyezik, ezért a jelölések és a méretarány illeszkedik a rajzhoz.",
+  "replace.keep.diff": "A méretek eltérnek ({a} helyett {b}), ezért a jelöléseket nem visszük át. Kapcsolja be, ha mégis át szeretné vinni őket; a méretarányt nem visszük át.",
+  "replace.keep.diff_on": "A méretek eltérnek ({a} helyett {b}): a jelölések a régi helyükön kerülnek át, és előfordulhat, hogy nem illeszkednek. A méretarányt nem visszük át.",
+  "replace.ok": "Csere",
+  "replace.err.run": "Válasszon ki egymás melletti oldalakat ugyanabból a PDF-ből, majd próbálja újra.",
+  "replace.undo": {
+    "one": "Oldal cseréje",
+    "other": "Oldalak cseréje"
+  },
+  "replace.undone": "A cserélt oldalak visszakerültek.",
+  "replace.redone": "Az oldalakat újra kicserélte.",
+  "replace.done": {
+    "one": "{what} kicserélve erre: {n} oldal, forrás: {file}.",
+    "other": "{what} kicserélve erre: {n} oldal, forrás: {file}."
+  },
+  "replace.done_kept": {
+    "one": "{what} kicserélve erre: {n} oldal, forrás: {file}; a jelölések az új oldalra kerültek.",
+    "other": "{what} kicserélve erre: {n} oldal, forrás: {file}; a jelölések az első új oldalra kerültek."
+  },
+  "replace.undo_hint": "A visszavonás visszaállítja őket.",
+  "sheets.picked": "{n} oldal kijelölve. Jobb gombbal kattintson rájuk a cseréhez.",
+  "sheets.ctx.label": "Oldalparancsok",
+  "sheets.ctx.replace": "Oldal cseréje PDF-ből…",
+  "sheets.ctx.replace_many": "{n} oldal cseréje PDF-ből…",
+  "replace.intro": "Válassza ki a(z) {file} fájl oldalait ({n} összesen), amelyek a(z) {what} helyét veszik át."
 }

@@ -12,6 +12,29 @@ import { el } from './ui-util.js';
 export function mountSheetList(ctx) {
   const { ST, ui, store, status, goTo, thumbQueue, thumbObserver, root } = ctx;
 
+  // ---- thumbnails picked together (FX.848): Ctrl/Cmd+click adds or removes a page, Shift+click picks a run; a plain click clears ----
+  const pick = new Set();   // sheet keys
+  let pickAnchor = null;
+  const pickedSheets = () => (pick.size ? ST.sheets.filter((s) => pick.has(s.page.key)) : []);
+  function paintPick() {
+    for (const b of ui.sheets.querySelectorAll('.mc-sheet')) { const s = ST.sheets[+b.dataset.i]; const on = !!s && pick.has(s.page.key); b.classList.toggle('is-picked', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); }
+  }
+  function clearPick() { if (!pick.size) return; pick.clear(); pickAnchor = null; paintPick(); }
+  function extendPick(i, e) {
+    const s = ST.sheets[i];
+    if (!pick.size && ST.sheets[ST.cur]) { pick.add(ST.sheets[ST.cur].page.key); pickAnchor = ST.cur; }
+    if (e.shiftKey && pickAnchor !== null) {
+      const ra = ST.rowOf.get(pickAnchor) ?? pickAnchor, rb = ST.rowOf.get(i) ?? i, lo = Math.min(ra, rb), hi = Math.max(ra, rb);
+      if (!(e.ctrlKey || e.metaKey)) pick.clear();
+      for (const [k, r] of ST.rowOf) if (r >= lo && r <= hi) pick.add(ST.sheets[k].page.key);
+    } else {
+      if (pick.has(s.page.key)) pick.delete(s.page.key); else pick.add(s.page.key);
+      pickAnchor = i;
+    }
+    paintPick();
+    status(pick.size > 1 ? t('sheets.picked', { n: pick.size }) : '');
+  }
+
   // ---- page sizes (0.10 SU.1805): mm and inches with the nearest named paper size, once per page
   const sizeCache = new WeakMap();
   /** The size of a page as shown: { wMm, hMm, wIn, hIn, orient, name, custom, ... } (pagesize.js). A turned page swaps its sides. */
@@ -44,19 +67,25 @@ export function mountSheetList(ctx) {
     const s = ST.sheets[i];
     const count = store.onSheet(s.page.key).length;
     const canvas = el('canvas', { className: 'mc-thumb', dataset: { key: s.page.key }, 'aria-hidden': 'true' });
-    const btn = el('button', { type: 'button', className: 'mc-sheet', dataset: { i: String(i) }, 'aria-current': i === ST.cur ? 'true' : 'false' },
+    const picked = pick.has(s.page.key);
+    const btn = el('button', { type: 'button', className: 'mc-sheet' + (picked ? ' is-picked' : ''), dataset: { i: String(i) }, 'aria-current': i === ST.cur ? 'true' : 'false', 'aria-selected': picked ? 'true' : 'false' },
       el('span', { className: 'mc-thumb-box' }, canvas),
       el('span', { className: 'mc-sheet-text' },
         el('span', { className: 'mc-sheet-title' }, s.page.title),
         el('span', { className: 'mc-sheet-meta' }, s.page.sheetNo && s.page.sheetNo !== s.page.title ? t('sheet.number', { n: s.page.sheetNo }) : t('sheet.file_page', { file: s.file.name, page: s.page.index + 1 })),
         el('span', { className: 'mc-sheet-size', title: sizeText(sizeOf(s.page)) }, sizeName(sizeOf(s.page)) + ' · ' + sizeText(sizeOf(s.page)).replace(/ \(.*/, '')),
         count ? el('span', { className: 'mc-sheet-count' }, t('save.markups', { n: count })) : null));
-    btn.addEventListener('click', () => goTo(i));
+    btn.addEventListener('click', (e) => {
+      if (e.shiftKey || e.ctrlKey || e.metaKey) { e.preventDefault(); extendPick(i, e); return; }
+      clearPick();
+      goTo(i);
+    });
     thumbObserver.observe(canvas);
     return el('li', { dataset: { i: String(i) } }, btn);
   }
   ST.rowOf = new Map();   // sheet index → its place in the list (a row number), for reveal
   function renderSheets() {
+    if (pick.size) { const live = new Set(ST.sheets.map((x) => x.page.key)); for (const k of [...pick]) if (!live.has(k)) pick.delete(k); }
     const q = ui.sheetSearch.value.trim().toLowerCase();
     let shown = 0;
     // by size: the pages listed under one heading per size, the biggest group first; the other groups are marked as the odd ones out
@@ -110,5 +139,42 @@ export function mountSheetList(ctx) {
     if (e.key === 'Enter') { const first = ui.sheets.querySelector('.mc-sheet'); if (first) { e.preventDefault(); goTo(+first.dataset.i); } }
   });
 
-  return { sizeOf, sizeName, sizeNameOrient, sizeGroups, renderSheets, markCurrentSheet, refreshSheetCounts };
+  // ---- right click on a thumbnail (FX.848): the page commands for that page, or for the pages picked together ----
+  let menu = null;
+  const closeSheetMenu = () => { if (menu) { menu.remove(); menu = null; } };
+  ui.sheets.addEventListener('contextmenu', async (e) => {
+    const b = e.target.closest('.mc-sheet');
+    if (!b) return;
+    e.preventDefault();
+    closeSheetMenu();
+    const i = +b.dataset.i, s = ST.sheets[i];
+    if (!s) return;
+    if (!pick.has(s.page.key)) clearPick();
+    if (i !== ST.cur) await goTo(i);
+    const many = pick.size > 1;
+    const items = [['page-replace', many ? t('sheets.ctx.replace_many', { n: pick.size }) : t('sheets.ctx.replace')], null, ['page-insert-pdf', t('pages.page_insert_pdf')], ['page-delete', t('pages.page_delete')], ['page-extract', t('pages.page_extract')]];
+    const list = el('div', { className: 'mc-menu-list mc-ctx', role: 'menu', 'aria-label': t('sheets.ctx.label'), dataset: { sheetMenu: '' } });
+    for (const it of items) {
+      if (!it) { list.append(el('hr', {})); continue; }
+      list.append(el('button', { type: 'button', role: 'menuitem', dataset: { ctx: it[0] }, onclick: () => { closeSheetMenu(); ctx.act(it[0]); } }, it[1]));
+    }
+    root.append(list);
+    menu = list;
+    const w = list.offsetWidth, h = list.offsetHeight;
+    const x = e.clientX || b.getBoundingClientRect().left + 8, y = e.clientY || b.getBoundingClientRect().top + 8;
+    list.style.left = Math.max(4, Math.min(innerWidth - w - 4, x)) + 'px';
+    list.style.top = Math.max(4, Math.min(innerHeight - h - 4, y)) + 'px';
+    list.querySelector('button')?.focus();
+    list.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); closeSheetMenu(); b.focus(); return; }
+      if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
+      ev.preventDefault(); ev.stopPropagation();
+      const bs = [...list.querySelectorAll('button')], k = bs.indexOf(document.activeElement);
+      bs[(k < 0 ? 0 : k + (ev.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length]?.focus();
+    });
+  });
+  document.addEventListener('pointerdown', (e) => { if (menu && !menu.contains(e.target)) closeSheetMenu(); }, true);
+  window.addEventListener('blur', closeSheetMenu);
+
+  return { pickedSheets, sizeOf, sizeName, sizeNameOrient, sizeGroups, renderSheets, markCurrentSheet, refreshSheetCounts };
 }

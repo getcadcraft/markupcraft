@@ -192,9 +192,9 @@ export function mountProps(ctx) {
       ST.sheets.length > 1 ? el('button', { type: 'button', className: 'btn-line btn-sm-cc', onclick: ctx.copyToSheets, dataset: { copySheets: '' } }, t('batch.button')) : null,
       ctx.TEXT_TYPES.has(m.type) || m.type === 'note' ? el('button', { type: 'button', className: 'btn-line btn-sm-cc', onclick: () => startEdit(m) }, t('props.edit_on_sheet')) : null,
       m.type === 'area' && !m.locked ? el('button', { type: 'button', className: 'btn-line btn-sm-cc', onclick: () => startCutout(m) }, t('hole.add')) : null,
-      m.type === 'area' && !m.locked && m.holes?.length ? el('button', { type: 'button', className: 'btn-line btn-sm-cc', onclick: () => { store.change(t('undo.hole.remove'), (tx) => tx.update(m.id, { holes: [] })); status(t('hole.removed', { n: m.holes.length })); refreshAll(); } }, t('hole.remove', { n: m.holes.length })) : null,
+      m.type === 'area' && !m.locked && m.holes?.length ? el('button', { type: 'button', className: 'btn-line btn-danger btn-sm-cc', onclick: () => { store.change(t('undo.hole.remove'), (tx) => tx.update(m.id, { holes: [] })); status(t('hole.removed', { n: m.holes.length })); refreshAll(); } }, t('hole.remove', { n: m.holes.length })) : null,
       intoPageButton([m]),
-      el('button', { type: 'button', className: 'btn-line btn-sm-cc mc-danger', onclick: deleteSelection }, t('menu.delete'))));
+      el('button', { type: 'button', className: 'btn-line btn-danger btn-sm-cc', onclick: deleteSelection }, t('menu.delete'))));
     return wrap;
   }
 
@@ -249,7 +249,7 @@ export function mountProps(ctx) {
       el('button', { type: 'button', className: 'btn-line btn-sm-cc', title: t('stamp.save.title'), dataset: { saveStamp: '' }, onclick: () => ctx.saveStamp() }, t('stamp.save')),
       ST.sheets.length > 1 ? el('button', { type: 'button', className: 'btn-line btn-sm-cc', onclick: ctx.copyToSheets, dataset: { copySheets: '' } }, t('batch.button')) : null,
       intoPageButton(ed),
-      el('button', { type: 'button', className: 'btn-line btn-sm-cc mc-danger', onclick: deleteSelection }, t('menu.delete'))));
+      el('button', { type: 'button', className: 'btn-line btn-danger btn-sm-cc', onclick: deleteSelection }, t('menu.delete'))));
     return wrap;
   }
   /**

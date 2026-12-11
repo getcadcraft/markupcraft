@@ -2656,5 +2656,41 @@
   "myobj.use.stamp": "盖章",
   "myobj.use.stamp.title": "将该对象的图纸以图片批注的形式放置到当前打开的页面上",
   "myobj.use.nopicture": "此对象没有可盖章的图纸。",
-  "input.cmd.app.about": "关于MarkupCraft"
+  "input.cmd.app.about": "关于MarkupCraft",
+  "pages.page_replace": "从PDF替换页面…",
+  "input.cmd.pages.replace": "从PDF替换页面…",
+  "input.lbl.ribbon.replace": "替换",
+  "replace.title": "从PDF替换页面",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n}页（“{first}”至“{last}”）",
+  "replace.grid": "另一个PDF的页面",
+  "replace.page": "第{n}页",
+  "replace.none": "请至少选择一页。",
+  "replace.sum": {
+    "other": "{file}的{n}页替换{what}。"
+  },
+  "replace.all": "所有页面",
+  "replace.keep": "将被替换页面的批注保留到新页面上",
+  "replace.keep.same": "新页面尺寸相同，因此批注和比例与图纸对齐。",
+  "replace.keep.diff": "尺寸不同（{a}替换为{b}），因此不保留批注。开启此项可强制带过去；比例不会保留。",
+  "replace.keep.diff_on": "尺寸不同（{a}替换为{b}）：批注会保留在原位置，可能无法对齐。比例不会保留。",
+  "replace.ok": "替换",
+  "replace.err.run": "请在同一PDF中选择相邻的页面后重试。",
+  "replace.undo": {
+    "other": "替换页面"
+  },
+  "replace.undone": "已恢复被替换的页面。",
+  "replace.redone": "已再次替换页面。",
+  "replace.done": {
+    "other": "已用{file}中的{n}页替换{what}。"
+  },
+  "replace.done_kept": {
+    "other": "已用{file}中的{n}页替换{what}；批注已移至第一个新页面。"
+  },
+  "replace.undo_hint": "撤销即可恢复。",
+  "sheets.picked": "已选择{n}页。右键单击其中一页即可替换。",
+  "sheets.ctx.label": "页面命令",
+  "sheets.ctx.replace": "从PDF替换页面…",
+  "sheets.ctx.replace_many": "从PDF替换{n}页…",
+  "replace.intro": "选择{file}中要替换{what}的页面（共{n}页）。"
 }

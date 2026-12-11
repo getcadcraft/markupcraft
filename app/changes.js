@@ -5,7 +5,7 @@
  *
  * Input is what the compare already makes: for each pair of sheets the lines taken out and put in (vecdiff.js), and, when
  * the page has them, the words on each revision. Output is a list a person can read and an assistant can narrate, in order
- * of how much changed: where on the sheet (upper left, centre …), how big, whether lines were added, removed or both, which
+ * of how much changed: where on the sheet (upper left, center …), how big, whether lines were added, removed or both, which
  * markups sit there, and which words changed. Nothing is guessed about meaning: "a wall moved" is for the assistant to say
  * from this list and the picture; the list says what is on the page.
  *
@@ -18,14 +18,14 @@
 import { clusters } from './vecdiff.js';
 
 export const LIMITS = { areas: 40, text: 30 };
-const SIZE_WORDS = ['upper left', 'top', 'upper right', 'left', 'centre', 'right', 'lower left', 'bottom', 'lower right'];
+const SIZE_WORDS = ['upper left', 'top', 'upper right', 'left', 'center', 'right', 'lower left', 'bottom', 'lower right'];
 const r1 = (v) => Math.round(v * 10) / 10;
 const len = (l) => l.reduce((s, q) => s + Math.hypot(q[2] - q[0], q[3] - q[1]), 0);
 
 /** Where a point is on a sheet, in words (a 3 × 3 grid; y is up in PDF space). */
 export function whereOn(view, x, y) {
   const w = view[2] - view[0], h = view[3] - view[1];
-  if (!(w > 0 && h > 0)) return 'centre';
+  if (!(w > 0 && h > 0)) return 'center';
   const col = Math.min(2, Math.max(0, Math.floor(((x - view[0]) / w) * 3)));
   const row = Math.min(2, Math.max(0, Math.floor(((view[3] - y) / h) * 3)));   // 0 = top
   return SIZE_WORDS[row * 3 + col];

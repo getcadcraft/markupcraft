@@ -135,6 +135,20 @@ ok(!units.validCalibration({ mmPerPt: -1, unit: 'ft' }) && !units.validCalibrati
 
 // ------------------------------------------------------------------------------------------------
 section('Store: edits, undo, redo');
+// FX.879: the name asked for after the first markup goes on it inside the step that made it (store.amend)
+{
+  const st = new model.Store();
+  const a = st.change('Add', (tx) => tx.add({ sheet: 's1', type: 'rect', rect: [10, 10, 50, 40], author: '' }));
+  let seen = 0; st.on((k, info) => { if (k === 'change' && info.ops.some((o) => o.id === a.id)) seen++; });
+  st.amend([a.id], { author: 'Ana' });
+  ok(st.get(a.id).author === 'Ana' && st.undoStack.length === 1 && seen === 1, 'amend: the name is on the markup, no extra undo step, one change announced');
+  st.undo();
+  ok(!st.get(a.id) && st.undoStack.length === 0 && st.redoStack.length === 1, 'amend: one undo removes the markup');
+  st.redo();
+  ok(st.get(a.id).author === 'Ana', 'amend: redo brings it back with the name');
+  st.amend(['nope'], { author: 'X' });
+  ok(st.undoStack.length === 1, 'amend: an unknown id changes nothing');
+}
 {
   const st = new model.Store();
   const a = st.change('Add', (tx) => tx.add({ sheet: 's1', type: 'rect', rect: [10, 10, 50, 40] }));
@@ -1052,6 +1066,111 @@ section('Page operations (0.4 K1) and flattening (K2, K15)');
   const someR = await reopen(some);
   ok(sr.flattened === 1 && sr.written === 1 && someR.markups.length === 1 && someR.markups[0].id === marks[0][1].id, 'flatten chosen markups only: the others stay editable');
   await reader.closePdf(fdoc);
+}
+
+section('Replace pages from another PDF (FX.848)');
+{
+  const P = PDFLib;
+  const helv = (doc) => doc.embedFont(P.StandardFonts.Helvetica);
+  /** a PDF whose page k says "<tag>-k" in its own content, at the given sizes */
+  const make = async (tag, sizes) => {
+    const d = await P.PDFDocument.create(); const f = await helv(d);
+    sizes.forEach(([w, h], i) => d.addPage([w, h]).drawText(tag + '-' + (i + 1), { x: 40, y: h - 80, size: 40, font: f }));
+    return d;
+  };
+  const textOf = async (bytes) => {
+    const doc = await pdfjs.getDocument({ data: bytes.slice(), ...docOptions }).promise;
+    const out = [], sizes = [];
+    for (let i = 1; i <= doc.numPages; i++) { const pg = await doc.getPage(i); out.push((await pg.getTextContent()).items.map((x) => x.str).join('').trim()); sizes.push(pg.view[2] - pg.view[0] + 'x' + (pg.view[3] - pg.view[1])); }
+    await reader.closePdf(doc);
+    return { text: out, sizes };
+  };
+  const BIG = [1296, 1728];
+  // the set: four sheets A-1 … A-4; sheet 2 has a rectangle, a text note and a scale; sheet 1 has a link and the outline jumps to sheets 2 and 4
+  const d = await make('ORIG', [BIG, BIG, BIG, [792, 612]]);
+  const nums = []; ['A-1', 'A-2', 'A-3', 'A-4'].forEach((l, i) => nums.push(i, d.context.obj({ P: P.PDFHexString.fromText(l) })));
+  d.catalog.set(P.PDFName.of('PageLabels'), d.context.obj({ Nums: nums }));
+  const base = await d.save();
+  const author = 'Replace Test';
+  const m1 = [model.makeMarkup({ sheet: 'p:1', type: 'rect', rect: [100, 100, 300, 200], author, comment: 'on the old sheet 2' }), model.makeMarkup({ sheet: 'p:1', type: 'text', rect: [100, 300, 400, 340], text: 'note', author })];
+  let { bytes: marked } = await writer.writeMarkedUp(P, base, { pages: [{ index: 1, markups: m1, cal: quarter }], labels: ['A-1', 'A-2', 'A-3', 'A-4'] });
+  {   // an outline to sheets 2 and 4, and a link on sheet 1 to sheet 2 (as another program's PDFs have them)
+    const doc = await P.PDFDocument.load(marked, { updateMetadata: false });
+    bmM.writeOutline(P, doc, [{ title: 'Second', page: 1, children: [] }, { title: 'Fourth', page: 3, children: [] }]);
+    const link = doc.context.register(doc.context.obj({ Type: 'Annot', Subtype: 'Link', Rect: [10, 10, 60, 60], Border: [0, 0, 0], Dest: [doc.getPage(1).ref, 'Fit'] }));
+    doc.getPage(0).node.set(P.PDFName.of('Annots'), doc.context.obj([link]));
+    marked = await doc.save({ useObjectStreams: false });
+  }
+  const rev = await make('REV', [BIG, BIG, [612, 792]]);
+  const revBytes = await rev.save();
+  const labels = ['A-1', 'A-2', 'A-3', 'A-4'];
+  const byPage = (rec) => rec.pages.map((pg) => rec.markups.filter((m) => m.sheet === pg.key).map((m) => m.comment || m.text).sort().join('|'));
+  const startText = await textOf(marked);
+  ok(startText.text.join() === 'ORIG-1,ORIG-2,ORIG-3,ORIG-4', 'the set to replace in reads back page by page', startText.text);
+
+  // 1. one page for one page, same size: markups, scale, label, outline and link all land on the new page
+  const r1 = await pagesM.replacePages(P, marked, revBytes, 1, { indices: [0], labels, keepMarkups: true });
+  const t1 = await textOf(r1.bytes), o1 = await open(r1.bytes, 'set.pdf', 'p');
+  ok(r1.count === 1 && r1.sameFrame && t1.text.join() === 'ORIG-1,REV-1,ORIG-3,ORIG-4' && t1.sizes.join() === '1296x1728,1296x1728,1296x1728,792x612', 'replace one page with one: page count, sizes and the text of every page', { t1, r1: [r1.count, r1.sameFrame] });
+  ok(JSON.stringify(byPage(o1)) === JSON.stringify(['', 'note|on the old sheet 2', '', '']) && r1.kept === 2, 'the markups of the replaced page sit on the new page', byPage(o1));
+  ok(!!o1.calibrations['p:1'] && o1.calibrations['p:1'].unit === 'ft-in' && !o1.calibrations['p:0'], 'the scale stays on the page when the size matches', Object.keys(o1.calibrations));
+  ok(o1.pages.map((p) => p.label).join() === 'A-1,A-2,A-3,A-4', 'page labels stay in place', o1.pages.map((p) => p.label));
+  const doc1 = await pdfjs.getDocument({ data: r1.bytes.slice(), ...docOptions }).promise;
+  const ol1 = await bmM.readOutline(doc1);
+  ok(ol1.map((b) => b.page).join() === '1,3', 'bookmarks keep pointing at sheets 2 and 4 (the new sheet 2 and the old 4)', ol1);
+  const la1 = await (await doc1.getPage(1)).getAnnotations({ intent: 'any' });
+  const lk1 = la1.find((a) => a.subtype === 'Link');
+  ok(!!lk1 && lk1.dest && await doc1.getPageIndex(lk1.dest[0]) === 1, 'the link on sheet 1 still jumps to sheet 2 (the new page)', lk1?.dest);
+  await reader.closePdf(doc1);
+  ok(r1.bytes.length < marked.length + revBytes.length && r1.freed > 0, 'the old page is let go of: the file does not carry both', { was: marked.length, now: r1.bytes.length, freed: r1.freed });
+
+  // 2. several pages for one: the old page out, three in at its place; what pointed past it moves down
+  const r2 = await pagesM.replacePages(P, marked, revBytes, 1, { labels, keepMarkups: true });
+  const t2 = await textOf(r2.bytes), o2 = await open(r2.bytes, 'set.pdf', 'p');
+  ok(r2.count === 3 && t2.text.join() === 'ORIG-1,REV-1,REV-2,REV-3,ORIG-3,ORIG-4' && t2.sizes.join() === '1296x1728,1296x1728,1296x1728,612x792,1296x1728,792x612', 'replace one page with all three of another PDF: one out, three in, at that position', t2);
+  ok(JSON.stringify(byPage(o2)) === JSON.stringify(['', 'note|on the old sheet 2', '', '', '', '']), 'the markups are on the FIRST new page only', byPage(o2));
+  ok(o2.pages.map((p) => p.label).join() === 'A-1,A-2,3,4,A-3,A-4', 'the old page\'s label goes to the first new page; the others are numbered by place', o2.pages.map((p) => p.label));
+  const doc2 = await pdfjs.getDocument({ data: r2.bytes.slice(), ...docOptions }).promise;
+  const ol2 = await bmM.readOutline(doc2);
+  ok(ol2.map((b) => b.page).join() === '1,5', 'bookmarks: sheet 2 points at the first new page, the old 4 moved to 6', ol2);
+  await reader.closePdf(doc2);
+
+  // 3. a run of two old pages replaced by one new page; chosen pages by index
+  const r3 = await pagesM.replacePages(P, marked, revBytes, 1, { indices: [2], count: 2, labels, keepMarkups: false });
+  const t3 = await textOf(r3.bytes), o3 = await open(r3.bytes, 'set.pdf', 'p');
+  ok(r3.count === 1 && t3.text.join() === 'ORIG-1,REV-3,ORIG-4' && t3.sizes.join() === '1296x1728,612x792,792x612', 'a run of two pages replaced by one chosen page', t3);
+  ok(o3.markups.length === 0 && r3.kept === 0 && !r3.sameFrame && !Object.keys(o3.calibrations).length, 'markups dropped when asked; no scale carried over to a page of another size', { m: o3.markups.length, cal: Object.keys(o3.calibrations) });
+
+  // 4. a different size with "keep markups" forced on carries them, but not the scale
+  const r4 = await pagesM.replacePages(P, marked, revBytes, 1, { indices: [2], labels, keepMarkups: true });
+  const o4 = await open(r4.bytes, 'set.pdf', 'p');
+  ok(r4.kept === 2 && JSON.stringify(byPage(o4)) === JSON.stringify(['', 'note|on the old sheet 2', '', '']) && !Object.keys(o4.calibrations).length, 'other size, markups kept by choice: markups come, the scale does not', byPage(o4));
+
+  // 5. the same size but markups dropped keeps the scale; ids of kept markups are the same
+  const r5 = await pagesM.replacePages(P, marked, revBytes, 1, { indices: [1], labels, keepMarkups: false });
+  const o5 = await open(r5.bytes, 'set.pdf', 'p');
+  ok(o5.markups.length === 0 && !!o5.calibrations['p:1'], 'same size, markups dropped: the scale still stays', Object.keys(o5.calibrations));
+  ok(o1.markups.map((m) => m.id).sort().join() === m1.map((m) => m.id).sort().join(), 'kept markups keep their ids');
+
+  // 5b. as many in as out: each old page's markups go to the page that takes its place
+  const m2 = [model.makeMarkup({ sheet: 'p:2', type: 'rect', rect: [50, 50, 120, 120], author, comment: 'on old sheet 3' })];
+  const { bytes: marked2 } = await writer.writeMarkedUp(P, base, { pages: [{ index: 1, markups: m1, cal: quarter }, { index: 2, markups: m2, cal: null }], labels });
+  const r5b = await pagesM.replacePages(P, marked2, revBytes, 1, { indices: [0, 1], count: 2, labels, keepMarkups: true });
+  const o5b = await open(r5b.bytes, 'set.pdf', 'p');
+  ok(r5b.count === 2 && r5b.sameFrame && JSON.stringify(byPage(o5b)) === JSON.stringify(['', 'note|on the old sheet 2', 'on old sheet 3', '']) && o5b.pages.map((p) => p.label).join() === 'A-1,A-2,A-3,A-4', 'two pages for two: markups, scale and labels go page for page', { b: byPage(o5b), l: o5b.pages.map((p) => p.label) });
+
+  // 6. refusals, the order helper and the frame helpers, original untouched
+  let msg = '';
+  try { await pagesM.replacePages(P, marked, revBytes, 9, {}); } catch (e) { msg = e.message; }
+  ok(msg === EN['pages.err.none'], 'a page that is not there is refused', msg);
+  ok(JSON.stringify(pagesM.orderReplace(4, 1, 1, 3)) === '[0,1,null,null,2,3]' && JSON.stringify(pagesM.orderReplace(4, 1, 2, 1)) === '[0,1,3]', 'order of a replace: first new page takes the first old label');
+  const fr = await pagesM.pageFrames(P, marked);
+  ok(fr.length === 4 && pagesM.sameFrame(fr[0], fr[1]) && !pagesM.sameFrame(fr[0], fr[3]), 'page frames tell the same size from another');
+  ok((await textOf(marked)).text.join() === 'ORIG-1,ORIG-2,ORIG-3,ORIG-4', 'the bytes given are untouched');
+  // 7. saved again by the app's own writer and re-read: nothing duplicated
+  const { bytes: again } = await writer.writeMarkedUp(P, r1.bytes, { pages: o1.pages.map((pg) => ({ index: pg.index, markups: o1.markups.filter((m) => m.sheet === pg.key), cal: o1.calibrations[pg.key] || null })), removeRefs: o1.removeRefs });
+  const oa = await open(again, 'set.pdf', 'p');
+  ok(oa.markups.length === 2 && oa.pages.length === 4, 'saving the replaced set again keeps two markups, four pages');
 }
 
 section('Slip-sheet a revised set (0.4 K13)');
@@ -2107,6 +2226,61 @@ section('Language files (0.4 item 0.5)');
   ok(sr.status === 'Accepted' && sr.text === 'Estado: Aceptado (Ana).', 'a status entry stores the value, shows the words', sr);
   ok(bcfM.TOPIC_TYPES.includes('Cloud (freeform)'), 'BCF topic types stay the file format\'s own words');
   i18n.init({ locale: 'en', strings: EN });
+}
+
+// ------------------------------------------------------------------------------------------------
+section('Font choice: Helvetica, Times, Courier x bold, italic (FX.960)');
+{
+  const ff = await imp('font-faces.js');
+  // metrics: the real standard-font widths (Adobe core metrics), so a box wraps where the saved PDF does
+  ok(font.textWidth('Hello', 10) === font.textWidth('Hello', 10, false, 'helv') && font.textWidth('Hello', 10, true, 'helv', true) === font.textWidth('Hello', 10, true), 'Helvetica unchanged; Oblique has the upright widths');
+  ok(near(font.textWidth('Hello', 1000, false, 'times'), 722 + 444 + 278 + 278 + 500, 1e-6), 'Times Roman "Hello" = 722+444+278+278+500', font.textWidth('Hello', 1000, false, 'times'));
+  ok(near(font.textWidth('Hello', 1000, true, 'times', true), 667 + 444 + 278 + 278 + 500, 1e-6) || font.textWidth('Hello', 1000, true, 'times', true) !== font.textWidth('Hello', 1000, false, 'times'), 'Times Bold Italic differs from Roman');
+  ok(near(font.textWidth('Wi.0', 1000, false, 'courier'), 2400) && near(font.textWidth('Wi.0', 1000, true, 'courier', true), 2400), 'Courier: 600 for every character, every style');
+  ok(font.textWidth('É€', 10, false, 'times') > 0 && font.charAdvance('✓', false, 'courier') === 600, 'non-ASCII measured as the WinAnsi byte that is written');
+  const lines = font.wrapText('Move prep sink six inches east and coordinate with plumbing', 12, 150, false, 'courier');
+  ok(lines.length > 2 && lines.every((l) => font.textWidth(l, 12, false, 'courier') <= 150.01), 'wrapText with Courier fits its box', lines);
+  ok(ff.baseFont('times', true, true) === 'Times-BoldItalic' && ff.baseFont('courier', false, true) === 'Courier-Oblique' && ff.baseFont('x', true, false) === 'Helvetica-Bold', 'PDF font names; unknown face = Helvetica');
+  // display list: the text item carries the face and wraps with it
+  const tm = model.makeMarkup({ sheet: 'f1:0', type: 'text', rect: [100, 100, 220, 200], text: 'Move prep sink six inches east and coordinate with plumbing', style: { fontSize: 12, face: 'times', bold: true, italic: true }, author: 'T' });
+  const it = shapesM.shapes(tm, {}).find((i) => i.k === 'text');
+  ok(it.face === 'times' && it.bold === true && it.italic === true && it.lines.every((l) => font.textWidth(l, 12, true, 'times', true) <= 120 - 6 + 0.01), 'text item: face, bold, italic, wrapped by Times Bold Italic widths', it);
+  const lab = model.makeMarkup({ sheet: 'f1:0', type: 'measure', pts: [[0, 0], [100, 0]], style: { fontSize: 10, face: 'courier' }, author: 'T' });
+  ok(shapesM.shapes(lab, { cal: quarter }).find((i) => i.k === 'text')?.face === 'courier', 'a measure label takes the face too');
+  // freetext.js: what other readers write in /DS, /DA
+  ok(JSON.stringify(ftM.freeTextLook({ ds: 'font: Times New Roman,serif 14pt; font-weight: bold; font-style: italic; color: #ff0000' })) === JSON.stringify({ color: '#ff0000', size: 14, bold: true, italic: true, face: 'times' }), 'DS: Times, bold, italic read back');
+  ok(ftM.freeTextLook({ da: '/CoBo 9 Tf 0 g' }).face === 'courier' && ftM.freeTextLook({ da: '/CoBo 9 Tf 0 g' }).bold === true, 'DA font name: Courier Bold');
+  ok(ftM.freeTextLook({ ds: 'font: bold 16pt Arial' }).face === 'helv' && ftM.freeTextLook({}).face === 'helv' && ftM.freeTextLook({}).italic === false, 'old files and unknown names stay Helvetica');
+  // save: the right standard font in the page, DS and DA for other readers
+  const cases = [['times', true, true, 'Times-BoldItalic', 'TiBI', 'Times New Roman,serif', 'bold', 'italic'], ['courier', false, false, 'Courier', 'Cour', 'Courier New,monospace', null, null], ['helv', true, false, 'Helvetica-Bold', 'HeBo', 'Helvetica,sans-serif', 'bold', null]];
+  const marks = cases.map(([face, bold, italic], i) => model.makeMarkup({ sheet: 'f1:0', type: 'text', rect: [60 + i * 150, 300, 190 + i * 150, 360], text: 'Sample ' + face, style: { fontSize: 14, color: '#d0021b', width: 0, ...(face !== 'helv' ? { face } : {}), ...(bold ? { bold } : {}), ...(italic ? { italic } : {}) }, author: 'T' }));
+  const { bytes: fb } = await writer.writeMarkedUp(PDFLib, planBytes, { pages: [{ index: 0, markups: marks, cal: null }] });
+  const fdoc = await PDFLib.PDFDocument.load(fb);
+  const annots = fdoc.getPage(0).node.Annots();
+  const dicts = [...Array(annots.size()).keys()].map((i) => fdoc.context.lookup(annots.get(i))).filter((d) => d.get(PDFLib.PDFName.of('Subtype'))?.toString() === '/FreeText');
+  ok(dicts.length === 3, 'three FreeText annotations written', dicts.length);
+  cases.forEach(([face, , , base, da, fam, b, i], k) => {
+    const d = dicts[k];
+    const ds = d.get(PDFLib.PDFName.of('DS')).decodeText(), dastr = d.get(PDFLib.PDFName.of('DA')).decodeText();
+    const ap = fdoc.context.lookup(d.get(PDFLib.PDFName.of('AP')).get(PDFLib.PDFName.of('N')));
+    const fonts = ap.dict.lookup(PDFLib.PDFName.of('Resources')).lookup(PDFLib.PDFName.of('Font'));
+    const names = fonts.keys().map((x) => fonts.lookup(x).get(PDFLib.PDFName.of('BaseFont')).toString());
+    ok(names.length === 1 && names[0] === '/' + base, face + ': appearance stream uses ' + base, names);
+    ok(dastr.startsWith('/' + da + ' 14 Tf') && ds.includes(fam) && ds.includes('font-weight: bold') === !!b && ds.includes('font-style: italic') === !!i, face + ': /DA and /DS say the same', [dastr, ds]);
+  });
+  // reopen: our own markups come back with the face, a hostile style is cleaned
+  const rf = await open(fb, 'fonts.pdf');
+  const back = rf.markups.filter((m) => m.type === 'text');
+  ok(back.length === 3 && back[0].style.face === 'times' && back[0].style.bold === true && back[0].style.italic === true && back[1].style.face === 'courier' && back[2].style.face === undefined && back[2].style.bold === true, 'reopened: face, bold, italic back (Helvetica carries no face key)', back.map((m) => m.style));
+  const hostile = JSON.stringify({ v: 1, type: 'text', rect: [0, 0, 50, 20], pts: null, style: { fontSize: 12, face: '<img onerror=1>', italic: 'yes', bold: 1 }, text: 'x' });
+  const hm = reader.fromPrivate(hostile, { rect: [0, 0, 50, 20] }, 'f1:0');
+  ok(hm && hm.style.face === undefined && hm.style.italic === undefined && hm.style.bold === undefined, 'hostile face / italic / bold values are cleaned on load', hm?.style);
+  // an old file (Helvetica only, DS in the old shape) opens unchanged
+  ok(ftM.parseCss('font: bold Helvetica 12pt; color: #d0021b').bold === true && ftM.parseCss('font: bold Helvetica 12pt; color: #d0021b').face === 'helv', 'the older DS shape still reads');
+  // clip and chest clean the new keys too
+  const ci = clipM.cleanItem({ type: 'text', rect: [0, 0, 10, 10], style: { fontSize: 12, face: 'times', italic: true } });
+  ok(ci && ci.style.face === 'times' && ci.style.italic === true, 'clipboard keeps face and italic');
+  ok(clipM.cleanItem({ type: 'text', rect: [0, 0, 10, 10], style: { fontSize: 12, face: 'comic' } }).style.face === undefined, 'clipboard drops an unknown face');
 }
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed.' + (KEEP ? ' PDFs in ' + path.relative(ROOT, OUTDIR) + '/' : ''));

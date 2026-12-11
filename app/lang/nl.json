@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Stempelen",
   "myobj.use.stamp.title": "Plaats de tekening van het object op de open pagina als afbeeldingsmarkup",
   "myobj.use.nopicture": "Dit object heeft geen tekening om te stempelen.",
-  "input.cmd.app.about": "Over MarkupCraft"
+  "input.cmd.app.about": "Over MarkupCraft",
+  "pages.page_replace": "Pagina's uit een PDF vervangen…",
+  "input.cmd.pages.replace": "Pagina's uit een PDF vervangen…",
+  "input.lbl.ribbon.replace": "Vervangen",
+  "replace.title": "Pagina's uit een PDF vervangen",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} pagina's (“{first}” tot “{last}”)",
+  "replace.grid": "Pagina's van de andere PDF",
+  "replace.page": "Pagina {n}",
+  "replace.none": "Kies minstens één pagina.",
+  "replace.sum": {
+    "one": "{n} pagina van {file} vervangt {what}.",
+    "other": "{n} pagina's van {file} vervangen {what}."
+  },
+  "replace.all": "Alle pagina's",
+  "replace.keep": "De markups van de vervangen pagina op de nieuwe pagina behouden",
+  "replace.keep.same": "De nieuwe pagina heeft hetzelfde formaat, dus de markups en de schaal sluiten aan op de tekening.",
+  "replace.keep.diff": "De formaten verschillen ({a} vervangen door {b}), dus de markups worden niet overgenomen. Zet dit aan om ze toch over te nemen; de schaal wordt niet overgenomen.",
+  "replace.keep.diff_on": "De formaten verschillen ({a} vervangen door {b}): de markups komen op dezelfde plek terecht en sluiten mogelijk niet aan. De schaal wordt niet overgenomen.",
+  "replace.ok": "Vervangen",
+  "replace.err.run": "Kies pagina's die naast elkaar staan in één PDF en probeer het opnieuw.",
+  "replace.undo": {
+    "one": "Pagina vervangen",
+    "other": "Pagina's vervangen"
+  },
+  "replace.undone": "De vervangen pagina's zijn teruggezet.",
+  "replace.redone": "De pagina's zijn opnieuw vervangen.",
+  "replace.done": {
+    "one": "{what} vervangen door {n} pagina uit {file}.",
+    "other": "{what} vervangen door {n} pagina's uit {file}."
+  },
+  "replace.done_kept": {
+    "one": "{what} vervangen door {n} pagina uit {file}; de markups zijn naar de nieuwe pagina verplaatst.",
+    "other": "{what} vervangen door {n} pagina's uit {file}; de markups zijn naar de eerste nieuwe pagina verplaatst."
+  },
+  "replace.undo_hint": "Met ongedaan maken zet u ze terug.",
+  "sheets.picked": "{n} pagina's geselecteerd. Klik met de rechtermuisknop op een ervan om ze te vervangen.",
+  "sheets.ctx.label": "Paginaopdrachten",
+  "sheets.ctx.replace": "Pagina vervangen uit een PDF…",
+  "sheets.ctx.replace_many": "{n} pagina's vervangen uit een PDF…",
+  "replace.intro": "Kies de pagina's van {file} ({n} in totaal) die de plaats innemen van {what}."
 }

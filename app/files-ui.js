@@ -85,7 +85,7 @@ export function mountFiles(ctx) {
   async function closeSet() {
     if (!files.length) return;
     if (anyDirty()) {
-      const k = await ask(t('unsaved.title'), t('unsaved.close.text'), [['cancel', t('dlg.cancel')], ['discard', t('unsaved.close.discard')], ['save', t('unsaved.save_first'), 'btn-plot']]);
+      const k = await ask(t('unsaved.title'), t('unsaved.close.text'), [['cancel', t('dlg.cancel')], ['discard', t('unsaved.close.discard'), 'btn-line btn-danger'], ['save', t('unsaved.save_first'), 'btn-plot']]);
       if (k === 'cancel') return;
       if (k === 'save') { await saveFiles('dirty'); if (anyDirty()) return; }
     }
@@ -150,6 +150,7 @@ export function mountFiles(ctx) {
     if (done.length) status(t('save.done', { list: done.join('; ') }) + (ST.notesUi?.takeFiled() ? ' ' + t('pnotes.filed') : ''));
     syncAutosave();
     refreshToolbar();
+    ST.wsSoon?.();   // 2026-12-09: the layout's title bar redraws now, so its " *" clears when the save is done (the tab title follows by its own poll)
   }
 
   /**

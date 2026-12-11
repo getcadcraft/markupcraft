@@ -6,7 +6,9 @@
  */
 import { el, frame } from './ui-util.js';
 import { t } from './i18n.js';
-import { parsePageList, rotatePages, movePages, insertPages, insertBlank, deletePages, orderDelete, extractPages } from './pages.js';
+import { parsePageList, rotatePages, movePages, insertPages, insertBlank, deletePages, orderDelete, extractPages, replacePages } from './pages.js';
+import { askReplace } from './replace-ui.js';
+import { pageSize, sizeText } from './pagesize.js';
 import { openPdf, closePdf } from './pdf-read.js';
 
 export function mountPages(ctx) {
@@ -30,7 +32,7 @@ export function mountPages(ctx) {
     const r = await dialog({
       title, text,
       body: [el('label', { className: 'mc-k', for: 'mc-dlg-pages' }, t('pages.ask.label', { n })), input, el('p', { className: 'mc-muted' }, t('pages.ask.hint', { name: f.name, n }))],
-      buttons: [['cancel', t('dlg.cancel')], ['ok', okLabel, danger ? 'btn-danger' : 'btn-plot']], submit: 'ok',
+      buttons: [['cancel', t('dlg.cancel')], ['ok', okLabel, danger ? 'btn-plot btn-danger' : 'btn-plot']], submit: 'ok',
       check: () => { const p = parsePageList(input.value, n); picked = p.indices || null; return p.error || ''; },
     });
     return r.key === 'ok' ? picked : null;
@@ -89,7 +91,7 @@ export function mountPages(ctx) {
         if (!idx) return;
         if (idx.length >= n) { await ask(t('pages.delete.title'), t('pages.err.all'), [['cancel', t('dlg.ok'), 'btn-plot']]); return; }
         const lost = idx.reduce((a, k) => a + store.onSheet(f.pages[k].key).length + store.onSheetRecords(f.pages[k].key).length, 0);
-        if (lost && await ask(t('pages.delete.title'), t('pages.delete.markups', { n: lost, pages: idx.length }), [['cancel', t('dlg.cancel')], ['ok', t('pages.delete.ok'), 'btn-danger']]) !== 'ok') return;
+        if (lost && await ask(t('pages.delete.title'), t('pages.delete.markups', { n: lost, pages: idx.length }), [['cancel', t('dlg.cancel')], ['ok', t('pages.delete.ok'), 'btn-plot btn-danger']]) !== 'ok') return;
         run = (lib, b) => deletePages(lib, b, idx, { labels });
         remap = (k) => (idx.includes(k) ? -1 : k - idx.filter((d) => d < k).length);
         const left = orderDelete(n, idx);
@@ -98,6 +100,7 @@ export function mountPages(ctx) {
         break;
       }
       case 'page-extract': return extractPages_(f);
+      case 'page-replace': return replaceOp(s);
       default: return;
     }
     busy(t('pages.working'));
@@ -108,6 +111,75 @@ export function mountPages(ctx) {
       const out = await run(lib, baked);
       await replaceFile(f, out, show);
       status((typeof done === 'function' ? done() : done) + ' ' + t('pages.no_undo'));
+    } catch (e) {
+      busy('');
+      await ask(t('pages.failed'), e.message || String(e), [['cancel', t('dlg.ok'), 'btn-plot']]);
+    }
+    busy('');
+  }
+
+
+  /** "A1 · 841 × 594 mm" for a page record ({width,height,rotate,userUnit} or {view,rotate,userUnit}). */
+  function sizeLabel(pg) {
+    const w = pg.width ?? pg.view[2] - pg.view[0], h = pg.height ?? pg.view[3] - pg.view[1];
+    const turned = (pg.rotate || 0) % 180;
+    const z = pageSize({ width: turned ? h : w, height: turned ? w : h, userUnit: pg.userUnit || 1 });
+    return (z.name || t('psize.custom')) + ' · ' + sizeText(z).replace(/ \(.*/, '');
+  }
+
+  /**
+   * Pages › Replace pages from a PDF (FX.848): the open page (or the run of pages picked in the sheet list) is taken out and the chosen
+   * pages of another PDF put in its place, as ONE undo step: the step keeps the file as it was and as it became, and reads either back.
+   */
+  async function replaceOp(s) {
+    const f = s.file;
+    let run = [s];
+    const picked = ctx.pickedSheets ? ctx.pickedSheets() : [];
+    if (picked.length > 1 && picked.some((x) => x === s)) {
+      const idx = picked.map((x) => x.page.index).sort((a, b) => a - b);
+      if (picked.some((x) => x.file !== f) || idx.some((k, i) => i && k !== idx[i - 1] + 1)) { await ask(t('replace.title'), t('replace.err.run'), [['cancel', t('dlg.ok'), 'btn-plot']]); return; }
+      run = [...picked].sort((a, b) => a.page.index - b.page.index);
+    }
+    const pick = await pickPdf();
+    if (!pick) return;
+    if (!/\.pdf$/i.test(pick.name) && pick.type !== 'application/pdf') { status(t('pages.insert.not_pdf', { file: pick.name })); return; }
+    const src = new Uint8Array(await pick.arrayBuffer());
+    const what = run.length === 1 ? t('replace.what.one', { sheet: run[0].page.title }) : t('replace.what.many', { n: run.length, first: run[0].page.title, last: run.at(-1).page.title });
+    let ans;
+    try {
+      ans = await askReplace({ dialog, pdfjs: ST.libs.pdfjs, docOptions: ST.libs.docOptions, bytes: src, name: pick.name, what, old: run.map((x) => x.page), sizeLabel });
+    } catch (e) { await ask(t('pages.failed'), e.message || String(e), [['cancel', t('dlg.ok'), 'btn-plot']]); return; }
+    if (!ans) return;
+    const a = run[0].page.index, R = run.length, N = ans.indices.length, pair = N === R;
+    const remap = (k) => (k < a ? k : k >= a + R ? k - R + N : !ans.keep ? -1 : pair ? k : k === a ? a : -1);
+    const id = f.id, labels = labelsOf(f);
+    busy(t('pages.working'));
+    await frame();
+    try {
+      const lib = await pdfLib();
+      const { bytes: before } = await bake(f, lib, { remap, keepNotes: true });
+      const r = await replacePages(lib, before, src, a, { indices: ans.indices, count: R, labels, keepMarkups: ans.keep });
+      await replaceFile(f, r.bytes, a);
+      let step = null;
+      const swap = async (bytes, which) => {
+        busy(t('pages.working'));
+        await frame();
+        try {
+          const cur = files.find((x) => x.id === id);
+          if (!cur) return;
+          ctx.commitEdit(); ctx.cancelOps();
+          await replaceFile(cur, bytes, a);
+          // reading the file back clears the history; the one step goes back where it now belongs
+          if (which === 'undo') { store.undoStack = []; store.redoStack = [step]; } else { store.undoStack = [step]; store.redoStack = []; }
+          status(t(which === 'undo' ? 'replace.undone' : 'replace.redone'));
+        } catch (e) {
+          await ask(t('pages.failed'), e.message || String(e), [['cancel', t('dlg.ok'), 'btn-plot']]);
+        }
+        busy('');
+      };
+      store.pushExternal(t('replace.undo', { n: N }), { undo: () => swap(before, 'undo'), redo: () => swap(r.bytes, 'redo') });
+      step = store.undoStack.at(-1);
+      status(t(r.kept ? 'replace.done_kept' : 'replace.done', { n: N, what, file: pick.name }) + ' ' + t('replace.undo_hint'));
     } catch (e) {
       busy('');
       await ask(t('pages.failed'), e.message || String(e), [['cancel', t('dlg.ok'), 'btn-plot']]);

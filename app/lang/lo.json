@@ -2656,5 +2656,41 @@
   "myobj.use.stamp": "ປະທັບຕາ",
   "myobj.use.stamp.title": "ວາງແບບແຕ້ມຂອງວັດຖຸນີ້ເທິງໜ້າທີ່ເປີດຢູ່ ເປັນການໝາຍຮູບພາບ",
   "myobj.use.nopicture": "ວັດຖຸນີ້ບໍ່ມີແບບແຕ້ມໃຫ້ປະທັບຕາ.",
-  "input.cmd.app.about": "ກ່ຽວກັບ MarkupCraft"
+  "input.cmd.app.about": "ກ່ຽວກັບ MarkupCraft",
+  "pages.page_replace": "ແທນທີ່ໜ້າຈາກ PDF…",
+  "input.cmd.pages.replace": "ແທນທີ່ໜ້າຈາກ PDF…",
+  "input.lbl.ribbon.replace": "ແທນທີ່",
+  "replace.title": "ແທນທີ່ໜ້າຈາກ PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} ໜ້າ (“{first}” ຫາ “{last}”)",
+  "replace.grid": "ໜ້າຂອງ PDF ອີກອັນ",
+  "replace.page": "ໜ້າ {n}",
+  "replace.none": "ກະລຸນາເລືອກຢ່າງໜ້ອຍໜຶ່ງໜ້າ.",
+  "replace.sum": {
+    "other": "{n} ໜ້າຂອງ {file} ຈະແທນທີ່ {what}."
+  },
+  "replace.all": "ທຸກໜ້າ",
+  "replace.keep": "ເກັບຄຳໝາຍຂອງໜ້າທີ່ຖືກແທນທີ່ໄວ້ໃນໜ້າໃໝ່",
+  "replace.keep.same": "ໜ້າໃໝ່ມີຂະໜາດເທົ່າກັນ, ດັ່ງນັ້ນຄຳໝາຍ ແລະ ມາດຕາສ່ວນຈະກົງກັບແບບແຕ້ມ.",
+  "replace.keep.diff": "ຂະໜາດແຕກຕ່າງກັນ ({a} ຖືກແທນທີ່ດ້ວຍ {b}), ດັ່ງນັ້ນຄຳໝາຍຈະຖືກປິດໄວ້. ເປີດຕົວເລືອກນີ້ເພື່ອນຳຄຳໝາຍມານຳຢ່າງໃດກໍ່ຕາມ; ມາດຕາສ່ວນຈະບໍ່ຖືກນຳມາ.",
+  "replace.keep.diff_on": "ຂະໜາດແຕກຕ່າງກັນ ({a} ຖືກແທນທີ່ດ້ວຍ {b}): ຄຳໝາຍຈະມາຢູ່ບ່ອນເດີມ ແລະ ອາດບໍ່ກົງກັນ. ມາດຕາສ່ວນຈະບໍ່ຖືກນຳມາ.",
+  "replace.ok": "ແທນທີ່",
+  "replace.err.run": "ເລືອກໜ້າທີ່ຢູ່ຕິດກັນໃນ PDF ດຽວ ແລ້ວລອງອີກຄັ້ງ.",
+  "replace.undo": {
+    "other": "ແທນທີ່ໜ້າ"
+  },
+  "replace.undone": "ໄດ້ນຳໜ້າທີ່ຖືກແທນທີ່ກັບມາແລ້ວ.",
+  "replace.redone": "ແທນທີ່ໜ້າອີກຄັ້ງແລ້ວ.",
+  "replace.done": {
+    "other": "ແທນທີ່ {what} ດ້ວຍ {n} ໜ້າຈາກ {file} ແລ້ວ."
+  },
+  "replace.done_kept": {
+    "other": "ແທນທີ່ {what} ດ້ວຍ {n} ໜ້າຈາກ {file} ແລ້ວ; ຄຳໝາຍຖືກຍ້າຍໄປຢູ່ໜ້າໃໝ່ທຳອິດ."
+  },
+  "replace.undo_hint": "ກົດຍ້ອນກັບເພື່ອນຳໜ້າເຫຼົ່ານັ້ນກັບມາ.",
+  "sheets.picked": "ເລືອກ {n} ໜ້າແລ້ວ. ຄລິກຂວາທີ່ໜຶ່ງເພື່ອແທນທີ່ໜ້າເຫຼົ່ານັ້ນ.",
+  "sheets.ctx.label": "ຄຳສັ່ງໜ້າ",
+  "sheets.ctx.replace": "ແທນທີ່ໜ້າຈາກ PDF…",
+  "sheets.ctx.replace_many": "ແທນທີ່ {n} ໜ້າຈາກ PDF…",
+  "replace.intro": "ເລືອກໜ້າຂອງ {file} ({n} ໜ້າທັງໝົດ) ທີ່ຈະມາແທນທີ່ {what}."
 }

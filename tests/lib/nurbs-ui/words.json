@@ -1,0 +1,1604 @@
+{
+  "nurbs.ui.title": [
+    "Surfaces",
+    "The panel's heading (NURBS curves and surfaces).",
+    "Superficies"
+  ],
+  "nurbs.ui.open": [
+    "Open the Surfaces panel",
+    "Button that loads the panel.",
+    "Abrir el panel Superficies"
+  ],
+  "nurbs.ui.intro": [
+    "NURBS curves and untrimmed surfaces with measured continuity (G0, G1, G2). Sizes are in millimeters.",
+    "One line under the heading.",
+    "Curvas NURBS y superficies sin recortar con continuidad medida (G0, G1, G2). Las medidas están en milímetros."
+  ],
+  "nurbs.ui.g.curves": [
+    "Curves",
+    "Command group.",
+    "Curvas"
+  ],
+  "nurbs.ui.g.surfaces": [
+    "Surfaces",
+    "Command group.",
+    "Superficies"
+  ],
+  "nurbs.ui.g.match": [
+    "Match and blend",
+    "Command group.",
+    "Igualar y fundir"
+  ],
+  "nurbs.ui.need.points": [
+    "Type at least {n} points, one per line (x, y, z in mm), or pick them in the view.",
+    "What a command still needs.",
+    "Escriba al menos {n} puntos, uno por línea (x, y, z en mm), o selecciónelos en la vista."
+  ],
+  "nurbs.ui.need.curve": [
+    "Pick a curve ({have} of {n}).",
+    "What a command still needs.",
+    "Seleccione una curva ({have} de {n})."
+  ],
+  "nurbs.ui.need.surface": [
+    "Pick a surface ({have} of {n}).",
+    "What a command still needs.",
+    "Seleccione una superficie ({have} de {n})."
+  ],
+  "nurbs.ui.need.edge": [
+    "Pick a surface edge ({have} of {n}): click near the edge in the view, or an edge button in the list.",
+    "What a command still needs.",
+    "Seleccione un borde de superficie ({have} de {n}): haga clic cerca del borde en la vista o en un botón de borde de la lista."
+  ],
+  "nurbs.ui.need.end": [
+    "Pick a curve end ({have} of {n}): click near the end in the view, or Start / End in the list.",
+    "What a command still needs.",
+    "Seleccione un extremo de curva ({have} de {n}): haga clic cerca del extremo en la vista o en Inicio / Fin de la lista."
+  ],
+  "nurbs.ui.ready": [
+    "Ready: check the options and press Make.",
+    "All picks are in.",
+    "Listo: revise las opciones y pulse Crear."
+  ],
+  "nurbs.ui.run": [
+    "Make",
+    "Runs the command.",
+    "Crear"
+  ],
+  "nurbs.ui.back": [
+    "Undo last pick",
+    "Removes the last pick.",
+    "Deshacer la última selección"
+  ],
+  "nurbs.ui.cancel": [
+    "Cancel",
+    "Stops the command.",
+    "Cancelar"
+  ],
+  "nurbs.ui.pick": [
+    "Pick",
+    "Adds this item to the command.",
+    "Seleccionar"
+  ],
+  "nurbs.ui.points.label": [
+    "Points (x, y, z in mm, one per line)",
+    "Field label.",
+    "Puntos (x, y, z en mm, uno por línea)"
+  ],
+  "nurbs.ui.points.pick": [
+    "Pick points in the view",
+    "Click points in 3D; Enter or a double click ends.",
+    "Seleccionar puntos en la vista"
+  ],
+  "nurbs.ui.points.hint": [
+    "Click points for the curve ({n} so far). Enter or a double click finishes, Esc cancels.",
+    "Status while picking points.",
+    "Haga clic en los puntos de la curva ({n} hasta ahora). Intro o un doble clic termina, Esc cancela."
+  ],
+  "nurbs.ui.pick.hint": [
+    "Click a curve or surface in the view (near an edge or an end when the command asks for one). Esc stops.",
+    "Status while picking items.",
+    "Haga clic en una curva o superficie de la vista (cerca de un borde o extremo si el comando lo pide). Esc detiene."
+  ],
+  "nurbs.ui.pick.miss": [
+    "That is not what the command needs next.",
+    "A pick that does not fit.",
+    "Eso no es lo que el comando necesita ahora."
+  ],
+  "nurbs.ui.sub.u0": [
+    "Edge u0",
+    "Surface edge where u starts.",
+    "Borde u0"
+  ],
+  "nurbs.ui.sub.u1": [
+    "Edge u1",
+    "Surface edge where u ends.",
+    "Borde u1"
+  ],
+  "nurbs.ui.sub.v0": [
+    "Edge v0",
+    "Surface edge where v starts.",
+    "Borde v0"
+  ],
+  "nurbs.ui.sub.v1": [
+    "Edge v1",
+    "Surface edge where v ends.",
+    "Borde v1"
+  ],
+  "nurbs.ui.sub.start": [
+    "Start",
+    "Curve start.",
+    "Inicio"
+  ],
+  "nurbs.ui.sub.end": [
+    "End",
+    "Curve end.",
+    "Fin"
+  ],
+  "nurbs.ui.kind.curve": [
+    "Curve",
+    "Item kind.",
+    "Curva"
+  ],
+  "nurbs.ui.kind.surface": [
+    "Surface",
+    "Item kind.",
+    "Superficie"
+  ],
+  "nurbs.ui.items": [
+    "Curves and surfaces",
+    "List heading.",
+    "Curvas y superficies"
+  ],
+  "nurbs.ui.empty": [
+    "Nothing yet. Start with Curve through points under Curves.",
+    "Empty list.",
+    "Nada todavía. Empiece con Curva por puntos en Curvas."
+  ],
+  "nurbs.ui.edge": [
+    "Edge",
+    "Continuity table column.",
+    "Borde"
+  ],
+  "nurbs.ui.hide": [
+    "Hide",
+    "Hide an item.",
+    "Ocultar"
+  ],
+  "nurbs.ui.show": [
+    "Show",
+    "Show an item.",
+    "Mostrar"
+  ],
+  "nurbs.ui.rename": [
+    "Rename",
+    "Rename an item.",
+    "Cambiar nombre"
+  ],
+  "nurbs.ui.delete": [
+    "Delete",
+    "Delete an item.",
+    "Eliminar"
+  ],
+  "nurbs.ui.undo": [
+    "Undo",
+    "The panel's own undo.",
+    "Deshacer"
+  ],
+  "nurbs.ui.redo": [
+    "Redo",
+    "The panel's own redo.",
+    "Rehacer"
+  ],
+  "nurbs.ui.undid": [
+    "Surfaces: undid {what}.",
+    "Status line.",
+    "Superficies: se deshizo {what}."
+  ],
+  "nurbs.ui.redid": [
+    "Surfaces: redid {what}.",
+    "Status line.",
+    "Superficies: se rehízo {what}."
+  ],
+  "nurbs.ui.view": [
+    "Show as",
+    "View mode select label.",
+    "Mostrar como"
+  ],
+  "nurbs.ui.mode.shaded": [
+    "Shaded",
+    "View mode.",
+    "Sombreado"
+  ],
+  "nurbs.ui.mode.zebra": [
+    "Zebra stripes",
+    "View mode.",
+    "Rayas de cebra"
+  ],
+  "nurbs.ui.mode.curvature": [
+    "Curvature (Gaussian)",
+    "View mode.",
+    "Curvatura (gaussiana)"
+  ],
+  "nurbs.ui.cvs": [
+    "Control points",
+    "Show the control nets.",
+    "Puntos de control"
+  ],
+  "nurbs.ui.krange": [
+    "Gaussian curvature shown from {min} (blue, saddle) to {max} (red, dome) 1/mm²; white is flat.",
+    "Curvature legend.",
+    "Curvatura gaussiana de {min} (azul, silla) a {max} (rojo, cúpula) 1/mm²; el blanco es plano."
+  ],
+  "nurbs.ui.done": [
+    "Surfaces: {what} done.",
+    "Status line.",
+    "Superficies: {what} hecho."
+  ],
+  "nurbs.ui.deviation": [
+    "Largest deviation measured: {mm} mm.",
+    "A fitted command's measured deviation.",
+    "Mayor desviación medida: {mm} mm."
+  ],
+  "nurbs.ui.export.step": [
+    "STEP…",
+    "Export button.",
+    "STEP…"
+  ],
+  "nurbs.ui.export.iges": [
+    "IGES…",
+    "Export button.",
+    "IGES…"
+  ],
+  "nurbs.ui.export.ccnurbs": [
+    "Patch set…",
+    "Export the .ccnurbs file.",
+    "Conjunto de parches…"
+  ],
+  "nurbs.ui.exported": [
+    "Saved {file}.",
+    "Status line.",
+    "Se guardó {file}."
+  ],
+  "nurbs.ui.import": [
+    "Import…",
+    "Import STEP, IGES or a patch set.",
+    "Importar…"
+  ],
+  "nurbs.ui.imported": [
+    "Added {n} curves and surfaces from {file}.",
+    "Status line.",
+    "Se agregaron {n} curvas y superficies de {file}."
+  ],
+  "nurbs.ui.opt.degree": [
+    "Degree",
+    "Option.",
+    "Grado"
+  ],
+  "nurbs.ui.opt.at": [
+    "Where (0 to 1 along it)",
+    "Option.",
+    "Dónde (0 a 1 a lo largo)"
+  ],
+  "nurbs.ui.opt.times": [
+    "How many times",
+    "Option.",
+    "Cuántas veces"
+  ],
+  "nurbs.ui.opt.tol": [
+    "Tolerance (mm)",
+    "Option.",
+    "Tolerancia (mm)"
+  ],
+  "nurbs.ui.opt.by": [
+    "Raise by",
+    "Option.",
+    "Elevar en"
+  ],
+  "nurbs.ui.opt.count": [
+    "Control points",
+    "Option.",
+    "Puntos de control"
+  ],
+  "nurbs.ui.opt.continuity": [
+    "Continuity",
+    "Option.",
+    "Continuidad"
+  ],
+  "nurbs.ui.opt.bulge": [
+    "Bulge at each end",
+    "Option (two numbers).",
+    "Abombado en cada extremo"
+  ],
+  "nurbs.ui.opt.dir": [
+    "Direction",
+    "Option (a vector in mm, or u / v).",
+    "Dirección"
+  ],
+  "nurbs.ui.opt.origin": [
+    "Axis point (mm)",
+    "Option.",
+    "Punto del eje (mm)"
+  ],
+  "nurbs.ui.opt.axis": [
+    "Axis direction",
+    "Option.",
+    "Dirección del eje"
+  ],
+  "nurbs.ui.opt.angle": [
+    "Angle (degrees)",
+    "Option.",
+    "Ángulo (grados)"
+  ],
+  "nurbs.ui.opt.frame": [
+    "Profile follows",
+    "Option.",
+    "El perfil sigue"
+  ],
+  "nurbs.ui.opt.frame.rmf": [
+    "The rail (turns with it)",
+    "Sweep frame.",
+    "El riel (gira con él)"
+  ],
+  "nurbs.ui.opt.frame.fixed": [
+    "Fixed (keeps its direction)",
+    "Sweep frame.",
+    "Fijo (mantiene su dirección)"
+  ],
+  "nurbs.ui.opt.dir.u": [
+    "u",
+    "Surface direction.",
+    "u"
+  ],
+  "nurbs.ui.opt.dir.v": [
+    "v",
+    "Surface direction.",
+    "v"
+  ],
+  "nurbs.ui.opt.keep_height": [
+    "Keep the profile's height",
+    "Option.",
+    "Mantener la altura del perfil"
+  ],
+  "nurbs.ui.opt.distance": [
+    "Distance (mm)",
+    "Option.",
+    "Distancia (mm)"
+  ],
+  "nurbs.ui.opt.length": [
+    "Length (mm)",
+    "Option.",
+    "Longitud (mm)"
+  ],
+  "nurbs.ui.opt.nu": [
+    "Control points in u",
+    "Option.",
+    "Puntos de control en u"
+  ],
+  "nurbs.ui.opt.nv": [
+    "Control points in v",
+    "Option.",
+    "Puntos de control en v"
+  ],
+  "nurbs.ui.opt.du": [
+    "Degree in u",
+    "Option.",
+    "Grado en u"
+  ],
+  "nurbs.ui.opt.dv": [
+    "Degree in v",
+    "Option.",
+    "Grado en v"
+  ],
+  "nurbs.ui.opt.profiles": [
+    "How many of the picked curves are profiles (the rest are guides)",
+    "Option of the curve network.",
+    "Cuántas de las curvas seleccionadas son perfiles (el resto son guías)"
+  ],
+  "nurbs.ui.err.option": [
+    "That option cannot be set.",
+    "Error.",
+    "Esa opción no se puede establecer."
+  ],
+  "nurbs.ui.err.number": [
+    "Type a number.",
+    "Error.",
+    "Escriba un número."
+  ],
+  "nurbs.ui.err.whole": [
+    "Type a whole number.",
+    "Error.",
+    "Escriba un número entero."
+  ],
+  "nurbs.ui.err.range": [
+    "Type a number from {min} to {max}.",
+    "Error.",
+    "Escriba un número de {min} a {max}."
+  ],
+  "nurbs.ui.err.zero": [
+    "The distance cannot be zero.",
+    "Error.",
+    "La distancia no puede ser cero."
+  ],
+  "nurbs.ui.err.continuity": [
+    "Choose a continuity from the list.",
+    "Error.",
+    "Elija una continuidad de la lista."
+  ],
+  "nurbs.ui.err.vec3": [
+    "Type three numbers: x, y, z.",
+    "Error.",
+    "Escriba tres números: x, y, z."
+  ],
+  "nurbs.ui.err.pair": [
+    "Type two numbers.",
+    "Error.",
+    "Escriba dos números."
+  ],
+  "nurbs.ui.err.points": [
+    "Each line needs two or three numbers (x, y, z).",
+    "Error.",
+    "Cada línea necesita dos o tres números (x, y, z)."
+  ],
+  "nurbs.ui.err.no_command": [
+    "Choose a command first.",
+    "Error.",
+    "Elija primero un comando."
+  ],
+  "nurbs.ui.err.failed": [
+    "That did not work: {error}",
+    "Error.",
+    "Eso no funcionó: {error}"
+  ],
+  "nurbs.ui.err.import_empty": [
+    "The file has no curves or surfaces this panel can read.",
+    "Error.",
+    "El archivo no tiene curvas ni superficies que este panel pueda leer."
+  ],
+  "nurbs.ui.err.export_empty": [
+    "There is nothing to save yet.",
+    "Error.",
+    "Todavía no hay nada que guardar."
+  ],
+  "nurbs.ui.undo.label": [
+    "Surfaces",
+    "Undo label prefix.",
+    "Superficies"
+  ],
+  "nurbs.ui.g.trim": [
+    "Trim",
+    "Command group: cut away part of a surface.",
+    "Recortar"
+  ],
+  "nurbs.ui.opt.u0": [
+    "From across (0–1)",
+    "Option: where the trim starts across the surface, as a share.",
+    "Desde el ancho (0–1)"
+  ],
+  "nurbs.ui.opt.u1": [
+    "To across (0–1)",
+    "Option: where the trim ends across the surface, as a share.",
+    "Hasta el ancho (0–1)"
+  ],
+  "nurbs.ui.opt.v0": [
+    "From along (0–1)",
+    "Option: where the trim starts along the surface, as a share.",
+    "Desde el largo (0–1)"
+  ],
+  "nurbs.ui.opt.v1": [
+    "To along (0–1)",
+    "Option: where the trim ends along the surface, as a share.",
+    "Hasta el largo (0–1)"
+  ],
+  "nurbs.ui.opt.u": [
+    "Centre across (0–1)",
+    "Option: circle centre across the surface, as a share.",
+    "Centro a lo ancho (0–1)"
+  ],
+  "nurbs.ui.opt.v": [
+    "Centre along (0–1)",
+    "Option: circle centre along the surface, as a share.",
+    "Centro a lo largo (0–1)"
+  ],
+  "nurbs.ui.opt.r": [
+    "Radius (share, 0.001–0.5)",
+    "Option: circle radius as a share of the surface.",
+    "Radio (proporción, 0.001–0.5)"
+  ],
+  "nurbs.ui.opt.hole": [
+    "Cut a hole (otherwise keep only this part)",
+    "Option: the loop removes its inside rather than keeping it.",
+    "Hacer un agujero (si no, se conserva solo esta parte)"
+  ],
+  "nurbs.ui.trimmed": [
+    "trimmed, {holes} holes",
+    "Item list: a surface with a trim.",
+    "recortada, {holes} agujeros"
+  ],
+  "nurbs.ui.g.solids": [
+    "Solids",
+    "Command group.",
+    "Sólidos"
+  ],
+  "nurbs.ui.solids": [
+    "Solids",
+    "Heading of the list of solids.",
+    "Sólidos"
+  ],
+  "nurbs.ui.need.solid": [
+    "Pick a solid ({have} of {n}): click one of its faces in the view, or Pick in the Solids list.",
+    "What a command still needs.",
+    "Seleccione un sólido ({have} de {n}): haga clic en una de sus caras en la vista, o en Seleccionar en la lista Sólidos."
+  ],
+  "nurbs.ui.need.more_surface": [
+    "Pick the surfaces that close the solid ({have} picked), or press Make to use every shown surface that is not in a solid yet.",
+    "solid.make: picks are optional.",
+    "Seleccione las superficies que cierran el sólido ({have} seleccionadas), o pulse Crear para usar todas las superficies visibles que aún no están en un sólido."
+  ],
+  "nurbs.ui.need.more_curve": [
+    "Pick more closed flat curves if you like ({have} picked): a curve inside another becomes a hole. Then press Make.",
+    "surface.planar: extra picks are optional.",
+    "Seleccione más curvas planas cerradas si quiere ({have} seleccionadas): una curva dentro de otra se vuelve un agujero. Luego pulse Crear."
+  ],
+  "nurbs.ui.planar.done": [
+    "Flat surface: {n} surface(s), area {area} mm², the curves lie within {flat} mm of one plane.",
+    "Status line after Flat surface.",
+    "Superficie plana: {n} superficie(s), área {area} mm², las curvas quedan a {flat} mm de un plano."
+  ],
+  "nurbs.ui.opt.start_kind": [
+    "Start",
+    "Option of Loft: how the surface leaves the first curve.",
+    "Inicio"
+  ],
+  "nurbs.ui.opt.end_kind": [
+    "End",
+    "Option of Loft: how the surface leaves the last curve.",
+    "Final"
+  ],
+  "nurbs.ui.opt.start_dir": [
+    "Start direction (x, y, z)",
+    "Option of Loft.",
+    "Dirección del inicio (x, y, z)"
+  ],
+  "nurbs.ui.opt.end_dir": [
+    "End direction (x, y, z)",
+    "Option of Loft.",
+    "Dirección del final (x, y, z)"
+  ],
+  "nurbs.ui.opt.start_strength": [
+    "Start strength (0 = free)",
+    "Option of Loft: how far the surface keeps its leaving direction; 1 is as far as the next curve.",
+    "Intensidad del inicio (0 = libre)"
+  ],
+  "nurbs.ui.opt.end_strength": [
+    "End strength (0 = free)",
+    "Option of Loft.",
+    "Intensidad del final (0 = libre)"
+  ],
+  "nurbs.ui.opt.endkind.free": [
+    "Free",
+    "Loft end condition.",
+    "Libre"
+  ],
+  "nurbs.ui.opt.endkind.normal": [
+    "Square to the section",
+    "Loft end condition: leaves along the normal of the curve's plane.",
+    "Perpendicular a la sección"
+  ],
+  "nurbs.ui.opt.endkind.direction": [
+    "Along a direction",
+    "Loft end condition.",
+    "En una dirección"
+  ],
+  "nurbs.ui.opt.endkind.tangent": [
+    "Tangent to a surface",
+    "Loft end condition: runs smoothly into the surface beside it (pick its edge).",
+    "Tangente a una superficie"
+  ],
+  "nurbs.ui.opt.endkind.curvature": [
+    "Curvature with a surface",
+    "Loft end condition: tangent and matching curvature (pick the surface's edge).",
+    "Curvatura con una superficie"
+  ],
+  "nurbs.ui.loft.side.start": [
+    "At the start",
+    "Status line of Loft.",
+    "Al inicio"
+  ],
+  "nurbs.ui.loft.side.end": [
+    "At the end",
+    "Status line of Loft.",
+    "Al final"
+  ],
+  "nurbs.ui.loft.normal": [
+    "{side}: square to the section (strength {s}).",
+    "Status line of Loft.",
+    "{side}: perpendicular a la sección (intensidad {s})."
+  ],
+  "nurbs.ui.loft.direction": [
+    "{side}: along ({x}, {y}, {z}) (strength {s}).",
+    "Status line of Loft.",
+    "{side}: en la dirección ({x}, {y}, {z}) (intensidad {s})."
+  ],
+  "nurbs.ui.loft.tangent": [
+    "{side}: tangent to the surface edge, largest angle {angle}°, gap {gap} mm.",
+    "Status line of Loft; measured on the finished surface.",
+    "{side}: tangente al borde de la superficie, ángulo máximo {angle}°, separación {gap} mm."
+  ],
+  "nurbs.ui.loft.curvature": [
+    "{side}: curvature matched to the surface edge, largest angle {angle}°, gap {gap} mm, curvature difference {dk} per mm.",
+    "Status line of Loft; measured on the finished surface.",
+    "{side}: curvatura ajustada al borde de la superficie, ángulo máximo {angle}°, separación {gap} mm, diferencia de curvatura {dk} por mm."
+  ],
+  "nurbs.ui.solid.none": [
+    "No solids yet. Make a box, cylinder or sphere, or group surfaces that close a volume.",
+    "Empty Solids list.",
+    "Aún no hay sólidos. Cree una caja, un cilindro o una esfera, o agrupe superficies que cierren un volumen."
+  ],
+  "nurbs.ui.solid.faces": [
+    "{n} faces",
+    "Solids list: how many faces.",
+    "{n} caras"
+  ],
+  "nurbs.ui.solid.face_of": [
+    "face of {name}",
+    "Item row: the surface is a face of a solid.",
+    "cara de {name}"
+  ],
+  "nurbs.ui.solid.ungroup": [
+    "Ungroup (keep the faces)",
+    "Solids list button.",
+    "Desagrupar (conservar las caras)"
+  ],
+  "nurbs.ui.solid.delete": [
+    "Delete the solid and its faces",
+    "Solids list button.",
+    "Eliminar el sólido y sus caras"
+  ],
+  "nurbs.ui.solid.loading": [
+    "Loading the solid engine…",
+    "Status while manifold-3d loads.",
+    "Cargando el motor de sólidos…"
+  ],
+  "nurbs.ui.solid.made": [
+    "{what}: done. Volume {volume} mm³, area {area} mm² (measured on triangles within {tol} mm of the surfaces).",
+    "After making a solid.",
+    "{what}: hecho. Volumen {volume} mm³, área {area} mm² (medidos en triángulos a menos de {tol} mm de las superficies)."
+  ],
+  "nurbs.ui.solid.bool_done": [
+    "{what}: done, {faces} faces, volume {volume} mm³. The engine's points moved up to {dev} mm to sit on the exact surfaces (tolerance {tol} mm); intersection points lie within {res} mm of both surfaces.",
+    "After a Boolean: measured numbers.",
+    "{what}: hecho, {faces} caras, volumen {volume} mm³. Los puntos del motor se movieron hasta {dev} mm para quedar sobre las superficies exactas (tolerancia {tol} mm); los puntos de intersección están a menos de {res} mm de ambas superficies."
+  ],
+  "nurbs.ui.solid.bool_exact": [
+    "{what}: done, {faces} faces, volume {volume} mm³. Exact: the new edges are true lines, circles and ellipses where the surfaces meet, and the volume comes from the surfaces themselves, not from triangles.",
+    "After a Boolean that ran on the exact surfaces (planes, cylinders, cones, spheres).",
+    "{what}: hecho, {faces} caras, volumen {volume} mm³. Exacto: las aristas nuevas son rectas, círculos y elipses verdaderos donde se cruzan las superficies, y el volumen sale de las propias superficies, no de triángulos."
+  ],
+  "nurbs.ui.solid.closes": [
+    "The new faces close again (volume {volume} mm³).",
+    "After a Boolean: the check passed.",
+    "Las caras nuevas vuelven a cerrar (volumen {volume} mm³)."
+  ],
+  "nurbs.ui.solid.open_again": [
+    "Check: sewn again from the exact faces, {n} edges stay open. Undo, or try a smaller tolerance.",
+    "After a Boolean: the check failed.",
+    "Comprobación: cosidas de nuevo a partir de las caras exactas, quedan {n} bordes abiertos. Deshaga, o pruebe una tolerancia menor."
+  ],
+  "nurbs.ui.opt.corner": [
+    "Corner (mm)",
+    "Option: x, y, z of the box corner.",
+    "Esquina (mm)"
+  ],
+  "nurbs.ui.opt.size": [
+    "Size (mm)",
+    "Option: width, depth, height.",
+    "Tamaño (mm)"
+  ],
+  "nurbs.ui.opt.base": [
+    "Base center (mm)",
+    "Option: the middle of the cylinder base.",
+    "Centro de la base (mm)"
+  ],
+  "nurbs.ui.opt.center": [
+    "Center (mm)",
+    "Option: the middle of the sphere.",
+    "Centro (mm)"
+  ],
+  "nurbs.ui.opt.radius": [
+    "Radius (mm)",
+    "Option.",
+    "Radio (mm)"
+  ],
+  "nurbs.ui.opt.height": [
+    "Height (mm)",
+    "Option.",
+    "Altura (mm)"
+  ],
+  "nurbs.ui.opt.keep": [
+    "Keep the two solids",
+    "Option: leave the inputs in place.",
+    "Conservar los dos sólidos"
+  ],
+  "nurbs.ui.solid.bake_mc": [
+    "Add to the model",
+    "Solids list button in ModelCraft: the solid becomes a closed group.",
+    "Añadir al modelo"
+  ],
+  "nurbs.ui.solid.bake_name": [
+    "Solid {id}",
+    "Default name of a baked solid.",
+    "Sólido {id}"
+  ],
+  "nurbs.ui.solid.baked_mc": [
+    "{name} is in the model as a closed group: {n} triangles within 0.05 mm of its surfaces, volume {volume} mm³. The exact solid stays here.",
+    "After Add to the model.",
+    "{name} está en el modelo como un grupo cerrado: {n} triángulos a menos de 0,05 mm de sus superficies, volumen {volume} mm³. El sólido exacto sigue aquí."
+  ],
+  "nurbs.ui.solid.bake_pc": [
+    "Bake into the part",
+    "Solids list button and dialog button in PartCraft.",
+    "Integrar en la pieza"
+  ],
+  "nurbs.ui.solid.bake_title": [
+    "Bake a solid into the part",
+    "Dialog title.",
+    "Integrar un sólido en la pieza"
+  ],
+  "nurbs.ui.solid.bake_intro": [
+    "The solid becomes a body of the part, as an opened STL does: its faces as triangles within the tolerance, added to the part, cut from it or intersected with it. It is one step in the part's undo; the exact solid stays in Surfaces.",
+    "Dialog text.",
+    "El sólido se convierte en un cuerpo de la pieza, como un STL abierto: sus caras como triángulos dentro de la tolerancia, sumado a la pieza, restado de ella o intersecado con ella. Es un paso en el deshacer de la pieza; el sólido exacto sigue en Superficies."
+  ],
+  "nurbs.ui.solid.bake_which": [
+    "Solid",
+    "Dialog field.",
+    "Sólido"
+  ],
+  "nurbs.ui.solid.bake_tol": [
+    "Tolerance (mm)",
+    "Dialog field: how far the triangles may be from the surfaces.",
+    "Tolerancia (mm)"
+  ],
+  "nurbs.ui.solid.bake_bad_tol": [
+    "The tolerance must be from 0.001 to 10 mm.",
+    "Bad tolerance.",
+    "La tolerancia debe estar entre 0,001 y 10 mm."
+  ],
+  "nurbs.ui.solid.bake_big": [
+    "That tolerance gives {n} triangles, too many for one body. Try a larger tolerance.",
+    "Too many triangles.",
+    "Esa tolerancia da {n} triángulos, demasiados para un cuerpo. Pruebe una tolerancia mayor."
+  ],
+  "nurbs.ui.solid.bake_none": [
+    "There is no solid to bake yet: make one in the Solids group of the panel.",
+    "Bake with no solids.",
+    "Todavía no hay ningún sólido que integrar: cree uno en el grupo Sólidos del panel."
+  ],
+  "nurbs.ui.solid.bake_undo": [
+    "Bake a solid",
+    "Undo label.",
+    "Integrar un sólido"
+  ],
+  "nurbs.ui.solid.bake_file": [
+    "Surfaces: {name}",
+    "Where the baked body came from (shown like a file name).",
+    "Superficies: {name}"
+  ],
+  "nurbs.ui.solid.bake_failed": [
+    "The part did not build with the baked solid: {why}. Undo takes it back.",
+    "The kernel refused the body.",
+    "La pieza no se construyó con el sólido integrado: {why}. Deshacer lo retira."
+  ],
+  "nurbs.ui.solid.baked_pc": [
+    "{name} baked into the part ({op}): {n} triangles, volume {volume} mm³. The exact solid stays in Surfaces.",
+    "After a bake.",
+    "{name} integrado en la pieza ({op}): {n} triángulos, volumen {volume} mm³. El sólido exacto sigue en Superficies."
+  ],
+  "nurbs.ui.tb.bake": [
+    "Bake",
+    "Toolbar button.",
+    "Integrar"
+  ],
+  "nurbs.ui.tb.bake.title": [
+    "Bake a NURBS solid into the part (add, cut or intersect)",
+    "Toolbar tooltip.",
+    "Integrar un sólido NURBS en la pieza (sumar, restar o intersecar)"
+  ],
+  "nurbs.ui.g.scan": [
+    "Scan",
+    "Command group: surfaces from a scanned mesh.",
+    "Escaneo"
+  ],
+  "nurbs.ui.scan.none": [
+    "Select a mesh first: the scan to fit surfaces to.",
+    "Fit to scan with no mesh chosen.",
+    "Seleccione primero una malla: el escaneo al que ajustar superficies."
+  ],
+  "nurbs.ui.scan.done": [
+    "Fitted {n} faces to {tris} triangles ({covered} % of the area). Measured from the scan to the faces: rms {rms} mm, largest {max} mm, {within} % of points within {tol} mm.",
+    "Result line of a scan fit.",
+    "Se ajustaron {n} caras a {tris} triángulos ({covered} % del área). Medido del escaneo a las caras: rms {rms} mm, máximo {max} mm, {within} % de los puntos a menos de {tol} mm."
+  ],
+  "nurbs.ui.scan.unfitted": [
+    "{n} pieces could not be fitted (listed below).",
+    "Pieces left out of a scan fit.",
+    "No se pudieron ajustar {n} piezas (abajo)."
+  ],
+  "nurbs.ui.scan.title": [
+    "Scan fit",
+    "Heading of the fit table.",
+    "Ajuste al escaneo"
+  ],
+  "nurbs.ui.scan.face": [
+    "Face",
+    "Column.",
+    "Cara"
+  ],
+  "nurbs.ui.scan.kind": [
+    "Kind",
+    "Column.",
+    "Tipo"
+  ],
+  "nurbs.ui.scan.tris": [
+    "Triangles",
+    "Column.",
+    "Triángulos"
+  ],
+  "nurbs.ui.scan.rms": [
+    "rms (mm)",
+    "Column: root mean square distance.",
+    "rms (mm)"
+  ],
+  "nurbs.ui.scan.max": [
+    "Largest (mm)",
+    "Column: largest distance.",
+    "Máximo (mm)"
+  ],
+  "nurbs.ui.scan.within": [
+    "Within tolerance",
+    "Column: share of points inside the tolerance.",
+    "Dentro de la tolerancia"
+  ],
+  "nurbs.ui.scan.trimmed": [
+    "trimmed",
+    "A face cut to the scan piece outline.",
+    "recortada"
+  ],
+  "nurbs.ui.scan.k.plane": [
+    "Plane",
+    "Kind of face.",
+    "Plano"
+  ],
+  "nurbs.ui.scan.k.cylinder": [
+    "Cylinder",
+    "Kind of face.",
+    "Cilindro"
+  ],
+  "nurbs.ui.scan.k.freeform": [
+    "Free-form",
+    "Kind of face.",
+    "Forma libre"
+  ],
+  "nurbs.ui.scan.k.sphere": [
+    "Sphere",
+    "Kind of face.",
+    "Esfera"
+  ],
+  "nurbs.ui.scan.k.cone": [
+    "Cone",
+    "Kind of face.",
+    "Cono"
+  ],
+  "nurbs.ui.scan.k.torus": [
+    "Torus",
+    "Kind of face: a ring-shaped round face, here the rounded rim where a flat face meets a cylinder or cone.",
+    "Torus"
+  ],
+  "nurbs.ui.scan.k.varfillet": [
+    "Variable fillet",
+    "Kind of face: a rounded edge whose radius changes along it.",
+    "Variable fillet"
+  ],
+  "nurbs.ui.scan.blendvar": [
+    "fillet, radius {a} to {b} mm",
+    "A rounded edge whose radius changes along it: the radius at one end and at the other.",
+    "fillet, radius {a} to {b} mm"
+  ],
+  "nurbs.ui.scan.ring": [
+    "ring radius {R} mm",
+    "Torus face: the radius of the ring (axis to the middle of the round), in the kind column.",
+    "ring radius {R} mm"
+  ],
+  "nurbs.ui.scan.radius": [
+    "radius {r} mm",
+    "Radius of a cylinder or sphere face, in the kind column.",
+    "radio {r} mm"
+  ],
+  "nurbs.ui.scan.halfangle": [
+    "half-angle {a}°",
+    "Half-angle of a cone face, in the kind column.",
+    "semiángulo {a}°"
+  ],
+  "nurbs.ui.scan.blend": [
+    "fillet, radius {r} mm",
+    "A round face that runs tangent into two or more other faces (a rounded edge or corner).",
+    "empalme, radio {r} mm"
+  ],
+  "nurbs.ui.scan.fillets": [
+    "{n} rounded edges or corners (fillets) were found, each with its radius.",
+    "Part of the scan result line.",
+    "Se encontraron {n} aristas o esquinas redondeadas (empalmes), cada una con su radio."
+  ],
+  "nurbs.ui.scan.devmap": [
+    "Show the deviation map",
+    "Checkbox: colour the scan points by their distance to the fitted faces.",
+    "Mostrar el mapa de desviación"
+  ],
+  "nurbs.ui.scan.devlegend": [
+    "Colours show how far each scan point is from its face: blue on the face, green halfway, red at {tol} mm or more. Measured from the scan to the face only.",
+    "Legend of the deviation map.",
+    "Los colores muestran qué tan lejos está cada punto del escaneo de su cara: azul sobre la cara, verde a la mitad, rojo a {tol} mm o más. Se mide solo del escaneo a la cara."
+  ],
+  "nurbs.ui.scan.u.folded": [
+    "{tris} triangles fold back on themselves, so one surface cannot follow them",
+    "Why a piece was not fitted.",
+    "{tris} triángulos se pliegan sobre sí mismos, así que una sola superficie no los puede seguir"
+  ],
+  "nurbs.ui.scan.u.small": [
+    "{tris} triangles are too small a piece",
+    "Why a piece was not fitted.",
+    "{tris} triángulos son una pieza demasiado pequeña"
+  ],
+  "nurbs.ui.scan.u.trim": [
+    "{tris} triangles could not be outlined",
+    "Why a piece was not fitted.",
+    "{tris} triángulos no se pudieron delinear"
+  ],
+  "nurbs.ui.scan.unfitted_list": [
+    "Not fitted: {list}.",
+    "List of pieces left out.",
+    "Sin ajustar: {list}."
+  ],
+  "nurbs.ui.scan.note": [
+    "The error is measured from the scan points to the closest point of each face, not the other way round. {ign} % of the area was too small to fit and is not covered. Review the faces before relying on them.",
+    "Honest note under the fit table.",
+    "El error se mide desde los puntos del escaneo hasta el punto más cercano de cada cara, no al revés. El {ign} % del área era demasiado pequeña para ajustarse y no está cubierta. Revise las caras antes de confiar en ellas."
+  ],
+  "nurbs.ui.opt.min_share": [
+    "Smallest piece (share of the area)",
+    "Option of Fit to scan.",
+    "Pieza más pequeña (parte del área)"
+  ],
+  "nurbs.ui.opt.max_patches": [
+    "Most faces",
+    "Option of Fit to scan.",
+    "Máximo de caras"
+  ],
+  "nurbs.ui.opt.gap": [
+    "Stitch distance (mm)",
+    "Option of Stitch to a solid: how far a loose edge may be from another face and still join.",
+    "Distancia de unión (mm)"
+  ],
+  "nurbs.ui.opt.radius2": [
+    "Radius at the end (mm, 0 = the same)",
+    "Fillet option: the radius at the far end of the edge; 0 keeps one radius.",
+    null
+  ],
+  "nurbs.ui.opt.section": [
+    "Section",
+    "Fillet option: the shape of the round between the two faces.",
+    null
+  ],
+  "nurbs.ui.opt.section.circular": [
+    "Circular",
+    "Fillet section choice: a plain circular arc (rolling ball).",
+    null
+  ],
+  "nurbs.ui.opt.section.conic": [
+    "Conic",
+    "Fillet section choice: a conic whose fullness is set by rho.",
+    null
+  ],
+  "nurbs.ui.opt.section.curvature": [
+    "Curvature",
+    "Fillet section choice: a round that matches each face's curvature at its edge, so it shows no line in reflections.",
+    null
+  ],
+  "nurbs.ui.opt.rho": [
+    "Rho (0.05 to 0.95: lower is flatter, higher is sharper)",
+    "Conic fillet option: where the round's shoulder lies between the chord and the corner.",
+    null
+  ],
+  "nurbs.ui.opt.distance2": [
+    "Second distance (mm, 0 = one distance)",
+    "Fillet option: how far the round reaches onto the second face; the radius box is then the distance on the first face. Needs Conic or Curvature.",
+    null
+  ],
+  "nurbs.ui.err.section_two": [
+    "Circular is not offered with two distances: choose Conic or Curvature, or set the second distance to 0.",
+    "Fillet: why Circular is greyed.",
+    null
+  ],
+  "nurbs.ui.solid.fillet_section": [
+    "Section: {section}{rho}{two}. Curvature difference across the touch lines: {curv} per mm.",
+    "After a fillet: the section shape and the measured curvature difference (about 1 / radius for a circular round on a flat face, near 0 for Curvature).",
+    null
+  ],
+  "nurbs.ui.solid.fillet_rho": [
+    "rho {rho}",
+    "Part of the fillet section line.",
+    null
+  ],
+  "nurbs.ui.solid.fillet_two": [
+    "reaching {d1} mm on the first face and {d2} mm on the second",
+    "Part of the fillet section line.",
+    null
+  ],
+  "nurbs.ui.opt.size": [
+    "Size",
+    "Fillet option: how the size of the round is given: one radius, radii at places along the edge, or a constant width.",
+    "Tamaño"
+  ],
+  "nurbs.ui.opt.size.radius": [
+    "Radius",
+    "Fillet size choice: one radius (or radius to radius at the end).",
+    "Radio"
+  ],
+  "nurbs.ui.opt.size.points": [
+    "Radius at points",
+    "Fillet size choice: a radius at places along the edge.",
+    "Radio en puntos"
+  ],
+  "nurbs.ui.opt.size.width": [
+    "Constant width",
+    "Fillet size choice: the chord between the two touch lines stays the same along the edge.",
+    "Ancho constante"
+  ],
+  "nurbs.ui.opt.law": [
+    "Between the points",
+    "Fillet option: how the radius runs from one point to the next.",
+    "Entre los puntos"
+  ],
+  "nurbs.ui.opt.law.smooth": [
+    "Smooth",
+    "Fillet law choice: a smooth curve through the radii, never swelling past the larger of two neighbours.",
+    "Suave"
+  ],
+  "nurbs.ui.opt.law.linear": [
+    "Straight",
+    "Fillet law choice: straight runs between the radii.",
+    "Recto"
+  ],
+  "nurbs.ui.opt.width": [
+    "Width (mm, the chord between the touch lines)",
+    "Fillet option for Constant width: the distance between where the round meets the two faces, kept along the whole edge.",
+    "Ancho (mm, la cuerda entre las líneas de contacto)"
+  ],
+  "nurbs.ui.fp.hint": [
+    "Places along the edge in percent from its first end, with the radius there. The ends use the radius above; a radius of 0 is allowed only at 0 or 100 and the round then tapers out a little short of that end. The places are drawn on the edge.",
+    "Fillet: help line over the list of radius points.",
+    "Lugares a lo largo de la arista en porcentaje desde su primer extremo, con el radio allí. Los extremos usan el radio de arriba; un radio 0 solo se admite en 0 o 100 y el redondeo se afina un poco antes de ese extremo. Los lugares se dibujan sobre la arista."
+  ],
+  "nurbs.ui.fp.at": [
+    "Place (%)",
+    "Fillet radius point: where along the edge, in percent.",
+    "Lugar (%)"
+  ],
+  "nurbs.ui.fp.radius": [
+    "Radius (mm)",
+    "Fillet radius point: the radius there.",
+    "Radio (mm)"
+  ],
+  "nurbs.ui.swap_sides": [
+    "Swap sides",
+    "Fillet button: exchanges the radius box and the second distance.",
+    "Intercambiar lados"
+  ],
+  "nurbs.ui.swap_sides.tip": [
+    "Exchange the radius (first face) and the second distance. With several edges, each edge swaps on its own first and second face.",
+    "Fillet: tooltip of Swap sides.",
+    "Intercambia el radio (primera cara) y la segunda distancia. Con varias aristas, cada arista se intercambia en su primera y segunda cara."
+  ],
+  "nurbs.ui.err.swap_none": [
+    "Swap sides needs a second distance above 0.",
+    "Fillet: Swap sides refused.",
+    "Intercambiar lados necesita una segunda distancia mayor que 0."
+  ],
+  "nurbs.ui.fp.add": [
+    "Add a point",
+    "Fillet: add a radius point in the widest gap.",
+    "Añadir un punto"
+  ],
+  "nurbs.ui.fp.remove": [
+    "Remove this point",
+    "Fillet: remove a radius point.",
+    "Quitar este punto"
+  ],
+  "nurbs.ui.err.point_many": [
+    "At most 30 radius points.",
+    "Fillet: too many radius points.",
+    "Como máximo 30 puntos de radio."
+  ],
+  "nurbs.ui.err.point_zero": [
+    "A radius of 0 is allowed only at 0 % or 100 % of the edge.",
+    "Fillet: zero radius in the middle of the edge.",
+    "Un radio 0 solo se admite en el 0 % o el 100 % de la arista."
+  ],
+  "nurbs.ui.err.point_twice": [
+    "Two points cannot sit at the same place.",
+    "Fillet: two radius points at one place.",
+    "Dos puntos no pueden estar en el mismo lugar."
+  ],
+  "nurbs.ui.solid.fillet_law": [
+    "Radius at the points ({law}): measured {radii} mm.",
+    "After a fillet with radius points: the radius measured on the built round at each point, in order along the edge.",
+    "Radio en los puntos ({law}): medido {radii} mm."
+  ],
+  "nurbs.ui.solid.fillet_taper": [
+    "The round tapers out; its stations stop {mm} mm short of the end.",
+    "After a fillet that tapers to nothing.",
+    "El redondeo se afina; sus estaciones paran {mm} mm antes del extremo."
+  ],
+  "nurbs.ui.solid.fillet_width": [
+    "Constant width {w} mm: the chord measured between the touch lines is {min} at the smallest and {max} at the largest.",
+    "After a fillet of constant width.",
+    "Ancho constante {w} mm: la cuerda medida entre las líneas de contacto es {min} la menor y {max} la mayor."
+  ],
+  "nurbs.ui.opt.corners": [
+    "Corners (sphere patch where three meet)",
+    "Several-edge fillet option: round a corner where three flat, square faces meet with a sphere patch; off keeps the fillets creased.",
+    null
+  ],
+  "nurbs.ui.opt.thickness": [
+    "Thickness (mm)",
+    "Thicken option.",
+    null
+  ],
+  "nurbs.ui.opt.flip": [
+    "Other side",
+    "Thicken option: thicken against the surface's normal.",
+    null
+  ],
+  "nurbs.ui.solid.fillet_done": [
+    "Fillet radius {r} mm: {n} sections, the lofted surface within {dev} mm of the rolling ball, meeting both faces within {angle}°.",
+    "After a fillet: what was measured.",
+    null
+  ],
+  "nurbs.ui.solid.fillet_var": [
+    "Fillet radius {r} to {r2} mm: {n} sections, the lofted surface within {dev} mm of the rolling ball, meeting both faces within {angle}°.",
+    "After a variable fillet: what was measured.",
+    null
+  ],
+  "nurbs.ui.solid.thicken_done": [
+    "{what}: {t} mm thick, volume {volume} mm³; the offset face is within {off} mm of the thickness everywhere it was measured (tolerance {tol} mm).",
+    "After thicken: what was measured.",
+    null
+  ],
+  "nurbs.ui.exported_shells": [
+    "{n} solid(s) written as one closed shell each; {open} written as separate faces (their faces did not pair up edge for edge).",
+    "After STEP export with solids.",
+    null
+  ],
+  "nurbs.ui.solid.fillet_edges": [
+    "{n} edges rounded in one step{corners}.",
+    "After a several-edge fillet; {corners} is empty or the corner sentence below.",
+    null
+  ],
+  "nurbs.ui.solid.fillet_corners": [
+    "; {sphere} corner(s) rounded as a sphere patch tangent to the three fillets, {mitre} corner(s) where two fillets run into each other along their intersection",
+    "Part of the several-edge fillet line.",
+    null
+  ],
+  "nurbs.ui.g.cage": [
+    "SubD cage",
+    "Command group: surfaces from a polygon mesh used as a cage.",
+    "Jaula SubD"
+  ],
+  "nurbs.ui.cage.none": [
+    "Select a mesh first: its quads are the cage.",
+    "SubD cage with no mesh chosen.",
+    "Seleccione primero una malla: sus cuadriláteros son la jaula."
+  ],
+  "nurbs.ui.cage.done": [
+    "Made {n} exact surfaces from {quads} cage quads: bicubic B-spline patches, the Catmull–Clark limit, not an approximation.",
+    "Result line of a SubD cage command.",
+    "Se crearon {n} superficies exactas a partir de {quads} cuadriláteros de la jaula: parches B-spline bicúbicos, el límite de Catmull–Clark, no una aproximación."
+  ],
+  "nurbs.ui.cage.boundary": [
+    "{n} quads on the cage's border were left out (the border has no exact patch here).",
+    "Why quads were left out.",
+    "Se omitieron {n} cuadriláteros del borde de la jaula (aquí el borde no tiene un parche exacto)."
+  ],
+  "nurbs.ui.cage.valence": [
+    "{n} quads that touch a vertex with other than four edges were left out: the limit surface there is not a finite set of patches.",
+    "Why quads were left out.",
+    "Se omitieron {n} cuadriláteros que tocan un vértice con un número de aristas distinto de cuatro: allí la superficie límite no es un conjunto finito de parches."
+  ],
+  "nurbs.ui.cage.open": [
+    "{n} quads were left out because their neighbours do not close up (a hole or a flipped face next to them).",
+    "Why quads were left out.",
+    "Se omitieron {n} cuadriláteros porque sus vecinos no se cierran (un agujero o una cara invertida a su lado)."
+  ],
+  "nurbs.ui.opt.copies": [
+    "Curves in between",
+    "Tween: how many curves to make between the two picked curves.",
+    "Curvas intermedias"
+  ],
+  "nurbs.ui.opt.match": [
+    "Match points by",
+    "Tween: how a point of one curve is paired with a point of the other.",
+    "Emparejar puntos por"
+  ],
+  "nurbs.ui.opt.match.param": [
+    "Parameter",
+    "Tween match choice.",
+    "Parámetro"
+  ],
+  "nurbs.ui.opt.match.length": [
+    "Arc length",
+    "Tween match choice.",
+    "Longitud de arco"
+  ],
+  "nurbs.ui.opt.refit": [
+    "Refit with fewer control points (uses the tolerance)",
+    "Tween: fit each new curve again within the tolerance.",
+    "Reajustar con menos puntos de control (usa la tolerancia)"
+  ],
+  "nurbs.ui.tween.done": [
+    "Tween made {n} curves in between, matched by {how}.",
+    "Status line after Tween.",
+    "Tween creó {n} curvas intermedias, emparejadas por {how}."
+  ],
+  "nurbs.ui.tween.turned": [
+    "The second curve was turned round so the ends line up.",
+    "Tween: curve direction flipped.",
+    "La segunda curva se invirtió para que los extremos coincidan."
+  ],
+  "nurbs.ui.tween.dev": [
+    "Largest fitting error {mm} mm.",
+    "Tween: deviation of a fitted curve.",
+    "Mayor error de ajuste: {mm} mm."
+  ],
+  "nurbs.ui.comb": [
+    "Curvature comb",
+    "Check box: draw a curvature comb on curves and surface edges.",
+    "Peine de curvatura"
+  ],
+  "nurbs.ui.iso": [
+    "Isocurves",
+    "Label of the isocurve count list.",
+    "Isocurvas"
+  ],
+  "nurbs.ui.iso_off": [
+    "Off",
+    "Isocurves: none drawn.",
+    "No"
+  ],
+  "nurbs.ui.comb_note": [
+    "Comb on {n} curves and edges, one scale: the longest tooth is a tenth of the biggest one. Largest curvature {k} 1/mm, which is a radius of {r} mm.",
+    "What the curvature comb shows, measured from the exact curves.",
+    "Peine en {n} curvas y bordes, a una sola escala: el diente más largo es una décima parte del más grande. Mayor curvatura {k} 1/mm, es decir un radio de {r} mm."
+  ],
+  "nurbs.ui.comb_flat": [
+    "Comb on {n} curves and edges: all of them are straight (no curvature).",
+    "The comb has nothing to show.",
+    "Peine en {n} curvas y bordes: todos son rectos (sin curvatura)."
+  ],
+  "nurbs.ui.iso.opt.dir": [
+    "Direction",
+    "Isocurve option.",
+    "Dirección"
+  ],
+  "nurbs.ui.iso.dir.u": [
+    "Along u",
+    "Isocurve direction: the curve runs in the u direction.",
+    "A lo largo de u"
+  ],
+  "nurbs.ui.iso.dir.v": [
+    "Along v",
+    "Isocurve direction: the curve runs in the v direction.",
+    "A lo largo de v"
+  ],
+  "nurbs.ui.iso.dir.both": [
+    "Both",
+    "Isocurve direction: one set each way.",
+    "Ambas"
+  ],
+  "nurbs.ui.iso.opt.at": [
+    "Where (0 to 1)",
+    "Isocurve option.",
+    "Dónde (0 a 1)"
+  ],
+  "nurbs.ui.iso.opt.count": [
+    "How many",
+    "Isocurve option.",
+    "Cuántas"
+  ],
+  "nurbs.ui.iso.opt.ends": [
+    "Include the edges",
+    "Isocurve option.",
+    "Incluir los bordes"
+  ],
+  "nurbs.ui.iso.done": [
+    "{n} curves made.",
+    "Status line after Isocurve.",
+    "Se crearon {n} curvas."
+  ],
+  "nurbs.ui.iso.trimmed": [
+    "The surface is trimmed: the curve runs over the whole surface under the trim.",
+    "Status line after Isocurve on a trimmed surface.",
+    "La superficie está recortada: la curva recorre toda la superficie bajo el recorte."
+  ],
+  "nurbs.ui.opt.method": [
+    "Rebuild",
+    "Rebuild curve: the field that chooses how.",
+    "Reconstruir"
+  ],
+  "nurbs.ui.opt.method.count": [
+    "By count",
+    "Rebuild curve: to a number of control points.",
+    "Por cantidad"
+  ],
+  "nurbs.ui.opt.method.tolerance": [
+    "To a tolerance",
+    "Rebuild curve: the fewest control points that stay within a distance.",
+    "Con una tolerancia"
+  ],
+  "nurbs.ui.rebuild.done": [
+    "Rebuild curve done: {n} control points kept (was {was}), greatest distance {mm} mm.",
+    "Result line of Rebuild curve.",
+    "Curva reconstruida: quedan {n} puntos de control (eran {was}), distancia máxima {mm} mm."
+  ],
+  "nurbs.ui.opt.holes": [
+    "Holes too",
+    "Curve from edges: also copy the borders of the holes of a face or trimmed surface.",
+    "También los agujeros"
+  ],
+  "nurbs.ui.edges.need": [
+    "Pick surfaces (in the view or the list) to copy their borders. {have} picked.",
+    "Curve from edges: what to pick, in an app without solid bodies to pick from.",
+    "Elija superficies (en la vista o en la lista) para copiar sus bordes. {have} elegidas."
+  ],
+  "nurbs.ui.edges.need_body": [
+    "Click edges or faces of the part, or pick surfaces, to copy their edges or borders. Click again to drop one. {have} picked.",
+    "Curve from edges: what to pick.",
+    "Haga clic en aristas o caras de la pieza, o elija superficies, para copiar sus aristas o bordes. Otro clic quita una. {have} elegidas."
+  ],
+  "nurbs.ui.edges.drop": [
+    "Remove from the list",
+    "Button beside a picked edge or face.",
+    "Quitar de la lista"
+  ],
+  "nurbs.ui.edges.done": [
+    "Curve from edges. Curves made: {n} (closed: {closed}). They are plain curves: they stay where they are when the model changes.",
+    "Result line.",
+    "Curvas desde aristas. Curvas creadas: {n} (cerradas: {closed}). Son curvas independientes: se quedan donde están cuando cambia el modelo."
+  ],
+  "nurbs.ui.edges.radii": [
+    "Exact radius: {r} mm.",
+    "Result line: radii of the circles and arcs copied.",
+    "Radio exacto: {r} mm."
+  ],
+  "nurbs.ui.edges.fitted": [
+    "Edges fitted through their points: {n}, within {mm} mm.",
+    "Result line: edges that are not straight or circular.",
+    "Aristas ajustadas a sus puntos: {n}, a menos de {mm} mm."
+  ],
+  "nurbs.ui.edges.holes_left": [
+    "Inner borders left out: {n} (tick Holes too to copy them).",
+    "Result line.",
+    "Bordes interiores omitidos: {n} (marque También los agujeros para copiarlos)."
+  ],
+  "nurbs.ui.edges.name.line": [
+    "Line",
+    "Name given to a copied straight edge.",
+    "Línea"
+  ],
+  "nurbs.ui.edges.name.arc": [
+    "Arc",
+    "Name given to a copied circular arc.",
+    "Arco"
+  ],
+  "nurbs.ui.edges.name.circle": [
+    "Circle",
+    "Name given to a copied circle.",
+    "Círculo"
+  ],
+  "nurbs.ui.edges.name.fit": [
+    "Edge curve",
+    "Name given to a copied curved edge.",
+    "Curva de arista"
+  ],
+  "nurbs.ui.edges.name.side": [
+    "Border",
+    "Name given to a copied surface border.",
+    "Borde"
+  ],
+  "nurbs.ui.edges.name.joined": [
+    "Joined edges",
+    "Name given to edges joined into one curve.",
+    "Aristas unidas"
+  ],
+  "nurbs.ui.edges.name.border": [
+    "Border",
+    "Name given to the border of a face.",
+    "Borde"
+  ],
+  "nurbs.ui.opt.along": [
+    "Direction",
+    "Project curve: which way the curve is thrown onto the surface.",
+    "Dirección"
+  ],
+  "nurbs.ui.opt.both": [
+    "Both senses",
+    "Project curve: also project against the direction, and keep the far side of a closed surface.",
+    "Ambos sentidos"
+  ],
+  "nurbs.ui.opt.along.x": [
+    "X",
+    "Project direction.",
+    "X"
+  ],
+  "nurbs.ui.opt.along.y": [
+    "Y",
+    "Project direction.",
+    "Y"
+  ],
+  "nurbs.ui.opt.along.z": [
+    "Z",
+    "Project direction.",
+    "Z"
+  ],
+  "nurbs.ui.opt.along.-x": [
+    "−X",
+    "Project direction.",
+    "−X"
+  ],
+  "nurbs.ui.opt.along.-y": [
+    "−Y",
+    "Project direction.",
+    "−Y"
+  ],
+  "nurbs.ui.opt.along.-z": [
+    "−Z",
+    "Project direction.",
+    "−Z"
+  ],
+  "nurbs.ui.opt.along.view": [
+    "View",
+    "Project along the way the view looks.",
+    "Vista"
+  ],
+  "nurbs.ui.opt.along.typed": [
+    "Typed",
+    "Project along a direction typed in.",
+    "Escrita"
+  ],
+  "nurbs.ui.project.on": [
+    "{curve} on {surface}",
+    "Name of a curve put onto a surface.",
+    "{curve} en {surface}"
+  ],
+  "nurbs.ui.project.done": [
+    "{what}: {n} piece(s), greatest distance from the surface {mm} mm (tolerance {tol} mm).",
+    "Status line after Project curve or Pull curve.",
+    "{what}: {n} pieza(s), distancia máxima a la superficie {mm} mm (tolerancia {tol} mm)."
+  ],
+  "nurbs.ui.project.silhouette": [
+    "A piece stops where the direction runs along the surface.",
+    "Project curve: a piece was ended at a silhouette.",
+    "Una pieza se detiene donde la dirección corre a lo largo de la superficie."
+  ],
+  "nurbs.ui.project.missed": [
+    "{n} curve and surface pair(s) gave nothing.",
+    "Project curve: some pairs found no hit.",
+    "{n} par(es) de curva y superficie no dieron nada."
+  ],
+  "nurbs.ui.opt.spacing": [
+    "Fold line spacing",
+    "Unroll option: distance between the fold lines drawn on the flat piece, in document units; 0 = none.",
+    "Separación de las líneas de doblez"
+  ],
+  "nurbs.ui.opt.max_stretch": [
+    "Largest stretch allowed (1 = 100 %)",
+    "Unroll option: a surface that would stretch more than this is refused.",
+    "Mayor estiramiento permitido (1 = 100 %)"
+  ],
+  "nurbs.ui.opt.approx": [
+    "Flatten a doubly curved surface approximately (it will stretch)",
+    "Unroll option: relax the flat piece so it fits as well as it can.",
+    "Aplanar de forma aproximada una superficie con doble curvatura (se estirará)"
+  ],
+  "nurbs.ui.unroll.take": [
+    "Pick the surface, then any curves on it to carry to the flat piece.",
+    "Hint on the Unroll card.",
+    "Elija la superficie y después las curvas sobre ella que se llevan a la pieza plana."
+  ],
+  "nurbs.ui.unroll.done": [
+    "Unrolled at true size: {w} by {h}. Area {flat} on the flat piece, {surf} on the surface; largest stretch {stretch} %.",
+    "Status line after Unroll.",
+    "Desenrollada a tamaño real: {w} por {h}. Área {flat} en la pieza plana, {surf} en la superficie; mayor estiramiento {stretch} %."
+  ],
+  "nurbs.ui.unroll.seam": [
+    "The surface closes on itself: the flat piece is cut along the seam, where the surface starts and ends.",
+    "Unroll of a closed surface.",
+    "La superficie se cierra sobre sí misma: la pieza plana se corta por la costura, donde la superficie empieza y termina."
+  ],
+  "nurbs.ui.unroll.approx": [
+    "Doubly curved: this flat piece is an approximation.",
+    "Unroll with the approximate option on a surface that needs it.",
+    "Doble curvatura: esta pieza plana es una aproximación."
+  ],
+  "nurbs.ui.unroll.folds": [
+    "{n} fold lines.",
+    "Unroll: fold lines drawn.",
+    "{n} líneas de doblez."
+  ],
+  "nurbs.ui.unroll.carried": [
+    "{n} curves carried to the flat piece.",
+    "Unroll: curves carried.",
+    "{n} curvas llevadas a la pieza plana."
+  ],
+  "nurbs.ui.unroll.off": [
+    "A carried curve lies up to {mm} off the surface.",
+    "Unroll: a picked curve does not lie on the surface.",
+    "Una curva llevada queda hasta {mm} fuera de la superficie."
+  ],
+  "nurbs.ui.unroll.trimmed": [
+    "The trim outline is the outline of the flat piece.",
+    "Unroll of a trimmed surface.",
+    "El contorno del recorte es el contorno de la pieza plana."
+  ],
+  "nurbs.ui.unroll.save": [
+    "Save the flat piece",
+    "Heading of the Unroll save buttons.",
+    "Guardar la pieza plana"
+  ],
+  "nurbs.ui.unroll.dxf": [
+    "DXF",
+    "Button.",
+    "DXF"
+  ],
+  "nurbs.ui.unroll.svg": [
+    "SVG",
+    "Button.",
+    "SVG"
+  ],
+  "nurbs.ui.unroll.pdf": [
+    "PDF, tiled",
+    "Button: PDF pages at true size to print and join.",
+    "PDF en mosaico"
+  ],
+  "nurbs.ui.unroll.saved": [
+    "Saved {file}: {w} by {h} {unit} at 1:1.",
+    "Status line after saving the flat piece.",
+    "Guardado {file}: {w} por {h} {unit} a 1:1."
+  ],
+  "nurbs.ui.unroll.pages": [
+    "Saved {file}: {n} pages of {paper}, at 1:1, with alignment marks.",
+    "Status line after the tiled PDF.",
+    "Guardado {file}: {n} páginas de {paper}, a 1:1, con marcas de alineación."
+  ],
+  "nurbs.ui.unroll.wrap": [
+    "Wrap back onto the surface",
+    "Button on the Unroll card: carry the picked curves, drawn on the flat piece, back onto the surface.",
+    "Envolver de vuelta sobre la superficie"
+  ],
+  "nurbs.ui.unroll.wrap_hint": [
+    "Pick the surface, then the curves drawn on its flat piece.",
+    "Hint for Wrap back.",
+    "Elija la superficie y después las curvas dibujadas en su pieza plana."
+  ],
+  "nurbs.ui.wrap.done": [
+    "Wrapped {n} curve(s) onto the surface; the largest distance from it is {mm} mm.",
+    "Status line after Wrap back.",
+    "Se envolvieron {n} curva(s) sobre la superficie; la mayor distancia a ella es {mm} mm."
+  ],
+  "nurbs.ui.opt.continuity_b": ["Continuity at the second end", "Option: Blend curve, G0 to G4 for the second end.", "Continuidad en el segundo extremo"],
+  "nurbs.ui.opt.continuity.same": ["Same as the first end", "Choice in the second end's continuity list.", "Igual que el primer extremo"],
+  "nurbs.ui.blend.first": ["First end:", "Blend curve report.", "Primer extremo:"],
+  "nurbs.ui.blend.second": ["Second end:", "Blend curve report.", "Segundo extremo:"],
+  "nurbs.ui.blend.end": ["reached {got} (gap {gap} mm, tangent angle {angle}°, curvature difference {dk}).", "Blend curve report for one end; the numbers are measured.", "alcanzó {got} (separación {gap} mm, ángulo de tangente {angle}°, diferencia de curvatura {dk})."],
+  "nurbs.ui.blend.rates": ["Change of curvature along the arc, first {r1}, second {r2}.", "Blend curve report for G3 and G4, measured.", "Cambio de curvatura a lo largo del arco, primero {r1}, segundo {r2}."],
+  "nurbs.ui.blend.clamped": ["With G3 or G4 the bulge is held between {lo} and {hi}, because a high degree curve wiggles when it reaches far.", "Blend curve note when G3 or G4 was asked.", "Con G3 o G4 el abombado se mantiene entre {lo} y {hi}, porque una curva de grado alto ondula si se estira mucho."]
+}

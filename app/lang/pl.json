@@ -3178,5 +3178,53 @@
   "myobj.use.stamp": "Dodaj pieczątkę",
   "myobj.use.stamp.title": "Umieść rysunek obiektu na otwartej stronie jako adnotację w postaci obrazu",
   "myobj.use.nopicture": "Ten obiekt nie ma rysunku do użycia jako pieczątki.",
-  "input.cmd.app.about": "O MarkupCraft"
+  "input.cmd.app.about": "O MarkupCraft",
+  "pages.page_replace": "Zamień strony z pliku PDF…",
+  "input.cmd.pages.replace": "Zamień strony z pliku PDF…",
+  "input.lbl.ribbon.replace": "Zamień",
+  "replace.title": "Zamień strony z pliku PDF",
+  "replace.what.one": "„{sheet}”",
+  "replace.what.many": "strony od „{first}” do „{last}” (razem: {n})",
+  "replace.grid": "Strony drugiego pliku PDF",
+  "replace.page": "Strona {n}",
+  "replace.none": "Wybierz co najmniej jedną stronę.",
+  "replace.sum": {
+    "one": "{n} strona z {file} zastępuje {what}.",
+    "few": "{n} strony z {file} zastępują {what}.",
+    "many": "{n} stron z {file} zastępuje {what}.",
+    "other": "{n} strony z {file} zastępują {what}."
+  },
+  "replace.all": "Wszystkie strony",
+  "replace.keep": "Zachowaj adnotacje zamienianej strony na nowej stronie",
+  "replace.keep.same": "Nowa strona ma ten sam rozmiar, więc adnotacje i skala pasują do rysunku.",
+  "replace.keep.diff": "Rozmiary się różnią ({a} zamieniono na {b}), więc adnotacje nie są przenoszone. Włącz tę opcję, aby mimo to je przenieść; skala nie jest przenoszona.",
+  "replace.keep.diff_on": "Rozmiary się różnią ({a} zamieniono na {b}): adnotacje zostaną przeniesione w tych samych miejscach i mogą nie pasować. Skala nie jest przenoszona.",
+  "replace.ok": "Zamień",
+  "replace.err.run": "Wybierz strony leżące obok siebie w jednym pliku PDF, a następnie spróbuj ponownie.",
+  "replace.undo": {
+    "one": "Zamień stronę",
+    "few": "Zamień strony",
+    "many": "Zamień stron",
+    "other": "Zamień strony"
+  },
+  "replace.undone": "Przywrócono zamienione strony.",
+  "replace.redone": "Ponownie zamieniono strony.",
+  "replace.done": {
+    "one": "Zamieniono {what} na {n} stronę z {file}.",
+    "few": "Zamieniono {what} na {n} strony z {file}.",
+    "many": "Zamieniono {what} na {n} stron z {file}.",
+    "other": "Zamieniono {what} na {n} strony z {file}."
+  },
+  "replace.done_kept": {
+    "one": "Zamieniono {what} na {n} stronę z {file}; adnotacje przeniesiono na nową stronę.",
+    "few": "Zamieniono {what} na {n} strony z {file}; adnotacje przeniesiono na nową stronę.",
+    "many": "Zamieniono {what} na {n} stron z {file}; adnotacje przeniesiono na nową stronę.",
+    "other": "Zamieniono {what} na {n} strony z {file}; adnotacje przeniesiono na pierwszą nową stronę."
+  },
+  "replace.undo_hint": "Cofnij przywraca je.",
+  "sheets.picked": "Wybrane strony: {n}. Prawym przyciskiem myszy wskaż jedną, aby je zamienić.",
+  "sheets.ctx.label": "Polecenia strony",
+  "sheets.ctx.replace": "Zamień stronę z pliku PDF…",
+  "sheets.ctx.replace_many": "Zamień wybrane strony ({n}) z pliku PDF…",
+  "replace.intro": "Wybierz strony pliku {file} (wszystkich: {n}), które zastąpią {what}."
 }

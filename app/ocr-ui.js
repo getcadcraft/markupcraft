@@ -96,7 +96,7 @@ export function installOcr({ root, t, el, dialog, status, libs, files, curSheet,
   function progressDialog() {
     const bar = el('progress', { className: 'mc-ocr-bar', max: '1', value: '0' });
     const line = el('p', { className: 'mc-dlg-text', role: 'status', 'aria-live': 'polite' }, t('ocr.loading'));
-    const stop = el('button', { type: 'button', className: 'btn-line btn-sm-cc', dataset: { ocrCancel: '' } }, t('ocr.cancel'));
+    const stop = el('button', { type: 'button', className: 'btn-line btn-danger btn-sm-cc', dataset: { ocrCancel: '' } }, t('ocr.cancel'));
     const dlg = el('dialog', { className: 'mc-dialog', 'aria-labelledby': 'mc-ocr-h', dataset: { ocrProgress: '' } },
       el('div', { className: 'mc-dlg-form' },
         el('div', { className: 'mc-dlg-head' }, el('h2', { className: 'mc-h', id: 'mc-ocr-h' }, t('ocr.h'))),

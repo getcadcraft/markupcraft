@@ -2656,5 +2656,41 @@
   "myobj.use.stamp": "スタンプとして配置",
   "myobj.use.stamp.title": "オブジェクトの図面を、開いているページに画像マークアップとして配置します。",
   "myobj.use.nopicture": "このオブジェクトにはスタンプする図面がありません。",
-  "input.cmd.app.about": "MarkupCraft について"
+  "input.cmd.app.about": "MarkupCraft について",
+  "pages.page_replace": "PDFからページを差し替え…",
+  "input.cmd.pages.replace": "PDFからページを差し替え…",
+  "input.lbl.ribbon.replace": "差し替え",
+  "replace.title": "PDFからページを差し替え",
+  "replace.what.one": "「{sheet}」",
+  "replace.what.many": "{n}ページ（「{first}」から「{last}」まで）",
+  "replace.grid": "他のPDFのページ",
+  "replace.page": "ページ{n}",
+  "replace.none": "少なくとも1ページを選んでください。",
+  "replace.sum": {
+    "other": "{file}の{n}枚で{what}を差し替えます。"
+  },
+  "replace.all": "すべてのページ",
+  "replace.keep": "差し替えるページのマークアップを新しいページにも残す",
+  "replace.keep.same": "新しいページは同じサイズなので、マークアップと縮尺が図面に合わせて配置されます。",
+  "replace.keep.diff": "サイズが異なる（{a}を{b}で差し替え）ため、マークアップは引き継がれません。このオプションをオンにすると、マークアップを引き継ぎます。縮尺は引き継がれません。",
+  "replace.keep.diff_on": "サイズが異なります（{a}を{b}で差し替え）。マークアップは元の位置に移動しますが、位置が合わないことがあります。縮尺は引き継がれません。",
+  "replace.ok": "差し替え",
+  "replace.err.run": "同じPDF内で隣り合うページを選択してから、もう一度お試しください。",
+  "replace.undo": {
+    "other": "ページを差し替え"
+  },
+  "replace.undone": "差し替えたページを元に戻しました。",
+  "replace.redone": "ページを差し替えました。",
+  "replace.done": {
+    "other": "{file}の{n}枚で{what}を差し替えました。"
+  },
+  "replace.done_kept": {
+    "other": "{file}の{n}枚で{what}を差し替えました。マークアップは最初の新しいページに移動しました。"
+  },
+  "replace.undo_hint": "元に戻すと、元のページに戻ります。",
+  "sheets.picked": "{n}ページを選択しました。右クリックで差し替えます。",
+  "sheets.ctx.label": "ページのコマンド",
+  "sheets.ctx.replace": "PDFからページを差し替え…",
+  "sheets.ctx.replace_many": "PDFから{n}ページを差し替え…",
+  "replace.intro": "{file}のページ（全{n}ページ）から、{what}の代わりとなるページを選択してください。"
 }

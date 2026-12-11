@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Stempeln",
   "myobj.use.stamp.title": "Die Zeichnung des Objekts als Bildmarkierung auf die geöffnete Seite setzen",
   "myobj.use.nopicture": "Dieses Objekt hat keine Zeichnung zum Stempeln.",
-  "input.cmd.app.about": "Über MarkupCraft"
+  "input.cmd.app.about": "Über MarkupCraft",
+  "pages.page_replace": "Seiten aus einer PDF-Datei ersetzen…",
+  "input.cmd.pages.replace": "Seiten aus einer PDF-Datei ersetzen…",
+  "input.lbl.ribbon.replace": "Ersetzen",
+  "replace.title": "Seiten aus einer PDF-Datei ersetzen",
+  "replace.what.one": "„{sheet}“",
+  "replace.what.many": "{n} Seiten („{first}“ bis „{last}“)",
+  "replace.grid": "Seiten der anderen PDF-Datei",
+  "replace.page": "Seite {n}",
+  "replace.none": "Wählen Sie mindestens eine Seite.",
+  "replace.sum": {
+    "one": "{n} Seite aus {file} ersetzt {what}.",
+    "other": "{n} Seiten aus {file} ersetzen {what}."
+  },
+  "replace.all": "Alle Seiten",
+  "replace.keep": "Markierungen der ersetzten Seite auf die neue Seite übernehmen",
+  "replace.keep.same": "Die neue Seite hat dieselbe Größe, daher stimmen Markierungen und Maßstab mit der Zeichnung überein.",
+  "replace.keep.diff": "Die Größen unterscheiden sich ({a} wird durch {b} ersetzt), daher werden die Markierungen nicht übernommen. Diese Option einschalten, um sie trotzdem zu übernehmen; der Maßstab wird nicht übernommen.",
+  "replace.keep.diff_on": "Die Größen unterscheiden sich ({a} wird durch {b} ersetzt): Die Markierungen werden an ihrer bisherigen Position übernommen und passen möglicherweise nicht. Der Maßstab wird nicht übernommen.",
+  "replace.ok": "Ersetzen",
+  "replace.err.run": "Wählen Sie Seiten aus, die in einer PDF-Datei nebeneinanderliegen, und versuchen Sie es erneut.",
+  "replace.undo": {
+    "one": "Seite ersetzen",
+    "other": "Seiten ersetzen"
+  },
+  "replace.undone": "Ersetzte Seiten wiederhergestellt.",
+  "replace.redone": "Seiten erneut ersetzt.",
+  "replace.done": {
+    "one": "{what} durch {n} Seite aus {file} ersetzt.",
+    "other": "{what} durch {n} Seiten aus {file} ersetzt."
+  },
+  "replace.done_kept": {
+    "one": "{what} durch {n} Seite aus {file} ersetzt; die Markierungen wurden auf die neue Seite verschoben.",
+    "other": "{what} durch {n} Seiten aus {file} ersetzt; die Markierungen wurden auf die erste neue Seite verschoben."
+  },
+  "replace.undo_hint": "Rückgängig stellt sie wieder her.",
+  "sheets.picked": "{n} Seiten ausgewählt. Rechtsklick auf eine davon, um sie zu ersetzen.",
+  "sheets.ctx.label": "Seitenbefehle",
+  "sheets.ctx.replace": "Seite aus einer PDF-Datei ersetzen…",
+  "sheets.ctx.replace_many": "{n} Seiten aus einer PDF-Datei ersetzen…",
+  "replace.intro": "Wählen Sie die Seiten von {file} ({n} insgesamt), die an die Stelle von {what} treten."
 }

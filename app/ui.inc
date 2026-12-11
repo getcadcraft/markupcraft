@@ -35,7 +35,7 @@ $__menu = [['cut', 'Ctrl+X'], ['copy', 'Ctrl+C'], ['paste', 'Ctrl+V'], ['paste-i
            ['delete', 'Delete'], ['clean-pen', ''], null, ['save-stamp', ''], null, ['select-all', 'Ctrl+A'], ['select-none', 'Esc'], null, ['seltext', ''], ['copy-area', ''], ['line-up', '']];   // i18n-ignore (key names; 0.7.1 71.7 insert-picture, 71.9 save-stamp, 71.10 seltext; 0.8 D8.15 copy-area, line-up)
 /* File › Pages (0.4 K1): on the PDF the open sheet belongs to. */
 $__pagesMenu = [['print-pages', 'printer'], ['save-flat', 'file-earmark-lock'], ['save-clean', 'file-earmark-check'], ['slip-sheet', 'layers'], ['batch-links', 'link-45deg'], ['client-review', 'people'], null, ['page-rotate-cw', 'arrow-clockwise'], ['page-rotate-ccw', 'arrow-counterclockwise'],
-                ['page-move-up', 'arrow-up'], ['page-move-down', 'arrow-down'], null, ['page-insert-pdf', 'file-earmark-plus'],
+                ['page-move-up', 'arrow-up'], ['page-move-down', 'arrow-down'], null, ['page-insert-pdf', 'file-earmark-plus'], ['page-replace', 'arrow-left-right'],
                 ['page-insert-blank', 'file-earmark'], ['page-delete', 'trash'], null, ['page-extract', 'box-arrow-up-right'], null, ['ocr', 'text-paragraph']];   // i18n-ignore (keys)
 /* "Open in TakeoffCraft" on the sheet bar (0.4 item 1.5): only when TakeoffCraft is open in this area and the build it runs
    here takes a handed-over file (manifest "accepts": ["handoff"]; see handoff.js). MarkupCraft itself takes one too. */
@@ -302,7 +302,7 @@ $__k = static fn (string $s): string => str_replace([':', '-'], ['_', '_'], $s);
         <button type="button" class="btn-plot btn-sm-cc" data-act="task-make"><i class="bi bi-check2-square" aria-hidden="true"></i> <?= Lang::e('tasks.make') ?></button>
         <button type="button" class="btn-line btn-sm-cc" data-act="tasks-check" title="<?= Lang::e('tasks.check.title') ?>"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> <?= Lang::e('tasks.check') ?></button>
       </div>
-      <label class="check mc-auto-close" title="<?= Lang::e('tasks.auto.title') ?>"><input type="checkbox" data-task-autoclose> <?= Lang::e('tasks.auto') ?></label>
+      <label class="mc-radio mc-auto-close" title="<?= Lang::e('tasks.auto.title') ?>"><input type="checkbox" data-task-autoclose> <?= Lang::e('tasks.auto') ?></label>
       <div class="mc-filters">
         <label for="mc-t-state"><?= Lang::e('tasks.f.state') ?></label>
         <select id="mc-t-state" class="mc-select" data-task-filter="state"><option value=""><?= Lang::e('tasks.f.any') ?></option><option value="open"><?= Lang::e('tasks.f.open') ?></option><option value="Open"><?= Lang::e('tasks.state.open') ?></option><option value="In progress"><?= Lang::e('tasks.state.in_progress') ?></option><option value="Done"><?= Lang::e('tasks.state.done') ?></option></select>
@@ -438,7 +438,7 @@ $__k = static fn (string $s): string => str_replace([':', '-'], ['_', '_'], $s);
       </div>
       <div class="mc-actions">
         <button type="button" class="btn-plot btn-sm-cc" data-act="compare" aria-pressed="false"><?= Lang::e('compare.start') ?></button>
-        <button type="button" class="btn-line btn-sm-cc" data-act="compare-stop" hidden><?= Lang::e('compare.stop') ?></button>
+        <button type="button" class="btn-line btn-danger btn-sm-cc" data-act="compare-stop" hidden><?= Lang::e('compare.stop') ?></button>
       </div>
       <details class="mc-find mc-set-cmp">
         <summary class="mc-find-sum"><?= Lang::e('setcmp.h') ?></summary>

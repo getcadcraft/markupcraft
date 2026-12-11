@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Stimpla",
   "myobj.use.stamp.title": "Setja teikningu hlutarins á opna síðu sem myndmerkingu",
   "myobj.use.nopicture": "Þessi hlutur hefur enga teikningu til að stimpla.",
-  "input.cmd.app.about": "Um MarkupCraft"
+  "input.cmd.app.about": "Um MarkupCraft",
+  "pages.page_replace": "Skipta út síðum úr PDF…",
+  "input.cmd.pages.replace": "Skipta út síðum úr PDF…",
+  "input.lbl.ribbon.replace": "Skipta út",
+  "replace.title": "Skipta út síðum úr PDF",
+  "replace.what.one": "„{sheet}“",
+  "replace.what.many": "{n} síður („{first}“ til „{last}“)",
+  "replace.grid": "Síður hinnar PDF-skrárinnar",
+  "replace.page": "Síða {n}",
+  "replace.none": "Veldu að minnsta kosti eina síðu.",
+  "replace.sum": {
+    "one": "{n} síða úr {file} kemur í stað {what}.",
+    "other": "{n} síður úr {file} koma í stað {what}."
+  },
+  "replace.all": "Allar síður",
+  "replace.keep": "Halda merkingum útskiptu síðunnar á nýju síðunni",
+  "replace.keep.same": "Nýja síðan er jafnstór, svo merkingar og mælikvarðinn passa við teikninguna.",
+  "replace.keep.diff": "Stærðirnar eru mismunandi ({a} skipt út fyrir {b}), svo merkingarnar eru ekki teknar með. Kveiktu á þessu til að færa þær samt; mælikvarðinn er ekki færður.",
+  "replace.keep.diff_on": "Stærðirnar eru mismunandi ({a} skipt út fyrir {b}): merkingarnar færast þangað sem þær voru og passa hugsanlega ekki. Mælikvarðinn er ekki færður.",
+  "replace.ok": "Skipta út",
+  "replace.err.run": "Veldu síður sem liggja hver við aðra í einu PDF-skjali og reyndu aftur.",
+  "replace.undo": {
+    "one": "Skipta út síðu",
+    "other": "Skipta út síðum"
+  },
+  "replace.undone": "Settu útskiptu síðurnar aftur á sinn stað.",
+  "replace.redone": "Skipti síðunum aftur út.",
+  "replace.done": {
+    "one": "Skipti {what} út fyrir {n} síðu úr {file}.",
+    "other": "Skipti {what} út fyrir {n} síður úr {file}."
+  },
+  "replace.done_kept": {
+    "one": "Skipti {what} út fyrir {n} síðu úr {file}; merkingarnar færðust á nýju síðuna.",
+    "other": "Skipti {what} út fyrir {n} síður úr {file}; merkingarnar færðust á fyrstu nýju síðuna."
+  },
+  "replace.undo_hint": "Afturkalla setur þær aftur.",
+  "sheets.picked": "{n} síður valdar. Hægrismelltu á eina til að skipta þeim út.",
+  "sheets.ctx.label": "Skipanir fyrir síður",
+  "sheets.ctx.replace": "Skipta út síðu úr PDF…",
+  "sheets.ctx.replace_many": "Skipta út {n} síðum úr PDF…",
+  "replace.intro": "Veldu síður í {file} ({n} alls) sem koma í stað {what}."
 }

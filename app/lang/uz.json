@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Muhrlash",
   "myobj.use.stamp.title": "Obyekt chizmasini ochiq sahifaga rasm belgilash sifatida joylashtirish",
   "myobj.use.nopicture": "Bu obyektda muhrlanadigan chizma yoʻq.",
-  "input.cmd.app.about": "MarkupCraft haqida"
+  "input.cmd.app.about": "MarkupCraft haqida",
+  "pages.page_replace": "PDFʼdan sahifalarni almashtirish…",
+  "input.cmd.pages.replace": "PDFʼdan sahifalarni almashtirish…",
+  "input.lbl.ribbon.replace": "Almashtirish",
+  "replace.title": "PDFʼdan sahifalarni almashtirish",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} ta sahifa: “{first}” — “{last}”",
+  "replace.grid": "Boshqa PDF sahifalari",
+  "replace.page": "Sahifa {n}",
+  "replace.none": "Kamida bitta sahifani tanlang.",
+  "replace.sum": {
+    "one": "{file} faylidan {n} ta sahifa {what} oʻrnini egallaydi.",
+    "other": "{file} faylidan {n} ta sahifa {what} oʻrnini egallaydi."
+  },
+  "replace.all": "Barcha sahifalar",
+  "replace.keep": "Almashtirilayotgan sahifadagi belgilashlarni yangi sahifaga saqlab qolish",
+  "replace.keep.same": "Yangi sahifa oʻlchami bir xil, shuning uchun belgilashlar va masshtab chizma bilan mos keladi.",
+  "replace.keep.diff": "Oʻlchamlar farq qiladi ({a} oʻrniga {b}), shuning uchun belgilashlar olib tashlanadi. Ularni baribir koʻchirish uchun yoqing; masshtab koʻchirilmaydi.",
+  "replace.keep.diff_on": "Oʻlchamlar farq qiladi ({a} oʻrniga {b}): belgilashlar oʻz joyiga koʻchadi va mos kelmasligi mumkin. Masshtab koʻchirilmaydi.",
+  "replace.ok": "Almashtirish",
+  "replace.err.run": "Bitta PDF ichidan bir-biriga yondosh sahifalarni tanlang, keyin qayta urinib koʻring.",
+  "replace.undo": {
+    "one": "Sahifani almashtirish",
+    "other": "Sahifalarni almashtirish"
+  },
+  "replace.undone": "Almashtirilgan sahifalar qaytarildi.",
+  "replace.redone": "Sahifalar yana almashtirildi.",
+  "replace.done": {
+    "one": "{what} {file} faylidagi {n} ta sahifa bilan almashtirildi.",
+    "other": "{what} {file} faylidagi {n} ta sahifa bilan almashtirildi."
+  },
+  "replace.done_kept": {
+    "one": "{what} {file} faylidagi {n} ta sahifa bilan almashtirildi; belgilashlar yangi sahifaga koʻchirildi.",
+    "other": "{what} {file} faylidagi {n} ta sahifa bilan almashtirildi; belgilashlar birinchi yangi sahifaga koʻchirildi."
+  },
+  "replace.undo_hint": "Ortga qaytarish ularni qaytaradi.",
+  "sheets.picked": "{n} ta sahifa tanlandi. Almashtirish uchun ulardan birini oʻng tugma bilan bosing.",
+  "sheets.ctx.label": "Sahifa buyruqlari",
+  "sheets.ctx.replace": "PDFʼdan sahifani almashtirish…",
+  "sheets.ctx.replace_many": "PDFʼdan {n} ta sahifani almashtirish…",
+  "replace.intro": "{file} faylining sahifalarini tanlang ({n} ta jami) — ular {what} oʻrnini egallaydi."
 }

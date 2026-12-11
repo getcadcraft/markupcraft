@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Damgala",
   "myobj.use.stamp.title": "Nesnenin çizimini açık sayfaya resim işareti olarak yerleştirir",
   "myobj.use.nopicture": "Bu nesnenin damgalanacak çizimi yok.",
-  "input.cmd.app.about": "MarkupCraft hakkında"
+  "input.cmd.app.about": "MarkupCraft hakkında",
+  "pages.page_replace": "PDF'den sayfaları değiştir…",
+  "input.cmd.pages.replace": "PDF'den sayfaları değiştir…",
+  "input.lbl.ribbon.replace": "Değiştir",
+  "replace.title": "PDF'den sayfaları değiştir",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} sayfa (“{first}” ile “{last}” arası)",
+  "replace.grid": "Diğer PDF'nin sayfaları",
+  "replace.page": "Sayfa {n}",
+  "replace.none": "En az bir sayfa seçin.",
+  "replace.sum": {
+    "one": "{file} dosyasının {n} sayfası {what} yerini alır.",
+    "other": "{file} dosyasının {n} sayfası {what} yerini alır."
+  },
+  "replace.all": "Tüm sayfalar",
+  "replace.keep": "Değiştirilen sayfanın işaretlemelerini yeni sayfada tut",
+  "replace.keep.same": "Yeni sayfanın boyutu aynı, bu yüzden işaretlemeler ve ölçek çizimle hizalı kalır.",
+  "replace.keep.diff": "Boyutlar farklı ({a} yerine {b} geliyor), bu yüzden işaretlemeler bırakılır. Yine de aktarmak için bunu açın; ölçek aktarılmaz.",
+  "replace.keep.diff_on": "Boyutlar farklı ({a} yerine {b} geliyor): işaretlemeler eski yerlerine aktarılır ve hizalanmayabilir. Ölçek aktarılmaz.",
+  "replace.ok": "Değiştir",
+  "replace.err.run": "PDF içinde birbirinin yanında olan sayfaları seçin, sonra yeniden deneyin.",
+  "replace.undo": {
+    "one": "Sayfa değiştir",
+    "other": "Sayfaları değiştir"
+  },
+  "replace.undone": "Değiştirilen sayfalar geri konuldu.",
+  "replace.redone": "Sayfalar yeniden değiştirildi.",
+  "replace.done": {
+    "one": "{what}, {file} dosyasından gelen {n} sayfayla değiştirildi.",
+    "other": "{what}, {file} dosyasından gelen {n} sayfayla değiştirildi."
+  },
+  "replace.done_kept": {
+    "one": "{what}, {file} dosyasından gelen {n} sayfayla değiştirildi; işaretlemeler ilk yeni sayfaya taşındı.",
+    "other": "{what}, {file} dosyasından gelen {n} sayfayla değiştirildi; işaretlemeler ilk yeni sayfaya taşındı."
+  },
+  "replace.undo_hint": "Geri al, sayfaları eski yerlerine koyar.",
+  "sheets.picked": "{n} sayfa seçildi. Değiştirmek için birine sağ tıklayın.",
+  "sheets.ctx.label": "Sayfa komutları",
+  "sheets.ctx.replace": "PDF'den sayfa değiştir…",
+  "sheets.ctx.replace_many": "PDF'den {n} sayfa değiştir…",
+  "replace.intro": "{file} dosyasının sayfalarını ({n} toplam) {what} yerine geçecek şekilde seçin."
 }

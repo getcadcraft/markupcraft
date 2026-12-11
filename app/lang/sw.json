@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Weka muhuri",
   "myobj.use.stamp.title": "Weka mchoro wa kitu kwenye ukurasa uliofunguliwa kama alama ya picha",
   "myobj.use.nopicture": "Kitu hiki hakina mchoro wa kuwekea muhuri.",
-  "input.cmd.app.about": "Kuhusu MarkupCraft"
+  "input.cmd.app.about": "Kuhusu MarkupCraft",
+  "pages.page_replace": "Badilisha kurasa kutoka PDF…",
+  "input.cmd.pages.replace": "Badilisha kurasa kutoka PDF…",
+  "input.lbl.ribbon.replace": "Badilisha",
+  "replace.title": "Badilisha kurasa kutoka PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "kurasa {n} (“{first}” hadi “{last}”)",
+  "replace.grid": "Kurasa za PDF nyingine",
+  "replace.page": "Ukurasa {n}",
+  "replace.none": "Chagua angalau ukurasa mmoja.",
+  "replace.sum": {
+    "one": "Ukurasa {n} wa {file} unachukua nafasi ya {what}.",
+    "other": "Kurasa {n} za {file} zinachukua nafasi ya {what}."
+  },
+  "replace.all": "Kurasa zote",
+  "replace.keep": "Hifadhi alama za ukurasa uliobadilishwa kwenye ukurasa mpya",
+  "replace.keep.same": "Ukurasa mpya una ukubwa sawa, kwa hiyo alama na skeli vinalingana na mchoro.",
+  "replace.keep.diff": "Ukubwa unatofautiana ({a} imebadilishwa na {b}), kwa hiyo alama hazijahamishwa. Washa hili ili kuzihamisha hata hivyo; skeli haihamishwi.",
+  "replace.keep.diff_on": "Ukubwa unatofautiana ({a} imebadilishwa na {b}): alama zimehamishwa mahali zilipokuwa na huenda zisilingane. Skeli haihamishwi.",
+  "replace.ok": "Badilisha",
+  "replace.err.run": "Chagua kurasa zilizo karibu kwa karibu katika PDF moja, kisha ujaribu tena.",
+  "replace.undo": {
+    "one": "Badilisha ukurasa",
+    "other": "Badilisha kurasa"
+  },
+  "replace.undone": "Rejesha kurasa zilizobadilishwa.",
+  "replace.redone": "Kurasa zimebadilishwa tena.",
+  "replace.done": {
+    "one": "Imebadilisha {what} kwa ukurasa {n} kutoka {file}.",
+    "other": "Imebadilisha {what} kwa kurasa {n} kutoka {file}."
+  },
+  "replace.done_kept": {
+    "one": "Imebadilisha {what} kwa ukurasa {n} kutoka {file}; alama zimehamishiwa kwenye ukurasa mpya.",
+    "other": "Imebadilisha {what} kwa kurasa {n} kutoka {file}; alama zimehamishiwa kwenye ukurasa mpya wa kwanza."
+  },
+  "replace.undo_hint": "Tendua inazirejesha.",
+  "sheets.picked": "Kurasa {n} zimechaguliwa. Bofya kulia mojawapo ili kuzibadilisha.",
+  "sheets.ctx.label": "Amri za ukurasa",
+  "sheets.ctx.replace": "Badilisha ukurasa kutoka PDF…",
+  "sheets.ctx.replace_many": "Badilisha kurasa {n} kutoka PDF…",
+  "replace.intro": "Chagua kurasa za {file} (jumla {n}) zitakazochukua nafasi ya {what}."
 }

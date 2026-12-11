@@ -1,0 +1,18 @@
+{
+    "app": "markupcraft",
+    "version": "0.14",
+    "released_at": "2026-12-11 00:02 UTC",
+    "git": "3b619b7f1 (dev had uncommitted changes)",
+    "libs": {
+        "cpython-wasi": "3.14.7",
+        "noble-ciphers": "2.4.0",
+        "noble-curves": "2.4.0",
+        "noble-hashes": "2.4.0",
+        "pdf-lib": "1.17.1",
+        "pdfjs": "6.3.289",
+        "tessdata": "4.1.0",
+        "tesseract": "7.0.0",
+        "wasmoon": "1.16.0"
+    },
+    "notes": "CadCraft 0.14.0"
+}

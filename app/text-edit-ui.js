@@ -7,6 +7,7 @@
 import { clone } from './model.js';
 import { t } from './i18n.js';
 import { SCREEN_FONT, wrapText } from './font.js';
+import { CSS_FAMILY } from './font-faces.js';
 import { frame as textFrame } from './shapes.js';
 
 export function mountTextEdit(ctx) {
@@ -47,7 +48,9 @@ export function mountTextEdit(ctx) {
       ta.style.fontSize = Math.max(9, px) + 'px';
       ta.style.lineHeight = '1.2';
       ta.style.color = view.color(m.style.textColor || m.style.color, {});
-      ta.style.fontFamily = SCREEN_FONT;
+      ta.style.fontFamily = CSS_FAMILY[m.style.face] || SCREEN_FONT;   // the markup's own face while it is typed (FX.960)
+      ta.style.fontWeight = m.style.bold ? '700' : '400';
+      ta.style.fontStyle = m.style.italic ? 'italic' : 'normal';
       ta.classList.remove('is-note');
       ta.style.padding = Math.max(1, (m.type === 'text' ? 3 : 4) * view.z) + 'px';
     }
@@ -65,7 +68,7 @@ export function mountTextEdit(ctx) {
     const m = ST.editing.m;
     const f = textFrame(m.rot || 0, m.rect);
     const pad = m.type === 'text' ? 3 : 4;
-    const lines = wrapText(ui.edit.value, m.style.fontSize, f.W - 2 * pad);
+    const lines = wrapText(ui.edit.value, m.style.fontSize, f.W - 2 * pad, m.style.bold === true, m.style.face, m.style.italic === true);
     const need = m.style.fontSize + (lines.length - 1) * m.style.fontSize * 1.2 + 2 * pad + m.style.fontSize * 0.3;
     if (need > f.H) { m.rect = growDown(m, need); positionEditor(); }
   });

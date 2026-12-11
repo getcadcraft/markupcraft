@@ -39,7 +39,7 @@ Read-only comments that came with the file show a gray dashed box and no handles
 
 - **Text, callouts and notes:** double-click the markup, or press {{key:Enter}}, or choose {{ui:Edit on the sheet}} in {{ui:Properties}}. Type, then click outside or press {{key:Mod+Enter}}. {{key:Esc}} cancels the edit.
 - **Stamps:** pick a different stamp in {{ui:Properties}} (double-click opens {{ui:Properties}} for you).
-- **Style:** {{ui:Color}}, {{ui:Line width}}, {{ui:Fill}}, {{ui:Opacity}} and {{ui:Text size}} under "Style" in {{ui:Properties}}. With several selected, {{ui:Properties}} shows the kinds you picked and changes them all at once.
+- **Style:** {{ui:Color}}, {{ui:Line width}}, {{ui:Fill}}, {{ui:Opacity}}, {{ui:Text size}} and, for anything with text, {{ui:Font}} with {{ui:Bold}} and {{ui:Italic}} under "Style" in {{ui:Properties}} (Helvetica, Times or Courier; one undo step per change). With several selected, {{ui:Properties}} shows the kinds you picked and changes them all at once.
 
 ## Copy, paste and duplicate
 

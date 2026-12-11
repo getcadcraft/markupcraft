@@ -12,11 +12,15 @@
  *   4. /DA default appearance — `r g b rg`, `g g`, `c m y k k`, `/Font size Tf` (size 0 = auto → not a size).
  * Each value is taken from the first source that has it; nothing found → black text at 12 pt (never a faint default).
  *
- *   parseDA(str)                → { color?, size? }
- *   parseCss(str)               → { color?, size?, bold? }    (a DS string or one style="" attribute)
- *   parseRC(xhtml)              → { color?, size?, bold? }    (styles on body, p, span — first wins per property, inner first)
+ *   parseDA(str)                → { color?, size?, face?, bold?, italic? }
+ *   parseCss(str)               → { color?, size?, bold?, italic?, face? }   (a DS string or one style="" attribute)
+ *   parseRC(xhtml)              → { color?, size?, bold?, italic?, face? }   (styles on body, p, span — first wins per property, inner first)
  *   apTextLook(bytes, xobject)  → { color?, size? } | null    (xobject(name) → { bytes, xobject } | null for Do)
- *   freeTextLook({ ap, rc, ds, da }) → { color: '#rrggbb', size, bold }
+ *   freeTextLook({ ap, rc, ds, da }) → { color: '#rrggbb', size, bold, italic, face }
+ *
+ * The typeface (FX.960): one of the three standard faces, 'helv' | 'times' | 'courier', read from a font family name in /DS,
+ * /RC or the /DA font name (Helv, TiRo, Cour and their bold and italic forms; anything unknown stays Helvetica, which is also
+ * what a file with no mention gets). Italic is `font-style: italic | oblique`.
  */
 
 const hex2 = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
@@ -27,6 +31,14 @@ export function compsHex(c) {
   if (c.length === 1) return rgbHex(c[0], c[0], c[0]);
   if (c.length === 3) return rgbHex(c[0], c[1], c[2]);
   if (c.length === 4) { const k = 1 - c[3]; return rgbHex((1 - c[0]) * k, (1 - c[1]) * k, (1 - c[2]) * k); }
+  return undefined;
+}
+/** A font family or resource name → 'helv' | 'times' | 'courier', or undefined when it names none of them. */
+export function faceOfName(name) {
+  const v = String(name || '').toLowerCase().replace(/["']/g, '');
+  if (/cour|mono|consolas|^co(bo|ob)$/.test(v)) return 'courier';
+  if (/^ti(ro|bo|it|bi)$|times|georgia|garamond|palatino|(^|[^-a-z])serif/.test(v)) return 'times';
+  if (/^he(bo|ob)$|helv|arial|sans|calibri|verdana|tahoma/.test(v)) return 'helv';
   return undefined;
 }
 const okSize = (v) => (Number.isFinite(v) && v > 0 ? Math.max(2, Math.min(300, v)) : undefined);
@@ -52,6 +64,13 @@ function cssSize(v) {
 
 export function parseDA(str) {
   const out = {};
+  const fm = /\/([^\s/[\]()<>]+)\s+[-+]?[\d.]+\s+Tf/.exec(String(str || ''));
+  if (fm) {
+    const face = faceOfName(fm[1]);
+    if (face) out.face = face;
+    if (/^(HeBo|HeBO|TiBo|TiBI|CoBo|CoBO)$/.test(fm[1]) || /bold/i.test(fm[1])) out.bold = true;
+    if (/^(HeOb|HeBO|TiIt|TiBI|CoOb|CoBO)$/.test(fm[1]) || /italic|oblique/i.test(fm[1])) out.italic = true;
+  }
   const toks = String(str || '').replace(/\/[^\s/[\]()<>]+/g, ' ').trim().split(/\s+/);
   const nums = [];
   for (const tk of toks) {
@@ -75,7 +94,13 @@ export function parseCss(str) {
     if (k === 'color') { const c = cssColor(v); if (c) out.color = c; }
     else if (k === 'font-size') { const sz = cssSize(v); if (sz) out.size = sz; }
     else if (k === 'font-weight') out.bold = /bold|[6-9]00/.test(v.toLowerCase());
+    else if (k === 'font-style') out.italic = /italic|oblique/.test(v.toLowerCase());
+    else if (k === 'font-family') { const f = faceOfName(v); if (f) out.face = f; }
     else if (k === 'font') {
+      const fam = v.replace(/[\d.]+(pt|px|em)?(\/[\d.]+)?/gi, ' ');
+      const f0 = faceOfName(fam);
+      if (f0) out.face = f0;
+      if (/\b(italic|oblique)\b/i.test(v)) out.italic = true;
       // shorthand: [style] [weight] size[/line-height] family…
       const words = v.split(/\s+/);
       for (const w of words) {
@@ -97,7 +122,7 @@ export function parseRC(xhtml) {
   for (const tag of ['span', 'p', 'body']) {
     for (const st of styles[tag]) {
       const c = parseCss(st.replace(/&quot;/g, '"').replace(/&amp;/g, '&'));
-      for (const k of ['color', 'size', 'bold']) if (out[k] === undefined && c[k] !== undefined) out[k] = c[k];
+      for (const k of ['color', 'size', 'bold', 'italic', 'face']) if (out[k] === undefined && c[k] !== undefined) out[k] = c[k];
     }
   }
   return out;
@@ -196,5 +221,5 @@ export function apTextLook(bytes, xobject = () => null, depth = 0, start = null)
 export function freeTextLook({ ap = null, rc = '', ds = '', da = '' } = {}) {
   const from = [ap || {}, parseRC(rc), parseCss(ds), parseDA(da)];
   const pick = (k) => { for (const s of from) if (s[k] !== undefined) return s[k]; return undefined; };
-  return { color: pick('color') || '#000000', size: pick('size') || 12, bold: pick('bold') === true };
+  return { color: pick('color') || '#000000', size: pick('size') || 12, bold: pick('bold') === true, italic: pick('italic') === true, face: pick('face') || 'helv' };
 }

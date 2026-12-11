@@ -3008,5 +3008,49 @@
   "myobj.use.stamp": "Stavi pečat",
   "myobj.use.stamp.title": "Postavi crtež objekta na otvorenu stranicu kao označavanje slikom",
   "myobj.use.nopicture": "Ovaj objekat nema crtež za pečat.",
-  "input.cmd.app.about": "O programu MarkupCraft"
+  "input.cmd.app.about": "O programu MarkupCraft",
+  "pages.page_replace": "Zamijeni stranice iz PDF-a…",
+  "input.cmd.pages.replace": "Zamijeni stranice iz PDF-a…",
+  "input.lbl.ribbon.replace": "Zamijeni",
+  "replace.title": "Zamijeni stranice iz PDF-a",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "Stranice od “{first}” do “{last}” ({n})",
+  "replace.grid": "Stranice drugog PDF-a",
+  "replace.page": "Stranica {n}",
+  "replace.none": "Odaberi bar jednu stranicu.",
+  "replace.sum": {
+    "one": "{n} stranica iz {file} zamjenjuje {what}.",
+    "few": "{n} stranice iz {file} zamjenjuju {what}.",
+    "other": "{n} stranica iz {file} zamjenjuju {what}."
+  },
+  "replace.all": "Sve stranice",
+  "replace.keep": "Zadrži označavanja zamijenjene stranice na novoj stranici",
+  "replace.keep.same": "Nova stranica je iste veličine, pa se označavanja i razmjera poklapaju s crtežom.",
+  "replace.keep.diff": "Veličine se razlikuju ({a} je zamijenjena sa {b}), pa su označavanja izostavljena. Uključi ovo da ih ipak prenese; razmjera se ne prenosi.",
+  "replace.keep.diff_on": "Veličine se razlikuju ({a} je zamijenjena sa {b}): označavanja se prenose na isto mjesto i možda se neće poklapati. Razmjera se ne prenosi.",
+  "replace.ok": "Zamijeni",
+  "replace.err.run": "Odaberi stranice koje se nalaze jedna do druge u jednom PDF-u, pa pokušaj ponovo.",
+  "replace.undo": {
+    "one": "Zamijeni stranicu",
+    "few": "Zamijeni stranice",
+    "other": "Zamijeni stranice"
+  },
+  "replace.undone": "Vrati zamijenjene stranice.",
+  "replace.redone": "Stranice su ponovo zamijenjene.",
+  "replace.done": {
+    "one": "Zamijenjeno {what}: {n} stranica iz {file}.",
+    "few": "Zamijenjeno {what}: {n} stranice iz {file}.",
+    "other": "Zamijenjeno {what}: {n} stranica iz {file}."
+  },
+  "replace.done_kept": {
+    "one": "Zamijenjeno {what}: {n} stranica iz {file}; označavanja su prenesena na novu stranicu.",
+    "few": "Zamijenjeno {what}: {n} stranice iz {file}; označavanja su prenesena na prvu novu stranicu.",
+    "other": "Zamijenjeno {what}: {n} stranica iz {file}; označavanja su prenesena na prvu novu stranicu."
+  },
+  "replace.undo_hint": "Poništi ih vraća.",
+  "sheets.picked": "{n} stranica odabrano. Desni klik na jednu da ih zamijeniš.",
+  "sheets.ctx.label": "Naredbe za stranice",
+  "sheets.ctx.replace": "Zamijeni stranicu iz PDF-a…",
+  "sheets.ctx.replace_many": "Zamijeni: {n} stranica iz PDF-a…",
+  "replace.intro": "Odaberi stranice iz {file} ({n} ukupno) koje zamjenjuju {what}."
 }

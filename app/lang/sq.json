@@ -2833,5 +2833,45 @@
   "myobj.use.stamp": "Vulos",
   "myobj.use.stamp.title": "Vendos vizatimin e objektit në faqen e hapur si shënim imazhi",
   "myobj.use.nopicture": "Ky objekt nuk ka vizatim për t'u vulosur.",
-  "input.cmd.app.about": "Rreth MarkupCraft"
+  "input.cmd.app.about": "Rreth MarkupCraft",
+  "pages.page_replace": "Zëvendëso faqet nga një PDF…",
+  "input.cmd.pages.replace": "Zëvendëso faqet nga një PDF…",
+  "input.lbl.ribbon.replace": "Zëvendëso",
+  "replace.title": "Zëvendëso faqet nga një PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} faqe (“{first}” deri te “{last}”)",
+  "replace.grid": "Faqet e PDF-it tjetër",
+  "replace.page": "Faqja {n}",
+  "replace.none": "Zgjidh të paktën një faqe.",
+  "replace.sum": {
+    "one": "{n} faqe nga {file} zëvendëson {what}.",
+    "other": "{n} faqe nga {file} zëvendësojnë {what}."
+  },
+  "replace.all": "Të gjitha faqet",
+  "replace.keep": "Mbaj shënimet e faqes së zëvendësuar në faqen e re",
+  "replace.keep.same": "Faqja e re ka të njëjtën madhësi, ndaj shënimet dhe shkalla përputhen me vizatimin.",
+  "replace.keep.diff": "Madhësitë ndryshojnë ({a} zëvendësohet me {b}), ndaj shënimet nuk merren. Aktivizoje këtë për t'i marrë gjithsesi; shkalla nuk merret.",
+  "replace.keep.diff_on": "Madhësitë ndryshojnë ({a} zëvendësohet me {b}): shënimet kalojnë aty ku ishin dhe mund të mos përputhen. Shkalla nuk merret.",
+  "replace.ok": "Zëvendëso",
+  "replace.err.run": "Zgjidh faqe që janë njëra pas tjetrës në një PDF, pastaj provo përsëri.",
+  "replace.undo": {
+    "one": "Zëvendëso faqen",
+    "other": "Zëvendëso faqet"
+  },
+  "replace.undone": "Ktheji faqet e zëvendësuara.",
+  "replace.redone": "Zëvendësoi faqet përsëri.",
+  "replace.done": {
+    "one": "{what} u zëvendësua me {n} faqe nga {file}.",
+    "other": "{what} u zëvendësua me {n} faqe nga {file}."
+  },
+  "replace.done_kept": {
+    "one": "{what} u zëvendësua me {n} faqe nga {file}; shënimet u zhvendosën në faqen e re.",
+    "other": "{what} u zëvendësua me {n} faqe nga {file}; shënimet u zhvendosën në faqen e parë të re."
+  },
+  "replace.undo_hint": "Zhbëj i kthen ato.",
+  "sheets.picked": "{n} faqe të zgjedhura. Kliko me të djathtën mbi një për ta zëvendësuar.",
+  "sheets.ctx.label": "Komandat e faqes",
+  "sheets.ctx.replace": "Zëvendëso faqen nga një PDF…",
+  "sheets.ctx.replace_many": "Zëvendëso {n} faqe nga një PDF…",
+  "replace.intro": "Zgjidh faqet e {file} ({n} gjithsej) që zëvendësojnë {what}."
 }

@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Leimaa",
   "myobj.use.stamp.title": "Sijoita kohteen piirustus avoimelle sivulle kuvamerkintänä",
   "myobj.use.nopicture": "Tässä kohteessa ei ole piirustusta leimattavaksi.",
-  "input.cmd.app.about": "Tietoja: MarkupCraft"
+  "input.cmd.app.about": "Tietoja: MarkupCraft",
+  "pages.page_replace": "Korvaa sivut PDF-tiedostosta…",
+  "input.cmd.pages.replace": "Korvaa sivut PDF-tiedostosta…",
+  "input.lbl.ribbon.replace": "Korvaa",
+  "replace.title": "Korvaa sivut PDF-tiedostosta",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} sivua (“{first}” – “{last}”)",
+  "replace.grid": "Toisen PDF-tiedoston sivut",
+  "replace.page": "Sivu {n}",
+  "replace.none": "Valitse vähintään yksi sivu.",
+  "replace.sum": {
+    "one": "{n} sivu tiedostosta {file}. Korvattava: {what}.",
+    "other": "{n} sivua tiedostosta {file}. Korvattava: {what}."
+  },
+  "replace.all": "Kaikki sivut",
+  "replace.keep": "Säilytä korvattavan sivun merkinnät uudella sivulla",
+  "replace.keep.same": "Uusi sivu on samankokoinen, joten merkinnät ja mittakaava vastaavat piirustusta.",
+  "replace.keep.diff": "Koot eroavat ({a} korvataan koolla {b}), joten merkinnät jätetään pois. Ota tämä käyttöön, jos haluat siirtää ne silti; mittakaavaa ei siirretä.",
+  "replace.keep.diff_on": "Koot eroavat ({a} korvataan koolla {b}): merkinnät siirtyvät samoille kohdilleen eivätkä ehkä osu kohdalleen. Mittakaavaa ei siirretä.",
+  "replace.ok": "Korvaa",
+  "replace.err.run": "Valitse sivut, jotka ovat vierekkäin yhdessä PDF-tiedostossa, ja yritä uudelleen.",
+  "replace.undo": {
+    "one": "Korvaa sivu",
+    "other": "Korvaa sivut"
+  },
+  "replace.undone": "Korvatut sivut palautettiin.",
+  "replace.redone": "Sivut korvattiin uudelleen.",
+  "replace.done": {
+    "one": "Korvattiin {what}: {n} sivu tiedostosta {file}.",
+    "other": "Korvattiin {what}: {n} sivua tiedostosta {file}."
+  },
+  "replace.done_kept": {
+    "one": "Korvattiin {what}: {n} sivu tiedostosta {file}. Merkinnät siirrettiin uudelle sivulle.",
+    "other": "Korvattiin {what}: {n} sivua tiedostosta {file}. Merkinnät siirrettiin ensimmäiselle uudelle sivulle."
+  },
+  "replace.undo_hint": "Kumoa palauttaa ne.",
+  "sheets.picked": "{n} sivua valittu. Korvaa ne napsauttamalla jotakin niistä hiiren oikealla painikkeella.",
+  "sheets.ctx.label": "Sivukomennot",
+  "sheets.ctx.replace": "Korvaa sivu PDF-tiedostosta…",
+  "sheets.ctx.replace_many": "Korvaa {n} sivua PDF-tiedostosta…",
+  "replace.intro": "Valitse tiedoston {file} sivut ({n} yhteensä). Ne korvaavat: {what}."
 }

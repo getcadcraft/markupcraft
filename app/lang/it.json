@@ -2830,5 +2830,48 @@
   "myobj.use.stamp": "Timbra",
   "myobj.use.stamp.title": "Inserisce il disegno dell'oggetto sulla pagina aperta come annotazione immagine",
   "myobj.use.nopicture": "Questo oggetto non ha un disegno da timbrare.",
-  "input.cmd.app.about": "Info su MarkupCraft"
+  "input.cmd.app.about": "Info su MarkupCraft",
+  "pages.page_replace": "Sostituisci pagine da un PDF…",
+  "input.cmd.pages.replace": "Sostituisci pagine da un PDF…",
+  "input.lbl.ribbon.replace": "Sostituisci",
+  "replace.title": "Sostituisci pagine da un PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} pagine (da “{first}” a “{last}”)",
+  "replace.grid": "Pagine dell'altro PDF",
+  "replace.page": "Pagina {n}",
+  "replace.none": "Scegliere almeno una pagina.",
+  "replace.sum": {
+    "one": "{n} pagina di {file} sostituisce {what}.",
+    "other": "{n} pagine di {file} sostituiscono {what}."
+  },
+  "replace.all": "Tutte le pagine",
+  "replace.keep": "Mantieni le annotazioni della pagina sostituita sulla nuova pagina",
+  "replace.keep.same": "La nuova pagina ha le stesse dimensioni, quindi le annotazioni e la scala si allineano al disegno.",
+  "replace.keep.diff": "Le dimensioni sono diverse ({a} sostituito da {b}), quindi le annotazioni non vengono riportate. Attivare questa opzione per riportarle comunque; la scala non viene riportata.",
+  "replace.keep.diff_on": "Le dimensioni sono diverse ({a} sostituito da {b}): le annotazioni vengono riportate dove si trovavano e potrebbero non allinearsi. La scala non viene riportata.",
+  "replace.ok": "Sostituisci",
+  "replace.err.run": "Selezionare pagine contigue di un unico PDF, poi riprovare.",
+  "replace.undo": {
+    "one": "Sostituisci pagina",
+    "other": "Sostituisci pagine"
+  },
+  "replace.undone": "Le pagine sostituite sono state ripristinate.",
+  "replace.redone": "Pagine sostituite di nuovo.",
+  "replace.done": {
+    "one": "Sostituzione completata: {what} con {n} pagina da {file}.",
+    "other": "Sostituzione completata: {what} con {n} pagine da {file}."
+  },
+  "replace.done_kept": {
+    "one": "Sostituzione completata: {what} con {n} pagina da {file}; le annotazioni sono passate alla nuova pagina.",
+    "other": "Sostituzione completata: {what} con {n} pagine da {file}; le annotazioni sono passate alla prima nuova pagina."
+  },
+  "replace.undo_hint": "Annulla le riporta al loro posto.",
+  "sheets.picked": {
+    "one": "{n} pagina selezionata. Fare clic con il pulsante destro su di essa per sostituirla.",
+    "other": "{n} pagine selezionate. Fare clic con il pulsante destro su una di esse per sostituirle."
+  },
+  "sheets.ctx.label": "Comandi pagina",
+  "sheets.ctx.replace": "Sostituisci pagina da un PDF…",
+  "sheets.ctx.replace_many": "Sostituisci {n} pagine da un PDF…",
+  "replace.intro": "Scegliere le pagine di {file} ({n} in tutto) da usare al posto di {what}."
 }

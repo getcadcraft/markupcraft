@@ -71,6 +71,7 @@ export function mountActions(ctx) {
     'page-move-up': (a) => { pagesOp(a); },
     'page-move-down': (a) => { pagesOp(a); },
     'page-insert-pdf': (a) => { pagesOp(a); },
+    'page-replace': (a) => { pagesOp(a); },
     'page-insert-blank': (a) => { pagesOp(a); },
     'page-add-blank': (a) => { pagesOp(a); },
     'page-delete': (a) => { pagesOp(a); },

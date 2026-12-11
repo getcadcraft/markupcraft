@@ -2656,5 +2656,41 @@
   "myobj.use.stamp": "蓋上圖章",
   "myobj.use.stamp.title": "將物件的圖紙以影像標記放置於目前開啟的頁面上",
   "myobj.use.nopicture": "此物件沒有可用於蓋章的圖紙。",
-  "input.cmd.app.about": "關於MarkupCraft"
+  "input.cmd.app.about": "關於MarkupCraft",
+  "pages.page_replace": "從 PDF 取代頁面…",
+  "input.cmd.pages.replace": "從 PDF 取代頁面…",
+  "input.lbl.ribbon.replace": "取代",
+  "replace.title": "從 PDF 取代頁面",
+  "replace.what.one": "「{sheet}」",
+  "replace.what.many": "{n}頁（「{first}」至「{last}」）",
+  "replace.grid": "另一份 PDF 的頁面",
+  "replace.page": "第{n}頁",
+  "replace.none": "請至少選擇一頁。",
+  "replace.sum": {
+    "other": "{file}的{n}頁將取代{what}。"
+  },
+  "replace.all": "全部頁面",
+  "replace.keep": "將被取代頁面的標記保留到新頁面上",
+  "replace.keep.same": "新頁面大小相同，因此標記與比例會與圖紙對齊。",
+  "replace.keep.diff": "大小不同（{a}被{b}取代），因此不會保留標記。開啟此選項仍可保留標記；比例不會保留。",
+  "replace.keep.diff_on": "大小不同（{a}被{b}取代）：標記會保留在原位置，可能無法對齊。比例不會保留。",
+  "replace.ok": "取代",
+  "replace.err.run": "請選取同一 PDF 中相鄰的頁面後再試一次。",
+  "replace.undo": {
+    "other": "取代頁面"
+  },
+  "replace.undone": "已將取代的頁面還原。",
+  "replace.redone": "已再次取代頁面。",
+  "replace.done": {
+    "other": "已以{file}的{n}頁取代{what}。"
+  },
+  "replace.done_kept": {
+    "other": "已以{file}的{n}頁取代{what}；標記已移到第一個新頁面。"
+  },
+  "replace.undo_hint": "復原可將頁面還原。",
+  "sheets.picked": "已選取{n}頁。以右鍵按一下其中一頁即可取代。",
+  "sheets.ctx.label": "頁面指令",
+  "sheets.ctx.replace": "從 PDF 取代頁面…",
+  "sheets.ctx.replace_many": "從 PDF 取代{n}頁…",
+  "replace.intro": "選擇{file}的頁面（共{n}頁），以取代{what}。"
 }

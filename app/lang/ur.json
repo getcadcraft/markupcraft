@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "مہر لگائیں",
   "myobj.use.stamp.title": "شے کی ڈرائنگ کھلے صفحے پر تصویری مارک اپ کے طور پر رکھیں",
   "myobj.use.nopicture": "اس شے کے پاس مہر لگانے کے لیے کوئی ڈرائنگ نہیں۔",
-  "input.cmd.app.about": "MarkupCraft کے بارے میں"
+  "input.cmd.app.about": "MarkupCraft کے بارے میں",
+  "pages.page_replace": "PDF سے صفحات بدلیں…",
+  "input.cmd.pages.replace": "PDF سے صفحات بدلیں…",
+  "input.lbl.ribbon.replace": "بدلیں",
+  "replace.title": "PDF سے صفحات بدلیں",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} صفحات (“{first}” سے “{last}” تک)",
+  "replace.grid": "دوسری PDF کے صفحات",
+  "replace.page": "صفحہ {n}",
+  "replace.none": "کم از کم ایک صفحہ چنیں۔",
+  "replace.sum": {
+    "one": "{file} کا {n} صفحہ {what} کی جگہ لیتا ہے۔",
+    "other": "{file} کے {n} صفحات {what} کی جگہ لیتے ہیں۔"
+  },
+  "replace.all": "تمام صفحات",
+  "replace.keep": "بدلے گئے صفحے کے مارک اپ نئے صفحے پر رکھیں",
+  "replace.keep.same": "نیا صفحہ ایک ہی سائز کا ہے، اس لیے مارک اپ اور اسکیل ڈرائنگ کے ساتھ ملتے ہیں۔",
+  "replace.keep.diff": "سائز مختلف ہیں ({a} کی جگہ {b})، اس لیے مارک اپ نہیں لائے گئے۔ پھر بھی انہیں منتقل کرنے کے لیے اسے آن کریں؛ اسکیل منتقل نہیں ہوتا۔",
+  "replace.keep.diff_on": "سائز مختلف ہیں ({a} کی جگہ {b}): مارک اپ اپنی جگہ پر آ جائیں گے اور شاید ملیں نہیں۔ اسکیل منتقل نہیں ہوتا۔",
+  "replace.ok": "بدلیں",
+  "replace.err.run": "ایک PDF میں ایک دوسرے کے ساتھ والے صفحات منتخب کریں، پھر دوبارہ کوشش کریں۔",
+  "replace.undo": {
+    "one": "صفحہ بدلیں",
+    "other": "صفحات بدلیں"
+  },
+  "replace.undone": "بدلے گئے صفحات واپس رکھ دیے گئے۔",
+  "replace.redone": "صفحات دوبارہ بدل دیے گئے۔",
+  "replace.done": {
+    "one": "{what} کی جگہ {file} کا {n} صفحہ لگا دیا گیا۔",
+    "other": "{what} کی جگہ {file} کے {n} صفحات لگا دیے گئے۔"
+  },
+  "replace.done_kept": {
+    "one": "{what} کی جگہ {file} کا {n} صفحہ لگا دیا گیا؛ مارک اپ نئے صفحے پر منتقل ہو گئے۔",
+    "other": "{what} کی جگہ {file} کے {n} صفحات لگا دیے گئے؛ مارک اپ پہلے نئے صفحے پر منتقل ہو گئے۔"
+  },
+  "replace.undo_hint": "کالعدم کریں سے یہ واپس ہو جائیں گے۔",
+  "sheets.picked": "{n} صفحات منتخب۔ انہیں بدلنے کے لیے ایک پر دائیں کلک کریں۔",
+  "sheets.ctx.label": "صفحے کے کمانڈز",
+  "sheets.ctx.replace": "PDF سے صفحہ بدلیں…",
+  "sheets.ctx.replace_many": "PDF سے {n} صفحات بدلیں…",
+  "replace.intro": "{file} کے صفحات منتخب کریں ({n} کل میں) جو {what} کی جگہ لیں۔"
 }

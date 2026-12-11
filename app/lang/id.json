@@ -2656,5 +2656,41 @@
   "myobj.use.stamp": "Stempel",
   "myobj.use.stamp.title": "Tempatkan gambar objek di halaman yang terbuka sebagai markup gambar",
   "myobj.use.nopicture": "Objek ini tidak punya gambar untuk distempel.",
-  "input.cmd.app.about": "Tentang MarkupCraft"
+  "input.cmd.app.about": "Tentang MarkupCraft",
+  "pages.page_replace": "Ganti halaman dari PDF…",
+  "input.cmd.pages.replace": "Ganti halaman dari PDF…",
+  "input.lbl.ribbon.replace": "Ganti",
+  "replace.title": "Ganti halaman dari PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} halaman (“{first}” sampai “{last}”)",
+  "replace.grid": "Halaman dari PDF lain",
+  "replace.page": "Halaman {n}",
+  "replace.none": "Pilih setidaknya satu halaman.",
+  "replace.sum": {
+    "other": "{n} halaman dari {file} menggantikan {what}."
+  },
+  "replace.all": "Semua halaman",
+  "replace.keep": "Simpan markup dari halaman yang diganti ke halaman baru",
+  "replace.keep.same": "Halaman baru berukuran sama, jadi markup dan skala sejajar dengan gambar.",
+  "replace.keep.diff": "Ukurannya berbeda ({a} diganti {b}), jadi markup tidak dibawa. Aktifkan ini untuk tetap membawanya; skala tidak dibawa.",
+  "replace.keep.diff_on": "Ukurannya berbeda ({a} diganti {b}): markup ikut dipindahkan ke posisinya dan mungkin tidak sejajar. Skala tidak dibawa.",
+  "replace.ok": "Ganti",
+  "replace.err.run": "Pilih halaman yang berdampingan dalam satu PDF, lalu coba lagi.",
+  "replace.undo": {
+    "other": "Ganti halaman"
+  },
+  "replace.undone": "Halaman yang diganti dikembalikan.",
+  "replace.redone": "Halaman diganti lagi.",
+  "replace.done": {
+    "other": "{what} diganti dengan {n} halaman dari {file}."
+  },
+  "replace.done_kept": {
+    "other": "{what} diganti dengan {n} halaman dari {file}; markup dipindahkan ke halaman baru pertama."
+  },
+  "replace.undo_hint": "Urungkan untuk mengembalikannya.",
+  "sheets.picked": "{n} halaman dipilih. Klik kanan salah satunya untuk menggantinya.",
+  "sheets.ctx.label": "Perintah halaman",
+  "sheets.ctx.replace": "Ganti halaman dari PDF…",
+  "sheets.ctx.replace_many": "Ganti {n} halaman dari PDF…",
+  "replace.intro": "Pilih halaman {file} ({n} seluruhnya) yang menggantikan {what}."
 }

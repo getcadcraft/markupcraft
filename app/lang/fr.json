@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Tamponner",
   "myobj.use.stamp.title": "Placer le dessin de l'objet sur la page ouverte comme annotation image",
   "myobj.use.nopicture": "Cet objet n'a pas de dessin à tamponner.",
-  "input.cmd.app.about": "À propos de MarkupCraft"
+  "input.cmd.app.about": "À propos de MarkupCraft",
+  "pages.page_replace": "Remplacer les pages d'un PDF…",
+  "input.cmd.pages.replace": "Remplacer les pages d'un PDF…",
+  "input.lbl.ribbon.replace": "Remplacer",
+  "replace.title": "Remplacer les pages d'un PDF",
+  "replace.what.one": "« {sheet} »",
+  "replace.what.many": "{n} pages (« {first} » à « {last} »)",
+  "replace.grid": "Pages de l'autre PDF",
+  "replace.page": "Page {n}",
+  "replace.none": "Choisissez au moins une page.",
+  "replace.sum": {
+    "one": "{n} page de {file} remplace {what}.",
+    "other": "{n} pages de {file} remplacent {what}."
+  },
+  "replace.all": "Toutes les pages",
+  "replace.keep": "Conserver les annotations de la page remplacée sur la nouvelle page",
+  "replace.keep.same": "La nouvelle page a la même taille : les annotations et l'échelle restent alignées sur le dessin.",
+  "replace.keep.diff": "Les tailles sont différentes ({a} remplacée par {b}) : les annotations sont retirées. Activez cette option pour les reporter quand même ; l'échelle n'est pas reportée.",
+  "replace.keep.diff_on": "Les tailles sont différentes ({a} remplacée par {b}) : les annotations sont reportées à leur emplacement et peuvent ne pas être alignées. L'échelle n'est pas reportée.",
+  "replace.ok": "Remplacer",
+  "replace.err.run": "Sélectionnez des pages qui se suivent dans un même PDF, puis réessayez.",
+  "replace.undo": {
+    "one": "Remplacer la page",
+    "other": "Remplacer les pages"
+  },
+  "replace.undone": "Les pages remplacées sont remises en place.",
+  "replace.redone": "Les pages ont de nouveau été remplacées.",
+  "replace.done": {
+    "one": "Remplacement de {what} par {n} page de {file}.",
+    "other": "Remplacement de {what} par {n} pages de {file}."
+  },
+  "replace.done_kept": {
+    "one": "Remplacement de {what} par {n} page de {file} ; les annotations ont été déplacées sur la nouvelle page.",
+    "other": "Remplacement de {what} par {n} pages de {file} ; les annotations ont été déplacées sur la première nouvelle page."
+  },
+  "replace.undo_hint": "Annuler les remet en place.",
+  "sheets.picked": "{n} pages sélectionnées. Faites un clic droit sur l'une d'elles pour les remplacer.",
+  "sheets.ctx.label": "Commandes de page",
+  "sheets.ctx.replace": "Remplacer la page depuis un PDF…",
+  "sheets.ctx.replace_many": "Remplacer {n} pages depuis un PDF…",
+  "replace.intro": "Choisissez les pages de {file} ({n} au total) qui remplaceront {what}."
 }

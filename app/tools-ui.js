@@ -8,7 +8,7 @@ import { t } from './i18n.js';
 import { stampLabel } from './model.js';
 
 export function mountTools(ctx) {
-  const { ST, findAll, ui, store, view, settings, cmp, curSheet, curKey, status, askAuthor, commitEdit, currentPicture, root } = ctx;
+  const { ST, findAll, ui, store, view, settings, cmp, curSheet, curKey, status, commitEdit, currentPicture, root } = ctx;
 
   // ---- tools ----
   for (const b of root.querySelectorAll('[data-tool]')) b.addEventListener('click', () => { ST.toolPreset = null; setTool(b.dataset.tool); });
@@ -36,7 +36,7 @@ export function mountTools(ctx) {
     const keepGroup = name === 'count' && ST.sel.size === 1 && store.get([...ST.sel][0])?.type === 'count';
     if (ctx.DRAW_TOOLS.has(name) && !keepGroup) { ST.sel = new Set(); view.invalidate(true); }
     ctx.renderProps();
-    if (ctx.DRAW_TOOLS.has(name) && !ST.author && !ST.askedAuthor) await askAuthor();
+    // FX.879: the name box is no longer raised here, before the first point: it is asked when the first markup is finished (commitNew), so it never costs a click.
     if (name === 'calibrate') status(t('hint.calibrate'));
     else if (name === 'stamp') status(!preset && currentPicture() ? (settings.stamp === ctx.SIG ? t('image.signature.ready') : t('image.ready', { name: currentPicture().label })) : t('hint.stamp', { stamp: preset?.label || stampLabel(settings.stamp) }));
     else if (ctx.KIND[name] === 'poly') status(t('hint.poly'));

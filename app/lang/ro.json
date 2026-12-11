@@ -3004,5 +3004,49 @@
   "myobj.use.stamp": "Ștampilează-l",
   "myobj.use.stamp.title": "Plasează desenul obiectului pe pagina deschisă ca adnotare de tip imagine",
   "myobj.use.nopicture": "Acest obiect nu are un desen de ștampilat.",
-  "input.cmd.app.about": "Despre MarkupCraft"
+  "input.cmd.app.about": "Despre MarkupCraft",
+  "pages.page_replace": "Înlocuire pagini dintr-un PDF…",
+  "input.cmd.pages.replace": "Înlocuire pagini dintr-un PDF…",
+  "input.lbl.ribbon.replace": "Înlocuire",
+  "replace.title": "Înlocuire pagini dintr-un PDF",
+  "replace.what.one": "„{sheet}”",
+  "replace.what.many": "{n} pagini („{first}” până la „{last}”)",
+  "replace.grid": "Pagini din celălalt PDF",
+  "replace.page": "Pagina {n}",
+  "replace.none": "Alegeți cel puțin o pagină.",
+  "replace.sum": {
+    "one": "{n} pagină din {file} înlocuiește {what}.",
+    "few": "{n} pagini din {file} înlocuiesc {what}.",
+    "other": "{n} de pagini din {file} înlocuiesc {what}."
+  },
+  "replace.all": "Toate paginile",
+  "replace.keep": "Păstrare adnotări ale paginii înlocuite pe noua pagină",
+  "replace.keep.same": "Noua pagină are aceeași dimensiune, deci adnotările și scara se aliniază cu desenul.",
+  "replace.keep.diff": "Dimensiunile diferă ({a} înlocuită de {b}), deci adnotările nu se păstrează. Activați această opțiune pentru a le transfera oricum; scara nu se transferă.",
+  "replace.keep.diff_on": "Dimensiunile diferă ({a} înlocuită de {b}): adnotările se mută în locul lor și s-ar putea să nu se alinieze. Scara nu se transferă.",
+  "replace.ok": "Înlocuire",
+  "replace.err.run": "Selectați pagini care sunt una lângă alta în același PDF, apoi încercați din nou.",
+  "replace.undo": {
+    "one": "Înlocuire pagină",
+    "few": "Înlocuire pagini",
+    "other": "Înlocuire pagini"
+  },
+  "replace.undone": "Paginile înlocuite au fost puse la loc.",
+  "replace.redone": "Paginile au fost înlocuite din nou.",
+  "replace.done": {
+    "one": "Înlocuit {what} cu {n} pagină din {file}.",
+    "few": "Înlocuit {what} cu {n} pagini din {file}.",
+    "other": "Înlocuit {what} cu {n} de pagini din {file}."
+  },
+  "replace.done_kept": {
+    "one": "Înlocuit {what} cu {n} pagină din {file}; adnotările au fost mutate pe noua pagină.",
+    "few": "Înlocuit {what} cu {n} pagini din {file}; adnotările au fost mutate pe prima pagină nouă.",
+    "other": "Înlocuit {what} cu {n} de pagini din {file}; adnotările au fost mutate pe prima pagină nouă."
+  },
+  "replace.undo_hint": "Anularea le pune la loc.",
+  "sheets.picked": "{n} pagini selectate. Faceți clic dreapta pe una pentru a le înlocui.",
+  "sheets.ctx.label": "Comenzi pentru pagini",
+  "sheets.ctx.replace": "Înlocuire pagină dintr-un PDF…",
+  "sheets.ctx.replace_many": "Înlocuire {n} pagini dintr-un PDF…",
+  "replace.intro": "Alegeți paginile din {file} ({n} în total) care iau locul {what}."
 }

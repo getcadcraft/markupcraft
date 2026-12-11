@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Möhür vur",
   "myobj.use.stamp.title": "Obyektin çertyojunu açıq səhifəyə şəkil qeydi kimi yerləşdirin",
   "myobj.use.nopicture": "Bu obyektin möhürlənəcək çertyoju yoxdur.",
-  "input.cmd.app.about": "MarkupCraft haqqında"
+  "input.cmd.app.about": "MarkupCraft haqqında",
+  "pages.page_replace": "PDF-dən səhifələri əvəz et…",
+  "input.cmd.pages.replace": "PDF-dən səhifələri əvəz et…",
+  "input.lbl.ribbon.replace": "Əvəz et",
+  "replace.title": "PDF-dən səhifələri əvəz et",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} səhifə (“{first}” – “{last}”)",
+  "replace.grid": "Digər PDF-in səhifələri",
+  "replace.page": "Səhifə {n}",
+  "replace.none": "Ən azı bir səhifə seçin.",
+  "replace.sum": {
+    "one": "{file} faylı: {n} səhifə {what} əvəz edir.",
+    "other": "{file} faylı: {n} səhifə {what} əvəz edir."
+  },
+  "replace.all": "Bütün səhifələr",
+  "replace.keep": "Əvəz olunan səhifənin qeydlərini yeni səhifəyə köçür",
+  "replace.keep.same": "Yeni səhifənin ölçüsü eynidir, ona görə qeydlər və miqyas çertyoja uyğun gəlir.",
+  "replace.keep.diff": "Ölçülər fərqlidir ({a} {b} ilə əvəz olunur), ona görə qeydlər çıxarılır. Onları yenə də köçürmək üçün bunu aktiv edin; miqyas köçürülmür.",
+  "replace.keep.diff_on": "Ölçülər fərqlidir ({a} {b} ilə əvəz olunur): qeydlər əvvəlki yerində köçürülür və üst-üstə düşməyə bilər. Miqyas köçürülmür.",
+  "replace.ok": "Əvəz et",
+  "replace.err.run": "Bir PDF-də yanaşı duran səhifələri seçin, sonra yenidən cəhd edin.",
+  "replace.undo": {
+    "one": "Səhifəni əvəz et",
+    "other": "Səhifələri əvəz et"
+  },
+  "replace.undone": "Əvəz olunan səhifələr bərpa edildi.",
+  "replace.redone": "Səhifələr yenidən əvəz olundu.",
+  "replace.done": {
+    "one": "{what} {n} səhifə ilə əvəz olundu ({file} faylı).",
+    "other": "{what} {n} səhifə ilə əvəz olundu ({file} faylı)."
+  },
+  "replace.done_kept": {
+    "one": "{what} {n} səhifə ilə əvəz olundu ({file} faylı); qeydlər yeni səhifəyə köçürüldü.",
+    "other": "{what} {n} səhifə ilə əvəz olundu ({file} faylı); qeydlər ilk yeni səhifəyə köçürüldü."
+  },
+  "replace.undo_hint": "Geri qaytar bunları yerinə qaytarır.",
+  "sheets.picked": "{n} səhifə seçildi. Əvəz etmək üçün birinə sağ klikləyin.",
+  "sheets.ctx.label": "Səhifə əmrləri",
+  "sheets.ctx.replace": "PDF-dən səhifəni əvəz et…",
+  "sheets.ctx.replace_many": "PDF-dən {n} səhifəni əvəz et…",
+  "replace.intro": "{file} faylı ({n} səhifə cəmi): {what} yerinə keçəcək səhifələri seçin."
 }

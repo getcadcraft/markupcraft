@@ -3008,5 +3008,48 @@
   "myobj.use.stamp": "Pečiatkovať",
   "myobj.use.stamp.title": "Umiestniť výkres objektu na otvorenú stranu ako obrázkovú poznámku",
   "myobj.use.nopicture": "Tento objekt nemá výkres na pečiatkovanie.",
-  "input.cmd.app.about": "O aplikácii MarkupCraft"
+  "input.cmd.app.about": "O aplikácii MarkupCraft",
+  "pages.page_replace": "Nahradiť strany z PDF…",
+  "input.cmd.pages.replace": "Nahradiť strany z PDF…",
+  "input.lbl.ribbon.replace": "Nahradiť",
+  "replace.title": "Nahradiť strany z PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} označených (“{first}” až “{last}”)",
+  "replace.grid": "Strany druhého PDF",
+  "replace.page": "Strana {n}",
+  "replace.none": "Vyberte aspoň jednu stranu.",
+  "replace.sum": {
+    "one": "{n} strana z {file} nahrádza {what}.",
+    "few": "{n} strany z {file} nahrádzajú {what}.",
+    "other": "{n} strán z {file} nahrádzajú {what}."
+  },
+  "replace.all": "Všetky strany",
+  "replace.keep": "Zachovať označenia nahradenej strany na novej strane",
+  "replace.keep.same": "Nová strana má rovnakú veľkosť, takže sa označenia a mierka zhodujú s výkresom.",
+  "replace.keep.diff": "Veľkosti sa líšia (z {a} na {b}), preto sa označenia nepreniesli. Zapnutím tejto voľby ich prenesiete aj tak; mierka sa neprenesie.",
+  "replace.keep.diff_on": "Veľkosti sa líšia (z {a} na {b}): označenia sa prenesú na pôvodné miesto a nemusia sedieť. Mierka sa neprenesie.",
+  "replace.ok": "Nahradiť",
+  "replace.err.run": "Vyberte strany, ktoré sú vedľa seba v jednom PDF, a potom to skúste znova.",
+  "replace.undo": {
+    "one": "Nahradiť stranu",
+    "other": "Nahradiť strany"
+  },
+  "replace.undone": "Pôvodné strany boli vrátené.",
+  "replace.redone": "Strany boli znova nahradené.",
+  "replace.done": {
+    "one": "{what} bolo nahradené {n} stranou z {file}.",
+    "few": "{what} boli nahradené {n} stranami z {file}.",
+    "other": "{what} boli nahradené {n} stranami z {file}."
+  },
+  "replace.done_kept": {
+    "one": "{what} bolo nahradené {n} stranou z {file}; označenia boli presunuté na novú stranu.",
+    "few": "{what} boli nahradené {n} stranami z {file}; označenia boli presunuté na prvú novú stranu.",
+    "other": "{what} boli nahradené {n} stranami z {file}; označenia boli presunuté na prvú novú stranu."
+  },
+  "replace.undo_hint": "Späť ich vráti.",
+  "sheets.picked": "{n} vybraných. Pravým kliknutím na jednu z nich ich nahradíte.",
+  "sheets.ctx.label": "Príkazy strany",
+  "sheets.ctx.replace": "Nahradiť stranu z PDF…",
+  "sheets.ctx.replace_many": "Nahradiť {n} vybraných z PDF…",
+  "replace.intro": "Vyberte strany z {file} (celkom {n}), ktoré nahradia {what}."
 }

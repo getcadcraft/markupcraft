@@ -2833,5 +2833,45 @@
   "myobj.use.stamp": "ማህተም አድርግበት",
   "myobj.use.stamp.title": "የዕቃውን ንድፍ በተከፈተው ገጽ ላይ እንደ የምስል ምልክት ያስቀምጣል",
   "myobj.use.nopicture": "ይህ ዕቃ የሚታተምበት ንድፍ የለውም።",
-  "input.cmd.app.about": "ስለ MarkupCraft"
+  "input.cmd.app.about": "ስለ MarkupCraft",
+  "pages.page_replace": "ከPDF ገጾችን ተካ…",
+  "input.cmd.pages.replace": "ከPDF ገጾችን ተካ…",
+  "input.lbl.ribbon.replace": "ተካ",
+  "replace.title": "ከPDF ገጾችን ተካ",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} ገጾች (“{first}” እስከ “{last}”)",
+  "replace.grid": "የሌላው PDF ገጾች",
+  "replace.page": "ገጽ {n}",
+  "replace.none": "ቢያንስ አንድ ገጽ ምረጥ።",
+  "replace.sum": {
+    "one": "{n} ገጽ ከፋይል {file} ይተካል: {what}።",
+    "other": "{n} ገጾች ከፋይል {file} ይተካሉ: {what}።"
+  },
+  "replace.all": "ሁሉም ገጾች",
+  "replace.keep": "የተተካው ገጽ ምልክቶች በአዲሱ ገጽ ላይ ይቀመጡ",
+  "replace.keep.same": "አዲሱ ገጽ ተመሳሳይ መጠን ስላለው ምልክቶቹ እና ስኬሉ ከንድፉ ጋር ይሰለፋሉ።",
+  "replace.keep.diff": "መጠኖቹ ይለያያሉ ({a} ተተክቶ፣ ምትክ: {b})፣ ስለዚህ ምልክቶቹ አይቀመጡም። ቢሆንም እንዲተላለፉ ይህን ያብሩ፤ ስኬሉ ግን አይተላለፍም።",
+  "replace.keep.diff_on": "መጠኖቹ ይለያያሉ ({a} ተተክቶ፣ ምትክ: {b})፡ ምልክቶቹ ቀድሞ ወደነበሩበት ይመጣሉ እና ላይሰለፉ ይችላሉ። ስኬሉ አይተላለፍም።",
+  "replace.ok": "ተካ",
+  "replace.err.run": "በአንድ PDF ውስጥ እርስ በርስ የተያያዙ ገጾችን ይምረጡ፣ ከዚያ እንደገና ይሞክሩ።",
+  "replace.undo": {
+    "one": "ገጽ ተካ",
+    "other": "ገጾችን ተካ"
+  },
+  "replace.undone": "የተተኩትን ገጾች መልሰው ያስቀምጡ።",
+  "replace.redone": "ገጾቹ እንደገና ተተክተዋል።",
+  "replace.done": {
+    "one": "{n} ገጽ ከፋይል {file} ተተክቷል: {what}።",
+    "other": "{n} ገጾች ከፋይል {file} ተተክተዋል: {what}።"
+  },
+  "replace.done_kept": {
+    "one": "{n} ገጽ ከፋይል {file} ተተክቷል: {what}፤ ምልክቶቹ ወደ አዲሱ ገጽ ተዛውረዋል።",
+    "other": "{n} ገጾች ከፋይል {file} ተተክተዋል: {what}፤ ምልክቶቹ ወደ መጀመሪያው አዲስ ገጽ ተዛውረዋል።"
+  },
+  "replace.undo_hint": "ቀልብስ መልሶ ያስቀምጣቸዋል።",
+  "sheets.picked": "{n} ገጾች ተመርጠዋል። ለመተካት በአንዱ ላይ በቀኝ ጠቅ ያድርጉ።",
+  "sheets.ctx.label": "የገጽ ትዕዛዞች",
+  "sheets.ctx.replace": "ከPDF ገጽ ተካ…",
+  "sheets.ctx.replace_many": "ከPDF {n} ገጾችን ተካ…",
+  "replace.intro": "ከፋይል {file} ({n} በድምሩ) ቦታ የሚይዙ ገጾችን ይምረጡ። የሚተካው: {what}።"
 }

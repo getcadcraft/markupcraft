@@ -7,6 +7,8 @@
  * (MarkupCraft's own copy — an app's build never imports another app's folder.)
  */
 
+import { byteAdvance } from './font-faces.js';
+
 // Advance widths (1/1000 em) for printable ASCII 0x20–0x7E.
 const HELV = [
   278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556,
@@ -29,7 +31,12 @@ export const SUBST = { '⌀': 'Ø', '−': '-', '′': "'", '″': '"', '\t': ' 
 /** The CSS font stack that has Helvetica's widths. */
 export const SCREEN_FONT = 'Helvetica, Arial, "Liberation Sans", "Nimbus Sans", sans-serif';
 
-export function charAdvance(ch, bold = false) {
+/**
+ * Advance of one character, 1/1000 em. `face` 'times' / 'courier' (FX.960) use the real standard-font widths of the byte the
+ * PDF will hold (what is written is what is measured); Helvetica (also Oblique) keeps its own tables.
+ */
+export function charAdvance(ch, bold = false, face = 'helv', italic = false) {
+  if (face === 'times' || face === 'courier') return byteAdvance(face, winAnsiByte(ch), bold, italic);
   ch = SUBST[ch] || ch;
   const table = bold ? HELV_BOLD : HELV;
   const code = ch.codePointAt(0);
@@ -42,9 +49,9 @@ export function charAdvance(ch, bold = false) {
 }
 
 /** Width of a string at a font size (same units as size). */
-export function textWidth(s, size, bold = false) {
+export function textWidth(s, size, bold = false, face = 'helv', italic = false) {
   let w = 0;
-  for (const ch of String(s)) w += charAdvance(ch, bold);
+  for (const ch of String(s)) w += charAdvance(ch, bold, face, italic);
   return (w / 1000) * size;
 }
 
@@ -52,11 +59,11 @@ export function textWidth(s, size, bold = false) {
  * Break text into lines that fit `maxWidth` at `size` (words wrap; a word longer than a line
  * breaks by character). Hard line breaks are kept. maxWidth <= 0 → no wrapping.
  */
-export function wrapText(text, size, maxWidth, bold = false) {
+export function wrapText(text, size, maxWidth, bold = false, face = 'helv', italic = false) {
   const out = [];
   for (const para of String(text ?? '').replace(/\r\n?/g, '\n').split('\n')) {
     if (!(maxWidth > 0)) { out.push(para); continue; }
-    const fits = (s) => textWidth(s, size, bold) <= maxWidth;
+    const fits = (s) => textWidth(s, size, bold, face, italic) <= maxWidth;
     let line = '';
     for (const tok of para.split(/(\s+)/)) {
       if (tok === '') continue;

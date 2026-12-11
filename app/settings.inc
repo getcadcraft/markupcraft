@@ -23,7 +23,7 @@
   </div>
   <div class="shell-row" data-mc-author-row>
     <label for="mc-set-author"><?= Lang::e('set.name.label') ?></label>
-    <input type="text" id="mc-set-author" class="mc-set-input" name="mcAuthor" maxlength="80" autocomplete="name" placeholder="<?= Lang::e('set.name.placeholder') ?>">
+    <input type="text" id="mc-set-author" class="mc-set-input field-cc" name="mcAuthor" maxlength="80" autocomplete="name" placeholder="<?= Lang::e('set.name.placeholder') ?>">
     <button type="button" class="btn-line btn-sm-cc" data-mc-author-mine hidden><?= Lang::e('set.name.mine') ?></button>
   </div>
   <p class="shell-hint-text"><?= Lang::e('set.name.hint') ?></p>

@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Tempelda",
   "myobj.use.stamp.title": "Aseta objekti joonis avatud lehele pildimärgistusena",
   "myobj.use.nopicture": "Sellel objektil ei ole tempeldatavat joonist.",
-  "input.cmd.app.about": "Teave programmi MarkupCraft kohta"
+  "input.cmd.app.about": "Teave programmi MarkupCraft kohta",
+  "pages.page_replace": "Asenda lehed PDF-ist…",
+  "input.cmd.pages.replace": "Asenda lehed PDF-ist…",
+  "input.lbl.ribbon.replace": "Asenda",
+  "replace.title": "Asenda lehed PDF-ist",
+  "replace.what.one": "„{sheet}“",
+  "replace.what.many": "{n} lehte („{first}“ kuni „{last}“)",
+  "replace.grid": "Teise PDF-i lehed",
+  "replace.page": "Leht {n}",
+  "replace.none": "Vali vähemalt üks lehekülg.",
+  "replace.sum": {
+    "one": "{n} leht failist {file} asendab {what}.",
+    "other": "{n} lehte failist {file} asendavad {what}."
+  },
+  "replace.all": "Kõik lehed",
+  "replace.keep": "Säilita asendatava lehe märgistused uuel lehel",
+  "replace.keep.same": "Uus leht on sama suurusega, seega märgistused ja mõõtkava joonduvad joonisega.",
+  "replace.keep.diff": "Suurused erinevad. Asendatav leht: {a}, uus leht: {b}. Märgistusi ei kanta üle, kui see valik on välja lülitatud. Lülita see sisse, et märgistused üle kanda; mõõtkavat ei kanta üle.",
+  "replace.keep.diff_on": "Suurused erinevad. Asendatav leht: {a}, uus leht: {b}. Märgistused tulevad samasse kohta ega pruugi joonduda. Mõõtkavat ei kanta üle.",
+  "replace.ok": "Asenda",
+  "replace.err.run": "Vali üks PDF-i kõrvuti asuvad lehed ja proovi uuesti.",
+  "replace.undo": {
+    "one": "Asenda leht",
+    "other": "Asenda lehed"
+  },
+  "replace.undone": "Asendatud lehed on tagasi pandud.",
+  "replace.redone": "Lehed on uuesti asendatud.",
+  "replace.done": {
+    "one": "{what} asendati {n} lehega failist {file}.",
+    "other": "{what} asendati {n} lehega failist {file}."
+  },
+  "replace.done_kept": {
+    "one": "{what} asendati {n} lehega failist {file}; märgistused kanti uuele lehele.",
+    "other": "{what} asendati {n} lehega failist {file}; märgistused kanti esimesele uuele lehele."
+  },
+  "replace.undo_hint": "Käsk „Võta tagasi“ paneb need tagasi.",
+  "sheets.picked": "{n} lehte valitud. Asendamiseks klõpsa paremklõpsuga ühel neist.",
+  "sheets.ctx.label": "Lehe käsud",
+  "sheets.ctx.replace": "Asenda leht PDF-ist…",
+  "sheets.ctx.replace_many": "Asenda {n} lehte PDF-ist…",
+  "replace.intro": "Vali {file} lehed ({n} kokku), mis asendavad {what}."
 }

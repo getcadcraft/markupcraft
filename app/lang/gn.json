@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Estampar",
   "myobj.use.stamp.title": "Colocar el plano del objeto en la página abierta como anotación de imagen",
   "myobj.use.nopicture": "Este objeto no tiene plano para estampar.",
-  "input.cmd.app.about": "Acerca de MarkupCraft"
+  "input.cmd.app.about": "Acerca de MarkupCraft",
+  "pages.page_replace": "Reemplazar páginas de un PDF…",
+  "input.cmd.pages.replace": "Reemplazar páginas de un PDF…",
+  "input.lbl.ribbon.replace": "Reemplazar",
+  "replace.title": "Reemplazar páginas de un PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} páginas (“{first}” a “{last}”)",
+  "replace.grid": "Páginas del otro PDF",
+  "replace.page": "Página {n}",
+  "replace.none": "Elija al menos una página.",
+  "replace.sum": {
+    "one": "{n} página de {file} reemplaza {what}.",
+    "other": "{n} página de {file} reemplaza {what}."
+  },
+  "replace.all": "Todas las páginas",
+  "replace.keep": "Mantener las anotaciones de la página reemplazada en la página nueva",
+  "replace.keep.same": "La página nueva tiene el mismo tamaño, así que las anotaciones y la escala coinciden con el plano.",
+  "replace.keep.diff": "Los tamaños difieren ({a} reemplazado por {b}), así que las anotaciones no se incluyen. Active esta opción para trasladarlas igual; la escala no se traslada.",
+  "replace.keep.diff_on": "Los tamaños difieren ({a} reemplazado por {b}): las anotaciones se trasladan a su lugar y es posible que no coincidan. La escala no se traslada.",
+  "replace.ok": "Reemplazar",
+  "replace.err.run": "Seleccione páginas contiguas de un mismo PDF e intente de nuevo.",
+  "replace.undo": {
+    "one": "Reemplazar página",
+    "other": "Reemplazar páginas"
+  },
+  "replace.undone": "Restaurar las páginas reemplazadas.",
+  "replace.redone": "Se reemplazaron las páginas otra vez.",
+  "replace.done": {
+    "one": "Se reemplazó {what} con {n} página de {file}.",
+    "other": "Se reemplazó {what} con {n} página de {file}."
+  },
+  "replace.done_kept": {
+    "one": "Se reemplazó {what} con {n} página de {file}; las anotaciones se trasladaron a la página nueva.",
+    "other": "Se reemplazó {what} con {n} página de {file}; las anotaciones se trasladaron a la primera página nueva."
+  },
+  "replace.undo_hint": "Deshacer las restaura.",
+  "sheets.picked": "{n} páginas seleccionadas. Haga clic derecho en una para reemplazarlas.",
+  "sheets.ctx.label": "Comandos de página",
+  "sheets.ctx.replace": "Reemplazar página desde un PDF…",
+  "sheets.ctx.replace_many": "Reemplazar {n} páginas desde un PDF…",
+  "replace.intro": "Elija las páginas de {file} ({n} en total) que ocupen el lugar de {what}."
 }

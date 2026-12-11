@@ -161,7 +161,7 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
     sync();
   }
   async function forget() {
-    const r = await dialog({ title: t('pnotes.forget.title'), text: t('pnotes.forget.text'), buttons: [['cancel', t('dlg.cancel')], ['ok', t('pnotes.forget.ok'), 'btn-danger']] });
+    const r = await dialog({ title: t('pnotes.forget.title'), text: t('pnotes.forget.text'), buttons: [['cancel', t('dlg.cancel')], ['ok', t('pnotes.forget.ok'), 'btn-plot btn-danger']] });
     if (r.key !== 'ok') return;
     if (keychain.state === 'open') await lock();
     await keychain.forget();
@@ -273,7 +273,7 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
   const unlockBtn = btn('unlock', 'bi-unlock', 'pnotes.unlock.btn', () => ensureOpen());
   const lockBtn = btn('lock', 'bi-lock', 'pnotes.lock.btn', () => lock());
   const moreBtn = btn('more', 'bi-key', 'pnotes.more.btn', () => openMore());
-  const forgetBtn = btn('forget', 'bi-x-circle', 'pnotes.forget.btn', () => forget());
+  const forgetBtn = btn('forget', 'bi-x-circle', 'pnotes.forget.btn', () => forget(), 'btn-line btn-danger');
   const list = el('ol', { className: 'mc-list mc-act', dataset: { pnList: '' } });
   box?.append(
     el('div', { className: 'mc-pn-row' }, el('label', { for: 'mc-pn-show', className: 'mc-radio' }, showBox, ' ', t('pnotes.show'))),

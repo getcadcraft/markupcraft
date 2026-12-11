@@ -14,6 +14,7 @@
  */
 
 import { wrapText, textWidth } from './font.js';
+import { cleanFace } from './font-faces.js';
 import { measure, measureArea } from './units.js';
 import { t, locale } from './i18n.js';
 import { arcThrough, arcBeziers, angleAt, angleArc, formatAngle } from './arcs.js';
@@ -44,7 +45,7 @@ export function placeText(t) {
   const top = t.valign === 'middle' ? (f.H - blockH) / 2 : t.pad;
   const out = [];
   t.lines.forEach((s, i) => {
-    const w = textWidth(s, t.size, t.bold);
+    const w = textWidth(s, t.size, t.bold, t.face, t.italic);
     const du = t.align === 'center' ? (f.W - w) / 2 : t.align === 'right' ? f.W - t.pad - w : t.pad;
     const dv = top + t.size * 0.8 + i * lh;
     out.push({ x: f.o[0] + f.u[0] * du + f.v[0] * dv, y: f.o[1] + f.u[1] * du + f.v[1] * dv, s });
@@ -154,10 +155,12 @@ export function shapes(m, env = {}) {
   const pts = m.pts || [];
   const labelBack = s.labelBack !== false;   // false = the value drawn with no paper patch behind it (FX.715)
   const fillItem = (d) => (s.fill ? { k: 'path', d, stroke: null, fill: s.fill, w: 0, alpha: 1, falpha: (s.fillOpacity ?? 1) * (s.opacity ?? 1), cap: 'butt', join: 'miter', blend: null } : null);
-  const textItem = (box, lines, size, extra = {}) => ({ k: 'text', lines, box, size, bold: false, color: s.color, rot: m.rot || 0, align: 'left', valign: 'top', pad: 4, lh: LINE_H, alpha: s.opacity ?? 1, ...extra });
+  // the text style of a markup (FX.960): face (helv | times | courier), bold, italic: measured and drawn the same everywhere
+  const face = cleanFace(s.face), italic = s.italic === true, tbold = s.bold === true;
+  const textItem = (box, lines, size, extra = {}) => ({ k: 'text', lines, box, size, bold: false, face, italic, color: s.color, rot: m.rot || 0, align: 'left', valign: 'top', pad: 4, lh: LINE_H, alpha: s.opacity ?? 1, ...extra });
   const wrapIn = (box, text, size, pad) => {
     const f = frame(m.rot || 0, box);
-    return wrapText(text, size, f.W - 2 * pad, !!s.bold);
+    return wrapText(text, size, f.W - 2 * pad, tbold, face, italic);
   };
 
   switch (m.type) {
@@ -200,7 +203,7 @@ export function shapes(m, env = {}) {
       const d = P.poly(pts, true);
       const f = fillItem(d); if (f) out.push({ ...f, nopick: true });   // picked by its outline: clicks inside reach the markups in it
       out.push(stroke(d, s, { join: 'miter', dash: [6, 4] }));
-      if (pts.length >= 3 && m.label) out.push(...labelItems(centroid(pts), [m.label], s.fontSize, m.rot || 0, s.color, s.opacity ?? 1));
+      if (pts.length >= 3 && m.label) out.push(...labelItems(centroid(pts), [m.label], s.fontSize, m.rot || 0, s.color, s.opacity ?? 1, true, fxOf(s)));
       break;
     }
     case 'image': {
@@ -233,11 +236,11 @@ export function shapes(m, env = {}) {
       const mid = ind.a0 + ind.sweep / 2, rr = r + s.fontSize * 1.2;
       const cx = v[0] + Math.cos(mid) * rr, cy = v[1] + Math.sin(mid) * rr;
       const size = s.fontSize;
-      const w = textWidth(label, size) + 6, h = size * 1.3;
+      const w = textWidth(label, size, tbold, face, italic) + 6, h = size * 1.3;
       const rot = ((m.rot || 0) % 180 + 180) % 180;
       const box = rot === 90 ? [cx - h / 2, cy - w / 2, cx + h / 2, cy + w / 2] : [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
       if (labelBack) out.push({ k: 'path', d: P.rect(box), stroke: null, fill: 'paper', w: 0, alpha: 1, falpha: 1, cap: 'butt', join: 'miter', blend: null });
-      out.push(textItem(box, [label], size, { align: 'center', valign: 'middle', pad: 0 }));
+      out.push(textItem(box, [label], size, { align: 'center', valign: 'middle', pad: 0, bold: tbold }));
       break;
     }
     case 'arrow': {
@@ -340,7 +343,7 @@ export function shapes(m, env = {}) {
       const v = measureArea(pts, env.cal, m.holes);
       const lines = env.cal ? [v.area, t('area.perimeter', { v: v.perimeter })] : [m.text || t('status.scale.none')];
       const c = centroid(pts);
-      out.push(...labelItems(c, lines, s.fontSize, m.rot || 0, s.color, s.opacity ?? 1, labelBack));
+      out.push(...labelItems(c, lines, s.fontSize, m.rot || 0, s.color, s.opacity ?? 1, labelBack, fxOf(s)));
       break;
     }
     case 'count': {
@@ -355,9 +358,9 @@ export function shapes(m, env = {}) {
         // the group's running total, tagged beside its first mark
         const f = frame(m.rot || 0, [0, 0, 1, 1]);
         const tag = t('count.tag', { group: m.label || t('count.default'), n: pts.length });
-        const off = r * 1.4 + (textWidth(tag, s.fontSize) + 6) / 2;
+        const off = r * 1.4 + (textWidth(tag, s.fontSize, tbold, face, italic) + 6) / 2;
         const c = [pts[0][0] + f.u[0] * off - f.v[0] * r * 1.4, pts[0][1] + f.u[1] * off - f.v[1] * r * 1.4];
-        out.push(...labelItems(c, [tag], s.fontSize, m.rot || 0, s.color, s.opacity ?? 1, labelBack));
+        out.push(...labelItems(c, [tag], s.fontSize, m.rot || 0, s.color, s.opacity ?? 1, labelBack, fxOf(s)));
       }
       break;
     }
@@ -373,7 +376,7 @@ export function shapes(m, env = {}) {
       out.push(stroke(d, s, { cap: 'butt' }));
       const label = env.cal ? measure(len, env.cal) : (m.text || t('status.scale.none'));
       const size = s.fontSize;
-      const w = textWidth(label, size) + 6, h = size * 1.3;
+      const w = textWidth(label, size, tbold, face, italic) + 6, h = size * 1.3;
       let cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2;
       const rot = ((m.rot || 0) % 180 + 180) % 180;
       if (!labelBack) {
@@ -386,7 +389,7 @@ export function shapes(m, env = {}) {
       }
       const box = rot === 90 ? [cx - h / 2, cy - w / 2, cx + h / 2, cy + w / 2] : [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
       if (labelBack) out.push({ k: 'path', d: P.rect(box), stroke: null, fill: 'paper', w: 0, alpha: 1, falpha: 1, cap: 'butt', join: 'miter', blend: null });
-      out.push(textItem(box, [label], size, { align: 'center', valign: 'middle', pad: 0 }));
+      out.push(textItem(box, [label], size, { align: 'center', valign: 'middle', pad: 0, bold: tbold }));
       break;
     }
     default:
@@ -420,13 +423,16 @@ export function centroid(pts) {
 }
 
 /** A small label centered on c: a paper patch and the lines on it, upright for the page rotation. */
-export function labelItems(c, lines, size, rot, color, alpha = 1, back = true) {
-  const w = Math.max(...lines.map((l) => textWidth(l, size))) + 6, h = size * (1 + (lines.length - 1) * LINE_H) + size * 0.4;
+export function labelItems(c, lines, size, rot, color, alpha = 1, back = true, fx = {}) {
+  const w = Math.max(...lines.map((l) => textWidth(l, size, fx.bold === true, fx.face, fx.italic === true))) + 6, h = size * (1 + (lines.length - 1) * LINE_H) + size * 0.4;
   const side = ((rot % 180) + 180) % 180 === 90;
   const box = side ? [c[0] - h / 2, c[1] - w / 2, c[0] + h / 2, c[1] + w / 2] : [c[0] - w / 2, c[1] - h / 2, c[0] + w / 2, c[1] + h / 2];
-  const text = { k: 'text', lines, box, size, bold: false, color, rot, align: 'center', valign: 'middle', pad: 0, lh: LINE_H, alpha };
+  const text = { k: 'text', lines, box, size, bold: fx.bold === true, face: cleanFace(fx.face), italic: fx.italic === true, color, rot, align: 'center', valign: 'middle', pad: 0, lh: LINE_H, alpha };
   return back ? [{ k: 'path', d: P.rect(box), stroke: null, fill: 'paper', w: 0, alpha: 1, falpha: 0.92, cap: 'butt', join: 'miter', blend: null }, text] : [text];
 }
+
+/** The text-style part of a markup style, for labelItems. */
+const fxOf = (s) => ({ bold: s.bold === true, face: s.face, italic: s.italic === true });
 
 // ---- flattening, bounds, hit-testing ----
 

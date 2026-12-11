@@ -3000,5 +3000,49 @@
   "myobj.use.stamp": "הטבעה כחותמת",
   "myobj.use.stamp.title": "הצבת שרטוט האובייקט בעמוד הפתוח כסימון תמונה",
   "myobj.use.nopicture": "לאובייקט זה אין שרטוט להטבעה.",
-  "input.cmd.app.about": "אודות MarkupCraft"
+  "input.cmd.app.about": "אודות MarkupCraft",
+  "pages.page_replace": "החלפת עמודים מקובץ PDF…",
+  "input.cmd.pages.replace": "החלפת עמודים מקובץ PDF…",
+  "input.lbl.ribbon.replace": "החלפה",
+  "replace.title": "החלפת עמודים מקובץ PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} עמודים (“{first}” עד “{last}”)",
+  "replace.grid": "עמודי ה-PDF האחר",
+  "replace.page": "עמוד {n}",
+  "replace.none": "בחרו לפחות עמוד אחד.",
+  "replace.sum": {
+    "one": "{n} עמוד מתוך {file} מחליף את {what}.",
+    "two": "{n} עמודים מתוך {file} מחליפים את {what}.",
+    "other": "{n} עמודים מתוך {file} מחליפים את {what}."
+  },
+  "replace.all": "כל העמודים",
+  "replace.keep": "שמירת הסימונים של העמוד המוחלף על העמוד החדש",
+  "replace.keep.same": "לעמוד החדש אותו גודל, ולכן הסימונים וקנה המידה מתיישרים עם השרטוט.",
+  "replace.keep.diff": "הגדלים שונים ({a} מוחלף ב-{b}), ולכן הסימונים לא מועברים. הפעילו אפשרות זו כדי להעביר אותם בכל זאת; קנה המידה לא מועבר.",
+  "replace.keep.diff_on": "הגדלים שונים ({a} מוחלף ב-{b}): הסימונים מועברים למקומם המקורי ועשויים שלא להתיישר. קנה המידה לא מועבר.",
+  "replace.ok": "החלפה",
+  "replace.err.run": "בחרו עמודים הסמוכים זה לזה באותו קובץ PDF, ואז נסו שוב.",
+  "replace.undo": {
+    "one": "החלפת עמוד",
+    "two": "החלפת עמודים",
+    "other": "החלפת עמודים"
+  },
+  "replace.undone": "העמודים שהוחלפו הוחזרו למקומם.",
+  "replace.redone": "העמודים הוחלפו שוב.",
+  "replace.done": {
+    "one": "{what} הוחלף ב-{n} עמוד מתוך {file}.",
+    "two": "{what} הוחלף ב-{n} עמודים מתוך {file}.",
+    "other": "{what} הוחלף ב-{n} עמודים מתוך {file}."
+  },
+  "replace.done_kept": {
+    "one": "{what} הוחלף ב-{n} עמוד מתוך {file}; הסימונים הועברו לעמוד החדש.",
+    "two": "{what} הוחלף ב-{n} עמודים מתוך {file}; הסימונים הועברו לעמוד החדש הראשון.",
+    "other": "{what} הוחלף ב-{n} עמודים מתוך {file}; הסימונים הועברו לעמוד החדש הראשון."
+  },
+  "replace.undo_hint": "ביטול יחזיר אותם למקומם.",
+  "sheets.picked": "{n} עמודים נבחרו. לחצו לחיצה ימנית על אחד מהם כדי להחליף אותם.",
+  "sheets.ctx.label": "פקודות עמוד",
+  "sheets.ctx.replace": "החלפת עמוד מקובץ PDF…",
+  "sheets.ctx.replace_many": "החלפת {n} עמודים מקובץ PDF…",
+  "replace.intro": "בחרו את העמודים של {file} ({n} בסך הכול) שיחליפו את {what}."
 }

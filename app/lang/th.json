@@ -2656,5 +2656,41 @@
   "myobj.use.stamp": "ตราประทับ",
   "myobj.use.stamp.title": "วางแบบของวัตถุบนหน้าที่เปิดอยู่เป็นมาร์กอัปรูปภาพ",
   "myobj.use.nopicture": "วัตถุนี้ไม่มีแบบให้ประทับ",
-  "input.cmd.app.about": "เกี่ยวกับ MarkupCraft"
+  "input.cmd.app.about": "เกี่ยวกับ MarkupCraft",
+  "pages.page_replace": "แทนที่หน้าจาก PDF…",
+  "input.cmd.pages.replace": "แทนที่หน้าจาก PDF…",
+  "input.lbl.ribbon.replace": "แทนที่",
+  "replace.title": "แทนที่หน้าจาก PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} หน้า (“{first}” ถึง “{last}”)",
+  "replace.grid": "หน้าของ PDF อีกไฟล์",
+  "replace.page": "หน้า {n}",
+  "replace.none": "เลือกอย่างน้อยหนึ่งหน้า",
+  "replace.sum": {
+    "other": "{n} หน้าของ {file} แทนที่ {what}."
+  },
+  "replace.all": "ทุกหน้า",
+  "replace.keep": "เก็บมาร์กอัปของหน้าที่ถูกแทนที่ไว้ในหน้าใหม่",
+  "replace.keep.same": "หน้าใหม่มีขนาดเท่ากัน มาร์กอัปและสเกลจึงตรงกับแบบ",
+  "replace.keep.diff": "ขนาดต่างกัน ({a} ถูกแทนที่ด้วย {b}) จึงไม่นำมาร์กอัปมาด้วย เปิดตัวเลือกนี้เพื่อนำมาร์กอัปไปด้วยอยู่ดี สเกลจะไม่ถูกนำไปด้วย",
+  "replace.keep.diff_on": "ขนาดต่างกัน ({a} ถูกแทนที่ด้วย {b}): มาร์กอัปจะถูกนำไปไว้ตรงตำแหน่งเดิม อาจไม่ตรงแนว สเกลจะไม่ถูกนำไปด้วย",
+  "replace.ok": "แทนที่",
+  "replace.err.run": "เลือกหน้าที่อยู่ติดกันในไฟล์ PDF เดียวกัน แล้วลองใหม่",
+  "replace.undo": {
+    "other": "แทนที่หน้า"
+  },
+  "replace.undone": "นำหน้าที่แทนที่กลับคืนแล้ว",
+  "replace.redone": "แทนที่หน้าอีกครั้งแล้ว",
+  "replace.done": {
+    "other": "แทนที่ {what} ด้วย {n} หน้าจาก {file} แล้ว"
+  },
+  "replace.done_kept": {
+    "other": "แทนที่ {what} ด้วย {n} หน้าจาก {file} แล้ว; มาร์กอัปถูกย้ายไปยังหน้าใหม่หน้าแรก"
+  },
+  "replace.undo_hint": "เลิกทำจะนำหน้าเหล่านั้นกลับคืน",
+  "sheets.picked": "เลือกไว้ {n} หน้า คลิกขวาที่หน้าหนึ่งเพื่อแทนที่",
+  "sheets.ctx.label": "คำสั่งหน้า",
+  "sheets.ctx.replace": "แทนที่หน้าจาก PDF…",
+  "sheets.ctx.replace_many": "แทนที่ {n} หน้าจาก PDF…",
+  "replace.intro": "เลือกหน้าของ {file} (ทั้งหมด {n} หน้า) ที่จะมาแทนที่ {what}"
 }

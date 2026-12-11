@@ -431,7 +431,7 @@ export function createBaseUi(ctx) {
         for (const k of keys) delete next.o[k];
         store.change(t('base.undo.reset'), (tx) => tx.setBase(c.s.page.key, next));
       } }, t('base.reset')));
-      acts.append(el('button', { type: 'button', className: 'btn-line btn-sm-cc', dataset: { baseDelete: '' }, onclick: () => del(c) }, t('base.delete')));
+      acts.append(el('button', { type: 'button', className: 'btn-line btn-danger btn-sm-cc', dataset: { baseDelete: '' }, onclick: () => del(c) }, t('base.delete')));
       acts.append(el('button', { type: 'button', className: 'btn-line btn-sm-cc', title: t('base.copy.title'), dataset: { baseCopy: '' }, onclick: () => ctx.act('copy') }, t('base.copy')),
         el('button', { type: 'button', className: 'btn-line btn-sm-cc', title: t('base.stamp.title'), dataset: { baseStamp: '' }, onclick: async () => { const clip = await copy(); if (clip) ctx.toStamp(clip); } }, t('base.stamp')));
       box.append(acts);

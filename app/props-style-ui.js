@@ -8,9 +8,10 @@ import { t } from './i18n.js';
 import { el } from './ui-util.js';
 import { mix } from './view.js';
 import { stamps, STAMPS, stampLabel } from './model.js';
+import { FACES, cleanFace } from './font-faces.js';
 
 export function mountPropsStyle(ctx) {
-  const { store, PIC, SIG, isPic, editable, field, fid, refreshAll } = ctx;
+  const { store, PIC, SIG, isPic, editable, field, fid, refreshAll, ST } = ctx;
 
   /** Apply a patch to the selected markups (one undo step). */
   function patchSel(label, fn) {
@@ -20,12 +21,37 @@ export function mountPropsStyle(ctx) {
     refreshAll();
   }
 
+  /**
+   * The Font row (FX.960): a face (Helvetica, Times, Courier: the three standard PDF fonts every reader has) and Bold / Italic
+   * toggles, for every markup that draws text. The choice goes through `apply` (one undo step on a selection) and is remembered
+   * as the session's last font, which the next text markup starts with (markupcraft.js styleFor).
+   */
+  function fontControls(st, apply) {
+    const face = cleanFace(st.face);
+    const id = fid();
+    const choose = (patch) => {
+      ST.lastFont = { ...(ST.lastFont || {}), ...patch };
+      const out = { ...patch };
+      if ('face' in out && out.face === 'helv') out.face = undefined;   // Helvetica is the default: no key in the file
+      if ('bold' in out && !out.bold) out.bold = undefined;
+      if ('italic' in out && !out.italic) out.italic = undefined;
+      apply(out);
+    };
+    const select = el('select', { id, className: 'mc-input select-cc', title: t('props.font.note'), onchange: (e) => choose({ face: cleanFace(e.target.value) }) },
+      ...FACES.map((f) => el('option', { value: f, selected: f === face }, t('props.font.' + f))));
+    const toggle = (key, icon, label) => el('button', { type: 'button', className: 'btn-icon-cc', dataset: { font: key }, 'aria-pressed': String(st[key] === true), 'aria-label': label, title: label,
+      onclick: () => choose({ [key]: st[key] !== true }) }, el('i', { className: 'bi bi-' + icon, 'aria-hidden': 'true' }));
+    return [el('label', { for: id, className: 'mc-k' }, t('props.font')),
+      el('span', { className: 'mc-row mc-fontrow' }, select, toggle('bold', 'type-bold', t('props.font.bold')), toggle('italic', 'type-italic', t('props.font.italic')))];
+  }
+
   function styleControls(st, apply, types) {
     const out = [];
     const hasText = types.some((t) => ctx.TEXT_TYPES.has(t));
     const fillable = types.some((t) => ['rect', 'ellipse', 'polygon', 'cloud', 'cloudrect', 'text', 'callout', 'area'].includes(t));
     const lineless = types.every((t) => t === 'note');
     const labelled = types.some((t) => t === 'measure' || t === 'angle' || t === 'area' || t === 'count');   // kinds that draw their value on a paper patch (FX.715)
+    const hasFont = hasText || labelled;   // FX.960: every markup that draws text takes a face, bold and italic
     if (window.ccPropGrid) {   // 0.8 PANEL-COMPACT: the style fields in the shared property grid (the form below stays where the shell has no grid)
       const S = t('props.style'), num = (v) => Math.round(v * 1000) / 1000;
       const rows = [{ id: 'color', category: S, label: t('props.color'), type: 'color', value: st.color }];
@@ -50,7 +76,7 @@ export function mountPropsStyle(ctx) {
         else if (id === 'labelBack') apply({ labelBack: v ? undefined : false });
         else if (id === 'fontSize' && Number(v) >= 4 && Number(v) <= 144) apply({ fontSize: Number(v) });
       } });
-      return [host];
+      return hasFont ? [host, ...fontControls(st, apply)] : [host];
     }
     let id = fid();
     out.push(...field(t('props.color'), el('input', { type: 'color', id, className: 'mc-color', value: st.color, onchange: (e) => apply({ color: e.target.value, textColor: undefined }) }), id));
@@ -74,6 +100,7 @@ export function mountPropsStyle(ctx) {
       id = fid();
       out.push(...field(t('props.text_size'), el('input', { type: 'number', id, className: 'mc-input mc-num', min: '4', max: '144', step: '1', value: String(st.fontSize), onchange: (e) => { const v = parseFloat(e.target.value); if (v >= 4 && v <= 144) apply({ fontSize: v }); } }), id));
     }
+    if (hasFont) out.push(...fontControls(st, apply));
     if (labelled) {
       id = fid();
       out.push(el('label', { for: id, className: 'mc-k' }, t('props.label_back')), el('span', { className: 'mc-row' }, el('input', { type: 'checkbox', id, checked: st.labelBack !== false, onchange: (e) => apply({ labelBack: e.target.checked ? undefined : false }) })));

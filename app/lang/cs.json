@@ -3006,5 +3006,53 @@
   "myobj.use.stamp": "Orazítkovat",
   "myobj.use.stamp.title": "Umístit výkres objektu na otevřenou stránku jako obrázkovou poznámku",
   "myobj.use.nopicture": "Tento objekt nemá výkres k orazítkování.",
-  "input.cmd.app.about": "O aplikaci MarkupCraft"
+  "input.cmd.app.about": "O aplikaci MarkupCraft",
+  "pages.page_replace": "Nahradit strany z PDF…",
+  "input.cmd.pages.replace": "Nahradit strany z PDF…",
+  "input.lbl.ribbon.replace": "Nahradit",
+  "replace.title": "Nahradit strany z PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} stran (“{first}” až “{last}”)",
+  "replace.grid": "Strany druhého PDF",
+  "replace.page": "Strana {n}",
+  "replace.none": "Vyberte alespoň jednu stranu.",
+  "replace.sum": {
+    "one": "{n} strana z {file} nahradí {what}.",
+    "few": "{n} strany z {file} nahradí {what}.",
+    "other": "{n} stran z {file} nahradí {what}."
+  },
+  "replace.all": "Všechny strany",
+  "replace.keep": "Ponechat poznámky nahrazené strany na nové straně",
+  "replace.keep.same": "Nová strana má stejnou velikost, takže poznámky a měřítko odpovídají výkresu.",
+  "replace.keep.diff": "Formáty se liší (formát {a} nahrazen formátem {b}), proto poznámky nejsou přeneseny. Zapněte to, pokud je chcete přesto přenést; měřítko se nepřenáší.",
+  "replace.keep.diff_on": "Formáty se liší (formát {a} nahrazen formátem {b}): poznámky byly ponechány na původních místech a nemusí odpovídat. Měřítko se nepřenáší.",
+  "replace.ok": "Nahradit",
+  "replace.err.run": "Vyberte strany, které na sebe navazují v jednom PDF, a zkuste to znovu.",
+  "replace.undo": {
+    "one": "Nahradit stranu",
+    "few": "Nahradit strany",
+    "other": "Nahradit strany"
+  },
+  "replace.undone": "Nahrazené strany byly vráceny.",
+  "replace.redone": "Strany byly znovu nahrazeny.",
+  "replace.done": {
+    "one": "Nahrazeno: {what} ({n} strana z {file}).",
+    "few": "Nahrazeno: {what} ({n} strany z {file}).",
+    "other": "Nahrazeno: {what} ({n} stran z {file})."
+  },
+  "replace.done_kept": {
+    "one": "Nahrazeno: {what} ({n} strana z {file}); poznámky byly přesunuty na novou stranu.",
+    "few": "Nahrazeno: {what} ({n} strany z {file}); poznámky byly přesunuty na první novou stranu.",
+    "other": "Nahrazeno: {what} ({n} stran z {file}); poznámky byly přesunuty na první novou stranu."
+  },
+  "replace.undo_hint": "Zpět je vrátí.",
+  "sheets.picked": "Vybráno: {n}. Pravým tlačítkem klikněte na jednu z nich a nahraďte je.",
+  "sheets.ctx.label": "Příkazy stran",
+  "sheets.ctx.replace": "Nahradit stranu z PDF…",
+  "sheets.ctx.replace_many": {
+    "one": "Nahradit {n} stranu z PDF…",
+    "few": "Nahradit {n} strany z PDF…",
+    "other": "Nahradit {n} stran z PDF…"
+  },
+  "replace.intro": "Vyberte strany souboru {file} (celkem {n}), které nahradí {what}."
 }

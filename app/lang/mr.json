@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "स्टँप करा",
   "myobj.use.stamp.title": "उघड्या पृष्ठावर वस्तूचे ड्रॉइंग चित्र मार्कअप म्हणून ठेवा",
   "myobj.use.nopicture": "या वस्तूचे स्टँप करण्यासारखे ड्रॉइंग नाही.",
-  "input.cmd.app.about": "MarkupCraft बद्दल"
+  "input.cmd.app.about": "MarkupCraft बद्दल",
+  "pages.page_replace": "PDF मधून पाने बदला…",
+  "input.cmd.pages.replace": "PDF मधून पाने बदला…",
+  "input.lbl.ribbon.replace": "बदला",
+  "replace.title": "PDF मधून पाने बदला",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} पाने (“{first}” ते “{last}”)",
+  "replace.grid": "दुसऱ्या PDF ची पाने",
+  "replace.page": "पान {n}",
+  "replace.none": "किमान एक पान निवडा.",
+  "replace.sum": {
+    "one": "{n} पान ({file}) {what} बदलेल.",
+    "other": "{n} पाने ({file}) {what} बदलतील."
+  },
+  "replace.all": "सर्व पाने",
+  "replace.keep": "बदललेल्या पानाचे मार्कअप नवीन पानावर ठेवा",
+  "replace.keep.same": "नवीन पान त्याच आकाराचे आहे, त्यामुळे मार्कअप आणि स्केल ड्रॉइंगशी जुळतात.",
+  "replace.keep.diff": "आकार वेगळे आहेत ({a} → {b}), त्यामुळे मार्कअप वगळले आहेत. तरीही ते आणण्यासाठी हे चालू करा; स्केल आणले जात नाही.",
+  "replace.keep.diff_on": "आकार वेगळे आहेत ({a} → {b}): मार्कअप त्यांच्या जागी येतील आणि कदाचित जुळणार नाहीत. स्केल आणले जात नाही.",
+  "replace.ok": "बदला",
+  "replace.err.run": "PDF मधील एकमेकांजवळची पाने निवडा, मग पुन्हा प्रयत्न करा.",
+  "replace.undo": {
+    "one": "पान बदला",
+    "other": "पाने बदला"
+  },
+  "replace.undone": "बदललेली पाने परत ठेवा.",
+  "replace.redone": "पाने पुन्हा बदलली.",
+  "replace.done": {
+    "one": "{what} बदलले: {n} पान, स्रोत {file}.",
+    "other": "{what} बदलले: {n} पाने, स्रोत {file}."
+  },
+  "replace.done_kept": {
+    "one": "{what} बदलले: {n} पान, स्रोत {file}; मार्कअप नवीन पानावर हलवले.",
+    "other": "{what} बदलले: {n} पाने, स्रोत {file}; मार्कअप पहिल्या नवीन पानावर हलवले."
+  },
+  "replace.undo_hint": "पूर्ववत करा ही पाने परत ठेवते.",
+  "sheets.picked": "{n} पाने निवडली. बदलण्यासाठी एकावर उजवे-क्लिक करा.",
+  "sheets.ctx.label": "पान आदेश",
+  "sheets.ctx.replace": "PDF मधून पान बदला…",
+  "sheets.ctx.replace_many": "PDF मधून {n} पाने बदला…",
+  "replace.intro": "{file} ({n} एकूण) ची पाने निवडा, जी {what} ची जागा घेतील."
 }

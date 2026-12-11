@@ -75,7 +75,8 @@ The highlighter is a freehand stroke. It does not snap to text in the PDF.
 
 Two ways:
 
-- **Before drawing:** pick the tool. With nothing selected, {{ui:Properties}} shows "<tool> tool" settings: {{ui:Color}}, {{ui:Line width}} (in points), {{ui:Fill}} and {{ui:Fill opacity}} for closed shapes, {{ui:Opacity}}, and {{ui:Text size}} for text. Every new markup of that kind uses them, and MarkupCraft remembers them in this browser.
+- **Before drawing:** pick the tool. With nothing selected, {{ui:Properties}} shows "<tool> tool" settings: {{ui:Color}}, {{ui:Line width}} (in points), {{ui:Fill}} and {{ui:Fill opacity}} for closed shapes, {{ui:Opacity}}, and {{ui:Text size}} and {{ui:Font}} for text. Every new markup of that kind uses them, and MarkupCraft remembers them in this browser.
+- **Font:** text boxes, callouts and the values written on measurements, areas and counts can be set in Helvetica, Times or Courier, with {{ui:Bold}} and {{ui:Italic}} buttons beside the list. These are the three standard PDF fonts, so every PDF reader on every computer shows the same letters, and nothing is embedded in the file. The box wraps its text with the chosen font's own letter widths, so a box that fits on screen fits in the saved PDF. The font you chose last is what the next text markup starts with until you close MarkupCraft. A PDF from another program keeps its own font: Times and Courier text boxes open as Times and Courier, and any other font shows as Helvetica.
 - **After drawing:** select one or more markups and change the same controls under "Style". With several selected, the change applies to all of them in one step.
 
 The defaults: red markups, a yellow highlighter, blue measurements, orange counts, and stamps colored by meaning.

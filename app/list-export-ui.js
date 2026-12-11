@@ -93,6 +93,25 @@ export function mountListExport(ctx) {
     } finally { busy(''); }
   }
 
+  /**
+   * The picture of one markup: its part of the sheet with the markup drawn on it (opts.redline false: the drawing under it), a margin
+   * round it, opts.size px on the long side. The BCF export's pictures and the assistants' markup_picture (MW.526) are this one function.
+   * Returns { png, width, height, box, region } or null when the markup has no sheet or no area.
+   */
+  async function markupPicture(m, opts = {}) {
+    const s = sheetByKey(m.sheet);
+    const box = boundsOf(m, envOf(m)) || m.rect;
+    if (!s || !box) return null;
+    try {
+      const proxy = await s.file.doc.getPage(s.page.index + 1);
+      const lists = opts.redline === false || m.type === 'foreign' ? [] : [displayOf(m, envOf(m)).list];
+      const c = await view.snapshot(proxy, s.page, box, lists, opts.size || 900, opts.margin ?? null);
+      const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+      if (!blob) return null;
+      return { png: new Uint8Array(await blob.arrayBuffer()), width: c.width, height: c.height, box, region: c.region };
+    } catch { return null; }
+  }
+
   /** BCF 2.1: one topic per markup in the list (as filtered), each with a snapshot of its part of the sheet. */
   async function exportBcf() {
     const list = filteredMarkups().sort((a, b) => sheetOrder(a) - sheetOrder(b));
@@ -106,16 +125,8 @@ export function mountListExport(ctx) {
       for (const m of list) {
         const s = sheetByKey(m.sheet);
         ui.busyText.textContent = t('bcf.busy.progress', { i: ++i, n: list.length });
-        let png = null;
-        const box = boundsOf(m, envOf(m)) || m.rect;
-        if (s && box) {
-          try {
-            const proxy = await s.file.doc.getPage(s.page.index + 1);
-            const c = await view.snapshot(proxy, s.page, box, m.type === 'foreign' ? [] : [displayOf(m, envOf(m)).list], 900);
-            const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
-            png = blob ? new Uint8Array(await blob.arrayBuffer()) : null;
-          } catch { png = null; }
-        }
+        const pic = await markupPicture(m, { size: 900 });
+        const png = pic ? pic.png : null, box = pic ? pic.box : (boundsOf(m, envOf(m)) || m.rect);
         topics.push({ markup: m, sheetTitle: s?.page.title || '', fileName: s?.file.name || '', value: valueOf(m), box, png });
       }
       const { bytes, count } = await buildBcf(topics, { project: setName() });
@@ -166,5 +177,5 @@ export function mountListExport(ctx) {
     return { ok: true, ...res };
   }
 
-  return { exportListCsv, importBcf, exportSummary, exportBcf, setName, addToPunch, exportRedline, exportSidecar, openSidecar };
+  return { markupPicture, exportListCsv, importBcf, exportSummary, exportBcf, setName, addToPunch, exportRedline, exportSidecar, openSidecar };
 }

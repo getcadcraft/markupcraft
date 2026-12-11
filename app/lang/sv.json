@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Stämpla den",
   "myobj.use.stamp.title": "Placera objektets ritning på den öppna sidan som en bildmarkering",
   "myobj.use.nopicture": "Det här objektet har ingen ritning att stämpla.",
-  "input.cmd.app.about": "Om MarkupCraft"
+  "input.cmd.app.about": "Om MarkupCraft",
+  "pages.page_replace": "Ersätt sidor från en PDF…",
+  "input.cmd.pages.replace": "Ersätt sidor från en PDF…",
+  "input.lbl.ribbon.replace": "Ersätt",
+  "replace.title": "Ersätt sidor från en PDF",
+  "replace.what.one": "”{sheet}”",
+  "replace.what.many": "{n} sidor (”{first}” till ”{last}”)",
+  "replace.grid": "Sidor i den andra PDF:en",
+  "replace.page": "Sida {n}",
+  "replace.none": "Välj minst en sida.",
+  "replace.sum": {
+    "one": "{n} sida från {file} ersätter {what}.",
+    "other": "{n} sidor från {file} ersätter {what}."
+  },
+  "replace.all": "Alla sidor",
+  "replace.keep": "Behåll markeringarna på den ersatta sidan på den nya sidan",
+  "replace.keep.same": "Den nya sidan har samma storlek, så markeringarna och skalan stämmer överens med ritningen.",
+  "replace.keep.diff": "Storlekarna skiljer sig åt ({a} ersätts av {b}), så markeringarna lämnas kvar. Aktivera detta för att ändå föra över dem; skalan förs inte över.",
+  "replace.keep.diff_on": "Storlekarna skiljer sig åt ({a} ersätts av {b}): markeringarna förs över till sina platser och stämmer kanske inte överens. Skalan förs inte över.",
+  "replace.ok": "Ersätt",
+  "replace.err.run": "Markera sidor som ligger bredvid varandra i en PDF och försök igen.",
+  "replace.undo": {
+    "one": "Ersätt sida",
+    "other": "Ersätt sidor"
+  },
+  "replace.undone": "Återställde de ersatta sidorna.",
+  "replace.redone": "Ersatte sidorna igen.",
+  "replace.done": {
+    "one": "Ersatte {what} med {n} sida från {file}.",
+    "other": "Ersatte {what} med {n} sidor från {file}."
+  },
+  "replace.done_kept": {
+    "one": "Ersatte {what} med {n} sida från {file}; markeringarna flyttades till den nya sidan.",
+    "other": "Ersatte {what} med {n} sidor från {file}; markeringarna flyttades till den första nya sidan."
+  },
+  "replace.undo_hint": "Ångra återställer dem.",
+  "sheets.picked": "{n} sidor markerade. Högerklicka på en för att ersätta dem.",
+  "sheets.ctx.label": "Sidkommandon",
+  "sheets.ctx.replace": "Ersätt sida från en PDF…",
+  "sheets.ctx.replace_many": "Ersätt {n} sidor från en PDF…",
+  "replace.intro": "Välj de sidor i {file} ({n} totalt) som ska ersätta {what}."
 }

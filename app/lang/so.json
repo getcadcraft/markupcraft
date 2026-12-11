@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Tuur calaamad",
   "myobj.use.stamp.title": "Ku dhig naqshadda walxaha bogga furan sida calaamad sawir ah",
   "myobj.use.nopicture": "Walxahan ma leh naqshad la tuuro.",
-  "input.cmd.app.about": "Ku saabsan MarkupCraft"
+  "input.cmd.app.about": "Ku saabsan MarkupCraft",
+  "pages.page_replace": "Ka beddel bogagga PDF-ka…",
+  "input.cmd.pages.replace": "Ka beddel bogagga PDF-ka…",
+  "input.lbl.ribbon.replace": "Beddel",
+  "replace.title": "Ka beddel bogagga PDF-ka",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} bog (“{first}” ilaa “{last}”)",
+  "replace.grid": "Bogagga PDF-ka kale",
+  "replace.page": "Bog {n}",
+  "replace.none": "Dooro ugu yaraan hal bog.",
+  "replace.sum": {
+    "one": "{n} bog oo ka yimid {file} ayaa beddelaya {what}.",
+    "other": "{n} bog oo ka yimid {file} ayaa beddelaya {what}."
+  },
+  "replace.all": "Dhammaan bogagga",
+  "replace.keep": "Ku qaad calaamadinta bogga la beddelay bogga cusub",
+  "replace.keep.same": "Bogga cusub cabbirkiisu waa isku mid, markaa calaamadinta iyo miisaanku naqshadda ayay ku habboon yihiin.",
+  "replace.keep.diff": "Cabbirrada way kala duwan yihiin ({a} waxaa beddelaya {b}), markaa calaamadinta laga reebay. Shid kan si aad calaamadinta ugu qaado si kastaba ha ahaatee; miisaanka lama qaadi karo.",
+  "replace.keep.diff_on": "Cabbirrada way kala duwan yihiin ({a} waxaa beddelaya {b}): calaamadinta meeshii ay joogeen ayay ku yimaadaan, waxaana laga yaabaa inaysan ku habboonaan. Miisaanka lama qaadi karo.",
+  "replace.ok": "Beddel",
+  "replace.err.run": "Dooro bogagga isku xiga ee hal PDF ku jira, kadibna isku day mar kale.",
+  "replace.undo": {
+    "one": "Beddel bog",
+    "other": "Beddel bogagga"
+  },
+  "replace.undone": "Bogagga la beddelay waa la soo celiyay.",
+  "replace.redone": "Bogagga mar kale ayaa la beddelay.",
+  "replace.done": {
+    "one": "{what} waxaa lagu beddelay {n} bog oo ka yimid {file}.",
+    "other": "{what} waxaa lagu beddelay {n} bog oo ka yimid {file}."
+  },
+  "replace.done_kept": {
+    "one": "{what} waxaa lagu beddelay {n} bog oo ka yimid {file}; calaamadinta waxay u guurtay bogga cusub.",
+    "other": "{what} waxaa lagu beddelay {n} bog oo ka yimid {file}; calaamadinta waxay u guurtay bogga cusub ee ugu horreeya."
+  },
+  "replace.undo_hint": "Ka noqo ayaa dib u celinaya.",
+  "sheets.picked": "{n} bog ayaa la doortay. Midkood guji midig si aad u beddesho.",
+  "sheets.ctx.label": "Amarrada bogga",
+  "sheets.ctx.replace": "Ka beddel bogga PDF-ka…",
+  "sheets.ctx.replace_many": "Ka beddel {n} bog PDF-ka…",
+  "replace.intro": "Dooro bogagga {file} ({n} oo dhan) oo meesha ka qaadi doona {what}."
 }

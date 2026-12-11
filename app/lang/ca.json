@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Segella-ho",
   "myobj.use.stamp.title": "Col·loca el dibuix de l'objecte a la pàgina oberta com a marca d'imatge",
   "myobj.use.nopicture": "Aquest objecte no té cap dibuix per segellar.",
-  "input.cmd.app.about": "Quant a MarkupCraft"
+  "input.cmd.app.about": "Quant a MarkupCraft",
+  "pages.page_replace": "Substitueix pàgines d'un PDF…",
+  "input.cmd.pages.replace": "Substitueix pàgines d'un PDF…",
+  "input.lbl.ribbon.replace": "Substitueix",
+  "replace.title": "Substitueix pàgines d'un PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} pàgines (de “{first}” a “{last}”)",
+  "replace.grid": "Pàgines de l'altre PDF",
+  "replace.page": "Pàgina {n}",
+  "replace.none": "Trieu almenys una pàgina.",
+  "replace.sum": {
+    "one": "{n} pàgina de {file} substitueix {what}.",
+    "other": "{n} pàgines de {file} substitueixen {what}."
+  },
+  "replace.all": "Totes les pàgines",
+  "replace.keep": "Manté les marques de la pàgina substituïda a la pàgina nova",
+  "replace.keep.same": "La pàgina nova té la mateixa mida, així que les marques i l'escala coincideixen amb el dibuix.",
+  "replace.keep.diff": "Les mides són diferents ({a} substituïda per {b}), així que les marques no es mantenen. Activeu-ho per portar-les igualment; l'escala no es porta.",
+  "replace.keep.diff_on": "Les mides són diferents ({a} substituïda per {b}): les marques es porten al lloc on eren i potser no coincideixen. L'escala no es porta.",
+  "replace.ok": "Substitueix",
+  "replace.err.run": "Seleccioneu pàgines contigües d'un mateix PDF i torneu-ho a provar.",
+  "replace.undo": {
+    "one": "Substitueix la pàgina",
+    "other": "Substitueix les pàgines"
+  },
+  "replace.undone": "Torna a posar les pàgines substituïdes.",
+  "replace.redone": "Les pàgines tornen a estar substituïdes.",
+  "replace.done": {
+    "one": "S'ha substituït {what} per {n} pàgina de {file}.",
+    "other": "S'ha substituït {what} per {n} pàgines de {file}."
+  },
+  "replace.done_kept": {
+    "one": "S'ha substituït {what} per {n} pàgina de {file}; les marques s'han mogut a la pàgina nova.",
+    "other": "S'ha substituït {what} per {n} pàgines de {file}; les marques s'han mogut a la primera pàgina nova."
+  },
+  "replace.undo_hint": "Desfés les torna a posar.",
+  "sheets.picked": "Pàgines seleccionades: {n}. Feu clic dret sobre una per substituir-les.",
+  "sheets.ctx.label": "Ordres de pàgina",
+  "sheets.ctx.replace": "Substitueix la pàgina d'un PDF…",
+  "sheets.ctx.replace_many": "Substitueix {n} pàgines d'un PDF…",
+  "replace.intro": "Trieu les pàgines de {file} ({n} en total) que substituiran {what}."
 }

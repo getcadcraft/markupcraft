@@ -3193,5 +3193,53 @@
   "myobj.use.stamp": "Įdėti antspaudą",
   "myobj.use.stamp.title": "Įdėti objekto brėžinį atvirame puslapyje kaip paveikslėlio žymėjimą",
   "myobj.use.nopicture": "Šis objektas neturi brėžinio, kurį būtų galima įdėti kaip antspaudą.",
-  "input.cmd.app.about": "Apie MarkupCraft"
+  "input.cmd.app.about": "Apie MarkupCraft",
+  "pages.page_replace": "Pakeisti puslapius iš PDF…",
+  "input.cmd.pages.replace": "Pakeisti puslapius iš PDF…",
+  "input.lbl.ribbon.replace": "Pakeisti",
+  "replace.title": "Pakeisti puslapius iš PDF",
+  "replace.what.one": "„{sheet}“",
+  "replace.what.many": "{n} puslapių („{first}“ iki „{last}“)",
+  "replace.grid": "Kito PDF puslapiai",
+  "replace.page": "Puslapis {n}",
+  "replace.none": "Pasirinkite bent vieną puslapį.",
+  "replace.sum": {
+    "one": "{n} puslapis iš {file} pakeičia {what}.",
+    "few": "{n} puslapiai iš {file} pakeičia {what}.",
+    "many": "{n} puslapių iš {file} pakeičia {what}.",
+    "other": "{n} puslapių iš {file} pakeičia {what}."
+  },
+  "replace.all": "Visi puslapiai",
+  "replace.keep": "Išlaikyti pakeisto puslapio žymėjimus ant naujo puslapio",
+  "replace.keep.same": "Naujasis puslapis yra tokio pat dydžio, todėl žymėjimai ir mastelis sutampa su brėžiniu.",
+  "replace.keep.diff": "Dydžiai skiriasi ({a} keičiamas į {b}), todėl žymėjimai nepaliekami. Įjunkite, kad vis tiek būtų perkelti; mastelis nėra perkeliamas.",
+  "replace.keep.diff_on": "Dydžiai skiriasi ({a} keičiamas į {b}): žymėjimai perkelti į tas pačias vietas ir gali nesutapti. Mastelis nėra perkeliamas.",
+  "replace.ok": "Pakeisti",
+  "replace.err.run": "Pasirinkite puslapius, esančius vienas šalia kito viname PDF, ir bandykite dar kartą.",
+  "replace.undo": {
+    "one": "Pakeisti puslapį",
+    "few": "Pakeisti puslapius",
+    "many": "Pakeisti puslapius",
+    "other": "Pakeisti puslapius"
+  },
+  "replace.undone": "Pakeisti puslapiai grąžinti.",
+  "replace.redone": "Puslapiai vėl pakeisti.",
+  "replace.done": {
+    "one": "Pakeista {what}: {n} puslapis iš {file}.",
+    "few": "Pakeista {what}: {n} puslapiai iš {file}.",
+    "many": "Pakeista {what}: {n} puslapių iš {file}.",
+    "other": "Pakeista {what}: {n} puslapių iš {file}."
+  },
+  "replace.done_kept": {
+    "one": "Pakeista {what}: {n} puslapis iš {file}; žymėjimai perkelti į naują puslapį.",
+    "few": "Pakeista {what}: {n} puslapiai iš {file}; žymėjimai perkelti į pirmąjį naują puslapį.",
+    "many": "Pakeista {what}: {n} puslapių iš {file}; žymėjimai perkelti į pirmąjį naują puslapį.",
+    "other": "Pakeista {what}: {n} puslapių iš {file}; žymėjimai perkelti į pirmąjį naują puslapį."
+  },
+  "replace.undo_hint": "Anuliuoti grąžina juos.",
+  "sheets.picked": "Pasirinkta puslapių: {n}. Dešiniuoju pelės klavišu spustelėkite vieną, kad juos pakeistumėte.",
+  "sheets.ctx.label": "Puslapio komandos",
+  "sheets.ctx.replace": "Pakeisti puslapį iš PDF…",
+  "sheets.ctx.replace_many": "Pakeisti {n} puslapių iš PDF…",
+  "replace.intro": "Pasirinkite {file} puslapius (iš viso {n}), kurie pakeis {what}."
 }

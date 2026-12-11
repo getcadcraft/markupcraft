@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Carimbar",
   "myobj.use.stamp.title": "Colocar o desenho do objeto na página aberta como anotação de imagem",
   "myobj.use.nopicture": "Este objeto não tem desenho para carimbar.",
-  "input.cmd.app.about": "Acerca de MarkupCraft"
+  "input.cmd.app.about": "Acerca de MarkupCraft",
+  "pages.page_replace": "Substituir páginas de um PDF…",
+  "input.cmd.pages.replace": "Substituir páginas de um PDF…",
+  "input.lbl.ribbon.replace": "Substituir",
+  "replace.title": "Substituir páginas de um PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} páginas (de “{first}” a “{last}”)",
+  "replace.grid": "Páginas do outro PDF",
+  "replace.page": "Página {n}",
+  "replace.none": "Escolha pelo menos uma página.",
+  "replace.sum": {
+    "one": "{n} página de {file} substitui {what}.",
+    "other": "{n} páginas de {file} substituem {what}."
+  },
+  "replace.all": "Todas as páginas",
+  "replace.keep": "Manter as anotações da página substituída na nova página",
+  "replace.keep.same": "A nova página tem o mesmo tamanho, por isso as anotações e a escala ficam alinhadas com o desenho.",
+  "replace.keep.diff": "Os tamanhos são diferentes ({a} substituído por {b}), por isso as anotações não são transferidas. Ative esta opção para as transferir mesmo assim; a escala não é transferida.",
+  "replace.keep.diff_on": "Os tamanhos são diferentes ({a} substituído por {b}): as anotações são transferidas para a mesma posição e podem não ficar alinhadas. A escala não é transferida.",
+  "replace.ok": "Substituir",
+  "replace.err.run": "Selecione páginas contíguas de um só PDF e tente novamente.",
+  "replace.undo": {
+    "one": "Substituir página",
+    "other": "Substituir páginas"
+  },
+  "replace.undone": "Repor as páginas substituídas.",
+  "replace.redone": "Páginas substituídas novamente.",
+  "replace.done": {
+    "one": "Substituído {what} por {n} página de {file}.",
+    "other": "Substituído {what} por {n} páginas de {file}."
+  },
+  "replace.done_kept": {
+    "one": "Substituído {what} por {n} página de {file}; as anotações passaram para a nova página.",
+    "other": "Substituído {what} por {n} páginas de {file}; as anotações passaram para a primeira nova página."
+  },
+  "replace.undo_hint": "Anular repõe as páginas.",
+  "sheets.picked": "{n} páginas selecionadas. Clique com o botão direito numa delas para as substituir.",
+  "sheets.ctx.label": "Comandos de página",
+  "sheets.ctx.replace": "Substituir página de um PDF…",
+  "sheets.ctx.replace_many": "Substituir {n} páginas de um PDF…",
+  "replace.intro": "Escolha as páginas de {file} ({n} no total) que vão substituir {what}."
 }

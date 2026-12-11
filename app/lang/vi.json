@@ -2658,5 +2658,41 @@
   "myobj.use.stamp": "Đóng dấu",
   "myobj.use.stamp.title": "Đặt bản vẽ của đối tượng lên trang đang mở dưới dạng đánh dấu hình ảnh",
   "myobj.use.nopicture": "Đối tượng này không có bản vẽ để đóng dấu.",
-  "input.cmd.app.about": "Giới thiệu về MarkupCraft"
+  "input.cmd.app.about": "Giới thiệu về MarkupCraft",
+  "pages.page_replace": "Thay thế trang từ PDF…",
+  "input.cmd.pages.replace": "Thay thế trang từ PDF…",
+  "input.lbl.ribbon.replace": "Thay thế",
+  "replace.title": "Thay thế trang từ PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} trang (từ “{first}” đến “{last}”)",
+  "replace.grid": "Các trang của PDF khác",
+  "replace.page": "Trang {n}",
+  "replace.none": "Chọn ít nhất một trang.",
+  "replace.sum": {
+    "other": "{n} trang của {file} thay thế {what}."
+  },
+  "replace.all": "Tất cả trang",
+  "replace.keep": "Giữ các đánh dấu của trang được thay thế trên trang mới",
+  "replace.keep.same": "Trang mới có cùng kích thước, nên các đánh dấu và tỷ lệ khớp với bản vẽ.",
+  "replace.keep.diff": "Kích thước khác nhau ({a} được thay bằng {b}), nên các đánh dấu sẽ không được giữ lại. Bật tùy chọn này để vẫn chuyển chúng sang; tỷ lệ không được chuyển.",
+  "replace.keep.diff_on": "Kích thước khác nhau ({a} được thay bằng {b}): các đánh dấu được chuyển về đúng vị trí cũ và có thể không khớp. Tỷ lệ không được chuyển.",
+  "replace.ok": "Thay thế",
+  "replace.err.run": "Chọn các trang nằm liền nhau trong một PDF, rồi thử lại.",
+  "replace.undo": {
+    "other": "Thay thế các trang"
+  },
+  "replace.undone": "Đã khôi phục các trang đã thay thế.",
+  "replace.redone": "Đã thay thế lại các trang.",
+  "replace.done": {
+    "other": "Đã thay thế {what} bằng {n} trang từ {file}."
+  },
+  "replace.done_kept": {
+    "other": "Đã thay thế {what} bằng {n} trang từ {file}; các đánh dấu đã chuyển sang trang mới đầu tiên."
+  },
+  "replace.undo_hint": "Hoàn tác sẽ khôi phục chúng.",
+  "sheets.picked": "Đã chọn {n} trang. Nhấp chuột phải vào một trang để thay thế chúng.",
+  "sheets.ctx.label": "Lệnh trang",
+  "sheets.ctx.replace": "Thay thế trang từ PDF…",
+  "sheets.ctx.replace_many": "Thay thế {n} trang từ PDF…",
+  "replace.intro": "Chọn các trang của {file} ({n} trang tất cả) để thay thế {what}."
 }

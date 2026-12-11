@@ -278,7 +278,13 @@ function init(root) {
     }
     return st;
   }
-  function styleFor(type) { return { ...baseStyle(type), ...(settings.styles[type] || {}), ...(ST.toolPreset && ST.toolPreset.type === type ? ST.toolPreset.style : {}) }; }
+  // FX.960: the font last chosen in this session (face, bold, italic) is what the next text markup starts with
+  const FONT_TYPES = new Set(['text', 'callout', 'measure', 'angle', 'area', 'count']);
+  function styleFor(type) {
+    const st = { ...baseStyle(type), ...(settings.styles[type] || {}), ...(FONT_TYPES.has(type) ? ST.lastFont || {} : {}), ...(ST.toolPreset && ST.toolPreset.type === type ? ST.toolPreset.style : {}) };
+    for (const k of ['face', 'bold', 'italic']) if (st[k] === undefined || st[k] === false || st[k] === 'helv') delete st[k];
+    return st;
+  }
   const sheetTitle = (s) => (s ? s.page.title : '');
   const fileDirty = (f) => [...store.dirtySheets].some((k) => k.startsWith(f.id + ':'));
   function anyDirty() { return files.some(fileDirty); }
@@ -338,7 +344,7 @@ function init(root) {
   const ask = async (title, text, buttons) => (await dialog({ title, text, buttons })).key;
 
   async function askAuthor(force = false) {
-    if (ST.author && !force) return ST.author;
+    if ((ST.author || ST.askedAuthor) && !force) return ST.author;   // "Not now" is not asked again in the same session (FX.879); the status bar's "Set your name" still opens it
     const input = el('input', { type: 'text', className: 'mc-input', id: 'mc-dlg-author', maxlength: '80', autocomplete: 'name', value: ST.author });
     const r = await dialog({
       title: t('dlg.author.title'),
@@ -406,6 +412,7 @@ function init(root) {
 
   const { pagesOp } = mountPages({
     ST, $, ui, store, files, viewStates, curSheet, status, busy, pdfLib, dialog, ask, dl, bake, labelsOf, refreshAll,
+    get pickedSheets() { return pickedSheets; },
     get commitEdit() { return commitEdit; },
     get cancelOps() { return cancelOps; },
     get stopCompare() { return stopCompare; },
@@ -523,8 +530,9 @@ function init(root) {
   // Pages › Client review link… (0.10 BK.177): one link a client opens to see the published sheets and comment, at any stage
   const clientReview = mountClientReview({ el, t, dialog, status, busy, files: () => files, curSheet, bake, pdfLib, extractPages, setName: () => setName(), store, getAuthor: () => ST.author });
   window.markupcraft.clientReview = clientReview;   // tests
-  const { sizeOf, sizeName, sizeNameOrient, sizeGroups, renderSheets, markCurrentSheet, refreshSheetCounts } = mountSheetList({
+  const { pickedSheets, sizeOf, sizeName, sizeNameOrient, sizeGroups, renderSheets, markCurrentSheet, refreshSheetCounts } = mountSheetList({
     ST, ui, store, status, goTo, thumbQueue, thumbObserver, root,
+    get act() { return act; },
   });
 
   const { closeMenus, act } = mountActions({
@@ -586,7 +594,21 @@ function init(root) {
     const mk = store.change(label || t('undo.add', { type: tlow(m.type) }), (tx) => tx.add(m));
     ST.sel = new Set([mk.id]);
     refreshAll();
+    if (!ST.author && !ST.askedAuthor) nameAfterFirst(mk.id);   // FX.879: asked once the first markup is finished; the markup is kept either way
     return mk;
+  }
+
+  // FX.879: the "Your name on markups" box used to open when a drawing tool was picked, in front of the first point, and the click made
+  // meanwhile was lost. It now opens after the first markup of the session is finished (and the mouse button is up), and the name goes
+  // onto that markup inside the step that made it (store.amend: no extra undo step). "Not now" is remembered for the session.
+  let pointerIsDown = false;
+  for (const [ev, v] of [['pointerdown', true], ['pointerup', false], ['pointercancel', false]]) document.addEventListener(ev, () => { pointerIsDown = v; }, true);
+  async function nameAfterFirst(id) {
+    if (pointerIsDown) await new Promise((res) => document.addEventListener('pointerup', res, { once: true }));
+    await new Promise((res) => setTimeout(res, 0));   // let the click that ended the markup finish first
+    if (ST.author || ST.askedAuthor) return;
+    const who = await askAuthor();
+    if (who && store.get(id)) { store.amend([id], { author: who }); refreshAll(); }
   }
 
   const clampPt = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -705,7 +727,7 @@ function init(root) {
   window.markupcraft.base = baseUi;
 
   const { patchSel, styleControls, stampChooser } = mountPropsStyle({
-    store, PIC, SIG, isPic, editable, field, fid, refreshAll,
+    ST, store, PIC, SIG, isPic, editable, field, fid, refreshAll,
     get TEXT_TYPES() { return TEXT_TYPES; },
   });
 
@@ -746,7 +768,7 @@ function init(root) {
     ST, $, find, store, curSheet, status, dialog, ask, goTo, refreshToolbar, syncAutosave,
   });
 
-  const { exportListCsv, importBcf, exportSummary, exportBcf, setName, addToPunch, exportRedline, exportSidecar, openSidecar } = mountListExport({
+  const { markupPicture, exportListCsv, importBcf, exportSummary, exportBcf, setName, addToPunch, exportRedline, exportSidecar, openSidecar } = mountListExport({
     ui, store, view, files, filters, curKey, sheetByKey, envOf, styleFor, status, busy, pdfLib, ask, dl, sizeOf, sizeName, sizeGroups, hasSpaces, markupSpace, cancelOps, commitEdit, valueOf, filteredMarkups, sheetOrder, refreshAll,
     get sheets() { return ST.sheets; },
     get author() { return ST.author; },
@@ -935,7 +957,7 @@ function init(root) {
     q('close').disabled = !files.length;
     all('print', !files.length);
     all('slip-sheet', !files.length);
-    for (const a of ['client-review', 'print-pages', 'save-flat', 'save-clean', 'page-rotate-cw', 'page-rotate-ccw', 'page-insert-pdf', 'page-insert-blank', 'page-delete', 'page-extract']) all(a, !curSheet());
+    for (const a of ['client-review', 'print-pages', 'save-flat', 'save-clean', 'page-rotate-cw', 'page-rotate-ccw', 'page-insert-pdf', 'page-replace', 'page-insert-blank', 'page-delete', 'page-extract']) all(a, !curSheet());
     all('page-move-up', !curSheet() || curSheet().page.index === 0);
     const blankFile = curSheet()?.file.blank ? curSheet().file : null;   // "Add a blank page" under the sheets: blank sets only
     for (const b of findAll('[data-add-blank]')) { b.hidden = !blankFile; b.disabled = !blankFile; }
@@ -981,7 +1003,7 @@ function init(root) {
     current: () => curSheet()?.page.key || null,
     goTo: (key) => { const i = ST.sheets.findIndex((x) => x.page.key === key); return i >= 0 ? goTo(i) : null; },
     // 0.7 AS.5 (session assistants): the page redraws after an assistant's edit; the Markups list's own CSV and BCF
-    refresh: refreshAll, exportCsv: exportListCsv, exportBcf,
+    refresh: refreshAll, exportCsv: exportListCsv, exportBcf, picture: markupPicture,
     regionLink, regionNow, changes: changesBetween, exportRedline });
   const actions = installActions({ root, store, find, findAll, status, sheets: () => ST.sheets, sheetByKey, curSheet, jumpTo, getAuthor: () => ST.author, askAuthor, dl, files: () => files,
     refresh: refreshAll, regionLink, checkAll: checkAllTasks, autoClose: { get: autoCloseOn, set: setAutoClose, project: setName }, changes: changesBetween, exportRedline, exportSidecar, openSidecar, applyAnswers: applyRedlineAnswers, selection: () => [...ST.sel], boundsOf: (m) => boundsOf(m, envOf(m)), sheetOrder });
@@ -1052,7 +1074,7 @@ function init(root) {
     const url = new URL(a.href, location.href);
     if (!/^https?:$/.test(url.protocol) || (url.hash && url.href.split('#')[0] === location.href.split('#')[0])) return;
     e.preventDefault();
-    const k = await ask(t('unsaved.title'), t('unsaved.leave.text'), [['cancel', t('dlg.cancel')], ['discard', t('unsaved.leave.discard')], ['save', t('unsaved.save_first'), 'btn-plot']]);
+    const k = await ask(t('unsaved.title'), t('unsaved.leave.text'), [['cancel', t('dlg.cancel')], ['discard', t('unsaved.leave.discard'), 'btn-line btn-danger'], ['save', t('unsaved.save_first'), 'btn-plot']]);
     if (k === 'cancel') return;
     if (k === 'save') { await saveFiles('dirty'); if (anyDirty()) return; }
     ST.leaving = true;
@@ -1141,7 +1163,7 @@ function init(root) {
     }
     const list = await autosave.orphans().catch(() => []);
     window.markupcraft.orphans = list.length;   // tests wait for this before looking for the dialog
-    if (list.length) await autosave.offer({ list, onRecover: recover });
+    if (list.length) autosave.offer({ list, onRecover: recover });   // not waited for: the list is a card at the corner now (2026-12-08), files handed to the app open beside it
     await openHostFiles(await host.launchFiles().catch(() => []));   // the desktop app: a PDF double-clicked to start it
     // Studio Live from a link (#live=<code> on a host's LAN page, ?live=<ROOM>#<secret> from an invite): join; the plan set comes from the host
     if (/[#&]live=|[?&]live=/.test(location.hash + location.search)) import('./live.js').then((m) => m.joinFromPage(window.markupcraft, host), (err) => status(err.message));

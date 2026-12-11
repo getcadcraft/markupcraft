@@ -39,6 +39,7 @@ export const COMMANDS = [
   C('pages.move-up', 'pages', 'bi-arrow-up', A('page-move-up')),
   C('pages.move-down', 'pages', 'bi-arrow-down', A('page-move-down')),
   C('pages.insert-pdf', 'pages', 'bi-file-earmark-plus', A('page-insert-pdf')),
+  C('pages.replace', 'pages', 'bi-arrow-left-right', A('page-replace')),   // FX.848
   C('pages.insert-blank', 'pages', 'bi-file-earmark', A('page-insert-blank')),
   C('pages.delete', 'pages', 'bi-trash', A('page-delete')),
   C('pages.extract', 'pages', 'bi-box-arrow-up-right', A('page-extract')),
@@ -174,7 +175,7 @@ const RIBBON_TABS = [
   rtab('r-pages', [
     ['r-output', [lg('file.print'), sm('file.save-flat'), sm('file.save-clean'), sm('pages.slip-sheet'), sm('pages.batch-links'), sm('pages.client-review')]],
     ['r-arrange', [sm('pages.rotate-cw'), sm('pages.rotate-ccw'), sm('pages.move-up'), sm('pages.move-down')]],
-    ['r-insert', [sm('pages.insert-pdf'), sm('pages.insert-blank'), sm('pages.delete'), sm('pages.extract'), sm('pages.ocr')]],
+    ['r-insert', [sm('pages.insert-pdf'), sm('pages.replace'), sm('pages.insert-blank'), sm('pages.delete'), sm('pages.extract'), sm('pages.ocr')]],
     ['r-handoff', [lg('view.takeoff')]],
   ]),
   rtab('r-view', [
@@ -198,7 +199,7 @@ const RIBBON_LABELS = {
   'punch.add': L('punch-add'), 'punch.csv': 'punch.csv', 'chest.save': L('chest-save'), 'chest.import': 'chest.import', 'chest.export': 'chest.export',
   'compare.start': 'compare.start', 'compare.stop': L('compare-stop'),
   'file.print': 'tool.print', 'file.save-flat': L('flatten'), 'file.save-clean': L('clean'), 'view.notes-toggle': L('notes-toggle'), 'pages.slip-sheet': L('slip'), 'pages.batch-links': L('batch-links'), 'pages.client-review': L('client-review'), 'pages.rotate-cw': L('rotate-cw'), 'pages.rotate-ccw': L('rotate-ccw'),
-  'pages.move-up': L('move-up'), 'pages.move-down': L('move-down'), 'pages.insert-pdf': L('insert-pdf'), 'pages.insert-blank': L('insert-blank'),
+  'pages.move-up': L('move-up'), 'pages.move-down': L('move-down'), 'pages.insert-pdf': L('insert-pdf'), 'pages.replace': L('replace'), 'pages.insert-blank': L('insert-blank'),
   'pages.delete': L('delete'), 'pages.extract': L('extract'), 'pages.ocr': L('ocr'), 'view.takeoff': L('takeoff'),
   'view.prev': L('prev'), 'view.next': L('next'), 'view.zoom-in': 'nav.zoom_in', 'view.zoom-out': 'nav.zoom_out', 'view.fit-page': 'nav.fit_page', 'view.fit-width': 'nav.fit_width', 'view.page-mode': 'nav.page_mode',
   'view.turn-ccw': L('turn-ccw'), 'view.turn-cw': L('turn-cw'),
@@ -216,7 +217,7 @@ export const STYLES = {
       m('file', ['file.new', 'file.open', '-', 'file.save', 'file.save-flat', 'file.save-clean', 'file.print', '-', 'file.close', '-', 'app.settings', 'app.palette', 'app.help', 'app.about']),
       m('edit', ['edit.undo', 'edit.redo', '-', 'edit.cut', 'edit.copy', 'edit.paste', 'edit.paste-in-place', 'edit.paste-picture', 'edit.insert-picture', 'edit.my-objects', 'edit.copy-area', 'edit.line-up', 'edit.duplicate', 'edit.delete', '-', 'edit.save-stamp', 'edit.clean-pen', '-', 'edit.select-all', 'edit.select-none', '-', 'edit.find']),
       m('view', ['view.prev', 'view.next', 'view.page-mode', 'view.notes-toggle', '-', 'view.zoom-in', 'view.zoom-out', 'view.fit-page', 'view.fit-width', '-', 'view.turn-ccw', 'view.turn-cw', '-', 'tool.pan']),
-      m('document', ['pages.rotate-cw', 'pages.rotate-ccw', 'pages.move-up', 'pages.move-down', '-', 'pages.insert-pdf', 'pages.insert-blank', 'pages.delete', 'pages.extract', '-', 'pages.ocr', 'pages.slip-sheet', 'pages.batch-links', 'pages.client-review', 'view.takeoff']),
+      m('document', ['pages.rotate-cw', 'pages.rotate-ccw', 'pages.move-up', 'pages.move-down', '-', 'pages.insert-pdf', 'pages.replace', 'pages.insert-blank', 'pages.delete', 'pages.extract', '-', 'pages.ocr', 'pages.slip-sheet', 'pages.batch-links', 'pages.client-review', 'view.takeoff']),
       m('markup', ['tool.select', 'select.box', 'select.ellipse', 'select.lasso', 'tool.content', 'tool.seltext', 'tool.fill', '-', 'tool.pen', 'tool.highlight', 'tool.line', 'tool.arrow', 'tool.arc', 'tool.rect', 'tool.ellipse', 'tool.polyline', 'tool.polygon', '-', 'tool.cloudrect', 'tool.cloud', '-', 'tool.callout', 'tool.text', 'tool.note', 'tool.stamp']),
       m('measure', ['tool.calibrate', '-', 'tool.measure', 'tool.angle', 'tool.area', 'tool.count']),
       m('review', REVIEW_MENU),

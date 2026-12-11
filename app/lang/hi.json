@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "स्टैम्प लगाएँ",
   "myobj.use.stamp.title": "खुले पेज पर इस ऑब्जेक्ट की ड्रॉइंग को पिक्चर मार्कअप के रूप में रखें",
   "myobj.use.nopicture": "इस ऑब्जेक्ट में स्टैम्प करने के लिए कोई ड्रॉइंग नहीं है.",
-  "input.cmd.app.about": "MarkupCraft के बारे में"
+  "input.cmd.app.about": "MarkupCraft के बारे में",
+  "pages.page_replace": "PDF से पेज बदलें…",
+  "input.cmd.pages.replace": "PDF से पेज बदलें…",
+  "input.lbl.ribbon.replace": "बदलें",
+  "replace.title": "PDF से पेज बदलें",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} पेज (“{first}” से “{last}”)",
+  "replace.grid": "दूसरी PDF के पेज",
+  "replace.page": "पेज {n}",
+  "replace.none": "कम से कम एक पेज चुनें.",
+  "replace.sum": {
+    "one": "{file} का {n} पेज {what} की जगह लेता है।",
+    "other": "{file} के {n} पेज {what} की जगह लेते हैं।"
+  },
+  "replace.all": "सभी पेज",
+  "replace.keep": "बदले गए पेज के मार्कअप नए पेज पर रखें",
+  "replace.keep.same": "नया पेज उसी आकार का है, इसलिए मार्कअप और स्केल ड्रॉइंग से मेल खाते हैं।",
+  "replace.keep.diff": "आकार अलग हैं ({a} की जगह {b}), इसलिए मार्कअप छोड़ दिए गए हैं। फिर भी इन्हें साथ ले जाने के लिए इसे चालू करें; स्केल साथ नहीं ले जाया जाएगा।",
+  "replace.keep.diff_on": "आकार अलग हैं ({a} की जगह {b}): मार्कअप जहाँ थे वहीं आएँगे और शायद मेल न खाएँ। स्केल साथ नहीं ले जाया जाएगा।",
+  "replace.ok": "बदलें",
+  "replace.err.run": "एक ही PDF के आपस में लगे हुए पेज चुनें, फिर से कोशिश करें।",
+  "replace.undo": {
+    "one": "पेज बदला",
+    "other": "पेज बदले"
+  },
+  "replace.undone": "बदले गए पेज वापस रखे गए।",
+  "replace.redone": "पेज फिर से बदले गए।",
+  "replace.done": {
+    "one": "{what} को {file} के {n} पेज से बदला गया।",
+    "other": "{what} को {file} के {n} पेज से बदले गए।"
+  },
+  "replace.done_kept": {
+    "one": "{what} को {file} के {n} पेज से बदला गया; मार्कअप नए पेज पर ले जाए गए।",
+    "other": "{what} को {file} के {n} पेज से बदले गए; मार्कअप पहले नए पेज पर ले जाए गए।"
+  },
+  "replace.undo_hint": "पूर्ववत करने पर वे वापस रखे जाएँगे।",
+  "sheets.picked": "{n} पेज चुने गए। उन्हें बदलने के लिए एक पर राइट-क्लिक करें।",
+  "sheets.ctx.label": "पेज कमांड",
+  "sheets.ctx.replace": "PDF से पेज बदलें…",
+  "sheets.ctx.replace_many": "PDF से {n} पेज बदलें…",
+  "replace.intro": "{file} के वे पेज चुनें ({n} कुल) जो {what} की जगह लेंगे।"
 }

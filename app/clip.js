@@ -66,6 +66,8 @@ export function cleanItem(d) {
     fontSize: clampN(s.fontSize, 2, 300),
     textColor: HEX.test(s.textColor) ? s.textColor.toLowerCase() : undefined,
     bold: s.bold === true ? true : undefined,
+    italic: s.italic === true ? true : undefined,
+    face: s.face === 'times' || s.face === 'courier' ? s.face : undefined,   // FX.960
   };
   for (const k of Object.keys(style)) if (style[k] === undefined) delete style[k];
   const m = makeMarkup({

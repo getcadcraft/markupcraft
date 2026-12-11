@@ -37,7 +37,7 @@ export function mountCalibrate(ctx) {
     if (cal) body.push(el('p', { className: 'mc-muted' }, t('cal.now', { scale: cal.label })));
     const buttons = [['cancel', t('dlg.cancel')]];
     if (!ptLen) buttons.push(['pick', t('cal.pick')]);
-    if (cal) buttons.push(['clear', t('cal.remove')]);
+    if (cal) buttons.push(['clear', t('cal.remove'), 'btn-line btn-danger']);
     buttons.push(['set', t('cal.set'), 'btn-plot']);
     let result = null;
     const r = await dialog({

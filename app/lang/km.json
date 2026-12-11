@@ -2660,5 +2660,41 @@
   "myobj.use.stamp": "ដាក់ត្រា",
   "myobj.use.stamp.title": "ដាក់គំនូររបស់វត្ថុនៅលើទំព័រដែលបើក ជាការសម្គាល់រូបភាព",
   "myobj.use.nopicture": "វត្ថុនេះមិនមានគំនូរសម្រាប់ដាក់ត្រាទេ។",
-  "input.cmd.app.about": "អំពី MarkupCraft"
+  "input.cmd.app.about": "អំពី MarkupCraft",
+  "pages.page_replace": "ជំនួសទំព័រពី PDF…",
+  "input.cmd.pages.replace": "ជំនួសទំព័រពី PDF…",
+  "input.lbl.ribbon.replace": "ជំនួស",
+  "replace.title": "ជំនួសទំព័រពី PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "ទំព័រ {n} (“{first}” ដល់ “{last}”)",
+  "replace.grid": "ទំព័រនៃ PDF ផ្សេង",
+  "replace.page": "ទំព័រ {n}",
+  "replace.none": "ជ្រើសរើសទំព័រយ៉ាងហោចណាស់មួយ។",
+  "replace.sum": {
+    "other": "ទំព័រ {n} នៃ {file} ជំនួស {what}។"
+  },
+  "replace.all": "ទំព័រទាំងអស់",
+  "replace.keep": "រក្សាការសម្គាល់នៃទំព័រដែលត្រូវជំនួស ទៅទំព័រថ្មី",
+  "replace.keep.same": "ទំព័រថ្មីមានទំហំដូចគ្នា ដូច្នេះការសម្គាល់ និងមាត្រដ្ឋានតម្រឹមជាមួយគំនូរប្លង់។",
+  "replace.keep.diff": "ទំហំខុសគ្នា ({a} ត្រូវជំនួសដោយ {b}) ដូច្នេះការសម្គាល់ត្រូវបានលុបចេញ។ បើកជម្រើសនេះដើម្បីយកវាមកទោះជាយ៉ាងណាក៏ដោយ; មាត្រដ្ឋានមិនត្រូវបានយកមកទេ។",
+  "replace.keep.diff_on": "ទំហំខុសគ្នា ({a} ត្រូវជំនួសដោយ {b})៖ ការសម្គាល់មកនៅទីតាំងដដែល ហើយអាចមិនតម្រឹម។ មាត្រដ្ឋានមិនត្រូវបានយកមកទេ។",
+  "replace.ok": "ជំនួស",
+  "replace.err.run": "ជ្រើសទំព័រដែលនៅជាប់គ្នាក្នុង PDF មួយ បន្ទាប់មកព្យាយាមម្តងទៀត។",
+  "replace.undo": {
+    "other": "ជំនួសទំព័រ"
+  },
+  "replace.undone": "បានដាក់ទំព័រដែលបានជំនួសត្រឡប់វិញ។",
+  "replace.redone": "បានជំនួសទំព័រម្តងទៀត។",
+  "replace.done": {
+    "other": "បានជំនួស {what} ដោយ {n} ទំព័រពី {file}។"
+  },
+  "replace.done_kept": {
+    "other": "បានជំនួស {what} ដោយ {n} ទំព័រពី {file}; ការសម្គាល់បានផ្លាស់ទៅទំព័រថ្មីទីមួយ។"
+  },
+  "replace.undo_hint": "មិនធ្វើវិញនឹងដាក់វាត្រឡប់វិញ។",
+  "sheets.picked": "បានជ្រើស {n} ទំព័រ។ ចុចកណ្ដុរស្ដាំលើមួយ ដើម្បីជំនួសពួកវា។",
+  "sheets.ctx.label": "ពាក្យបញ្ជាទំព័រ",
+  "sheets.ctx.replace": "ជំនួសទំព័រពី PDF…",
+  "sheets.ctx.replace_many": "ជំនួស {n} ទំព័រពី PDF…",
+  "replace.intro": "ជ្រើសទំព័រនៃ {file} ({n} សរុប) ដែលជំនួស {what}។"
 }

@@ -167,7 +167,7 @@ export function installField(api) {
       el('button', { type: 'button', className: 'btn-plot btn-sm-cc', onclick: send }, t('rec.reply.send')),
       el('button', { type: 'button', className: 'btn-line btn-sm-cc', onclick: () => choose(r.id, { jump: true, force: true }) }, t('rec.goto')),
       el('button', { type: 'button', className: 'btn-line btn-sm-cc', onclick: () => arm({ move: r.id }) }, r.at ? t('rec.pin.move') : t('rec.pin.set')),
-      el('button', { type: 'button', className: 'btn-line btn-sm-cc', onclick: removeSelected }, t('rec.remove'))));
+      el('button', { type: 'button', className: 'btn-line btn-danger btn-sm-cc', onclick: removeSelected }, t('rec.remove'))));
   }
 
   function setStatus(s) {
@@ -187,7 +187,7 @@ export function installField(api) {
   async function removeSelected() {
     const r = get();
     if (!r) return;
-    const k = await api.ask(t('rec.remove.title', { no: recordNo(r) }), t('rec.remove.text'), [['cancel', t('dlg.cancel')], ['remove', t('rec.remove'), 'btn-plot']]);
+    const k = await api.ask(t('rec.remove.title', { no: recordNo(r) }), t('rec.remove.text'), [['cancel', t('dlg.cancel')], ['remove', t('rec.remove'), 'btn-plot btn-danger']]);
     if (k !== 'remove') return;
     edit(t('rec.undo.remove'), { removed: nowIso() }, { rebuild: true });
     selected = '';

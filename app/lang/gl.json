@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Estampar",
   "myobj.use.stamp.title": "Coloca o debuxo do obxecto na páxina aberta como anotación de imaxe",
   "myobj.use.nopicture": "Este obxecto non ten debuxo para estampar.",
-  "input.cmd.app.about": "Acerca de MarkupCraft"
+  "input.cmd.app.about": "Acerca de MarkupCraft",
+  "pages.page_replace": "Substituír páxinas dun PDF…",
+  "input.cmd.pages.replace": "Substituír páxinas dun PDF…",
+  "input.lbl.ribbon.replace": "Substituír",
+  "replace.title": "Substituír páxinas dun PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} páxinas (“{first}” ata “{last}”)",
+  "replace.grid": "Páxinas do outro PDF",
+  "replace.page": "Páxina {n}",
+  "replace.none": "Escolla polo menos unha páxina.",
+  "replace.sum": {
+    "one": "{n} páxina de {file} substitúe {what}.",
+    "other": "{n} páxinas de {file} substitúen {what}."
+  },
+  "replace.all": "Todas as páxinas",
+  "replace.keep": "Manter as anotacións da páxina substituída na nova páxina",
+  "replace.keep.same": "A nova páxina ten o mesmo tamaño, así que as anotacións e a escala quedan aliñadas co debuxo.",
+  "replace.keep.diff": "Os tamaños son distintos ({a} substituído por {b}), así que as anotacións non se levan. Active esta opción para levalas igualmente; a escala non se leva.",
+  "replace.keep.diff_on": "Os tamaños son distintos ({a} substituído por {b}): as anotacións pasan onde estaban e poden non quedar aliñadas. A escala non se leva.",
+  "replace.ok": "Substituír",
+  "replace.err.run": "Seleccione páxinas contiguas dun mesmo PDF e tente de novo.",
+  "replace.undo": {
+    "one": "Substituír páxina",
+    "other": "Substituír páxinas"
+  },
+  "replace.undone": "Repuxéronse as páxinas substituídas.",
+  "replace.redone": "Volvéronse substituír as páxinas.",
+  "replace.done": {
+    "one": "Substituído {what} por {n} páxina de {file}.",
+    "other": "Substituído {what} por {n} páxinas de {file}."
+  },
+  "replace.done_kept": {
+    "one": "Substituído {what} por {n} páxina de {file}; as anotacións pasaron á nova páxina.",
+    "other": "Substituído {what} por {n} páxinas de {file}; as anotacións pasaron á primeira nova páxina."
+  },
+  "replace.undo_hint": "Desfacer repón as páxinas.",
+  "sheets.picked": "{n} páxinas seleccionadas. Prema co botón dereito sobre unha para substituílas.",
+  "sheets.ctx.label": "Comandos de páxina",
+  "sheets.ctx.replace": "Substituír páxina dun PDF…",
+  "sheets.ctx.replace_many": "Substituír {n} páxinas dun PDF…",
+  "replace.intro": "Escolla as páxinas de {file} ({n} en total) que ocupan o lugar de {what}."
 }

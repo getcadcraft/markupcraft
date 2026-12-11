@@ -153,10 +153,10 @@ ok(a101.areas.length === 1 && a101.areas[0].kind === 'modified' && a101.areas[0]
 ok(/about \d+ mm/.test(a101.areas[0].size) || /m ×/.test(a101.areas[0].size), 'calibrated sheet says real size', a101.areas[0].size);
 ok(a101.text.added.map((w) => w.str).join() === 'ROOM 12A' && a101.text.removed.map((w) => w.str).join() === 'ROOM 12', 'words changed; unchanged words are not listed');
 ok(res.sheets.find((s) => s.sheet === 'A-102').areas[0].kind === 'added' && res.sheets.find((s) => s.sheet === 'A-102').areas[0].where === 'lower right', 'lines only added: "added", lower right');
-ok(res.lines[0].startsWith('2 of 3 matched sheets changed; 1 new; 1 dropped') && res.lines.some((l) => /^A-101 Plan: 1 area of drawing changed, 2 words changed\.$/.test(l)) && res.lines.some((l) => /Words added \(centre\): ROOM 12A/.test(l)), 'the list reads as sentences', res.lines);
+ok(res.lines[0].startsWith('2 of 3 matched sheets changed; 1 new; 1 dropped') && res.lines.some((l) => /^A-101 Plan: 1 area of drawing changed, 2 words changed\.$/.test(l)) && res.lines.some((l) => /Words added \(center\): ROOM 12A/.test(l)), 'the list reads as sentences', res.lines);
 ok(!res.lines.some((l) => /A-103/.test(l)), 'an unchanged sheet is one count, not a line');
 ok(CH.changesCsvRows(res).every((r) => r.sheet && r.what) && CH.changesCsvRows(res).length >= 5, 'CSV rows');
-ok(CH.whereOn(view, 10, 10) === 'lower left' && CH.whereOn(view, 300, 200) === 'centre' && CH.whereOn([0, 0, 0, 0], 1, 1) === 'centre', 'where on the sheet (y is up)');
+ok(CH.whereOn(view, 10, 10) === 'lower left' && CH.whereOn(view, 300, 200) === 'center' && CH.whereOn([0, 0, 0, 0], 1, 1) === 'center', 'where on the sheet (y is up)');
 const manyAreas = { removed: [], added: Array.from({ length: 60 }, (_, i) => hline(i * 9, 10, i * 9 + 8, 10)) };
 const wide = CH.describeChanges([{ sheetNo: 'S', oldKey: 'o', newKey: 'n', d: manyAreas, view: [0, 0, 600, 400] }], { gap: 0.5 });
 ok(wide.sheets[0].areas.length <= CH.LIMITS.areas, 'long lists are capped, with "and N smaller areas"');
@@ -241,6 +241,79 @@ ok(mk.task && mk.task.title.length === 200 && mk.task.assignee === null && mk.ta
 section('Assistant tools (contract, safety, same code path)');
 const { installAgents } = await imp('agents.js').catch((e) => ({ installAgents: null, err: e }));
 ok(typeof installAgents === 'function', 'agents.js loads (the page mounts it with the app\'s own callbacks)');
+
+// ------------------------------------------------------------------------------------------------
+section('MW.526: a picture of a markup (picture.js, the markup_picture tool)');
+{
+  const PIC = await imp('picture.js');
+  const { getHost, toolResult } = await imp('host.js');
+  // the cut-out: margin default is a quarter of the markup, at least 36 pt; never past the sheet; size caps the long side
+  let r = PIC.pictureRegion(612, 792, [100, 100, 200, 150], 900, null);
+  ok(r.x0 === 64 && r.y0 === 64 && r.w === 172 && r.h === 122, 'default margin: a quarter of the long side, at least 36 pt', r);
+  r = PIC.pictureRegion(612, 792, [0, 0, 20, 20], 900, null);
+  ok(r.x0 === 0 && r.y0 === 0 && r.w === 92 && r.scale === 6, 'a tiny markup at the corner: cut at the sheet edge, scale held at 6', r);
+  r = PIC.pictureRegion(612, 792, [10, 10, 600, 780], 400, 100);
+  ok(r.w === 612 && r.h === 792 && r.height === 400 && r.width <= 400, 'a markup over most of the sheet: whole sheet, long side at the size', r);
+  r = PIC.pictureRegion(612, 792, [300, 300, 400, 400], 500, 0);
+  ok(r.x0 === 300 && r.w === 100 && r.width === 500, 'margin 0 is exactly the markup', r);
+  r = PIC.pictureRegion(612, 792, [400, 400, 100, 100], 900, 10);
+  ok(r.x0 === 90 && r.w === 320, 'a box given in either corner order');
+  const big = PIC.pictureRegion(59.4 / 2.54 * 72 * 10, 84.1 / 2.54 * 72 * 10, [1000, 1000, 30000, 20000], 2000, null);
+  ok(big.width <= 2001 && big.height <= 2001 && big.w > 0, 'a very large sheet at the highest size stays inside the size', big);
+  const fr = PIC.regionFractions(PIC.pictureRegion(612, 792, [0, 0, 612, 792], 900, 0), 612, 792);
+  ok(fr[0] === 0 && fr[1] === 0 && fr[2] === 1 && fr[3] === 1, 'fractions of the whole sheet are 0 0 1 1', fr);
+  ok(throws(() => PIC.pictureOptions({ size: 100 })) && throws(() => PIC.pictureOptions({ size: 5000 })) && throws(() => PIC.pictureOptions({ margin: -1 })) && throws(() => PIC.pictureOptions({ margin: 'a' })), 'size and margin out of range are refused');
+  ok(PIC.pictureOptions({}).size === 900 && PIC.pictureOptions({}).redline === true && PIC.pictureOptions({ redline: false }).redline === false, 'defaults: 900 px, redline on');
+  // the tool, through agents.js with a fake window (the page gives the real picture function)
+  globalThis.window = globalThis.window || {}; globalThis.document = globalThis.document || { addEventListener() {} };
+  const C = getHost({ app: 'markupcraft' }).control;
+  const tools = {};
+  C.tool = (d) => { tools[d.name] = d; return () => {}; };
+  C.configure = () => C;
+  const { installAgents: install } = await imp('agents.js');
+  const store = newStore();
+  store.change('add', (tx) => tx.add({ sheet: 'k0', type: 'rect', rect: [100, 100, 200, 150], text: 'Move this wall', status: 'Open', author: 'Ana' }));
+  const ids = [store.all().find((m) => m.text === 'Move this wall').id];
+  const calls = [];
+  const png = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3]);
+  const app = { store, author: () => 'Ana', sheets: () => [{ key: 'k0', title: 'A-101', width: 612, height: 792, view: [0, 0, 612, 792], file: 'p.pdf' }], current: () => 'k0', measureOf: () => '',
+    picture: async (m, o) => { calls.push(o); if (m.text === 'nowhere') return null; return { png, width: 301, height: 200, box: m.rect, region: { ...PIC.pictureRegion(612, 792, [100, 642, 200, 692], o.size, o.margin), pw: 612, ph: 792 } }; } };
+  install(app);
+  const tool = tools.markup_picture;
+  ok(tool && tool.group === 'read' && tool.untrusted === true, 'markup_picture is a read tool with untrusted text');
+  const props = tool.inputSchema.properties;
+  ok(props.ids.maxItems === 20 && props.size.maximum === 2000 && props.size.minimum === 200 && tool.inputSchema.required[0] === 'ids', 'schema: up to 20 ids, size 200 to 2000');
+  let res = await tool.run({ ids });
+  ok(res.content[0].type === 'image' && res.content[0].mimeType === 'image/png' && Buffer.from(res.content[0].data, 'base64').equals(Buffer.from(png)), 'the picture comes back as a PNG image block, byte for byte');
+  const info = JSON.parse(res.content[1].text);
+  ok(info.sheet === 'A-101' && info.text === 'Move this wall' && info.status === 'Open' && Array.isArray(info.replies) && info.picture === true && info.redline === true, 'with the sheet, text, status and thread', info);
+  ok(info.place.markup[0] === 0.1634 && info.place.pictureShows.length === 4 && /fractions/.test(info.place.units), 'with its place on the sheet', info.place);
+  ok(calls[0].size === 900 && calls[0].redline === true && calls[0].margin === null, 'defaults handed to the page: 900 px, redline, automatic margin');
+  await tool.run({ ids, size: 1500, margin: 20, redline: false });
+  ok(calls[1].size === 1500 && calls[1].margin === 20 && calls[1].redline === false, 'size, margin and redline off reach the page', calls[1]);
+  ok(res.structured.count === 1 && res.structured.pictures[0].id === ids[0], 'structured result lists the markups');
+  const e1 = await tool.run({ ids: ['nope'] }).catch((e) => e);
+  ok(e1 && e1.code === 'not_found', 'an unknown id is not_found', e1 && e1.message);
+  const e2 = await tool.run({ ids, size: 50 }).catch((e) => e);
+  ok(e2 && e2.code === 'invalid_argument', 'a size out of range is refused');
+  const e3 = await tool.run({ ids: Array.from({ length: 21 }, (_, i) => 'x' + i) }).catch((e) => e);
+  ok(e3 && e3.code === 'invalid_argument', 'more than 20 ids is refused');
+  // twenty at once; and a total over the byte limit is refused
+  for (let i = 0; i < 24; i++) store.change('add', (tx) => tx.add({ sheet: 'k0', type: 'rect', rect: [10 + i, 10, 50 + i, 50], text: 'm' + i, status: 'Open' }));
+  const all = store.all().filter((m) => m.sheet === 'k0').map((m) => m.id);
+  res = await tool.run({ ids: all.slice(0, 20) });
+  ok(res.structured.count === 20 && res.content.filter((c) => c.type === 'image').length === 20, 'twenty markups, twenty pictures');
+  const hugeApp = { ...app, picture: async (m, o) => ({ png: new Uint8Array(PIC.PICTURE.maxBytes / 4 + 1), width: 1, height: 1, box: m.rect, region: null }) };
+  const tools0 = { ...tools }; install(hugeApp);
+  const e4 = await tools.markup_picture.run({ ids: all.slice(0, 5) }).catch((e) => e);
+  ok(e4 && e4.code === 'result_too_large', 'pictures past the byte limit are refused with advice', e4 && e4.message);
+  const noneApp = { ...app, picture: async () => null }; install(noneApp);
+  res = await tools.markup_picture.run({ ids: [ids[0]] });
+  ok(res.structured.pictures[0].picture === false && !res.content.some((c) => c.type === 'image'), 'a markup with nothing to draw says so, no image');
+  const headless = {}; C.tool = (d) => { headless[d.name] = d; return () => {}; };
+  install({ ...app, picture: undefined });
+  ok(!headless.markup_picture && headless.markups_list, 'without a drawing window (headless core) the tool is not offered');
+}
 
 // ------------------------------------------------------------------------------------------------
 section('Overdue tasks speak Problems (rule 29)');

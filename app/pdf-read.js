@@ -160,6 +160,8 @@ export function fromPrivate(json, a, sheet) {
     fontSize: Number.isFinite(style.fontSize) ? Math.max(2, Math.min(300, style.fontSize)) : undefined,
     textColor: /^#[0-9a-f]{6}$/i.test(style.textColor) ? style.textColor : undefined,
     bold: style.bold === true ? true : undefined,
+    italic: style.italic === true ? true : undefined,
+    face: style.face === 'times' || style.face === 'courier' ? style.face : undefined,   // FX.960: optional, anything else is cleaned away (Helvetica)
     labelBack: style.labelBack === false ? false : undefined,
   };
   for (const k of Object.keys(clean)) if (clean[k] === undefined) delete clean[k];
@@ -285,6 +287,8 @@ export function annotToMarkup(a, x, sheet, rot = 0) {
       const s = { ...style, fontSize: look.size, width: w, color: a.color && w > 0 ? color : look.color };
       if (s.color !== look.color) s.textColor = look.color;
       if (look.bold) s.bold = true;
+      if (look.italic) s.italic = true;
+      if (look.face && look.face !== 'helv') s.face = look.face;   // a file from another program keeps its Times or Courier (FX.960)
       const text = str(a.contentsObj);
       if (x.IT === 'FreeTextCallout' && Array.isArray(x.CL) && x.CL.length >= 4) {
         const cl = pairs(x.CL);

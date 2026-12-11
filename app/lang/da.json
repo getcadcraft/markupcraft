@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Stempl det",
   "myobj.use.stamp.title": "Placér objektets tegning på den åbne side som en billedmarkering",
   "myobj.use.nopicture": "Dette objekt har ingen tegning at stemple.",
-  "input.cmd.app.about": "Om MarkupCraft"
+  "input.cmd.app.about": "Om MarkupCraft",
+  "pages.page_replace": "Erstat sider fra en PDF…",
+  "input.cmd.pages.replace": "Erstat sider fra en PDF…",
+  "input.lbl.ribbon.replace": "Erstat",
+  "replace.title": "Erstat sider fra en PDF",
+  "replace.what.one": "»{sheet}«",
+  "replace.what.many": "{n} sider (»{first}« til »{last}«)",
+  "replace.grid": "Sider fra den anden PDF",
+  "replace.page": "Side {n}",
+  "replace.none": "Vælg mindst én side.",
+  "replace.sum": {
+    "one": "{n} side af {file} erstatter {what}.",
+    "other": "{n} sider af {file} erstatter {what}."
+  },
+  "replace.all": "Alle sider",
+  "replace.keep": "Behold markeringerne fra den erstattede side på den nye side",
+  "replace.keep.same": "Den nye side har samme størrelse, så markeringerne og målestokken passer til tegningen.",
+  "replace.keep.diff": "Størrelserne er forskellige ({a} erstattet af {b}), så markeringerne er fjernet. Slå dette til for at flytte dem alligevel; målestokken flyttes ikke.",
+  "replace.keep.diff_on": "Størrelserne er forskellige ({a} erstattet af {b}): markeringerne flyttes til samme sted og passer muligvis ikke. Målestokken flyttes ikke.",
+  "replace.ok": "Erstat",
+  "replace.err.run": "Vælg sider, der ligger ved siden af hinanden i én PDF, og prøv igen.",
+  "replace.undo": {
+    "one": "Erstat side",
+    "other": "Erstat sider"
+  },
+  "replace.undone": "Siderne er sat tilbage.",
+  "replace.redone": "Siderne er erstattet igen.",
+  "replace.done": {
+    "one": "Erstattede {what} med {n} side fra {file}.",
+    "other": "Erstattede {what} med {n} sider fra {file}."
+  },
+  "replace.done_kept": {
+    "one": "Erstattede {what} med {n} side fra {file}; markeringerne er flyttet til den nye side.",
+    "other": "Erstattede {what} med {n} sider fra {file}; markeringerne er flyttet til den første nye side."
+  },
+  "replace.undo_hint": "Fortryd sætter dem tilbage.",
+  "sheets.picked": "{n} sider valgt. Højreklik på en for at erstatte dem.",
+  "sheets.ctx.label": "Sidekommandoer",
+  "sheets.ctx.replace": "Erstat side fra en PDF…",
+  "sheets.ctx.replace_many": "Erstat {n} sider fra en PDF…",
+  "replace.intro": "Vælg de sider af {file} ({n} i alt), der skal erstatte {what}."
 }

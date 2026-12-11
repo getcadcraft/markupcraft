@@ -2664,5 +2664,41 @@
   "myobj.use.stamp": "Cop",
   "myobj.use.stamp.title": "Letakkan lukisan objek pada halaman terbuka sebagai markup gambar",
   "myobj.use.nopicture": "Objek ini tiada lukisan untuk dicop.",
-  "input.cmd.app.about": "Mengenai MarkupCraft"
+  "input.cmd.app.about": "Mengenai MarkupCraft",
+  "pages.page_replace": "Ganti halaman daripada PDF…",
+  "input.cmd.pages.replace": "Ganti halaman daripada PDF…",
+  "input.lbl.ribbon.replace": "Ganti",
+  "replace.title": "Ganti halaman daripada PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} halaman (“{first}” hingga “{last}”)",
+  "replace.grid": "Halaman PDF yang lain",
+  "replace.page": "Halaman {n}",
+  "replace.none": "Pilih sekurang-kurangnya satu halaman.",
+  "replace.sum": {
+    "other": "{n} halaman daripada {file} menggantikan {what}."
+  },
+  "replace.all": "Semua halaman",
+  "replace.keep": "Simpan markup halaman yang digantikan pada halaman baharu",
+  "replace.keep.same": "Halaman baharu bersaiz sama, jadi markup dan skala sejajar dengan lukisan.",
+  "replace.keep.diff": "Saiz berbeza ({a} digantikan dengan {b}), jadi markup tidak dibawa. Hidupkan ini untuk membawanya juga; skala tidak dibawa.",
+  "replace.keep.diff_on": "Saiz berbeza ({a} digantikan dengan {b}): markup dibawa ke kedudukan asalnya dan mungkin tidak sejajar. Skala tidak dibawa.",
+  "replace.ok": "Ganti",
+  "replace.err.run": "Pilih halaman yang bersebelahan dalam satu PDF, kemudian cuba lagi.",
+  "replace.undo": {
+    "other": "Ganti halaman-halaman"
+  },
+  "replace.undone": "Halaman yang digantikan dikembalikan.",
+  "replace.redone": "Halaman digantikan semula.",
+  "replace.done": {
+    "other": "Digantikan {what} dengan {n} halaman daripada {file}."
+  },
+  "replace.done_kept": {
+    "other": "Digantikan {what} dengan {n} halaman daripada {file}; markup dialihkan ke halaman baharu pertama."
+  },
+  "replace.undo_hint": "Buat asal akan mengembalikannya.",
+  "sheets.picked": "{n} halaman dipilih. Klik kanan satu untuk menggantikannya.",
+  "sheets.ctx.label": "Arahan halaman",
+  "sheets.ctx.replace": "Ganti halaman daripada PDF…",
+  "sheets.ctx.replace_many": "Ganti {n} halaman daripada PDF…",
+  "replace.intro": "Pilih halaman {file} ({n} keseluruhan) yang menggantikan {what}."
 }

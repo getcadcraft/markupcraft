@@ -31,7 +31,9 @@
 import { mul, inv, apply, I } from './geom.js';
 import { placeText, frame } from './shapes.js';
 import { SCREEN_FONT } from './font.js';
+import { CSS_FAMILY } from './font-faces.js';
 import { combine } from './compare.js';
+import { pictureRegion } from './picture.js';
 
 export const PX_PER_PT = 96 / 72;   // "100 %" = actual size on a 96 dpi screen
 const LOWRES_MAX = 2400;
@@ -688,7 +690,7 @@ export class View {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.globalAlpha = (it.alpha ?? 1) * alpha;
         ctx.fillStyle = this.color(it.color, opts);
-        ctx.font = (it.bold ? '700 ' : '400 ') + px.toFixed(2) + 'px ' + SCREEN_FONT;
+        ctx.font = (it.italic ? 'italic ' : '') + (it.bold ? '700 ' : '400 ') + px.toFixed(2) + 'px ' + (CSS_FAMILY[it.face] || SCREEN_FONT);   // the markup's own face (FX.960)
         ctx.textBaseline = 'alphabetic';
         for (const ln of pl.lines) {
           if (!ln.s) continue;
@@ -727,20 +729,18 @@ export class View {
    * A picture of part of a sheet with markups on it (BCF snapshots): box in user space, a margin
    * around it, at most maxPx on the long side; the PDF's own colors. Returns a canvas.
    */
-  async snapshot(proxy, page, box, lists, maxPx = 900) {
+  async snapshot(proxy, page, box, lists, maxPx = 900, margin = null) {
     const vp1 = proxy.getViewport({ scale: 1 });
     const a = apply(vp1.transform, [box[0], box[1]]), b = apply(vp1.transform, [box[2], box[3]]);
-    let x0 = Math.min(a[0], b[0]), y0 = Math.min(a[1], b[1]), w = Math.abs(b[0] - a[0]), h = Math.abs(b[1] - a[1]);
-    const m = Math.max(36, Math.max(w, h) * 0.25);
-    x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m);
-    w = Math.min(vp1.width - x0, w + 2 * m); h = Math.min(vp1.height - y0, h + 2 * m);
-    const sc = Math.min(maxPx / Math.max(w, h), 6);
+    const R = pictureRegion(vp1.width, vp1.height, [a[0], a[1], b[0], b[1]], maxPx, margin);   // picture.js (MW.526)
+    const { x0, y0, scale: sc } = R;
     const c = document.createElement('canvas');
-    c.width = Math.max(1, Math.ceil(w * sc)); c.height = Math.max(1, Math.ceil(h * sc));
+    c.width = R.width; c.height = R.height;
     const ctx = c.getContext('2d');
     await proxy.render({ canvas: c, canvasContext: ctx, viewport: proxy.getViewport({ scale: sc }), transform: [1, 0, 0, 1, -x0 * sc, -y0 * sc], annotationMode: this.annotModeOf(page), background: '#ffffff' }).promise;
     const S = mul([sc, 0, 0, sc, -x0 * sc, -y0 * sc], vp1.transform);
     for (const list of lists) this.paint(ctx, list, { S, dpr: 1, z: sc, light: true });
+    c.region = { ...R, pw: vp1.width, ph: vp1.height };
     return c;
   }
 

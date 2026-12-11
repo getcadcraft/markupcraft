@@ -1,9 +1,9 @@
 ---
 title: Print, and change the pages of a PDF
-summary: Print sheets with their markups, and rotate, move, insert, delete or extract pages of an open PDF.
+summary: Print sheets with their markups, and rotate, move, insert, replace, delete or extract pages of an open PDF.
 section: tasks
 order: 125
-keywords: print, printer, paper, pages, page, rotate, turn, reorder, move page, insert, add page, blank page, delete page, remove page, extract, split, page operations
+keywords: print, printer, paper, pages, page, rotate, turn, reorder, move page, insert, replace page, swap page, revised sheet, add page, blank page, delete page, remove page, extract, split, page operations
 ---
 
 The {{ui:Pages}} menu in the {{ui:File}} group works on the PDF that the open sheet belongs to. Your PDF on this computer is never changed: the changes are part of the copy you save.
@@ -36,6 +36,25 @@ Choose {{ui:Pages}}, then {{ui:Move page earlier}} or {{ui:Move page later}}. Th
 
 Inserted pages get their page number as their label until you rename them. See [Rename a sheet](topic:open-a-plan-set#rename-a-sheet).
 
+## Replace pages from another PDF
+
+Use this when a revised sheet comes in and the page it replaces already carries your markups.
+
+1. Right-click the page's thumbnail in the {{ui:Sheets}} list and choose {{ui:Replace page from a PDF…}}. The same command is in {{ui:Pages}} (choose {{ui:Replace pages from a PDF…}}) and on the {{ui:Pages}} tab of the ribbon.
+2. Choose the other PDF.
+3. In the window that opens, click the pages of that PDF that take the place of this one: one page, several (Shift+click for a run, Ctrl+click to add or remove one), or {{ui:All pages}}. You can also type them, such as `2` or `1-3, 5`.
+4. Leave {{ui:Keep the markups of the replaced page on the new page}} on or off, then choose {{ui:Replace}}.
+
+One page goes out and the pages you chose come in at its place. To replace a run of pages, Ctrl+click or Shift+click several thumbnails first, then right-click one of them. When you choose as many new pages as old ones, each new page takes the place of the page it replaces, with that page's markups, scale and sheet number. With a different number, the first replaced page's markups, scale and sheet number go to the first new page, and the other replaced pages go with their markups.
+
+- **Markups.** They stay on the new page when its size and turn match the old one, so they sit on the same spots of the drawing. The box starts on in that case. When the sizes differ it starts off and says so; you can turn it on, but the markups may not line up.
+- **Scale.** The page's scale carries over only when the new page is the same size.
+- **Sheet numbers, bookmarks and links.** The replaced page's sheet number goes to the new page, and bookmarks, links and named destinations that jumped to it now jump to the new page.
+- **Undo.** {{key:Mod+Z}} puts the replaced pages back in one step, and redo replaces them again. MarkupCraft keeps both versions of the file in memory for that, so with a very large PDF close the file or save first if memory is short. Steps from before the replace cannot be reached.
+- **Big PDFs.** The page pictures in the window draw as you scroll, so a PDF of hundreds of pages opens at once.
+
+The pages you choose are copied into this file. The other PDF on your computer is not changed.
+
 ## Delete pages
 
 1. Choose {{ui:Pages}}, then {{ui:Delete pages…}}.
@@ -50,6 +69,6 @@ Choose {{ui:Pages}}, then {{ui:Extract pages…}}, and type the pages. They down
 
 ## Good to know
 
-- **Undo stops at a page change.** {{key:Mod+Z}} undoes markups drawn after it, but not the page change itself or anything before it. Close without saving to start over from your original PDF.
+- **Undo stops at a page change.** {{key:Mod+Z}} undoes markups drawn after it, but not the page change itself or anything before it. The exception is replacing pages, which is one undo step (see above). Close without saving to start over from your original PDF.
 - Page numbers count the pages of one PDF, not the whole set. Moving a page keeps it inside its own file.
 - The changed pages are unsaved work: {{ui:Save}} downloads the reorganized copy, and leaving asks first.

@@ -328,6 +328,39 @@ export class Store {
     return result;
   }
 
+  /**
+   * A step whose undo and redo are done by code, not by markup operations (a page replaced from another PDF changes the file
+   * itself: pages-ui.js). `undo` and `redo` start the work (they may be async: the file is read back) and are called once per
+   * Undo / Redo; the step is one entry on the history like any other.
+   */
+  pushExternal(label, { undo, redo }) {
+    this.undoStack.push({ label, ops: [{ op: 'ext', undo, redo }] });
+    if (this.undoStack.length > 500) this.undoStack.shift();
+    this.redoStack = [];
+    this.emit('change', { label, ops: [] });
+  }
+
+  /**
+   * Give markups that were just made a field they could not have when they were made (the author, asked for after the first markup:
+   * FX.879). It changes them inside the step that made them (that step's "add" is brought up to date, so Undo and Redo keep the name):
+   * no extra undo step.
+   */
+  amend(ids, patch) {
+    const step = this.undoStack[this.undoStack.length - 1];
+    const ops = [];
+    for (const id of ids) {
+      const old = this.markups.get(id);
+      if (!old) continue;
+      const m = { ...clone(old), ...clone(patch) };
+      this.markups.set(id, m);
+      ops.push({ op: 'update', id, before: clone(old), after: clone(m), sheet: m.sheet });
+      const add = step && step.ops.find((o) => o.op === 'add' && o.id === id);
+      if (add) add.after = clone(m);
+      if (m.sheet) this.dirtySheets.add(m.sheet);
+    }
+    if (ops.length) this.emit('change', { label: step ? step.label : '', ops });
+  }
+
   get canUndo() { return this.undoStack.length > 0; }
   get canRedo() { return this.redoStack.length > 0; }
 
@@ -376,6 +409,9 @@ export class Store {
         if (v) this.records.set(o.id, clone(v)); else this.records.delete(o.id);
         break;
       }
+      case 'ext':
+        try { (back ? o.undo : o.redo)?.(); } catch { /* the step reports its own failure */ }
+        break;
       case 'punch':
         this.punchNext = back ? o.before : o.after;
         break;

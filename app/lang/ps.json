@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "مهر کول",
   "myobj.use.stamp.title": "د شي نقشه د پرانیستې پاڼې پر سر د عکس نښې په توګه ږدي",
   "myobj.use.nopicture": "دې شي لپاره مهر کولو نقشه نشته.",
-  "input.cmd.app.about": "د MarkupCraft په اړه"
+  "input.cmd.app.about": "د MarkupCraft په اړه",
+  "pages.page_replace": "له PDF څخه پاڼې بدلول…",
+  "input.cmd.pages.replace": "له PDF څخه پاڼې بدلول…",
+  "input.lbl.ribbon.replace": "بدلول",
+  "replace.title": "له PDF څخه پاڼې بدلول",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} پاڼې (“{first}” تر “{last}” پورې)",
+  "replace.grid": "د بل PDF پاڼې",
+  "replace.page": "پاڼه {n}",
+  "replace.none": "لږ تر لږه یوه پاڼه وټاکئ.",
+  "replace.sum": {
+    "one": "{n} پاڼه له {file} څخه {what} بدلوي.",
+    "other": "{n} پاڼې له {file} څخه {what} بدلوي."
+  },
+  "replace.all": "ټولې پاڼې",
+  "replace.keep": "د بدل شوې پاڼې نښې په نوې پاڼه کې وساتل",
+  "replace.keep.same": "نوې پاڼه ورته اندازه لري، نو نښې او پیمانه د نقشې سره سمه پاتې کیږي.",
+  "replace.keep.diff": "اندازې توپیر لري ({a} د {b} لخوا بدلېږي)، نو نښې نه لیږدول کیږي. دا وګرځوئ ترڅو بیا هم ولیږدول شي؛ پیمانه نه لیږدول کیږي.",
+  "replace.keep.diff_on": "اندازې توپیر لري ({a} د {b} لخوا بدلېږي): نښې په خپل ځای راځي او ممکن سمې نه وي. پیمانه نه لیږدول کیږي.",
+  "replace.ok": "بدلول",
+  "replace.err.run": "یوازې هغه پاڼې وټاکئ چې په یو PDF کې یو تر بل سره نږدې وي، بیا هڅه وکړئ.",
+  "replace.undo": {
+    "one": "پاڼه بدلول",
+    "other": "پاڼې بدلول"
+  },
+  "replace.undone": "بدل شوې پاڼې بېرته ځای ته راوړل شوې.",
+  "replace.redone": "پاڼې بیا بدل شوې.",
+  "replace.done": {
+    "one": "{what} د {file} له {n} پاڼې سره بدل شو.",
+    "other": "{what} د {file} له {n} پاڼو سره بدل شول."
+  },
+  "replace.done_kept": {
+    "one": "{what} د {file} له {n} پاڼې سره بدل شو؛ نښې نوې پاڼې ته ولېږدول شوې.",
+    "other": "{what} د {file} له {n} پاڼو سره بدل شول؛ نښې لومړۍ نوې پاڼې ته ولېږدول شوې."
+  },
+  "replace.undo_hint": "بېرته کول دوی بیرته ځای ته راوړي.",
+  "sheets.picked": "{n} پاڼې وټاکل شوې. د بدلولو لپاره یې ښي کلیک وکړئ.",
+  "sheets.ctx.label": "د پاڼې امرونه",
+  "sheets.ctx.replace": "له PDF څخه پاڼه بدلول…",
+  "sheets.ctx.replace_many": "له PDF څخه {n} پاڼې بدلول…",
+  "replace.intro": "د {file} پاڼې وټاکئ ({n} ټولې) چې د {what} ځای ونیسي."
 }

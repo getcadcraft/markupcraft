@@ -3178,5 +3178,53 @@
   "myobj.use.stamp": "Vtisni žig",
   "myobj.use.stamp.title": "Na odprto stran postavi risbo objekta kot slikovno označbo",
   "myobj.use.nopicture": "Ta objekt nima risbe za žig.",
-  "input.cmd.app.about": "O programu MarkupCraft"
+  "input.cmd.app.about": "O programu MarkupCraft",
+  "pages.page_replace": "Zamenjaj strani iz datoteke PDF…",
+  "input.cmd.pages.replace": "Zamenjaj strani iz datoteke PDF…",
+  "input.lbl.ribbon.replace": "Zamenjaj",
+  "replace.title": "Zamenjava strani iz datoteke PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "Strani: {n} („{first}“ do „{last}“)",
+  "replace.grid": "Strani druge datoteke PDF",
+  "replace.page": "Stran {n}",
+  "replace.none": "Izberite vsaj eno stran.",
+  "replace.sum": {
+    "one": "Iz datoteke {file}: {n} za {what}.",
+    "two": "Iz datoteke {file}: {n} za {what}.",
+    "few": "Iz datoteke {file}: {n} za {what}.",
+    "other": "Iz datoteke {file}: {n} za {what}."
+  },
+  "replace.all": "Vse strani",
+  "replace.keep": "Označbe zamenjane strani ohrani na novi strani",
+  "replace.keep.same": "Nova stran je enake velikosti, zato se označbe in merilo ujemajo z risbo.",
+  "replace.keep.diff": "Velikosti se razlikujeta ({a} nadomeščena z {b}), zato označbe niso prenesene. Vklopite to možnost, če jih želite vseeno prenesti; merilo se ne prenese.",
+  "replace.keep.diff_on": "Velikosti se razlikujeta ({a} nadomeščena z {b}): označbe so ostale na istem mestu in se morda ne ujemajo. Merilo se ne prenese.",
+  "replace.ok": "Zamenjaj",
+  "replace.err.run": "Izberite strani, ki so v isti datoteki PDF druga ob drugi, in poskusite znova.",
+  "replace.undo": {
+    "one": "Zamenjaj stran",
+    "two": "Zamenjaj strani",
+    "few": "Zamenjaj strani",
+    "other": "Zamenjaj strani"
+  },
+  "replace.undone": "Zamenjane strani so vrnjene.",
+  "replace.redone": "Strani so ponovno zamenjane.",
+  "replace.done": {
+    "one": "Zamenjano: {what}. Iz datoteke {file} vstavljeno: {n}.",
+    "two": "Zamenjano: {what}. Iz datoteke {file} vstavljeno: {n}.",
+    "few": "Zamenjano: {what}. Iz datoteke {file} vstavljeno: {n}.",
+    "other": "Zamenjano: {what}. Iz datoteke {file} vstavljeno: {n}."
+  },
+  "replace.done_kept": {
+    "one": "Zamenjano: {what}. Iz datoteke {file} vstavljeno: {n}; označbe so prenesene na novo stran.",
+    "two": "Zamenjano: {what}. Iz datoteke {file} vstavljeno: {n}; označbe so prenesene na prvo novo stran.",
+    "few": "Zamenjano: {what}. Iz datoteke {file} vstavljeno: {n}; označbe so prenesene na prvo novo stran.",
+    "other": "Zamenjano: {what}. Iz datoteke {file} vstavljeno: {n}; označbe so prenesene na prvo novo stran."
+  },
+  "replace.undo_hint": "Razveljavite, da jih vrnete.",
+  "sheets.picked": "Izbrano: {n}. Za zamenjavo z desno tipko kliknite eno od njih.",
+  "sheets.ctx.label": "Ukazi za strani",
+  "sheets.ctx.replace": "Zamenjaj stran iz datoteke PDF…",
+  "sheets.ctx.replace_many": "Zamenjaj strani ({n}) iz datoteke PDF…",
+  "replace.intro": "Izberite strani datoteke {file} (skupaj: {n}), ki nadomestijo {what}."
 }

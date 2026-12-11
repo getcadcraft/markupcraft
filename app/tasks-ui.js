@@ -86,9 +86,10 @@ export function installActions(api) {
         status(t('tasks.made', { n })); api.refresh(); done();
       } catch (e) { err.textContent = e.message; }
     } }, t('tasks.save'));
-    dlg.append(el('form', { method: 'dialog', onsubmit: (e) => e.preventDefault() }, el('h2', { className: 'mc-h' }, t('tasks.make')),
-      el('div', { className: 'mc-form' }, ...f(t('tasks.title'), title, 'mc-tk-title'), ...f(t('tasks.assignee.kind'), kind, 'mc-tk-kind'), ...f(t('tasks.assignee.name'), name, 'mc-tk-name'), ...f(t('tasks.due'), due, 'mc-tk-due'), ...f(t('tasks.link'), link, 'mc-tk-link')),
-      eBox, err, el('div', { className: 'mc-actions' }, ok, el('button', { type: 'button', className: 'btn-line btn-sm-cc', onclick: done }, t('dlg.cancel')))));
+    dlg.append(el('form', { method: 'dialog', onsubmit: (e) => e.preventDefault() }, el('div', { className: 'mc-dlg-head' }, el('h2', { className: 'mc-h' }, t('tasks.make'))),
+      el('div', { className: 'mc-dlg-body' }, el('div', { className: 'mc-form' }, ...f(t('tasks.title'), title, 'mc-tk-title'), ...f(t('tasks.assignee.kind'), kind, 'mc-tk-kind'), ...f(t('tasks.assignee.name'), name, 'mc-tk-name'), ...f(t('tasks.due'), due, 'mc-tk-due'), ...f(t('tasks.link'), link, 'mc-tk-link')),
+      eBox, err),
+      el('div', { className: 'mc-dlg-foot' }, ok, el('button', { type: 'button', className: 'btn-line btn-sm-cc', onclick: done }, t('dlg.cancel')))));
     root.append(dlg); dlg.showModal(); title.focus();
   }
   async function checkNow() {

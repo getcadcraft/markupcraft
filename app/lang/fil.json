@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "I-stamp",
   "myobj.use.stamp.title": "Ilagay ang drawing ng object sa bukas na page bilang picture markup",
   "myobj.use.nopicture": "Walang drawing ang object na ito na pwedeng i-stamp.",
-  "input.cmd.app.about": "Tungkol sa MarkupCraft"
+  "input.cmd.app.about": "Tungkol sa MarkupCraft",
+  "pages.page_replace": "Palitan ang mga pahina mula sa PDF…",
+  "input.cmd.pages.replace": "Palitan ang mga pahina mula sa PDF…",
+  "input.lbl.ribbon.replace": "Palitan",
+  "replace.title": "Palitan ang mga pahina mula sa PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} pahina (“{first}” hanggang “{last}”)",
+  "replace.grid": "Mga pahina ng ibang PDF",
+  "replace.page": "Pahina {n}",
+  "replace.none": "Pumili ng kahit isang pahina.",
+  "replace.sum": {
+    "one": "{n} pahina mula sa {file} ang papalit sa {what}.",
+    "other": "{n} pahina mula sa {file} ang papalit sa {what}."
+  },
+  "replace.all": "Lahat ng pahina",
+  "replace.keep": "Ilipat ang Markup ng pinalitang pahina sa bagong pahina",
+  "replace.keep.same": "Pareho ang laki ng bagong pahina, kaya nakahanay ang Markup at scale sa drawing.",
+  "replace.keep.diff": "Magkaiba ang laki ({a} ang papalitan ng {b}), kaya hindi isasama ang Markup. I-on ito para maisama pa rin ang mga ito; hindi isasama ang scale.",
+  "replace.keep.diff_on": "Magkaiba ang laki ({a} ang papalitan ng {b}): mapupunta sa dating lugar ang Markup at maaaring hindi magkahanay. Hindi isasama ang scale.",
+  "replace.ok": "Palitan",
+  "replace.err.run": "Pumili ng mga pahinang magkatabi sa iisang PDF, saka subukan ulit.",
+  "replace.undo": {
+    "one": "Palitan ang pahina",
+    "other": "Palitan ang mga pahina"
+  },
+  "replace.undone": "Ibalik ang mga pinalitang pahina.",
+  "replace.redone": "Muling pinalitan ang mga pahina.",
+  "replace.done": {
+    "one": "Pinalitan ang {what} ng {n} pahina mula sa {file}.",
+    "other": "Pinalitan ang {what} ng {n} pahina mula sa {file}."
+  },
+  "replace.done_kept": {
+    "one": "Pinalitan ang {what} ng {n} pahina mula sa {file}; inilipat ang Markup sa bagong pahina.",
+    "other": "Pinalitan ang {what} ng {n} pahina mula sa {file}; inilipat ang Markup sa unang bagong pahina."
+  },
+  "replace.undo_hint": "Ibinabalik ito ng I-undo.",
+  "sheets.picked": "{n} pahinang napili. I-right-click ang isa para palitan ang mga ito.",
+  "sheets.ctx.label": "Mga command ng pahina",
+  "sheets.ctx.replace": "Palitan ang pahina mula sa PDF…",
+  "sheets.ctx.replace_many": "Palitan ang {n} pahina mula sa PDF…",
+  "replace.intro": "Piliin ang mga pahina ng {file} ({n} lahat) na papalit sa {what}."
 }

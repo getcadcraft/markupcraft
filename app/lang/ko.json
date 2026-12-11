@@ -2656,5 +2656,41 @@
   "myobj.use.stamp": "스탬프 찍기",
   "myobj.use.stamp.title": "열린 페이지에 이 객체의 도면을 그림 마크업으로 배치합니다",
   "myobj.use.nopicture": "이 객체에는 찍을 도면이 없습니다.",
-  "input.cmd.app.about": "MarkupCraft 정보"
+  "input.cmd.app.about": "MarkupCraft 정보",
+  "pages.page_replace": "PDF에서 페이지 바꾸기…",
+  "input.cmd.pages.replace": "PDF에서 페이지 바꾸기…",
+  "input.lbl.ribbon.replace": "바꾸기",
+  "replace.title": "PDF에서 페이지 바꾸기",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "페이지 {n}개 (“{first}”부터 “{last}”까지)",
+  "replace.grid": "다른 PDF의 페이지",
+  "replace.page": "페이지 {n}",
+  "replace.none": "페이지를 하나 이상 고르십시오.",
+  "replace.sum": {
+    "other": "{what} 대신 {file}의 페이지 {n}개를 넣습니다."
+  },
+  "replace.all": "모든 페이지",
+  "replace.keep": "교체한 페이지의 마크업을 새 페이지에 유지",
+  "replace.keep.same": "새 페이지의 크기가 같아서 마크업과 축척이 도면에 맞습니다.",
+  "replace.keep.diff": "크기가 다릅니다: {a} → {b}. 그래서 마크업은 제외됩니다. 이 옵션을 켜면 마크업을 그대로 옮깁니다. 축척은 옮겨지지 않습니다.",
+  "replace.keep.diff_on": "크기가 다릅니다: {a} → {b}. 마크업은 원래 위치에 옮겨지며 맞지 않을 수 있습니다. 축척은 옮겨지지 않습니다.",
+  "replace.ok": "바꾸기",
+  "replace.err.run": "하나의 PDF에서 서로 이어진 페이지를 선택한 후 다시 시도하십시오.",
+  "replace.undo": {
+    "other": "페이지 바꾸기"
+  },
+  "replace.undone": "교체했던 페이지를 되돌렸습니다.",
+  "replace.redone": "페이지를 다시 교체했습니다.",
+  "replace.done": {
+    "other": "{what} 대신 {file}의 페이지 {n}개로 바꿨습니다."
+  },
+  "replace.done_kept": {
+    "other": "{what} 대신 {file}의 페이지 {n}개로 바꿨습니다. 마크업은 첫 번째 새 페이지로 옮겼습니다."
+  },
+  "replace.undo_hint": "실행 취소하면 되돌릴 수 있습니다.",
+  "sheets.picked": "페이지 {n}개를 선택했습니다. 오른쪽 클릭하여 바꾸십시오.",
+  "sheets.ctx.label": "페이지 명령",
+  "sheets.ctx.replace": "PDF에서 페이지 바꾸기…",
+  "sheets.ctx.replace_many": "PDF에서 페이지 {n}개 바꾸기…",
+  "replace.intro": "{what} 대신 들어갈 {file}의 페이지를 고르십시오 (전체 {n}개)."
 }

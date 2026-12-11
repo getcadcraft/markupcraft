@@ -3004,5 +3004,49 @@
   "myobj.use.stamp": "Ievietot zīmogu",
   "myobj.use.stamp.title": "Novietot objekta rasējumu atvērtajā lapā kā attēla atzīmi",
   "myobj.use.nopicture": "Šim objektam nav rasējuma, ko ievietot kā zīmogu.",
-  "input.cmd.app.about": "Par MarkupCraft"
+  "input.cmd.app.about": "Par MarkupCraft",
+  "pages.page_replace": "Aizstāt lapas no PDF…",
+  "input.cmd.pages.replace": "Aizstāt lapas no PDF…",
+  "input.lbl.ribbon.replace": "Aizstāt",
+  "replace.title": "Lapu aizstāšana no PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} lapas (“{first}” līdz “{last}”)",
+  "replace.grid": "Citas PDF lapas",
+  "replace.page": "Lapa {n}",
+  "replace.none": "Izvēlieties vismaz vienu lapu.",
+  "replace.sum": {
+    "zero": "{n} lapas no {file} aizstāj {what}.",
+    "one": "{n} lapa no {file} aizstāj {what}.",
+    "other": "{n} lapas no {file} aizstāj {what}."
+  },
+  "replace.all": "Visas lapas",
+  "replace.keep": "Paturēt aizstātās lapas atzīmes uz jaunās lapas",
+  "replace.keep.same": "Jaunā lapa ir tāda paša izmēra, tāpēc atzīmes un mērogs atbilst rasējumam.",
+  "replace.keep.diff": "Izmēri atšķiras ({a} aizstāts ar {b}), tāpēc atzīmes nav pārnestas. Ieslēdziet, lai tās tik un tā pārnestu; mērogs netiek pārnests.",
+  "replace.keep.diff_on": "Izmēri atšķiras ({a} aizstāts ar {b}): atzīmes tiek pārnestas uz tām pašām vietām un var neatbilst. Mērogs netiek pārnests.",
+  "replace.ok": "Aizstāt",
+  "replace.err.run": "Atlasiet lapas, kas atrodas blakus viena PDF ietvaros, un mēģiniet vēlreiz.",
+  "replace.undo": {
+    "zero": "Aizstāt lapas",
+    "one": "Aizstāt lapu",
+    "other": "Aizstāt lapas"
+  },
+  "replace.undone": "Atjaunot aizstātās lapas.",
+  "replace.redone": "Lapas atkal aizstātas.",
+  "replace.done": {
+    "zero": "Aizstāts {what} ar {n} lapām no {file}.",
+    "one": "Aizstāts {what} ar {n} lapu no {file}.",
+    "other": "Aizstāts {what} ar {n} lapām no {file}."
+  },
+  "replace.done_kept": {
+    "zero": "Aizstāts {what} ar {n} lapām no {file}; atzīmes pārvietotas uz pirmo jauno lapu.",
+    "one": "Aizstāts {what} ar {n} lapu no {file}; atzīmes pārvietotas uz jauno lapu.",
+    "other": "Aizstāts {what} ar {n} lapām no {file}; atzīmes pārvietotas uz pirmo jauno lapu."
+  },
+  "replace.undo_hint": "Atsaukt tās atjauno.",
+  "sheets.picked": "Atlasītas {n} lapas. Lai tās aizstātu, noklikšķiniet ar peles labo pogu uz vienas no tām.",
+  "sheets.ctx.label": "Lapu komandas",
+  "sheets.ctx.replace": "Aizstāt lapu no PDF…",
+  "sheets.ctx.replace_many": "Aizstāt {n} lapas no PDF…",
+  "replace.intro": "Izvēlieties {file} lapas ({n} kopā), kas aizstās {what}."
 }

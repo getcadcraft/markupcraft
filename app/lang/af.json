@@ -2830,5 +2830,45 @@
   "myobj.use.stamp": "Stempel dit",
   "myobj.use.stamp.title": "Plaas die voorwerp se tekening op die oop bladsy as 'n prentmerking",
   "myobj.use.nopicture": "Hierdie voorwerp het geen tekening om te stempel nie.",
-  "input.cmd.app.about": "Oor MarkupCraft"
+  "input.cmd.app.about": "Oor MarkupCraft",
+  "pages.page_replace": "Vervang bladsye uit 'n PDF…",
+  "input.cmd.pages.replace": "Vervang bladsye uit 'n PDF…",
+  "input.lbl.ribbon.replace": "Vervang",
+  "replace.title": "Vervang bladsye uit 'n PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} bladsye (“{first}” tot “{last}”)",
+  "replace.grid": "Bladsye van die ander PDF",
+  "replace.page": "Bladsy {n}",
+  "replace.none": "Kies ten minste een bladsy.",
+  "replace.sum": {
+    "one": "{n} bladsy van {file} vervang {what}.",
+    "other": "{n} bladsye van {file} vervang {what}."
+  },
+  "replace.all": "Alle bladsye",
+  "replace.keep": "Hou die opmerkings van die vervange bladsy op die nuwe bladsy",
+  "replace.keep.same": "Die nuwe bladsy is dieselfde grootte, so die opmerkings en die skaal pas by die tekening aan.",
+  "replace.keep.diff": "Die groottes verskil ({a} vervang deur {b}), so die opmerkings word weggelaat. Skakel dit aan om hulle tog oor te dra; die skaal word nie oorgedra nie.",
+  "replace.keep.diff_on": "Die groottes verskil ({a} vervang deur {b}): die opmerkings kom oor waar hulle was en pas dalk nie aan nie. Die skaal word nie oorgedra nie.",
+  "replace.ok": "Vervang",
+  "replace.err.run": "Kies bladsye wat langs mekaar in een PDF is, en probeer dan weer.",
+  "replace.undo": {
+    "one": "Vervang bladsy",
+    "other": "Vervang bladsye"
+  },
+  "replace.undone": "Plaas die vervange bladsye terug.",
+  "replace.redone": "Het die bladsye weer vervang.",
+  "replace.done": {
+    "one": "Het {what} vervang met {n} bladsy van {file}.",
+    "other": "Het {what} vervang met {n} bladsye van {file}."
+  },
+  "replace.done_kept": {
+    "one": "Het {what} vervang met {n} bladsy van {file}; die opmerkings is na die nuwe bladsy geskuif.",
+    "other": "Het {what} vervang met {n} bladsye van {file}; die opmerkings is na die eerste nuwe bladsy geskuif."
+  },
+  "replace.undo_hint": "Ontdoen plaas hulle terug.",
+  "sheets.picked": "{n} bladsye gekies. Regsklik op een om hulle te vervang.",
+  "sheets.ctx.label": "Bladsyopdragte",
+  "sheets.ctx.replace": "Vervang bladsy uit 'n PDF…",
+  "sheets.ctx.replace_many": "Vervang {n} bladsye uit 'n PDF…",
+  "replace.intro": "Kies die bladsye van {file} ({n} altesaam) wat die plek van {what} inneem."
 }

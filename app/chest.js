@@ -57,6 +57,9 @@ export function cleanTool(t, i = 0) {
       opacity: num(s.opacity, 0.05, 1, 1),
       fontSize: num(s.fontSize, 4, 144, 12),
       ...(s.labelBack === false ? { labelBack: false } : {}),
+      ...(s.bold === true ? { bold: true } : {}),
+      ...(s.italic === true ? { italic: true } : {}),
+      ...(s.face === 'times' || s.face === 'courier' ? { face: s.face } : {}),   // FX.960
     },
     subject: str(t.subject, 120),
   };

@@ -88,7 +88,7 @@ export function mountChest(ctx) {
       use.addEventListener('click', () => { setTool(tk.type, clone(tk)); renderChest(); status(t('chest.drawing', { tool: tk.name })); });
       const rm = el('button', { type: 'button', className: 'mc-x', title: t('chest.remove.title'), 'aria-label': t('chest.remove.label', { tool: tk.name }) }, el('i', { className: 'bi bi-x-lg', 'aria-hidden': 'true' }));
       rm.addEventListener('click', async () => {
-        const k = await ask(t('chest.remove.h'), t('chest.remove.text', { tool: tk.name }), [['cancel', t('dlg.cancel')], ['remove', t('chest.remove.ok'), 'btn-plot']]);
+        const k = await ask(t('chest.remove.h'), t('chest.remove.text', { tool: tk.name }), [['cancel', t('dlg.cancel')], ['remove', t('chest.remove.ok'), 'btn-plot btn-danger']]);
         if (k !== 'remove') return;
         ST.chest = ST.chest.filter((x) => x !== tk);
         if (ST.toolPreset?.id === tk.id) ST.toolPreset = null;

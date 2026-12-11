@@ -153,3 +153,7 @@ Count dots, notes, polyline points and the second point of a two-point tool are 
 ## Where Move lives
 
 There is no Move command: select a markup and drag it ({{key:Shift}} keeps 45° steps). A pin is moved with {{ui:Move pin}}, and a page with {{ui:Move page earlier}} or {{ui:Move page later}}.
+
+## When the working card is up
+
+While the working card is on screen, {{key:Esc}} does what its Stop button does: it stops that job (the newest card, if several are up). It does nothing to a card that has no Stop button, and a text box or a dialog that has the focus keeps its own {{key:Esc}}. Work that never opens the card is not covered.

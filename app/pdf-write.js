@@ -26,6 +26,7 @@
 import { shapes, placeText, frame as imgFrame } from './shapes.js';
 import { imageInfo } from './imagestamp.js';
 import { winAnsiHex } from './font.js';
+import { baseFont, fontKey, daName, cleanFace } from './font-faces.js';
 import { measureArea } from './units.js';
 import { TYPES, statusText } from './model.js';
 import { arcThrough } from './arcs.js';
@@ -68,6 +69,7 @@ export function appearanceContent(list) {
   const gstates = {};
   const gsKey = new Map();
   let missing = 0;
+  const fonts = new Set();   // font keys the content uses (FX.960): each becomes one standard font in the stream's resources
   const gs = (CA, ca, BM) => {
     const key = n(CA) + '/' + n(ca) + '/' + (BM || '');
     if (!gsKey.has(key)) { const name = 'GS' + gsKey.size; gsKey.set(key, name); gstates[name] = { CA, ca, BM }; }
@@ -107,7 +109,9 @@ export function appearanceContent(list) {
       const c = Math.round(Math.cos(rad) * 1e6) / 1e6, s = Math.round(Math.sin(rad) * 1e6) / 1e6;
       ops.push('q');
       if ((it.alpha ?? 1) < 1) ops.push('/' + gs(it.alpha, it.alpha, null) + ' gs');
-      ops.push('BT', '/' + (it.bold ? 'F2' : 'F1') + ' ' + n(it.size) + ' Tf', rgb(it.color).map(n).join(' ') + ' rg');
+      const fk = fontKey(cleanFace(it.face), !!it.bold, it.italic === true);
+      fonts.add(fk);
+      ops.push('BT', '/' + fk + ' ' + n(it.size) + ' Tf', rgb(it.color).map(n).join(' ') + ' rg');
       for (const ln of pl.lines) {
         if (!ln.s) continue;
         const enc = winAnsiHex(ln.s);
@@ -117,7 +121,7 @@ export function appearanceContent(list) {
       ops.push('ET', 'Q');
     }
   }
-  return { content: ops.join('\n'), gstates, missing };
+  return { content: ops.join('\n'), gstates, missing, fonts };
 }
 
 const STANDARD_STAMP_NAMES = { approved: 'Approved', rejected: 'NotApproved', void: 'Void', reviewed: 'Reviewed' };
@@ -178,8 +182,15 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
   const N = (s) => PDFName.of(s);
   const txt = (s) => PDFHexString.fromText(String(s ?? ''));
   const date = (iso) => { const d = new Date(iso); return PDFString.fromDate(Number.isNaN(+d) ? new Date() : d); };
-  const helv = ctx.register(ctx.obj({ Type: 'Font', Subtype: 'Type1', BaseFont: 'Helvetica', Encoding: 'WinAnsiEncoding' }));
-  const helvB = ctx.register(ctx.obj({ Type: 'Font', Subtype: 'Type1', BaseFont: 'Helvetica-Bold', Encoding: 'WinAnsiEncoding' }));
+  // the standard fonts a page's markups use, made once each on first use (Helvetica, Times, Courier x regular/bold/italic: FX.960)
+  const fontRefs = new Map();
+  const fontRef = (key) => {
+    if (!fontRefs.has(key)) {
+      const m = /^F(helv|times|courier)(b?)(i?)$/.exec(key);
+      fontRefs.set(key, ctx.register(ctx.obj({ Type: 'Font', Subtype: 'Type1', BaseFont: baseFont(m[1], !!m[2], !!m[3]), Encoding: 'WinAnsiEncoding' })));
+    }
+    return fontRefs.get(key);
+  };
   const measureObj = (spec) => ctx.obj({
     Type: 'Measure', Subtype: 'RL', R: PDFString.of(spec.R.replace(/[()\\]/g, '')),
     X: spec.X.map((f) => ctx.obj({ Type: 'NumberFormat', U: PDFString.of(f.U), C: f.C, D: f.D, F: f.F })),
@@ -315,7 +326,7 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
         ap.content = 'q ' + cm.join(' ') + ' cm /MCImg Do Q\n' + ap.content;   // i18n-ignore (PDF operators)
       }
       report.missing += ap.missing;
-      const res = { Font: { F1: helv, F2: helvB } };
+      const res = { Font: Object.fromEntries([...ap.fonts].map((k) => [k, fontRef(k)])) };
       if (imgRef) res.XObject = { MCImg: imgRef };
       if (Object.keys(ap.gstates).length) {
         res.ExtGState = {};
@@ -516,8 +527,11 @@ function freeTextAnnot(d, m, k) {
   d.Subtype = 'FreeText';
   // the text's colour (a text box from another program may have its own, apart from the border: 71.4)
   const tc = s.textColor || s.color;
-  d.DA = PDFString.of('/Helv ' + n(s.fontSize) + ' Tf ' + rgb(tc).map(n).join(' ') + ' rg');
-  d.DS = PDFString.of('font: ' + (s.bold ? 'bold ' : '') + 'Helvetica ' + n(s.fontSize) + 'pt; color: ' + tc);   // i18n-ignore (CSS)
+  const face = cleanFace(s.face);
+  d.DA = PDFString.of('/' + daName(face, !!s.bold, s.italic === true) + ' ' + n(s.fontSize) + ' Tf ' + rgb(tc).map(n).join(' ') + ' rg');
+  // the default style other readers apply: the family, size, weight and slant of the text (FX.960)
+  const fam = { helv: 'Helvetica,sans-serif', times: 'Times New Roman,serif', courier: 'Courier New,monospace' }[face];
+  d.DS = PDFString.of('font: ' + fam + ' ' + n(s.fontSize) + 'pt;' + (s.bold ? ' font-weight: bold;' : '') + (s.italic ? ' font-style: italic;' : '') + ' color: ' + tc);   // i18n-ignore (CSS)
   d.Q = 0;
   const r = m.rect;
   d.RD = [r[0] - rect[0], rect[3] - r[3], rect[2] - r[2], r[1] - rect[1]].map((v) => Math.max(0, v));

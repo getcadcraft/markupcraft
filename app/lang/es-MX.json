@@ -2863,5 +2863,45 @@
   "myobj.use.stamp": "Poner como sello",
   "myobj.use.stamp.title": "Coloca el dibujo del objeto en la página abierta como marca de imagen",
   "myobj.use.nopicture": "Este objeto no tiene dibujo para sellar.",
-  "input.cmd.app.about": "Acerca de MarkupCraft"
+  "input.cmd.app.about": "Acerca de MarkupCraft",
+  "pages.page_replace": "Reemplazar páginas de un PDF…",
+  "input.cmd.pages.replace": "Reemplazar páginas de un PDF…",
+  "input.lbl.ribbon.replace": "Reemplazar",
+  "replace.title": "Reemplazar páginas de un PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} páginas (“{first}” a “{last}”)",
+  "replace.grid": "Páginas del otro PDF",
+  "replace.page": "Página {n}",
+  "replace.none": "Elija al menos una página.",
+  "replace.sum": {
+    "one": "{n} página de {file} reemplaza {what}.",
+    "other": "{n} páginas de {file} reemplazan {what}."
+  },
+  "replace.all": "Todas las páginas",
+  "replace.keep": "Conservar las marcas de la página reemplazada en la página nueva",
+  "replace.keep.same": "La página nueva tiene el mismo tamaño, así que las marcas y la escala se alinean con el dibujo.",
+  "replace.keep.diff": "Los tamaños son distintos ({a} reemplazado por {b}), así que las marcas no se conservan. Active esta opción para trasladarlas de todos modos; la escala no se traslada.",
+  "replace.keep.diff_on": "Los tamaños son distintos ({a} reemplazado por {b}): las marcas se trasladan a su posición y es posible que no se alineen. La escala no se traslada.",
+  "replace.ok": "Reemplazar",
+  "replace.err.run": "Elija páginas contiguas de un mismo PDF e intente de nuevo.",
+  "replace.undo": {
+    "one": "Reemplazar página",
+    "other": "Reemplazar páginas"
+  },
+  "replace.undone": "Restaure las páginas reemplazadas.",
+  "replace.redone": "Las páginas se reemplazaron de nuevo.",
+  "replace.done": {
+    "one": "Se reemplazó {what} con {n} página de {file}.",
+    "other": "Se reemplazó {what} con {n} páginas de {file}."
+  },
+  "replace.done_kept": {
+    "one": "Se reemplazó {what} con {n} página de {file}; las marcas se trasladaron a la página nueva.",
+    "other": "Se reemplazó {what} con {n} páginas de {file}; las marcas se trasladaron a la primera página nueva."
+  },
+  "replace.undo_hint": "Deshacer las restaura.",
+  "sheets.picked": "{n} páginas seleccionadas. Haga clic derecho en una para reemplazarlas.",
+  "sheets.ctx.label": "Comandos de página",
+  "sheets.ctx.replace": "Reemplazar página de un PDF…",
+  "sheets.ctx.replace_many": "Reemplazar {n} páginas de un PDF…",
+  "replace.intro": "Elija las páginas de {file} ({n} en total) que ocuparán el lugar de {what}."
 }

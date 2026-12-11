@@ -3414,5 +3414,57 @@
   "myobj.use.stamp": "ختمها",
   "myobj.use.stamp.title": "ضع رسم الكائن على الصفحة المفتوحة كتعليق صورة",
   "myobj.use.nopicture": "لا يحتوي هذا الكائن على رسم لختمه.",
-  "input.cmd.app.about": "حول MarkupCraft"
+  "input.cmd.app.about": "حول MarkupCraft",
+  "pages.page_replace": "استبدال صفحات من ملف PDF…",
+  "input.cmd.pages.replace": "استبدال صفحات من ملف PDF…",
+  "input.lbl.ribbon.replace": "استبدال",
+  "replace.title": "استبدال صفحات من ملف PDF",
+  "replace.what.one": "“{sheet}”",
+  "replace.what.many": "{n} صفحة (“{first}” إلى “{last}”)",
+  "replace.grid": "صفحات ملف PDF الآخر",
+  "replace.page": "صفحة {n}",
+  "replace.none": "اختر صفحة واحدة على الأقل.",
+  "replace.sum": {
+    "zero": "لا صفحات من {file} تحلّ محل {what}.",
+    "one": "{n} صفحة من {file} تحلّ محل {what}.",
+    "two": "صفحتان من {file} تحلّان محل {what}.",
+    "few": "{n} صفحات من {file} تحلّ محل {what}.",
+    "many": "{n} صفحةً من {file} تحلّ محل {what}.",
+    "other": "{n} صفحة من {file} تحلّ محل {what}."
+  },
+  "replace.all": "كل الصفحات",
+  "replace.keep": "الاحتفاظ بتعليقات الصفحة المستبدلة على الصفحة الجديدة",
+  "replace.keep.same": "الصفحة الجديدة بالحجم نفسه، لذا تتطابق التعليقات والمقياس مع الرسم.",
+  "replace.keep.diff": "الحجمان مختلفان ({a} مُستبدل بـ{b})، لذا لن تُنقل التعليقات. فعّل هذا الخيار لنقلها على أي حال؛ لن يُنقل المقياس.",
+  "replace.keep.diff_on": "الحجمان مختلفان ({a} مُستبدل بـ{b}): ستظهر التعليقات في أماكنها وقد لا تتطابق. لن يُنقل المقياس.",
+  "replace.ok": "استبدال",
+  "replace.err.run": "اختر صفحات متجاورة في ملف PDF واحد، ثم حاول مرة أخرى.",
+  "replace.undo": {
+    "one": "استبدال الصفحة",
+    "other": "استبدال الصفحات"
+  },
+  "replace.undone": "أُعيدت الصفحات المستبدلة إلى حالتها الأصلية.",
+  "replace.redone": "أُعيد استبدال الصفحات.",
+  "replace.done": {
+    "zero": "لم يُستبدل {what} بأي صفحة من {file}.",
+    "one": "استُبدل {what} بـ{n} صفحة من {file}.",
+    "two": "استُبدل {what} بصفحتين من {file}.",
+    "few": "استُبدل {what} بـ{n} صفحات من {file}.",
+    "many": "استُبدل {what} بـ{n} صفحةً من {file}.",
+    "other": "استُبدل {what} بـ{n} صفحة من {file}."
+  },
+  "replace.done_kept": {
+    "zero": "لم يُستبدل {what} بأي صفحة من {file}؛ نُقلت التعليقات إلى أول صفحة جديدة.",
+    "one": "استُبدل {what} بـ{n} صفحة من {file}؛ نُقلت التعليقات إلى الصفحة الجديدة.",
+    "two": "استُبدل {what} بصفحتين من {file}؛ نُقلت التعليقات إلى أول صفحة جديدة.",
+    "few": "استُبدل {what} بـ{n} صفحات من {file}؛ نُقلت التعليقات إلى أول صفحة جديدة.",
+    "many": "استُبدل {what} بـ{n} صفحةً من {file}؛ نُقلت التعليقات إلى أول صفحة جديدة.",
+    "other": "استُبدل {what} بـ{n} صفحة من {file}؛ نُقلت التعليقات إلى أول صفحة جديدة."
+  },
+  "replace.undo_hint": "يعيدها التراجع.",
+  "sheets.picked": "{n} صفحة مختارة. انقر بالزر الأيمن على إحداها لاستبدالها.",
+  "sheets.ctx.label": "أوامر الصفحة",
+  "sheets.ctx.replace": "استبدال الصفحة من ملف PDF…",
+  "sheets.ctx.replace_many": "استبدال {n} صفحة من ملف PDF…",
+  "replace.intro": "اختر صفحات {file} ({n} في المجموع) التي تحل محل {what}."
 }
