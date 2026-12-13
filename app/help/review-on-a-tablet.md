@@ -82,4 +82,4 @@ iPad Safari does not warn you before leaving a page with unsaved work, and iPadO
 
 ## On a phone
 
-It works, but the screen is small: the parts stack (toolbar, sheet, status bar, panels, then the sheets list), and the toolbar scrolls sideways. Use a phone to look and to add a quick note, and a tablet or computer for real review.
+It works, but the screen is small: the sheet keeps the whole screen, the toolbar is one row that scrolls sideways, and the {{ui:Sheets}} list and the {{ui:Markup panels}} open one at a time as sheets from the bar at the bottom. Use a phone to look and to add a quick note, and a tablet or computer for real review.

@@ -18,7 +18,11 @@ import { affineMul as mul } from './geom-vec.js';   // shared helpers (0.11 PERF
 const DRAW = { moveTo: 0, lineTo: 1, curveTo: 2, quadTo: 3, close: 4 };
 const ap = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
 
-export function pageSegments(opList, OPS, { max = 400000 } = {}) {
+/** FX.1119: the cap was 400,000, and a busy A0/A1 sheet (the substation: 510,000) was cut off part way, so the compare saw only the first part
+ *  of each sheet and clouded only that. The cap is now 3,000,000 (about 300 MB of segments at the very most), and a sheet that still reaches it
+ *  comes back with `capped = true` so the caller can say so. */
+export const SEGMENT_CAP = 3000000;
+export function pageSegments(opList, OPS, { max = SEGMENT_CAP } = {}) {
   const out = [];
   let ctm = [1, 0, 0, 1, 0, 0];
   const stack = [];
@@ -56,6 +60,7 @@ export function pageSegments(opList, OPS, { max = 400000 } = {}) {
       }
     }
   }
+  if (out.length >= max) out.capped = true;
   return out;
 }
 

@@ -12,6 +12,7 @@
  *   mcContrast  page contrast: normal / stronger / strongest, a view-only filter on the sheet (markupcraft.settings.contrast)
  *   mcPaste     Ctrl+V pastes at the pointer (when it is on the sheet) or beside the copy (markupcraft.settings.pasteAt)
  *   mcUnit      the unit "Sheet scale" offers first for lengths and areas (markupcraft.settings.unit)
+ *   mcDec       how many decimals a measurement label shows: Automatic (each unit's own) or 0 to 4 (markupcraft.settings.measureDec)
  *   mcPos       the status bar's position on the sheet in inches or millimeters (markupcraft.settings.posUnit)
  */
 ?>
@@ -74,6 +75,15 @@
     <select id="mc-set-unit" class="select-cc" name="mcUnit">
       <?php foreach (['ft-in', 'ft', 'in', 'm', 'mm'] as $__u): ?>
       <option value="<?= $__u ?>"><?= Lang::e('unit.' . $__u) ?></option>
+      <?php endforeach; ?>
+    </select>
+  </div>
+  <div class="shell-row">
+    <label for="mc-set-dec"><?= Lang::e('set.dec') ?></label>
+    <select id="mc-set-dec" class="select-cc" name="mcDec">
+      <option value="auto"><?= Lang::e('set.dec.auto') ?></option>
+      <?php foreach ([0, 1, 2, 3, 4] as $__d): ?>
+      <option value="<?= $__d ?>"><?= $__d ?></option>
       <?php endforeach; ?>
     </select>
   </div>

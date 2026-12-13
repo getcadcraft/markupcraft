@@ -123,6 +123,13 @@ function one(text, unit) {
 }
 const pos = (v) => (Number.isFinite(v) && v > 0 ? v : null);
 
+// FX.1121: how many decimals a measurement label shows. null = each unit's own (m 3, ft 2, in 2, mm 0; areas sq m 3, sq ft 2, sq in 1, sq mm 0);
+// 0 to 4 = that many for every decimal unit. Set from Settings › MarkupCraft › Measuring; feet-and-inches stay in sixteenths.
+let DEC = null;
+export function setMeasureDecimals(n) { DEC = Number.isInteger(n) && n >= 0 && n <= 4 ? n : null; }
+export const measureDecimals = () => DEC;
+const dp = (v, d) => (DEC === null ? v.toFixed(d) : v.toFixed(DEC));
+
 /** Millimeters → a display string in a unit. Feet and inches round to 1/16". */
 export function formatLength(mm, unit = 'ft-in') {
   if (!Number.isFinite(mm)) return '';
@@ -138,10 +145,10 @@ export function formatLength(mm, unit = 'ft-in') {
       if (rest) { let n = rest, d = 16; while (n % 2 === 0) { n /= 2; d /= 2; } frac = ' ' + n + '/' + d; }
       return (neg ? '-' : '') + ft + "'-" + inch + frac + '"';
     }
-    case 'ft': return (mm / 304.8).toFixed(2) + "'";
-    case 'in': return trim(mm / 25.4, 2) + '"';
-    case 'm': return t('len.m', { v: (mm / 1000).toFixed(3) });
-    case 'mm': return t('len.mm', { v: Math.round(mm) });
+    case 'ft': return dp(mm / 304.8, 2) + "'";
+    case 'in': return (DEC === null ? trim(mm / 25.4, 2) : (mm / 25.4).toFixed(DEC)) + '"';
+    case 'm': return t('len.m', { v: dp(mm / 1000, 3) });
+    case 'mm': return t('len.mm', { v: DEC === null ? Math.round(mm) : mm.toFixed(DEC) });
     default: return t('len.mm', { v: trim(mm, 2) });
   }
 }
@@ -157,11 +164,11 @@ export function measure(ptLength, cal) {
 export function formatArea(mm2, unit = 'ft-in') {
   if (!Number.isFinite(mm2)) return '';
   switch (unit) {
-    case 'ft-in': case 'ft': return t('area.sq_ft', { v: (mm2 / 92903.04).toFixed(2) });
-    case 'in': return t('area.sq_in', { v: (mm2 / 645.16).toFixed(1) });
-    case 'm': return t('area.sq_m', { v: (mm2 / 1e6).toFixed(3) });
-    case 'mm': return t('area.sq_mm', { v: Math.round(mm2) });
-    default: return t('area.sq_m', { v: (mm2 / 1e6).toFixed(3) });
+    case 'ft-in': case 'ft': return t('area.sq_ft', { v: dp(mm2 / 92903.04, 2) });
+    case 'in': return t('area.sq_in', { v: dp(mm2 / 645.16, 1) });
+    case 'm': return t('area.sq_m', { v: dp(mm2 / 1e6, 3) });
+    case 'mm': return t('area.sq_mm', { v: DEC === null ? Math.round(mm2) : mm2.toFixed(DEC) });
+    default: return t('area.sq_m', { v: dp(mm2 / 1e6, 3) });
   }
 }
 

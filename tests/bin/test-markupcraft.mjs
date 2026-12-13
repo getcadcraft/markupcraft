@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /* SPDX-License-Identifier: Apache-2.0 */
+// lane: browser
 /**
  * MarkupCraft without a browser: runs the DOM-free modules of the dev build
  * (public_html/assets/apps/markupcraft/dev) in Node against the real plan set and PDFs made here.

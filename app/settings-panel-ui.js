@@ -6,12 +6,12 @@
  */
 import { t } from './i18n.js';
 import { limitSelect, onUnitsChange } from './unit-prefs.js';
-import { UNITS } from './units.js';
+import { UNITS, setMeasureDecimals } from './units.js';
 
 const SEL_DRAG = ['box', 'ellipse', 'lasso'];
 
 export function mountSettingsPanel(ctx) {
-  const { ST, applyContrast, settings, saveSettings, status, renderAuthor, host, renderProps } = ctx;
+  const { ST, applyContrast, settings, saveSettings, status, renderAuthor, host, renderProps, view } = ctx;
 
   // ---- Settings › MarkupCraft (settings.inc in the shared Settings dialog) ----
   const settingsDlg = document.querySelector('[data-app-settings]');
@@ -41,6 +41,7 @@ export function mountSettingsPanel(ctx) {
     for (const b of document.querySelectorAll('[data-seldrag]')) b.setAttribute('aria-checked', String(b.dataset.seldrag === settings.selDrag));
     radios('mcContrast', settings.contrast);
     if (f('mcUnit')) { limitSelect(f('mcUnit'), 'length', { keep: [settings.unit] }); f('mcUnit').value = settings.unit; }   // 0.7 UNITS
+    if (f('mcDec')) f('mcDec').value = String(settings.measureDec);   // FX.1121
     if (f('mcPos')) { limitSelect(f('mcPos'), 'length', { keep: [settings.posUnit] }); f('mcPos').value = settings.posUnit; }
   }
   // Select's drag shape (owner 2026-12-04: "you probably need a dropdown option of rectangle, ellipse or lasso"): the ▾ beside Select
@@ -58,6 +59,8 @@ export function mountSettingsPanel(ctx) {
   function settingsChanged(say) {
     saveSettings();
     applyContrast();
+    setMeasureDecimals(settings.measureDec === 'auto' ? null : settings.measureDec);   // FX.1121
+    view?.invalidate?.(true);
     syncSettingsForm();
     renderProps();
     if (say) status(say);
@@ -80,6 +83,7 @@ export function mountSettingsPanel(ctx) {
         case 'mcSelDrag': if (SEL_DRAG.includes(tg.value)) { settings.selDrag = tg.value; settingsChanged(); } break;
         case 'mcUnit': if (UNITS.some(([u]) => u === tg.value)) { settings.unit = tg.value; settingsChanged(); } break;
         case 'mcContrast': if (Object.hasOwn(ctx.CONTRAST, tg.value)) { settings.contrast = tg.value; settingsChanged(); } break;
+        case 'mcDec': settings.measureDec = tg.value === 'auto' ? 'auto' : [0, 1, 2, 3, 4].includes(Number(tg.value)) ? Number(tg.value) : 'auto'; settingsChanged(); break;   // FX.1121
         case 'mcPos': settings.posUnit = tg.value === 'mm' ? 'mm' : 'in'; settingsChanged(); break;
         default: break;
       }

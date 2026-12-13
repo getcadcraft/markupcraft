@@ -15,7 +15,7 @@ import { inv, apply as applyT, similarity } from './geom.js';
 import { describeChanges, changesText } from './changes.js';
 
 export function mountCompare(ctx) {
-  const { $, findAll, find, ui, store, view, files, cmp, sheetByKey, styleFor, status, askAuthor, sheetFacts, applyStrip, updateCursor, newMarkup, cancelOps, startCompare, refreshAll } = ctx;
+  const { $, findAll, find, ui, store, view, files, cmp, sheetByKey, styleFor, status, askAuthor, nameAfterFirst, getAuthor, sheetFacts, applyStrip, updateCursor, newMarkup, cancelOps, startCompare, refreshAll } = ctx;
 
   // ---- compare by vector paths (0.4 K12): the lines that differ, drawn over the new sheet; cloud them in one step ----
   const segCache = new Map();   // sheet key → segments (dropped with the file)
@@ -36,7 +36,7 @@ export function mountCompare(ctx) {
     if (!a.length && !b.length) { cmp.vec = null; ui.cmpStatus.textContent = t('compare.lines.none'); view.invalidate(); return; }
     cmp.vec = diffSegments(a, b, { tol: 1.5, T: alignment(cmp), step: 2 });
     const len = (l) => Math.round(l.reduce((s, q) => s + Math.hypot(q[2] - q[0], q[3] - q[1]), 0));
-    ui.cmpStatus.textContent = t('compare.lines.done', { removed: len(cmp.vec.removed), added: len(cmp.vec.added) });
+    ui.cmpStatus.textContent = t('compare.lines.done', { removed: len(cmp.vec.removed), added: len(cmp.vec.added) }) + (a.capped || b.capped ? ' ' + t('compare.lines.capped') : '');
     view.invalidate();
   }
   // ---- compare a whole set (0.4 K23): pair sheets by number, rank them by how much changed, cloud them all ----
@@ -80,18 +80,20 @@ export function mountCompare(ctx) {
   async function cloudSet() {
     const changed = setResult.filter((r) => r.len >= 6);
     if (!changed.length) return;
-    const who = await askAuthor();
+    const who = getAuthor();   // FX.1120: the clouds come first; a name still unknown is asked for after them (nameAfterFirst)
     let n = 0;
+    const madeIds = [];
     store.change(t('undo.setcmp.cloud'), (tx) => { for (const r of changed) {
       const sh = sheetByKey(r.newKey);
       for (const b of clusters([...r.d.removed, ...r.d.added], { gap: 18, minLen: 6 })) {
-        tx.add(makeMarkup({ sheet: r.newKey, type: 'cloudrect', rot: sh?.page.rotate || 0, rect: [b[0] - 8, b[1] - 8, b[2] + 8, b[3] + 8], author: who, style: styleFor('cloudrect'), comment: t('compare.cloud.comment', { old: sheetByKey(r.oldKey)?.page.title || '' }) }));
+        madeIds.push(tx.add(makeMarkup({ sheet: r.newKey, type: 'cloudrect', rot: sh?.page.rotate || 0, rect: [b[0] - 8, b[1] - 8, b[2] + 8, b[3] + 8], author: who, style: styleFor('cloudrect'), comment: t('compare.cloud.comment', { old: sheetByKey(r.oldKey)?.page.title || '' }) })).id);
         n++;
       }
     } });
     setUi.status.textContent = t('setcmp.clouded', { n, sheets: t('find.sheets', { n: changed.length }) });
     status(setUi.status.textContent);
     refreshAll();
+    nameAfterFirst(madeIds);
   }
 
   async function cloudChanges() {
@@ -100,11 +102,12 @@ export function mountCompare(ctx) {
     if (!cmp.vec) return;
     const boxes = clusters([...cmp.vec.removed, ...cmp.vec.added], { gap: 18, minLen: 6 });
     if (!boxes.length) { status(t('compare.cloud.none')); return; }
-    const who = await askAuthor();
+    const who = getAuthor();   // FX.1120: clouds first, the name (when none is set yet) is asked after them
     const made = store.change(t('undo.compare.cloud', { n: boxes.length }), (tx) => boxes.map((b) => tx.add(newMarkup('cloudrect', { rect: [b[0] - 8, b[1] - 8, b[2] + 8, b[3] + 8], author: who, comment: t('compare.cloud.comment', { old: sheetByKey(cmp.oldKey)?.page.title || '' }) }))));
     ctx.sel = new Set(made.map((m) => m.id));
     status(t('compare.cloud.done', { n: boxes.length }));
     refreshAll();
+    nameAfterFirst(made.map((m) => m.id));
   }
 
   function applyCompare() {

@@ -13,6 +13,10 @@
  */
 
 const NUMBER = /^(?:sheet(?:\s*(?:no\.?|number|#))?\s*[:.]?\s*)?([A-Z]{1,3}[-.]?\d{1,3}(?:[.-]\d{1,3})?[A-Z]?)$/i;
+// FX.1118: a transformer vector group (YNd11, Dyn11, Yzn1, Dd0) is shaped like a sheet number but is a rating on the drawing, never a sheet
+const VECTOR_GROUP = /^(?:[ydz]n?){2}(?:1[01]|[0-9])$/i;
+// a drawing number the title block labels (DWG NO NPT-E-GA-001): letters and digits in two or more parts joined by - . or _
+const LABELLED = /^(?:dwg|drg|drawing|document)\s*(?:no\.?|number|#)\s*[:.]?\s*([A-Z0-9]+(?:[-._][A-Z0-9]+){1,6})$/i;
 const BOILER = /^(sheet(\s*(no\.?|number|#|title))?|scale|date|drawn(\s*by)?|checked(\s*by)?|designed(\s*by)?|project(\s*(no\.?|number|name))?|job(\s*no\.?)?|title|revisions?|rev\.?|issued?(\s*for)?|no\.?|by|description|approved(\s*by)?|seal|client|owner|architect|engineer|consultant|key\s*plan|north|not\s+for\s+construction|for\s+construction)\b/i;
 
 /** pdf.js text items + viewport → { number, title } (either may be ''), or null when the page has no text. */
@@ -46,9 +50,11 @@ export function readTitleBlock(items, viewport) {
 
   let best = null;
   for (const l of lines) {
-    const m = NUMBER.exec(l.text.trim());
-    if (!m) continue;
-    const score = l.size * region(l);
+    const text = l.text.trim();
+    const lab = LABELLED.exec(text);   // a labelled drawing number beats any bare look-alike
+    const m = lab || NUMBER.exec(text);
+    if (!m || (!lab && VECTOR_GROUP.test(m[1]))) continue;
+    const score = l.size * region(l) * (lab ? 100 : 1);
     if (!best || score > best.score) best = { line: l, number: m[1].toUpperCase(), score };
   }
 
@@ -77,7 +83,7 @@ export function isWording(text) {
   if (t.length < 3 || t.length > 120) return false;
   if ((t.match(/[A-Za-z]/g) || []).length < 3) return false;
   if (BOILER.test(t)) return false;
-  if (NUMBER.test(t)) return false;
+  if (NUMBER.test(t) || LABELLED.test(t) || VECTOR_GROUP.test(t)) return false;
   if (/^\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}$/.test(t)) return false;
   if (/^\d+\s*\/\s*\d+"?\s*=/.test(t) || /^1\s*:\s*\d+$/.test(t)) return false;   // a scale
   return true;

@@ -43,7 +43,7 @@ import { cleanBookmarks } from './bookmarks.js';
 import { pictureKind } from './imagestamp.js';
 import { mountClientReview } from './review-ui.js';
 import { extractPages } from './pages.js';
-import { UNITS } from './units.js';
+import { UNITS, setMeasureDecimals } from './units.js';
 import { defaultUnit } from './unit-prefs.js';   // 0.7 UNITS: Settings › General › Units
 import { DEFAULT_CHEST, cleanTool } from './chest.js';
 import { t, locale as uiLocale } from './i18n.js';
@@ -117,7 +117,7 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); retu
 // 71.12 Page contrast (user69q: pale text from other programs, faint scans): a view-only filter on the sheet; saved files are untouched.
 const CONTRAST = { normal: '', stronger: 'contrast(1.35) brightness(0.92)', strongest: 'contrast(1.8) brightness(0.8)' };
 // pageMode (0.8): 'tabs' = one page at a time (a tab per page in a workspace layout), 'scroll' = the file's pages in one column
-const SET_DEFAULTS = { markColor: '', weight: 'normal', pasteAt: 'pointer', selDrag: 'box', unit: 'ft-in', posUnit: 'in', contrast: 'normal', pageMode: 'tabs', arcMethod: '3P' };
+const SET_DEFAULTS = { markColor: '', weight: 'normal', pasteAt: 'pointer', selDrag: 'box', unit: 'ft-in', posUnit: 'in', measureDec: 'auto', contrast: 'normal', pageMode: 'tabs', arcMethod: '3P' };
 const COLOR_TYPES = new Set(['pen', 'line', 'arrow', 'rect', 'ellipse', 'polyline', 'polygon', 'cloudrect', 'cloud', 'callout', 'text']);
 const WEIGHTS = { thin: 0.5, normal: 1, heavy: 1.5 };
 const PASTE_STEP = 12;        // screen pixels down and right for "beside the copy" (each paste of the same copy steps again)
@@ -194,6 +194,7 @@ function init(root) {
     if (UNITS.some(([u]) => u === v.unit)) out.unit = v.unit;
     else out.unit = defaultUnit('length', { offer: UNITS.map(([u]) => u), fallback: out.unit });   // 0.7 UNITS: the starred unit (ids as in the shared table)
     if (v.posUnit === 'in' || v.posUnit === 'mm') out.posUnit = v.posUnit;
+    if (v.measureDec === 'auto' || [0, 1, 2, 3, 4].includes(v.measureDec)) out.measureDec = v.measureDec;   // FX.1121: decimals on a measurement label
     if (Object.hasOwn(CONTRAST, v.contrast)) out.contrast = v.contrast;
     if (v.pageMode === 'scroll' || v.pageMode === 'tabs') out.pageMode = v.pageMode;
     if (ARC_METHODS.includes(v.arcMethod)) out.arcMethod = v.arcMethod;
@@ -201,6 +202,7 @@ function init(root) {
     return out;
   })();
   applyContrast();
+  setMeasureDecimals(settings.measureDec === 'auto' ? null : settings.measureDec);   // FX.1121
   // Your name on markups (0.5 SI.9): signed in, it is your account's (host.account(), wired after Settings below) with no
   // dialog; a name typed here (Settings, or the name dialog) wins until it is cleared. Signed out: the dialog, as before.
   ST.typedAuthor = String(lsGet(LS.author, '') || '');
@@ -213,7 +215,7 @@ function init(root) {
   const filters = { sheet: '', author: '', status: '', type: '', layer: '', space: '', field: '' };
 
   const saveSettings = () => lsSet(LS.settings, { styles: settings.styles, stamp: settings.stamp, countLabel: settings.countLabel,
-    markColor: settings.markColor, weight: settings.weight, pasteAt: settings.pasteAt, selDrag: settings.selDrag, unit: settings.unit, posUnit: settings.posUnit, contrast: settings.contrast, pageMode: settings.pageMode, arcMethod: settings.arcMethod });
+    markColor: settings.markColor, weight: settings.weight, pasteAt: settings.pasteAt, selDrag: settings.selDrag, unit: settings.unit, posUnit: settings.posUnit, measureDec: settings.measureDec, contrast: settings.contrast, pageMode: settings.pageMode, arcMethod: settings.arcMethod });
   ST.afterCalibrate = 'measure';
 
   // the menu styles (0.5 IP.3, input-markupcraft.js + the shell's app-input-ui.js): messages to the status bar; letters stay
@@ -603,12 +605,13 @@ function init(root) {
   // onto that markup inside the step that made it (store.amend: no extra undo step). "Not now" is remembered for the session.
   let pointerIsDown = false;
   for (const [ev, v] of [['pointerdown', true], ['pointerup', false], ['pointercancel', false]]) document.addEventListener(ev, () => { pointerIsDown = v; }, true);
-  async function nameAfterFirst(id) {
+  async function nameAfterFirst(id) {   // id: one markup id, or a list of them (FX.1120: the clouds of a compare)
+    const ids = Array.isArray(id) ? id : [id];
     if (pointerIsDown) await new Promise((res) => document.addEventListener('pointerup', res, { once: true }));
     await new Promise((res) => setTimeout(res, 0));   // let the click that ended the markup finish first
     if (ST.author || ST.askedAuthor) return;
     const who = await askAuthor();
-    if (who && store.get(id)) { store.amend([id], { author: who }); refreshAll(); }
+    if (who) { const live = ids.filter((i) => store.get(i)); if (live.length) { store.amend(live, { author: who }); refreshAll(); } }
   }
 
   const clampPt = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -826,7 +829,7 @@ function init(root) {
     ui.cmpStatus.textContent = t('compare.on', { old: so.page.title, new: curSheet().page.title });
   }
   const { segCache, segsOf, renderSetSelects, compareSets, cloudSet, cloudChanges, applyCompare, stopCompare, startAlign, alignClick, changesBetween } = mountCompare({
-    $, findAll, find, ui, store, view, files, cmp, sheetByKey, styleFor, status, askAuthor, sheetFacts, applyStrip, updateCursor, newMarkup, cancelOps, startCompare, refreshAll,
+    $, findAll, find, ui, store, view, files, cmp, sheetByKey, styleFor, status, askAuthor, nameAfterFirst, getAuthor: () => ST.author, sheetFacts, applyStrip, updateCursor, newMarkup, cancelOps, startCompare, refreshAll,
     get libs() { return ST.libs; },
     get sheets() { return ST.sheets; },
     get sel() { return ST.sel; }, set sel(v) { ST.sel = v; },
@@ -1082,7 +1085,7 @@ function init(root) {
   });
 
   const { syncSettingsForm } = mountSettingsPanel({
-    ST, applyContrast, settings, saveSettings, status, renderAuthor, host, renderProps,
+    ST, applyContrast, settings, saveSettings, status, renderAuthor, host, renderProps, view,
     get setTool() { return setTool; },
     get lsSet() { return lsSet; },
     get LS() { return LS; },

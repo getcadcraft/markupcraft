@@ -88,4 +88,4 @@ Five tabs:
 
 ## On a small screen
 
-Below about 1180 pixels wide the panels get narrower and the sheet pictures shrink. On a phone-sized screen the parts stack: toolbar (scroll it sideways), the sheet, the status bar, the panels, then the sheets list at the bottom. A tablet in landscape keeps the full layout.
+Below about 1180 pixels wide the panels get narrower and the sheet pictures shrink. On a phone-sized screen the sheet keeps the screen and the toolbar is one row you swipe sideways. The {{ui:Sheets}} list and the {{ui:Markup panels}} open one at a time as sheets from the bar at the bottom; close one with its X or by tapping the sheet. A tablet in landscape keeps the full layout.
