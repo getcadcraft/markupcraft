@@ -52,7 +52,8 @@ export function mountActions(ctx) {
   // only Save as stamp waits for anything (as the case's own await did), so act() resolves when it did before. No prototype keys.
   const ACTS = { __proto__: null,
     'new': () => { newBlank(); },
-    'open': () => { if (host.kind === 'desktop') host.openFile({ types: PDF_TYPES, multiple: true }).then(openHostFiles); else ui.file.click(); },
+    // MW.670: where the browser's picker gives a file Recent files can reopen, open through the host (the plain input gives none)
+    'open': () => { if (host.caps.recentReopen) host.openFile({ types: host.kind === 'desktop' ? PDF_TYPES : [{ description: 'PDF', extensions: ['.pdf', '.ccbundle', '.zip'] }], multiple: true }).then(openHostFiles); else ui.file.click(); },   // i18n-ignore: OS file types
     'save': () => { saveFiles('ask'); },
     'close': () => { closeSet(); },
     'print': () => { printSheets(); },

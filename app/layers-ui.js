@@ -6,7 +6,7 @@
  */
 import { el } from './ui-util.js';
 import { t } from './i18n.js';
-import { cleanLayerName } from './model.js';
+import { cleanLayerName, cleanLayerColor } from './model.js';
 
 export function mountLayers(ctx) {
   const { ST, $, find, store, status, dialog, refreshAll } = ctx;
@@ -33,17 +33,19 @@ export function mountLayers(ctx) {
     for (const m of store.all()) count.set(m.layer || '', (count.get(m.layer || '') || 0) + 1);
     const row = (n) => {
       const st = store.layerState(n);
-      return el('li', { className: 'mc-layer' + (n === ST.curLayer ? ' is-current' : ''), dataset: { layer: n } },
+      return el('li', { className: 'mc-layer mc-layer-c' + (n === ST.curLayer ? ' is-current' : ''), dataset: { layer: n } },
         el('button', { type: 'button', className: 'mc-layer-btn', 'aria-pressed': st.hidden ? 'false' : 'true', title: t(st.hidden ? 'layer.show' : 'layer.hide', { name: n }), dataset: { layerAct: 'eye' } },
           el('i', { className: 'bi bi-' + (st.hidden ? 'eye-slash' : 'eye'), 'aria-hidden': 'true' }), el('span', { className: 'visually-hidden' }, t(st.hidden ? 'layer.show' : 'layer.hide', { name: n }))),   // i18n-ignore: Bootstrap icon class
         el('button', { type: 'button', className: 'mc-layer-btn', 'aria-pressed': st.locked ? 'true' : 'false', title: t(st.locked ? 'layer.unlock' : 'layer.lock', { name: n }), dataset: { layerAct: 'lock' } },
           el('i', { className: 'bi bi-' + (st.locked ? 'lock' : 'unlock'), 'aria-hidden': 'true' }), el('span', { className: 'visually-hidden' }, t(st.locked ? 'layer.unlock' : 'layer.lock', { name: n }))),   // i18n-ignore: Bootstrap icon class
+        el('input', { type: 'color', className: 'mc-color mc-layer-color', value: store.layerColor(n), title: t('layer.color', { name: n }), 'aria-label': t('layer.color', { name: n }), dataset: { layerColor: '' },
+          onchange: (e) => { const c = cleanLayerColor(e.target.value); if (c) { store.setLayer(n, { color: c }); refreshAll(); } } }),   // 0.15 VX.9: the app's own color picker
         el('button', { type: 'button', className: 'mc-layer-name', title: t('layer.current.title', { name: n }), 'aria-current': n === ST.curLayer ? 'true' : 'false', dataset: { layerAct: 'current' } }, n),
         el('span', { className: 'mc-muted mc-layer-n' }, String(count.get(n) || 0)),
         el('button', { type: 'button', className: 'mc-layer-btn', title: t('layer.more', { name: n }), dataset: { layerAct: 'rename' } }, el('i', { className: 'bi bi-pencil', 'aria-hidden': 'true' }), el('span', { className: 'visually-hidden' }, t('layer.more', { name: n }))));
     };
     layerUi.list.replaceChildren(
-      el('li', { className: 'mc-layer' + (!ST.curLayer ? ' is-current' : ''), dataset: { layer: '' } }, el('span', { className: 'mc-layer-pad' }),
+      el('li', { className: 'mc-layer mc-layer-c' + (!ST.curLayer ? ' is-current' : ''), dataset: { layer: '' } }, el('span', { className: 'mc-layer-pad' }),
         el('button', { type: 'button', className: 'mc-layer-name', 'aria-current': !ST.curLayer ? 'true' : 'false', dataset: { layerAct: 'current' }, title: t('layer.current.none') }, t('layer.none')),
         el('span', { className: 'mc-muted mc-layer-n' }, String(count.get('') || 0))),
       ...names.map(row));

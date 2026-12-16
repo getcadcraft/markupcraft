@@ -147,6 +147,12 @@ export function mountFiles(ctx) {
       }
     }
     busy('');
+    // MW.670: the sheet on screen is the picture of its file, when that file was among the ones saved
+    const shown = curSheet()?.file;
+    if (done.length && shown && targets.includes(shown) && !fileDirty(shown)) {
+      const hf = shown.saveTarget?.path ? shown.saveTarget : ST.docFiles?.get(shown.name);
+      if (hf) host.recentPicture(hf, [ui.base, ui.over]);
+    }
     if (done.length) status(t('save.done', { list: done.join('; ') }) + (ST.notesUi?.takeFiled() ? ' ' + t('pnotes.filed') : ''));
     syncAutosave();
     refreshToolbar();

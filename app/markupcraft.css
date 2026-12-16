@@ -506,6 +506,9 @@ select.mc-ff { padding: 0; }
 .mc-layers { list-style: none; margin: .4rem 0; padding: 0; display: grid; gap: .1rem; }
 .mc-layer { display: grid; grid-template-columns: auto auto 1fr auto auto; align-items: center; gap: .15rem; font-size: .8125rem; }
 .mc-layer-pad { grid-column: span 2; }
+.mc-layer-c { grid-template-columns: auto auto auto 1fr auto auto; }   /* 0.15 VX.9: a layer row has a color swatch after the eye and the lock */
+.mc-layer-c .mc-layer-pad { grid-column: span 3; }
+.mc-layer-color { width: 1.1rem; height: 1.1rem; padding: 0; border: var(--pen-1) solid var(--line); border-radius: var(--radius); background: none; cursor: pointer; }
 .mc-layer-btn { all: unset; cursor: pointer; padding: .2rem .3rem; color: var(--ink-2); border-radius: var(--radius); }
 .mc-layer-btn:hover, .mc-layer-btn:focus-visible { background: var(--sheet-2); color: var(--ink); }
 .mc-layer-btn[aria-pressed="false"] .bi-eye-slash, .mc-layer-btn[aria-pressed="true"] .bi-lock { color: var(--layer-red); }

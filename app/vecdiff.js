@@ -20,28 +20,55 @@ const ap = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]
 
 /** FX.1119: the cap was 400,000, and a busy A0/A1 sheet (the substation: 510,000) was cut off part way, so the compare saw only the first part
  *  of each sheet and clouded only that. The cap is now 3,000,000 (about 300 MB of segments at the very most), and a sheet that still reaches it
- *  comes back with `capped = true` so the caller can say so. */
+ *  comes back with `capped = true` so the caller can say so.
+ *
+ *  FX.1176: a path only counts when it is PAINTED, and only the part inside the clip. A sheet often draws every view and then clips each to its
+ *  viewport (the sample's plan sits in a clip and its elevations are drawn outside it, where nothing shows), and a clip path itself (painted by
+ *  nothing) is no line. Both used to be read as linework, so Changed lines drew copies of the views, some outside the page. `bounds` ([x0, y0, x1, y1]
+ *  in user space) is the page box: nothing outside it is kept. A clip is read as the box round its path (a rectangle, in practice). */
 export const SEGMENT_CAP = 3000000;
-export function pageSegments(opList, OPS, { max = SEGMENT_CAP } = {}) {
+const clipSeg = (p, q, c) => {   // Liang-Barsky: the part of p→q inside box c, or null
+  let t0 = 0, t1 = 1;
+  const dx = q[0] - p[0], dy = q[1] - p[1];
+  for (const [pp, qq] of [[-dx, p[0] - c[0]], [dx, c[2] - p[0]], [-dy, p[1] - c[1]], [dy, c[3] - p[1]]]) {
+    if (pp === 0) { if (qq < 0) return null; continue; }
+    const r = qq / pp;
+    if (pp < 0) { if (r > t1) return null; if (r > t0) t0 = r; } else { if (r < t0) return null; if (r < t1) t1 = r; }
+  }
+  return [p[0] + dx * t0, p[1] + dy * t0, p[0] + dx * t1, p[1] + dy * t1];
+};
+export function pageSegments(opList, OPS, { max = SEGMENT_CAP, bounds = null } = {}) {
   const out = [];
   let ctm = [1, 0, 0, 1, 0, 0];
+  let clip = bounds ? [Math.min(bounds[0], bounds[2]) - 1, Math.min(bounds[1], bounds[3]) - 1, Math.max(bounds[0], bounds[2]) + 1, Math.max(bounds[1], bounds[3]) + 1] : null;
   const stack = [];
+  let pendingClip = false;   // a clip operator was listed: the next path is the clip's
   const fn = opList.fnArray, args = opList.argsArray;
   for (let i = 0; i < fn.length && out.length < max; i++) {
     const op = fn[i], a = args[i];
-    if (op === OPS.save) stack.push(ctm);
-    else if (op === OPS.restore) ctm = stack.pop() || ctm;
+    if (op === OPS.save) stack.push([ctm, clip]);
+    else if (op === OPS.restore) { const s = stack.pop(); if (s) { ctm = s[0]; clip = s[1]; } }
     else if (op === OPS.transform) ctm = mul(ctm, a);
-    else if (op === OPS.paintFormXObjectBegin) { stack.push(ctm); if (Array.isArray(a?.[0]) || a?.[0]?.length === 6) ctm = mul(ctm, Array.from(a[0])); }
-    else if (op === OPS.paintFormXObjectEnd) ctm = stack.pop() || ctm;
+    else if (op === OPS.paintFormXObjectBegin) { stack.push([ctm, clip]); if (Array.isArray(a?.[0]) || a?.[0]?.length === 6) ctm = mul(ctm, Array.from(a[0])); }
+    else if (op === OPS.paintFormXObjectEnd) { const s = stack.pop(); if (s) { ctm = s[0]; clip = s[1]; } }
+    else if (op === OPS.clip || op === OPS.eoClip) pendingClip = true;   // pdf.js lists the clip operator BEFORE the path it cuts to
     else if (op === OPS.constructPath) {
       const data = a?.[1]?.[0];
       if (!data) continue;
+      const painted = a[0] !== OPS.endPath;   // endPath = painted by nothing (it only sets a clip)
       let x = 0, y = 0, sx = 0, sy = 0;
-      const seg = (x1, y1, x2, y2) => { const p = ap(ctm, x1, y1), q = ap(ctm, x2, y2); if (p[0] !== q[0] || p[1] !== q[1]) out.push([p[0], p[1], q[0], q[1]]); };
+      let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;
+      const note = (p) => { if (p[0] < bx0) bx0 = p[0]; if (p[0] > bx1) bx1 = p[0]; if (p[1] < by0) by0 = p[1]; if (p[1] > by1) by1 = p[1]; };
+      const seg = (x1, y1, x2, y2) => {
+        const p = ap(ctm, x1, y1), q = ap(ctm, x2, y2);
+        note(p); note(q);
+        if (!painted || (p[0] === q[0] && p[1] === q[1])) return;
+        if (clip) { const c = clipSeg(p, q, clip); if (!c || (c[0] === c[2] && c[1] === c[3])) return; out.push(c); return; }
+        out.push([p[0], p[1], q[0], q[1]]);
+      };
       for (let k = 0; k < data.length;) {
         const c = data[k];
-        if (c === DRAW.moveTo) { x = sx = data[k + 1]; y = sy = data[k + 2]; k += 3; }
+        if (c === DRAW.moveTo) { x = sx = data[k + 1]; y = sy = data[k + 2]; note(ap(ctm, x, y)); k += 3; }
         else if (c === DRAW.lineTo) { seg(x, y, data[k + 1], data[k + 2]); x = data[k + 1]; y = data[k + 2]; k += 3; }
         else if (c === DRAW.curveTo || c === DRAW.quadTo) {
           const cubic = c === DRAW.curveTo;
@@ -57,6 +84,10 @@ export function pageSegments(opList, OPS, { max = SEGMENT_CAP } = {}) {
           x = ex; y = ey; k += cubic ? 7 : 5;
         } else if (c === DRAW.close) { seg(x, y, sx, sy); x = sx; y = sy; k += 1; }
         else break;   // an unknown code: stop reading this path rather than misread it
+      }
+      if (pendingClip) {
+        pendingClip = false;
+        if (bx0 <= bx1) clip = clip ? [Math.max(clip[0], bx0), Math.max(clip[1], by0), Math.min(clip[2], bx1), Math.min(clip[3], by1)] : [bx0, by0, bx1, by1];
       }
     }
   }

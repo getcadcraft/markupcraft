@@ -370,6 +370,8 @@ function init(root) {
     const fs = [], handed = new Map();   // handed: the File made from each HostFile
     for (const hf of list || []) { try { const b = await hf.file(); const f = b instanceof File ? b : new File([b], hf.name, { type: 'application/pdf' }); handed.set(f, hf); fs.push(f); } catch { await host.recent.refused(hf); /* gone meanwhile */ } }   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
     if (fs.length) await openFiles(fs, { onRefused: (f) => (handed.has(f) ? host.recent.refused(handed.get(f)) : null) });
+    // MW.670: the HostFile behind each open drawing, by name, for its picture on the start screen
+    for (const hf of list || []) if (hf.handle || hf.path) (ST.docFiles ||= new Map()).set(hf.name, hf);
   }
   host.onOpenFiles((list) => openHostFiles(list));
 
@@ -757,7 +759,7 @@ function init(root) {
   });
 
   const { filteredMarkups, sheetOrder, renderList, copyToSheets, addLegend, editColumns, jumpTo, renderPunch, exportPunchCsv } = mountMarkupList({
-    ST, findAll, find, ui, store, view, filters, curSheet, curKey, sheetByKey, envOf, status, dialog, askAuthor, dl, goTo, editable, newMarkup, markupSpace, activeTab, punchFields, valueOf, refreshAll, refreshSelection, root,
+    ST, findAll, find, ui, store, view, filters, curSheet, curKey, sheetByKey, envOf, status, dialog, askAuthor, dl, goTo, editable, newMarkup, legendOf, styleFor, markupSpace, activeTab, punchFields, valueOf, refreshAll, refreshSelection, root,
     get setName() { return setName; },
     get stname() { return stname; },
     get tname() { return tname; },
@@ -812,7 +814,7 @@ function init(root) {
   async function startCompare() {
     const oldKey = ui.cmpOld.value, newKey = ui.cmpNew.value;
     if (!oldKey || !newKey) { ui.cmpStatus.textContent = t('compare.need'); return; }
-    if (oldKey === newKey) { ui.cmpStatus.textContent = t('compare.need.two'); return; }
+    if (oldKey === newKey) { ui.cmpStatus.textContent = t('compare.need.two'); status(ui.cmpStatus.textContent); return; }
     const i = ST.sheets.findIndex((s) => s.page.key === newKey);
     if (ST.cur !== i) await goTo(i);
     if (cmp.oldKey !== oldKey || cmp.newKey !== newKey) { cmp.dx = 0; cmp.dy = 0; cmp.fit = null; }

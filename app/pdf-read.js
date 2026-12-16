@@ -35,6 +35,13 @@ import { readOutline } from './bookmarks.js';
 import { BLANK_KEY, blankInfo } from './blank.js';
 import { freeTextLook, apTextLook } from './freetext.js';
 
+/** A /Subj that is a language key ("subject.note": a file made while that key was missing from the catalog) reads as its words (FX.1178). */
+const rawSubject = (v) => {
+  if (typeof v !== 'string') return '';
+  const m = /^subject\.([a-z]+)$/.exec(v.trim());
+  return m && TYPES[m[1]] && m[1] !== 'foreign' ? TYPES[m[1]].subject : v;
+};
+
 export const EDITABLE_SUBTYPES = new Set(['Square', 'Circle', 'Line', 'PolyLine', 'Polygon', 'Ink', 'FreeText', 'Text', 'Stamp']);
 const IGNORED_SUBTYPES = new Set(['Popup', 'Link', 'Widget']);
 
@@ -168,7 +175,7 @@ export function fromPrivate(json, a, sheet) {
   const mk = makeMarkup({
     id: typeof d.id === 'string' && /^[A-Za-z0-9._-]{1,80}$/.test(d.id) ? d.id : undefined,
     sheet, type: d.type, pts: d.pts || null, rect: d.rect || null, rot: [0, 90, 180, 270].includes(d.rot) ? d.rot : 0,
-    style: clean, text: String(d.text ?? ''), label: String(d.label ?? ''), subject: String(d.subject ?? ''), comment: String(d.comment ?? ''),
+    style: clean, text: String(d.text ?? ''), label: String(d.label ?? ''), subject: rawSubject(String(d.subject ?? '')), comment: String(d.comment ?? ''),
     author: String(d.author ?? ''), created: String(d.created || ''), modified: String(d.modified || ''),
     status: d.status, punch: d.punch && typeof d.punch === 'object' ? d.punch : null, layer: typeof d.layer === 'string' ? d.layer : '', img: d.type === 'image' ? cleanImage(d.img) : '', link: typeof d.link === 'string' ? d.link : '', linkView: d.linkView, legend: d.legend, fields: d.fields, holes: d.type === 'area' ? cleanHoles(d.holes) : undefined, xd: d.xd, task: d.task, voice: d.voice, decision: d.decision, flat: d.flat === true,
   });
@@ -212,7 +219,7 @@ export function annotToMarkup(a, x, sheet, rot = 0) {
   }
   const base = {
     sheet, rot,
-    author: str(a.titleObj), comment: str(a.contentsObj), subject: typeof x.Subj === 'string' ? x.Subj : '',
+    author: str(a.titleObj), comment: str(a.contentsObj), subject: rawSubject(x.Subj),
     created: pdfDate(a.creationDate) || pdfDate(a.modificationDate), modified: pdfDate(a.modificationDate),
     src: { ref: a.id, subtype: sub },
   };

@@ -8,11 +8,15 @@ import { displayOf, boundsOf, grips } from './geom.js';
 import { shapes } from './shapes.js';
 import { SCREEN_FONT } from './font.js';
 import { mix } from './view.js';
+import { readHandlesSetting, selectionPaint } from './handles-layer.js';   // 0.15 VX.9: outline and grips in the layer's color
 
 export function mountPaint(mc) {
   const { ST, store, view, cmp, curSheet, curKey, envOf, pageMarkups, styleFor, found, paintLineUp, newMarkup } = mc;
 
   // ---- painting ----
+  // 0.15 VX.9: Settings > Global handlesLayer (shared entry cc-settings-global) on by default; the shell sends cc-handles-setting when it changes
+  let handlesByLayer = readHandlesSetting(localStorage);
+  window.addEventListener('cc-handles-setting', () => { handlesByLayer = readHandlesSetting(localStorage); view.invalidate(true); });
   view.onBase = (ctx) => {
     for (const m of pageMarkups()) {
       if (m.type === 'foreign' || !store.isShared(m)) continue;
@@ -84,12 +88,13 @@ export function mountPaint(mc) {
       const m0 = store.get(id);
       if (!m0 || m0.sheet !== key) continue;
       const m = ST.drag?.live?.find((x) => x.id === id) || m0;
-      boxOf(boundsOf(m, envOf(m)), m.locked ? view.colors.ink2 : view.colors.action, m.locked ? [3, 3] : [5, 3]);
+      const hc = m.locked ? view.colors.ink2 : selectionPaint(store, m, handlesByLayer, view.colors.paper, view.colors.action);
+      boxOf(boundsOf(m, envOf(m)), hc, m.locked ? [3, 3] : [5, 3]);
       if (ST.sel.size === 1 && !m.locked) {
         for (const g of grips(m)) {
           const [x, y] = view.toScreen([g.x, g.y]);
           ctx.save();
-          ctx.fillStyle = view.colors.sheet; ctx.strokeStyle = view.colors.action; ctx.lineWidth = 1.5;
+          ctx.fillStyle = view.colors.sheet; ctx.strokeStyle = hc; ctx.lineWidth = 1.5;
           ctx.beginPath();
           const gs = ST.touchMode ? 1.7 : 1;   // bigger grips for a finger
           if (g.kind === 'box') ctx.rect(Math.round(x) - 4.5 * gs, Math.round(y) - 4.5 * gs, 9 * gs, 9 * gs);

@@ -13,7 +13,7 @@ import { boundsOf } from './geom.js';
 import { toCsv, punchRows } from './csv.js';
 
 export function mountMarkupList(ctx) {
-  const { ST, findAll, find, ui, store, view, filters, curSheet, curKey, sheetByKey, envOf, status, dialog, askAuthor, dl, goTo, editable, newMarkup, markupSpace, activeTab, punchFields, valueOf, refreshAll, refreshSelection, root } = ctx;
+  const { ST, findAll, find, ui, store, view, filters, curSheet, curKey, sheetByKey, envOf, status, dialog, askAuthor, dl, goTo, editable, newMarkup, legendOf, styleFor, markupSpace, activeTab, punchFields, valueOf, refreshAll, refreshSelection, root } = ctx;
 
   // ---- markups list ----
   for (const s of root.querySelectorAll('[data-filter]')) s.addEventListener('change', () => { filters[s.dataset.filter] = s.value; renderList(); });
@@ -124,14 +124,36 @@ export function mountMarkupList(ctx) {
     refreshAll();
   }
 
-  /** A legend (0.4 K21): placed at the top right of what is on screen; it counts the markups as they change. */
+  /** A legend (0.4 K21): placed at the top right of the part of the page you see; it counts the markups as they change.
+   *  FX.1177: sized in page units from the legend's own text (never from the screen box, which at a low zoom was most of the sheet) and kept
+   *  wholly inside the page at any window size and zoom: the text is about 11 screen pixels, held between 9 pt and a fiftieth of the page's short side. */
   async function addLegend() {
     const s = curSheet();
     if (!s) { status(t('need.pdf')); return; }
     const who = ST.author || await askAuthor();
-    const [x1, y1] = view.toUser(view.w - 24, 24);
-    const [x0, y0] = view.toUser(view.w - 24 - 230, 24 + 200);
-    const m = store.change(t('undo.legend'), (tx) => tx.add(newMarkup('legend', { rect: [Math.min(x0, x1), Math.min(y0, y1), Math.max(x0, x1), Math.max(y0, y1)], label: t('legend.title'), author: who })));
+    const pv = s.page.view || [0, 0, s.page.width, s.page.height];
+    const pg = [Math.min(pv[0], pv[2]), Math.min(pv[1], pv[3]), Math.max(pv[0], pv[2]), Math.max(pv[1], pv[3])];
+    const pw = pg[2] - pg[0], ph = pg[3] - pg[1];
+    const rows = Math.max(1, Math.min(12, legendOf({ sheet: s.page.key, legend: { scope: 'sheet' } }).length));
+    const z = view.z > 0 ? view.z : 1;
+    let fs = Math.max(9, Math.min(11 / z, Math.min(pw, ph) / 50));
+    const sizeFor = (f) => [f * 26, f * (3.6 + 1.55 * rows)];
+    let [w, h] = sizeFor(fs);
+    if (w > pw * 0.9 || h > ph * 0.9) { fs = Math.max(2, Math.min(fs, pw * 0.9 / 26, ph * 0.9 / (3.6 + 1.55 * rows))); [w, h] = sizeFor(fs); }
+    // the part of the page on screen: its corners to the screen, cut to the window, back to page units
+    const sc = [[pg[0], pg[1]], [pg[2], pg[3]], [pg[0], pg[3]], [pg[2], pg[1]]].map((p) => view.toScreen(p));
+    const sx0 = Math.max(0, Math.min(...sc.map((p) => p[0]))), sx1 = Math.min(view.w, Math.max(...sc.map((p) => p[0])));
+    const sy0 = Math.max(0, Math.min(...sc.map((p) => p[1]))), sy1 = Math.min(view.h, Math.max(...sc.map((p) => p[1])));
+    const corners = sx1 > sx0 && sy1 > sy0 ? [view.toUser(sx1, sy0), view.toUser(sx0, sy1)] : [[pg[2], pg[3]], [pg[0], pg[1]]];
+    const vis = [Math.min(corners[0][0], corners[1][0]), Math.min(corners[0][1], corners[1][1]), Math.max(corners[0][0], corners[1][0]), Math.max(corners[0][1], corners[1][1])];
+    const gap = Math.min(24 / z, Math.min(pw, ph) * 0.02);
+    // the top right of the visible part (page y is up: the top is the larger y, unless the view is turned over)
+    const flipY = view.toScreen([0, 1])[1] > view.toScreen([0, 0])[1];
+    let x1 = vis[2] - gap, y1 = flipY ? vis[1] + gap + h : vis[3] - gap;
+    let x0 = x1 - w, y0 = y1 - h;
+    const dx = x0 < pg[0] ? pg[0] - x0 : x1 > pg[2] ? pg[2] - x1 : 0, dy = y0 < pg[1] ? pg[1] - y0 : y1 > pg[3] ? pg[3] - y1 : 0;
+    x0 += dx; x1 += dx; y0 += dy; y1 += dy;
+    const m = store.change(t('undo.legend'), (tx) => tx.add(newMarkup('legend', { rect: [x0, y0, x1, y1], style: { ...styleFor('legend'), fontSize: Math.round(fs * 10) / 10 }, label: t('legend.title'), author: who })));
     ST.sel = new Set([m.id]);
     status(t('legend.added'));
     refreshAll();

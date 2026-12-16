@@ -191,6 +191,10 @@ export function cleanReply(r) {
 export const statusText = (status, author) => (author ? t('reply.status.by', { status: statusName(status), author }) : t('reply.status', { status: statusName(status) }));
 
 /** A layer name as stored: plain text, trimmed, ≤ 60 characters ('' = no layer). */
+/** A layer's own color (0.15 VX.9): '#rrggbb' or '' (none: the palette's color by order stands in). Anything else is dropped. */
+export function cleanLayerColor(v) { const m = /^#([0-9a-f]{6})$/i.exec(String(v ?? '').trim()); return m ? '#' + m[1].toLowerCase() : ''; }
+/** The fixed palette a layer without its own color takes from, by its place in the layer list (0.15 VX.9): eight hues that show on white and on dark. */
+export const LAYER_PALETTE = ['#1e48c8', '#b3122e', '#17703a', '#9a1f86', '#b85c00', '#00778b', '#6a4bc4', '#5c6b00'];
 export function cleanLayerName(v) { return String(v ?? '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 60); }
 
 /** The status-change entry logged in a markup's thread. */
@@ -213,7 +217,7 @@ export class Store {
     this.listeners = new Set();
     this.version = 0;
     this.dirtySheets = new Set();     // sheets changed since the last save of their file
-    this.layers = new Map();          // layer name → { hidden, locked } (0.4 K3; a view state, not undoable)
+    this.layers = new Map();          // layer name → { hidden, locked, color? } (color: 0.15 VX.9, only when set by hand) (0.4 K3; a view state, not undoable)
     this.columns = [];                // custom columns (0.4 K19): [{ key, name, type, choices }] — the set's, not undoable
     this.base = new Map();            // sheet key → edits to the page's own content (0.6 DF.14, base-edit.js), undoable
     this.records = new Map();         // id → field record (0.7 LC.7, records.js): RFIs, submittals, daily logs; removed ones stay as marks
@@ -230,12 +234,21 @@ export class Store {
     return [...names].sort((a, b) => a.localeCompare(b));
   }
   layerState(name) { return this.layers.get(name) || { hidden: false, locked: false }; }
+  /** The color a layer shows in (0.15 VX.9): its own when set, else the palette's by its place in the layer list. '' for no layer. */
+  layerColor(name) {
+    if (!name) return '';
+    const own = this.layers.get(name)?.color;
+    if (own) return own;
+    const i = this.layerNames().indexOf(name);
+    return LAYER_PALETTE[(i < 0 ? 0 : i) % LAYER_PALETTE.length];
+  }
   /** Add a layer, or change whether it shows / is locked. */
   setLayer(name, patch = {}) {
     const n = cleanLayerName(name);
     if (!n) return;
     const st = { ...this.layerState(n), ...patch };
-    this.layers.set(n, { hidden: !!st.hidden, locked: !!st.locked });
+    const color = cleanLayerColor(st.color);
+    this.layers.set(n, { hidden: !!st.hidden, locked: !!st.locked, ...(color ? { color } : {}) });
     this.emit('layers', { name: n });
   }
   /** Forget a layer's own entry (its markups keep the name until moved). */
@@ -432,7 +445,7 @@ export class Store {
   /** Replace everything for one file's sheets (used when a file opens). Not undoable. */
   load(markups, calibrations = {}, sheetNames = {}, layers = [], columns = []) {
     for (const c of cleanColumns(columns)) if (!this.columns.some((x) => x.key === c.key || x.name === c.name)) this.columns.push(c);
-    for (const l of Array.isArray(layers) ? layers : []) { const n = cleanLayerName(l?.name); if (n && !this.layers.has(n)) this.layers.set(n, { hidden: !!l.hidden, locked: !!l.locked }); }
+    for (const l of Array.isArray(layers) ? layers : []) { const n = cleanLayerName(l?.name); if (n && !this.layers.has(n)) { const color = cleanLayerColor(l.color); this.layers.set(n, { hidden: !!l.hidden, locked: !!l.locked, ...(color ? { color } : {}) }); } }
     for (const m of markups) this.markups.set(m.id, m);
     for (const [k, v] of Object.entries(calibrations)) this.calibrations.set(k, v);
     for (const [k, v] of Object.entries(sheetNames)) this.sheetNames.set(k, v);

@@ -22,7 +22,7 @@ export function mountCompare(ctx) {
   async function segsOf(key) {
     if (segCache.has(key)) return segCache.get(key);
     const s = sheetByKey(key);
-    const segs = pageSegments(await (await s.file.doc.getPage(s.page.index + 1)).getOperatorList(), ctx.libs.pdfjs.OPS);
+    const segs = pageSegments(await (await s.file.doc.getPage(s.page.index + 1)).getOperatorList(), ctx.libs.pdfjs.OPS, { bounds: s.page.view || null });
     segCache.set(key, segs);
     return segs;
   }
@@ -36,6 +36,7 @@ export function mountCompare(ctx) {
     if (!a.length && !b.length) { cmp.vec = null; ui.cmpStatus.textContent = t('compare.lines.none'); view.invalidate(); return; }
     cmp.vec = diffSegments(a, b, { tol: 1.5, T: alignment(cmp), step: 2 });
     const len = (l) => Math.round(l.reduce((s, q) => s + Math.hypot(q[2] - q[0], q[3] - q[1]), 0));
+    if (!cmp.vec.removed.length && !cmp.vec.added.length) { ui.cmpStatus.textContent = t('compare.lines.same'); view.invalidate(); return; }
     ui.cmpStatus.textContent = t('compare.lines.done', { removed: len(cmp.vec.removed), added: len(cmp.vec.added) }) + (a.capped || b.capped ? ' ' + t('compare.lines.capped') : '');
     view.invalidate();
   }

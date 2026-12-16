@@ -51,6 +51,7 @@ export function markupHost(mc) {
       return m ? { kind: m.type, id: m.id, label: mc.label(m) } : null;
     },
     onSelection: (fn) => mc.onSelection(fn),
+    selectedIds: () => [...mc.sel()],   // 0.14 MW.589
     select: (el) => { if (el && el.id) mc.select(el.id); },
     ...lessonsOf(mc),
     docinfo: {

@@ -42,7 +42,7 @@ export const PRIVATE_LINK_KEY = 'MarkupCraftLink';     // our Link annotations f
 export const PRIVATE_RECORDS_KEY = 'MarkupCraftRecords';   // Info: the set's field records as JSON (0.7 LC.7, records.js packRecords)
 export const PRIVATE_SHELL_KEY = 'MarkupCraftShell';   // Info: the shell's calc sheets and design reasons as JSON {calcs, reasons} (0.8 round 3, shell-mount.js)
 export const NOTES_KEY = 'MarkupCraftNotes';   // Catalog: a stream of JSON { v, notes, sealed } that no page refers to, so no reader shows or prints it (0.9 NOTES.1)
-export const PRIVATE_LAYERS_KEY = 'MarkupCraftLayers';   // Info: the set's layers [{name, hidden, locked}] (0.4 K3)
+export const PRIVATE_LAYERS_KEY = 'MarkupCraftLayers';   // Info: the set's layers [{name, hidden, locked, color?}] (0.4 K3; color: 0.15 VX.9, additive)
 
 const n = (v) => {
   if (!Number.isFinite(v)) return '0';
@@ -215,7 +215,7 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
   const seenLayer = new Set();
   for (const l of [...(layers || []), ...pages.flatMap((p) => p.markups.map((m) => ({ name: m.layer })))]) {
     const n = String(l?.name || '').trim();
-    if (n && !seenLayer.has(n)) { seenLayer.add(n); layerList.push({ name: n, hidden: !!l.hidden, locked: !!l.locked }); }
+    if (n && !seenLayer.has(n)) { seenLayer.add(n); const color = /^#[0-9a-f]{6}$/i.test(String(l.color || '')) ? String(l.color).toLowerCase() : ''; layerList.push({ name: n, hidden: !!l.hidden, locked: !!l.locked, ...(color ? { color } : {}) }); }
   }
   const ocgOf = new Map();
   {
