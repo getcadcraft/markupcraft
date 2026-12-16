@@ -14,7 +14,7 @@ Nothing to install: MarkupCraft runs in the browser, and your files stay on your
 2. Choose **File**, then **Open PDFs…**, and pick [`markupcraft-markups-that-act.pdf`](examples/markup-measure-a-length/markupcraft-markups-that-act.pdf). The first sheet, A-101, shows the floor plan.
 3. Click **Not calibrated** in the status bar below the sheet. In the "Sheet scale" box pick `1/4" = 1'-0"` (the scale printed in the title block) and choose **Set scale**.
 4. Scroll the mouse wheel up over the plan until the whole plan fills the sheet area (about 74%).
-5. On the **Measure** tab choose **Length**. Click the left end of the printed `40'-0"` dimension line, then its right end. Click a little below the printed line, in the empty space, so the new measurement does not sit on top of it. If a box asks for your name, choose **Not now** and click the left end again.
+5. On the **Measure** tab choose **Length**. Click the left end of the printed `40'-0"` dimension line, then its right end. Click a little below the printed line, in the empty space, so the new measurement does not sit on top of it. If a box asks for your name after the second click, choose **Not now**.
 6. Read the value in **Properties** (Length) and in the status bar.
 
 The status bar says `Scale set: 1/4" = 1'-0". Choose Length (M) to measure.` after step 3, and after step 5:

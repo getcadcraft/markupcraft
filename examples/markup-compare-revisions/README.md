@@ -1,7 +1,7 @@
 # Compare two revisions and cloud what changed
 
 app: markupcraft
-version: 0.13
+version: 0.15
 status: ready
 license: Apache-2.0
 
@@ -30,4 +30,4 @@ Red: 708 pt of lines only on the old sheet. Blue: 1000 pt only on the new one.
 
 After step 5 the status bar says `Clouded 2 changes.` One cloud is round the moved wall between Bedroom 2 and the bath (the old wall in red, the new one in blue, and the room sizes now read `9'-0" × 14'-8"` and `9'-10" × 14'-8"`), the other round the new element at the top of the plan. One **Ctrl+Z** takes both clouds away again.
 
-![Changed lines clouded between two revisions in MarkupCraft 0.13](screenshot.png)
+![Changed lines clouded between two revisions in MarkupCraft 0.15](screenshot.png)

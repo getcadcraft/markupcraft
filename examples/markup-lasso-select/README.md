@@ -1,7 +1,7 @@
 # Select markups with a lasso
 
 app: markupcraft
-version: 0.13
+version: 0.15
 status: ready
 license: Apache-2.0
 
@@ -29,4 +29,4 @@ Selected 3 markups.
 
 The Properties panel lists what the selection holds (`Cloud, Note.`). Pressing **Ctrl+A** instead selects all four: `Selected 4 markups on this sheet.`
 
-![Three markups selected with a lasso in MarkupCraft 0.13](screenshot.png)
+![Three markups selected with a lasso in MarkupCraft 0.15](screenshot.png)
