@@ -1,13 +1,13 @@
 ---
-title: Gennemgå ét plansæt sammen med Live TeamWork
-summary: Hvad der ændrer sig i MarkupCraft, når du er i en Live TeamWork-seance fra CadCraft Studio: hvem der er hvor, alles markeringer, svar og statusser på samme sæt, din egen fortryd og tilslutning fra en browser på samme netværk.
+title: Gennemgå ét plansæt sammen med TeamWork
+summary: Hvad der ændrer sig i MarkupCraft, når du er i en TeamWork-seance fra CadCraft Studio: hvem der er hvor, alles markeringer, svar og statusser på samme sæt, din egen fortryd og tilslutning fra en browser på samme netværk.
 keywords: live, live teamwork, studio live, sammen, samarbejd, gennemgå sammen, seance, del live, tilslut, svar, status, punkt, fortryd, vært
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Hvad du lærer
 
-Hvad der sker med markeringer, når flere personer gennemgår ét plansæt samtidig. CadCraft Studio starter og tilslutter Live TeamWork-seancen (Del live, Tilslut); denne side handler om selve sættet.
+Hvad der sker med markeringer, når flere personer gennemgår ét plansæt samtidig. CadCraft Studio starter og tilslutter TeamWork-seancen (Del live, Tilslut); denne side handler om selve sættet.
 
 ## Alle markerer på én gang
 

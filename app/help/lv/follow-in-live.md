@@ -2,10 +2,10 @@
 title: Sekot citam pārskatītājam Live sesijā
 summary: Live sesijā sekojiet kāda cilvēka skatam, lai jūsu skats kustas kopā ar viņa, un ļaujiet vadītājam lūgt visus sekot.
 keywords: sekot, sekot man, sekot skolotājam, klases skats, live, live teamwork, dalībnieku saraksts, prezentētājs, vadītājs, skats, sesija, studenti
-from: be65f7ec
+from: 4d0df2ee
 ---
 
-Live sesijā jūs varat padarīt savu skatu tādu pašu kā kolēģim, piemēram, skolotājs, kas vada klasi cauri lapai. Šī lapa ir par sekošanu; sesijas sākšana un pievienošanās notiek programmā CadCraft Studio, skatiet [Pārskatiet vienu plānu komplektu kopā ar Live TeamWork](topic:work-live).
+Live sesijā jūs varat padarīt savu skatu tādu pašu kā kolēģim, piemēram, skolotājs, kas vada klasi cauri lapai. Šī lapa ir par sekošanu; sesijas sākšana un pievienošanās notiek programmā CadCraft Studio, skatiet [Pārskatiet vienu plānu komplektu kopā ar TeamWork](topic:work-live).
 
 ## Ko jūs darīsiet
 

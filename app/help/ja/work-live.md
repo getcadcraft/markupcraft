@@ -1,13 +1,13 @@
 ---
-title: Live TeamWork で図面一式を一緒にレビューする
-summary: CadCraft Studio の Live TeamWork セッションに参加しているとき、MarkupCraft で何が変わるか。誰がどこにいるか、全員のマークアップ、同じ図面一式の返信と状態、自分だけの元に戻す操作、ネットワーク内のブラウザーからの参加。
+title: TeamWork で図面一式を一緒にレビューする
+summary: CadCraft Studio の TeamWork セッションに参加しているとき、MarkupCraft で何が変わるか。誰がどこにいるか、全員のマークアップ、同じ図面一式の返信と状態、自分だけの元に戻す操作、ネットワーク内のブラウザーからの参加。
 keywords: live, live teamwork, studio live, 一緒に作業, 共同編集, 共同レビュー, セッション, ライブ共有, 参加, 返信, 状態, 手直し, 元に戻す, ホスト
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## 学べること
 
-複数の人が同時に1つの図面一式をレビューするとき、マークアップに何が起こるかです。CadCraft Studio では、Live TeamWork セッションを「Liveを共有」で開始し、「参加」で参加します。このページは図面一式そのものについて説明します。
+複数の人が同時に1つの図面一式をレビューするとき、マークアップに何が起こるかです。CadCraft Studio では、TeamWork セッションを「Liveを共有」で開始し、「参加」で参加します。このページは図面一式そのものについて説明します。
 
 ## 全員が同時にマークアップする
 

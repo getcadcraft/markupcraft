@@ -2,7 +2,7 @@
 title: Amanothi, ibhodi lokusebenza namanothi angasese
 summary: Gcina amanothi okuhlaba nezithombe ecaleni kweshidi, uwafihle ngeswishi eyodwa, futhi wenze inothi wena kuphela ongalifunda. Lokho akuphrintwa noma kufinyelele kumakhasimende.
 keywords: amanothi, fihla amanothi, bonisa amanothi, iphedi yokuhlaba, ibhodi lokusebenza, ibhodi lokusebenza elingaphandle, isithombe, inothi elingasese, inothi elibethelwe, iphasiwedi, ikhophi ehlanzekile, ikhophi yekhasimende
-from: 9dc155af
+from: 2d594039
 ---
 
 Amanothi akho okusebenza akudingi ukuba abe edrowingini noma afinyelele kumakhasimende. Kukhona izinhlobo ezintathu zosizo lapha, ungazisebenzisa ndawonye.

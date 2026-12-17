@@ -2,7 +2,7 @@
 title: RFI, təqdimat və gündəlik jurnalların izlənməsi
 summary: RFI-ları, təqdimatları və gündəlik jurnalları vərəqlərə nömrələri, təyin edilmiş şəxsləri, son tarixləri və söhbətləri ilə əlavə edin; müddəti keçmişləri süzün; CSV və ya BCF ixrac edin; oflayn işləyin və surətləri birləşdirin.
 keywords: rfi, məlumat sorğusu, təqdimat, gündəlik jurnal, sahə hesabatı, tikinti gündəliyi, tikinti, müddəti keçmiş, son tarix, mənə təyin edilib, söhbət, əlavə, birləşdir, oflayn, planşet, bcf, csv, sahə
-from: 95039c5a
+from: 27b21c06
 ---
 
 {{ui:Sahə}} sekmesi qeydlərinizin yanında üç növ yazı saxlayır. Hər biri bir vərəqlə bağlıdır; RFI və ya təqdimat isə öz aid olduğu yerdə vərəqdə sancağa malikdir.
@@ -50,6 +50,6 @@ Birləşdirmə bir geri alma addımıdır.
 
 ## Məhdudiyyətlər
 
-- Yazılar hələ Live TeamWork tərəfindən paylaşılmır; birləşdirmədən istifadə edin.
+- Yazılar hələ TeamWork tərəfindən paylaşılmır; birləşdirmədən istifadə edin.
 - Bu versiyada yazılar üçün komandalar, bildirişlər və bulud layihələri yoxdur.
 - PDF-dən silinən səhifələr onların yazılarını da özü ilə aparır (səhifə təsdiqi onları sayır).

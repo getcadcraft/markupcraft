@@ -2,7 +2,7 @@
 title: Notes, ang pasteboard at mga private note
 summary: Itabi ang scratch notes at snapshot sa tabi ng sheet, itago ang mga ito gamit ang isang switch, at gumawa ng note na ikaw lang ang makababasa. Wala sa mga ito ang naka-print o nakakarating sa kliyente.
 keywords: notes, itago ang notes, ipakita ang notes, scratch pad, pasteboard, paste board, labas ng pahina, snapshot, private note, encrypted note, passphrase, malinis na kopya, kopya para sa kliyente
-from: 9dc155af
+from: 2d594039
 ---
 
 Hindi kailangang nasa drawing ang mga working note mo o makarating sa kliyente. May tatlong uri ng tulong dito, at maaari mo silang gamitin nang magkakasama.

@@ -2,7 +2,7 @@
 title: Prati RFI-je, podneske i dnevne izvještaje
 summary: Stavi RFI-je, podneske i dnevne izvještaje na listove, sa brojevima, dodijeljenim licima, rokovima i nitima; filtriraj ono što kasni; izvezi CSV ili BCF; radi van mreže i spajaj kopije.
 keywords: rfi, zahtjev za informacijom, podnesak, dnevni izvještaj, terenski izvještaj, dnevnik gradilišta, gradilište, kasni, rok, dodijeljeno meni, nit, prilog, spoji, van mreže, tablet, bcf, csv, polje
-from: 95039c5a
+from: 27b21c06
 ---
 
 Kartica {{ui:Polje}} čuva tri vrste zapisa uz tvoje oznake. Svaki je vezan za list; RFI ili podnesak također ima oznaku na mjestu na listu na koje se odnosi.
@@ -50,6 +50,6 @@ Spajanje je jedan korak poništavanja.
 
 ## Ograničenja
 
-- Zapisi još nisu dijeljeni kroz Live TeamWork; koristi {{ui:Spoji}}.
+- Zapisi još nisu dijeljeni kroz TeamWork; koristi {{ui:Spoji}}.
 - U ovoj verziji nema timova, obavještenja ni cloud projekata za zapise.
 - Stranice obrisane iz PDF-a nose sa sobom i svoje zapise (potvrda za stranice ih broji).

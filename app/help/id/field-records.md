@@ -2,7 +2,7 @@
 title: Lacak RFI, submittal, dan log harian
 summary: Tempatkan RFI, submittal, dan log harian pada lembar, dengan nomor, penerima tugas, tenggat, dan utas; saring yang terlambat; ekspor CSV atau BCF; bekerja offline dan gabungkan salinan.
 keywords: rfi, permintaan informasi, submittal, log harian, laporan lapangan, buku harian lokasi, konstruksi, terlambat, tenggat, ditugaskan kepada saya, utas, lampiran, gabungkan, offline, tablet, bcf, csv, lapangan
-from: 95039c5a
+from: 27b21c06
 ---
 
 Tab {{ui:Lapangan}} menyimpan tiga jenis rekaman di samping markup Anda. Setiap rekaman terikat pada sebuah lembar; RFI atau submittal juga memiliki pin di tempat pada lembar yang dimaksud.
@@ -50,6 +50,6 @@ Penggabungan adalah satu langkah urungkan.
 
 ## Batasan
 
-- Rekaman belum dibagikan oleh Live TeamWork; gunakan Gabungkan.
+- Rekaman belum dibagikan oleh TeamWork; gunakan Gabungkan.
 - Tidak ada tim, notifikasi, atau proyek cloud untuk rekaman dalam versi ini.
 - Halaman yang dihapus dari PDF membawa rekamannya (konfirmasi halaman menghitungnya).

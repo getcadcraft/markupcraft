@@ -1,13 +1,13 @@
 ---
-title: Plan dəstini Live TeamWork ilə birlikdə nəzərdən keçirin
-summary: CadCraft Studio-da Live TeamWork sessiyasında MarkupCraft-da nə dəyişir: kim harada olur, hamının markup-ları, cavabları və statusları eyni dəstdə, öz geri qaytarmanız və eyni şəbəkədə brauzerdən qoşulmaq.
+title: Plan dəstini TeamWork ilə birlikdə nəzərdən keçirin
+summary: CadCraft Studio-da TeamWork sessiyasında MarkupCraft-da nə dəyişir: kim harada olur, hamının markup-ları, cavabları və statusları eyni dəstdə, öz geri qaytarmanız və eyni şəbəkədə brauzerdən qoşulmaq.
 keywords: live, live teamwork, studio live, birlikdə, birgə iş, birlikdə nəzərdən keçirmə, sessiya, canlı paylaşım, qoşulmaq, cavablar, status, punch, geri qaytar, host
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Öyrənəcəkləriniz
 
-Bir plan dəsti üzərində eyni vaxtda bir neçə nəfər işləyəndə markup-lara nə olur. CadCraft Studio Live TeamWork sessiyasını başladır və ona qoşulur (Canlı paylaş, Qoşul); bu səhifə dəstin özü haqqındadır.
+Bir plan dəsti üzərində eyni vaxtda bir neçə nəfər işləyəndə markup-lara nə olur. CadCraft TeamWork TeamWork sessiyasını başladır və ona qoşulur (Canlı paylaş, Qoşul); bu səhifə dəstin özü haqqındadır.
 
 ## Hamı eyni anda qeyd edir
 

@@ -2,7 +2,7 @@
 title: Novità nella 0.9 (precedente)
 summary: Note e un'area di appoggio che non si stampano mai, note private cifrate e una copia pulita per il cliente, collegamenti in batch per un intero set di disegni, uno strumento Arco con dieci metodi, seguire un altro revisore in Live e una correzione per le annotazioni eliminate che restavano nel PDF salvato.
 keywords: novità 0.9, versione precedente, novità, note di rilascio, changelog, note, area di appoggio, note private, password, cifrate, nascondi note, mostra note, copia pulita, istantanea, collegamenti in batch, richiami alle tavole, collega tavole, blocco del titolo, numero di tavola, addendum, rinumerazione, collegamento pdf, arco, metodi dell'arco, arco a tre punti, raggio, segui, seguimi, live, vista di classe, elenco delle persone, annotazione eliminata, suggerimenti, schede, novità, changelog, modifiche, 0.8, 0.8.1, versione, nuove funzioni, attività, assegnatario, giorno di scadenza, scaduto, verifica ora, cosa è cambiato, revisioni, confronta, nota vocale, decisione, redline, file delle risposte, disegnatore, assistente, mcp, problemi, lingue, dispositivi di input, trackpad, righe della barra degli strumenti, griglia delle proprietà, aggiornamento
-from: 751d6655
+from: 02bb45c0
 ---
 
 Questo è ciò che è cambiato in MarkupCraft 0.9, rispetto alla 0.8.1. L'idea principale è che le note di lavoro restino fuori dalla pagina che riceve il cliente, e che un intero set di disegni possa essere collegato in un solo passaggio.

@@ -2,7 +2,7 @@
 title: Notater, limbordet og private notater
 summary: Behold løse notater og øyeblikksbilder ved siden av arket, skjul dem med én bryter, og lag et notat som bare du kan lese. Ingenting av dette skrives ut eller når kunden.
 keywords: notater, skjul notater, vis notater, kladdeblokk, limbord, limbord, utenfor siden, øyeblikksbilde, privat notat, kryptert notat, passfrase, ren kopi, kundekopi
-from: 9dc155af
+from: 2d594039
 ---
 
 Arbeidsnotatene dine må ikke ligge på tegningen eller nå kunden. Det finnes tre typer hjelp her, og du kan bruke dem sammen.

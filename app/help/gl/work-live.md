@@ -1,13 +1,13 @@
 ---
-title: Revisar un conxunto de planos xunto con Live TeamWork
-summary: Que cambia en MarkupCraft cando está nunha sesión Live TeamWork desde CadCraft Studio: quen está onde, as anotacións de todos, respostas e estados no mesmo conxunto, o seu propio desfacer, e unirse desde un navegador na mesma rede.
+title: Revisar un conxunto de planos xunto con TeamWork
+summary: Que cambia en MarkupCraft cando está nunha sesión TeamWork desde CadCraft Studio: quen está onde, as anotacións de todos, respostas e estados no mesmo conxunto, o seu propio desfacer, e unirse desde un navegador na mesma rede.
 keywords: live, live teamwork, studio live, xuntos, colaborar, revisar xuntos, sesión, compartir en directo, unirse, respostas, estado, incidencia, desfacer, anfitrión
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## O que vai aprender
 
-Que pasa coas anotacións cando varias persoas revisan un mesmo conxunto de planos ao mesmo tempo. CadCraft Studio inicia e une a sesión Live TeamWork (Compartir en directo, Unirse); esta páxina trata do propio conxunto.
+Que pasa coas anotacións cando varias persoas revisan un mesmo conxunto de planos ao mesmo tempo. CadCraft Studio inicia e une a sesión TeamWork (Compartir en directo, Unirse); esta páxina trata do propio conxunto.
 
 ## Todos anotan ao mesmo tempo
 

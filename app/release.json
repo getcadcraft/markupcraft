@@ -1,8 +1,8 @@
 {
     "app": "markupcraft",
-    "version": "0.15",
-    "released_at": "2026-12-16 00:49 UTC",
-    "git": "9c00ba58c (dev had uncommitted changes)",
+    "version": "0.15.1",
+    "released_at": "2026-12-17 18:10 UTC",
+    "git": "dcbd4a1f26 (dev had uncommitted changes)",
     "libs": {
         "cpython-wasi": "3.14.7",
         "noble-ciphers": "2.4.0",
@@ -14,5 +14,5 @@
         "tesseract": "7.0.0",
         "wasmoon": "1.16.0"
     },
-    "notes": "CadCraft 0.15.0"
+    "notes": "CadCraft 0.15.1"
 }

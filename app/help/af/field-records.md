@@ -2,7 +2,7 @@
 title: Volg RFI's, insendings en daaglikse logboeke
 summary: Plaas RFI's, insendings en daaglikse logboeke op die blaaie, met nommers, toegewese persone, sperdatums en drade; filtreer wat agterstallig is; voer CSV of BCF uit; werk vanlyn en voeg kopieë saam.
 keywords: rfi, versoek om inligting, insending, daaglikse logboek, veldverslag, werfdagboek, konstruksie, agterstallig, sperdatum, aan my toegewys, draad, aanhegsel, samevoeg, vanlyn, tablet, bcf, csv, veld
-from: 95039c5a
+from: 27b21c06
 ---
 
 Die {{ui:Veld}}-oortjie hou drie soorte rekords langs jou merkings. Elkeen is aan 'n blad gekoppel; 'n RFI of 'n insending het ook 'n speld by die plek op die blad waarna dit verwys.
@@ -50,6 +50,6 @@ Om twee kopieë saam te bring, maak een oop en kies {{ui:Samevoeg}}, en kies dan
 
 ## Beperkings
 
-- Rekords word nog nie deur Live TeamWork gedeel nie; gebruik Samevoeg.
+- Rekords word nog nie deur TeamWork gedeel nie; gebruik Samevoeg.
 - Daar is in hierdie weergawe geen spanne, kennisgewings of wolkprojekte vir rekords nie.
 - Bladsye wat uit die PDF geskrap word, neem hul rekords saam (die bladsy-bevestiging tel hulle).

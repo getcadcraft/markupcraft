@@ -2,7 +2,7 @@
 title: Bilješke, radna ploča i privatne bilješke
 summary: Čuvajte pomoćne bilješke i snimke uz list, sakrijte ih jednim prekidačem i napravite bilješku koju možete čitati samo vi. Ništa od toga se ne ispisuje niti dolazi do klijenta.
 keywords: bilješke, sakrij bilješke, prikaži bilješke, pomoćna ploča, radna ploča, izvan stranice, snimka, privatna bilješka, šifrirana bilješka, lozinka, čista kopija, kopija za klijenta
-from: 9dc155af
+from: 2d594039
 ---
 
 Vaše radne bilješke ne moraju biti na crtežu niti doći do klijenta. Postoje tri vrste pomoći, a možete ih koristiti zajedno.

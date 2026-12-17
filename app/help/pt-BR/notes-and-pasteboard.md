@@ -2,7 +2,7 @@
 title: Notas, a mesa de apoio e notas privadas
 summary: Guarde anotações de rascunho e capturas ao lado da folha, oculte-as com uma só chave e crie uma nota que só você pode ler. Nada disso é impresso nem chega ao cliente.
 keywords: notas, ocultar notas, mostrar notas, bloco de rascunho, mesa de apoio, área de colagem, fora da página, captura, nota privada, nota criptografada, frase-senha, cópia limpa, cópia para o cliente
-from: 9dc155af
+from: 2d594039
 ---
 
 Suas notas de trabalho não precisam estar no desenho nem chegar ao cliente. Há três tipos de recurso aqui, e você pode usá-los juntos.

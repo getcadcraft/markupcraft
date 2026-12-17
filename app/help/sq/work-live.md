@@ -1,13 +1,13 @@
 ---
-title: Shqyrto një set planimetrish së bashku me Live TeamWork
-summary: Çfarë ndryshon në MarkupCraft kur je në një seancë Live TeamWork nga CadCraft Studio: kush është ku, shënimet e të gjithëve, përgjigjet dhe statuset në të njëjtin set, zhbërja jote, dhe bashkimi nga një shfletues në të njëjtin rrjet.
+title: Shqyrto një set planimetrish së bashku me TeamWork
+summary: Çfarë ndryshon në MarkupCraft kur je në një seancë TeamWork nga CadCraft Studio: kush është ku, shënimet e të gjithëve, përgjigjet dhe statuset në të njëjtin set, zhbërja jote, dhe bashkimi nga një shfletues në të njëjtin rrjet.
 keywords: live, live teamwork, studio live, bashkë, punë e përbashkët, shqyrto së bashku, seancë, ndaj live, bashkohu, përgjigje, status, punch, zhbëj, pronari
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Çfarë do të mësosh
 
-Çfarë ndodh me shënimet kur disa persona shqyrtojnë një set planimetrish në të njëjtën kohë. CadCraft Studio fillon dhe bashkohet me seancën Live TeamWork (Ndaj live, Bashkohu); kjo faqe ka të bëjë me vetë setin.
+Çfarë ndodh me shënimet kur disa persona shqyrtojnë një set planimetrish në të njëjtën kohë. CadCraft Studio fillon dhe bashkohet me seancën TeamWork (Ndaj live, Bashkohu); kjo faqe ka të bëjë me vetë setin.
 
 ## Të gjithë shënojnë njëkohësisht
 

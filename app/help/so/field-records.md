@@ -2,7 +2,7 @@
 title: Raadi RFI-yada, soo-gudbinnada iyo diiwaanka maalinlaha ah
 summary: Dug RFI-yada, soo-gudbinnada iyo diiwaanka maalinlaha xaashiyada, leh lambarrada, qofka loo xilsaaray, taariikhda dhammaadka iyo khuyoolka; soo saar hadba waqtigii dhacay; soo dhoofi CSV ama BCF; ka shaqee xidhiidh la'aan oo isku dar nuqullada.
 keywords: rfi, codsiga macluumaadka, soo-gudbin, diiwaanka maalinlaha, warbixinta goobta, buugga goobta, dhismo, dhacay, taariikhda dhammaadka, igu magacaabay, khuyoolka, cadeyn, xidhiidh la'aan, taablet, bcf, csv, goob
-from: 95039c5a
+from: 27b21c06
 ---
 
 {{ui:Field}} tab-ku wuxuu hayaa saddex nooc oo diiwaan ah oo ku taal calaamadinteeda. Mid kasta waxa lagu xidhay xaashi; RFI ama soo-gudbin waxa kaloo ku jira dhejis meesha xaashida ee ay ku saabsan tahay.
@@ -50,6 +50,6 @@ Isku dar mid ayaa ah hal tallaabo oo dib-u-celin ah.
 
 ## Xaddidaadyo
 
-- Diiwaannada weli looma wadaago Live TeamWork; isticmaal Isku dar.
+- Diiwaannada weli looma wadaago TeamWork; isticmaal Isku dar.
 - Kooxo, ogeysiisyo ama mashaariic cloud ah oo diiwaannada loo yeelo nooca hadda ma jiraan.
 - Bogagga laga tirtiray PDF-ka ayaa diiwaannadooda kaxeeya (xaqiijinta bogga ayaa tirinaysa).

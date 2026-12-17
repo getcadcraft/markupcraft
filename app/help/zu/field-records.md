@@ -2,7 +2,7 @@
 title: Landela ama-RFI, izinikezo nezincwadi zansuku zonke
 summary: Beka ama-RFI, izinikezo nezincwadi zansuku zonke emashidini, anezinombolo, abanikezwe kuwo, usuku lokuphela nezingxoxo; hluza okuphuzile; khipha i-CSV noma i-BCF; sebenza ngaphandle kwe-inthanethi uhlanganise amakhophi.
 keywords: rfi, isicelo solwazi, isinikezo, incwadi yansuku zonke, umbiko wenkundla, idayari yesayithi, ukwakha, ephuzile, usuku lokuphela, ekunikezwe mina, ingxoxo, isifakelo, ngaphandle kwe-inthanethi, ithebhulethi, bcf, csv, inkundla
-from: 95039c5a
+from: 27b21c06
 ---
 
 Ithebhu ethi {{ui:Inkundla}} igcina izinhlobo ezintathu zamarekhodi ecaleni kokumaka kwakho. Ngayinye ixhunywe eshidini; i-RFI noma isinikezo nakho kunephinikhodi endaweni eshidini okuyo.
@@ -50,6 +50,6 @@ Ukuhlanganisa kuyisinyathelo esisodwa sokuhlehlisa.
 
 ## Imikhawulo
 
-- Amarekhodi awabelwani yet ngu-Live TeamWork; sebenzisa Hlanganisa.
+- Amarekhodi awabelwani yet ngu-TeamWork; sebenzisa Hlanganisa.
 - Akukho amaqembu, izaziso noma amaphrojekthi e-cloud amarekhodi kulolu hlobo.
 - Amakhasi asusiwe ku-PDF athatha namarekhodi awo (isiqinisekiso sekhasi sibala wona).

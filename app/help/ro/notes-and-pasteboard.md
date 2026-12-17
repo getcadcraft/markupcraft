@@ -2,7 +2,7 @@
 title: Note, panoul alăturat și notele private
 summary: Păstrați notițe de lucru și capturi lângă foaie, ascundeți-le cu un singur comutator și creați o notă pe care doar autorul o poate citi. Nimic din acestea nu se tipărește și nu ajunge la client.
 keywords: note, ascundere note, afișare note, bloc de notițe, panou alăturat, în afara paginii, captură, notă privată, notă criptată, parolă, copie curată, copie pentru client
-from: 9dc155af
+from: 2d594039
 ---
 
 Notițele de lucru nu trebuie să stea pe desen și nu trebuie să ajungă la client. Există trei tipuri de ajutor aici, pe care le puteți folosi împreună.

@@ -2,7 +2,7 @@
 title: Notas, la mesa de trabajo y las notas privadas
 summary: Guarde notas de trabajo y capturas junto a la hoja, ocúltelas con un interruptor y haga una nota que solo usted pueda leer. Nada de esto se imprime ni llega al cliente.
 keywords: notas, ocultar notas, mostrar notas, bloc de apuntes, mesa de trabajo, fuera de la página, captura, nota privada, nota cifrada, frase de contraseña, copia limpia, copia para el cliente
-from: 9dc155af
+from: 2d594039
 ---
 
 Sus notas de trabajo no tienen que estar en el dibujo ni llegar al cliente. Hay tres tipos de ayuda aquí, y puede usarlos juntos.

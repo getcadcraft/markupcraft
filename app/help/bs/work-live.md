@@ -1,13 +1,13 @@
 ---
-title: Pregled jednog seta planova zajedno uz Live TeamWork
-summary: Šta se mijenja u MarkupCraft-u dok si u sesiji Live TeamWork iz CadCraft Studija: ko je gdje, označavanja svih, odgovori i statusi na istom setu, tvoje vlastito poništavanje i pridruživanje iz pregledača na istoj mreži.
+title: Pregled jednog seta planova zajedno uz TeamWork
+summary: Šta se mijenja u MarkupCraft-u dok si u sesiji TeamWork iz CadCraft Studija: ko je gdje, označavanja svih, odgovori i statusi na istom setu, tvoje vlastito poništavanje i pridruživanje iz pregledača na istoj mreži.
 keywords: live, live teamwork, studio live, zajedno, sarađivati, zajednički pregled, sesija, podijeli uživo, pridruži se, odgovori, status, punch, poništi, domaćin
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Šta ćeš naučiti
 
-Šta se dešava s označavanjima dok više ljudi istovremeno pregleda jedan set planova. CadCraft Studio pokreće i pridružuje se sesiji Live TeamWork (Podijeli uživo, Pridruži se); ova stranica je o samom setu.
+Šta se dešava s označavanjima dok više ljudi istovremeno pregleda jedan set planova. CadCraft Studio pokreće i pridružuje se sesiji TeamWork (Podijeli uživo, Pridruži se); ova stranica je o samom setu.
 
 ## Svi označavaju istovremeno
 

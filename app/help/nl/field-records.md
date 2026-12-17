@@ -2,7 +2,7 @@
 title: RFI's, submittals en dagelijkse logboeken bijhouden
 summary: Zet RFI's, submittals en dagelijkse logboeken op de bladen, met nummers, toegewezen personen, vervaldatums en draden; filter wat verlopen is; exporteer CSV of BCF; werk offline en voeg kopieën samen.
 keywords: rfi, verzoek om informatie, submittal, dagelijks logboek, veldrapport, bouwdagboek, bouw, verlopen, vervaldatum, aan mij toegewezen, draad, bijlage, samenvoegen, offline, tablet, bcf, csv, veld
-from: 95039c5a
+from: 27b21c06
 ---
 
 Het tabblad {{ui:Veld}} houdt drie soorten records naast uw markups bij. Elk record is gekoppeld aan een blad; een RFI of een submittal heeft ook een pin op de plek op het blad waar het over gaat.
@@ -50,6 +50,6 @@ Een samenvoeging is één stap ongedaan maken.
 
 ## Beperkingen
 
-- Records worden nog niet gedeeld via Live TeamWork; gebruik Samenvoegen.
+- Records worden nog niet gedeeld via TeamWork; gebruik Samenvoegen.
 - Er zijn in deze versie geen teams, meldingen of cloudprojecten voor records.
 - Pagina's die uit de PDF worden verwijderd, nemen hun records mee (de bevestiging van de pagina telt ze).

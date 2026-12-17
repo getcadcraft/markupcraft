@@ -2,7 +2,7 @@
 title: Notatki, tablica i notatki prywatne
 summary: Przechowuj notatki robocze i zrzuty obok arkusza, ukrywaj je jednym przełącznikiem i twórz notatkę, którą przeczyta tylko jej autor. Żadne z tych elementów nie jest drukowane ani nie trafia do klienta.
 keywords: notatki, pokaż notatki, ukryj notatki, brudnopis, tablica, poza stroną, zrzut, notatka prywatna, zaszyfrowana notatka, hasło, czysta kopia, kopia dla klienta
-from: 9dc155af
+from: 2d594039
 ---
 
 Notatki robocze nie muszą znajdować się na rysunku ani trafiać do klienta. Dostępne są tu trzy rodzaje pomocy, które można stosować razem.

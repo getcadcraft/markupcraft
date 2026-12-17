@@ -2,7 +2,7 @@
 title: Poznámky, pracovná plocha a súkromné poznámky
 summary: Uchovávajte pracovné poznámky a snímky vedľa listu, skryte ich jedným prepínačom a vytvorte poznámku, ktorú si prečíta iba vy. Nič z toho sa netlačí ani neposiela klientovi.
 keywords: poznámky, skryť poznámky, zobraziť poznámky, pracovný zápisník, pracovná plocha, mimo strany, snímka, súkromná poznámka, šifrovaná poznámka, heslo, čistá kópia, kópia pre klienta
-from: 9dc155af
+from: 2d594039
 ---
 
 Vaše pracovné poznámky nemusia byť na výkrese ani sa nemusia dostať ku klientovi. Existujú tu tri druhy pomôcok, ktoré môžete používať aj spoločne.

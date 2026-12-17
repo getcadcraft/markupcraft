@@ -2,7 +2,7 @@
 title: Seguimiento de RFI, submittals y registros diarios
 summary: Emoĩ RFI, submittals ha registros diarios hoja-pe, ha umi número, responsable, fecha límite ha hilo; filtrá umi vencido; exportá CSV térã BCF; ombojoaju ndaipóri conexión ha combiná kopia-kuéra.
 keywords: rfi, solicitud de información, submittal, registro diario, informe de campo, bitácora de obra, construcción, vencido, fecha límite, asignado a mí, hilo, adjunto, combinar, sin conexión, tableta, bcf, csv, campo
-from: 95039c5a
+from: 27b21c06
 ---
 
 La pestaña {{ui:Field}} oñongatu mbohapy klase registro nde anotación-kuéra ndive. Opa peteĩ oñeñandu hoja rehe; RFI térã submittal oguereko avei peteĩ pin upe lugar-pe hoja rehe oĩva upe registro.
@@ -50,6 +50,6 @@ Combinar ha peteĩ paso deshacer-pe.
 
 ## Límites
 
-- Registro-kuéra ndaipóri compartido Live TeamWork-pe ko'ágã; ejeko Combinar.
+- Registro-kuéra ndaipóri compartido TeamWork-pe ko'ágã; ejeko Combinar.
 - Ko versión-pe ndaipóri equipo, notificación térã proyecto cloud registro-kuéra-pe.
 - Página ojejoko PDF-gui oipe'a iregistro (confirmación página-pe oñembohasa umi).

@@ -2,7 +2,7 @@
 title: Eslatmalar, taxta va shaxsiy eslatmalar
 summary: Varaq yonida qoralama eslatmalar va suratlarni saqlang, ularni bitta tugma bilan yashiring va faqat siz oʻqiy oladigan eslatma yarating. Bularning hech biri chop etilmaydi va mijozga yetib bormaydi.
 keywords: eslatmalar, eslatmalarni yashirish, eslatmalarni koʻrsatish, qoralama daftar, taxta, qoʻyish taxtasi, sahifadan tashqarida, surat, shaxsiy eslatma, shifrlangan eslatma, parol ibora, toza nusxa, mijoz nusxasi
-from: 9dc155af
+from: 2d594039
 ---
 
 Ishchi eslatmalaringiz chizmada turishi yoki mijozga yetib borishi shart emas. Bu yerda uch turdagi yordam bor va ularni birga ishlatishingiz mumkin.

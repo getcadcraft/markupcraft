@@ -2,7 +2,7 @@
 title: Nota, papan tampal dan nota persendirian
 summary: Simpan nota kasar dan tangkapan di sebelah helaian, sembunyikannya dengan satu suis, dan buat nota yang hanya anda boleh baca. Tiada satu pun daripadanya dicetak atau sampai kepada klien.
 keywords: nota, sembunyikan nota, tunjukkan nota, pad kasar, papan tampal, di luar halaman, tangkapan, nota persendirian, nota disulitkan, frasa laluan, salinan bersih, salinan klien
-from: 9dc155af
+from: 2d594039
 ---
 
 Nota kerja anda tidak semestinya berada pada lukisan atau sampai kepada klien. Terdapat tiga jenis bantuan di sini, dan anda boleh menggunakannya bersama.

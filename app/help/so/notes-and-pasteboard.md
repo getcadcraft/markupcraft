@@ -2,7 +2,7 @@
 title: Qoraallada, looxa iyo qoraallada gaarka ah
 summary: Ku hay qoraallo yar-yar iyo sawirro xaashida dhinaceeda, qari iyaga hal badhan, oo samee qoraal ay keligaa akhriyi karto. Waxba ma daabacmo, looma gaarsiiyo macmiilka.
 keywords: qoraallo, muuji qoraallada, qari qoraallada, looxa, looxa qoraalka, ka baxsan bogga, sawir degdeg ah, qoraal gaar ah, qoraal sirta, erayga sirta, nuqul nadiif ah, nuqulka macmiilka
-from: 9dc155af
+from: 2d594039
 ---
 
 Qoraalladaada shaqo ma aha inay ku yaallaan naqshadda ama gaarsiiyaan macmiilka. Saddex nooc caawimo ayaa halkan jira, waxaad isticmaali kartaa oo isku dhafan.

@@ -1,11 +1,11 @@
 ---
 title: In einer Live-Sitzung einem anderen Prüfer folgen
 summary: In einer Live-Sitzung der Ansicht einer Person folgen, damit sich Ihre Ansicht mit ihrer bewegt, und den Host alle bitten lassen, zu folgen.
-keywords: folgen, mir folgen, dem Lehrer folgen, Klassenansicht, live, Live TeamWork, Personenliste, Präsentierende Person, führen, Ansicht, Sitzung, Lernende
-from: be65f7ec
+keywords: folgen, mir folgen, dem Lehrer folgen, Klassenansicht, live, TeamWork, Personenliste, Präsentierende Person, führen, Ansicht, Sitzung, Lernende
+from: 4d0df2ee
 ---
 
-In einer Live-Sitzung können Sie Ihre Ansicht an die einer Kollegin oder eines Kollegen anpassen lassen, zum Beispiel wenn eine Lehrkraft eine Klasse durch ein Blatt führt. Diese Seite behandelt das Folgen; das Starten und Beitreten einer Sitzung erfolgt in CadCraft Studio, siehe [Einen Plansatz gemeinsam mit Live TeamWork prüfen](topic:work-live).
+In einer Live-Sitzung können Sie Ihre Ansicht an die einer Kollegin oder eines Kollegen anpassen lassen, zum Beispiel wenn eine Lehrkraft eine Klasse durch ein Blatt führt. Diese Seite behandelt das Folgen; das Starten und Beitreten einer Sitzung erfolgt in CadCraft Studio, siehe [Einen Plansatz gemeinsam mit TeamWork prüfen](topic:work-live).
 
 ## Was Sie tun können
 

@@ -2,7 +2,7 @@
 title: Notities, het plakbord en privénotities
 summary: Bewaar werknotities en momentopnamen naast het blad, verberg ze met één schakelaar, en maak een notitie die alleen u kunt lezen. Niets hiervan wordt afgedrukt of naar de klant gestuurd.
 keywords: notities, notities verbergen, notities tonen, kladblok, plakbord, buiten de pagina, momentopname, privénotitie, versleutelde notitie, wachtwoordzin, schone kopie, klantkopie
-from: 9dc155af
+from: 2d594039
 ---
 
 Uw werknotities hoeven niet op de tekening te staan of de klant te bereiken. Er zijn hier drie soorten hulpmiddelen, die u samen kunt gebruiken.

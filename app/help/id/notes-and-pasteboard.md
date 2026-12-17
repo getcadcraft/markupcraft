@@ -2,7 +2,7 @@
 title: Catatan, papan tempel, dan catatan pribadi
 summary: Simpan catatan coretan dan jepretan di samping lembar, sembunyikan dengan satu sakelar, dan buat catatan yang hanya bisa Anda baca. Tidak ada yang ini tercetak atau sampai ke klien.
 keywords: catatan, sembunyikan catatan, tampilkan catatan, buku coret, papan tempel, papan tempel, di luar halaman, jepretan, catatan pribadi, catatan terenkripsi, frasa sandi, salinan bersih, salinan klien
-from: 9dc155af
+from: 2d594039
 ---
 
 Catatan kerja Anda tidak harus berada di gambar atau sampai ke klien. Ada tiga jenis bantuan di sini, dan Anda bisa menggunakannya bersamaan.

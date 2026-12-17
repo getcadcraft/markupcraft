@@ -1,13 +1,13 @@
 ---
-title: Przeglądaj jeden zestaw arkuszy razem z Live TeamWork
-summary: Co zmienia się w MarkupCraft podczas sesji Live TeamWork w CadCraft Studio: kto gdzie jest, adnotacje wszystkich, odpowiedzi i statusy na tym samym zestawie, własne cofanie oraz dołączanie z przeglądarki w tej samej sieci.
+title: Przeglądaj jeden zestaw arkuszy razem z TeamWork
+summary: Co zmienia się w MarkupCraft podczas sesji TeamWork w CadCraft Studio: kto gdzie jest, adnotacje wszystkich, odpowiedzi i statusy na tym samym zestawie, własne cofanie oraz dołączanie z przeglądarki w tej samej sieci.
 keywords: live, live teamwork, live w studio, razem, współpraca, przegląd razem, sesja, udostępnij na żywo, dołącz, odpowiedzi, status, usterka, cofnij, gospodarz
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Czego się dowiesz
 
-Co dzieje się z adnotacjami, gdy kilka osób przegląda jeden zestaw arkuszy w tym samym czasie. CadCraft Studio uruchamia sesję Live TeamWork i do niej dołącza (Udostępnij na żywo, Dołącz); ta strona dotyczy samego zestawu arkuszy.
+Co dzieje się z adnotacjami, gdy kilka osób przegląda jeden zestaw arkuszy w tym samym czasie. CadCraft Studio uruchamia sesję TeamWork i do niej dołącza (Udostępnij na żywo, Dołącz); ta strona dotyczy samego zestawu arkuszy.
 
 ## Wszyscy oznaczają jednocześnie
 

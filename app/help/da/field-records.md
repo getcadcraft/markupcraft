@@ -2,7 +2,7 @@
 title: Følg RFI'er, indsendelser og dagbøger
 summary: Læg RFI'er, indsendelser og dagbøger på arkene med numre, ansvarlige, forfaldsdatoer og tråde; filtrér det forfaldne; eksportér CSV eller BCF; arbejd offline og sammenflet kopier.
 keywords: rfi, anmodning om oplysninger, indsendelse, dagbog, feltrapport, byggedagbog, byggeri, forfalden, forfaldsdato, tildelt mig, tråd, vedhæftning, sammenflet, offline, tablet, bcf, csv, felt
-from: 95039c5a
+from: 27b21c06
 ---
 
 Fanen {{ui:Felt}} gemmer tre slags poster ved siden af dine markeringer. Hver er knyttet til et ark; en RFI eller en indsendelse har også en nål på det sted på arket, den handler om.
@@ -50,6 +50,6 @@ En sammenfletning kan fortrydes i ét trin.
 
 ## Begrænsninger
 
-- Poster deles ikke af Live TeamWork endnu; brug Sammenflet.
+- Poster deles ikke af TeamWork endnu; brug Sammenflet.
 - Der er ingen teams, notifikationer eller cloudprojekter for poster i denne version.
 - Sider, der slettes fra PDF'en, tager deres poster med sig (bekræftelsen på siden tæller dem).

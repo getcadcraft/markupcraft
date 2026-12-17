@@ -2,7 +2,7 @@
 title: Notlar, pano ve özel notlar
 summary: Geçici notları ve anlık görüntüleri sayfanın yanında tutun, tek bir anahtarla gizleyin ve yalnızca sizin okuyabileceğiniz bir not yapın. Bunların hiçbiri yazdırılmaz veya müşteriye ulaşmaz.
 keywords: notlar, notları gizle, notları göster, karalama alanı, pano, sayfa dışında, anlık görüntü, özel not, şifrelenmiş not, parola, temiz kopya, müşteri kopyası
-from: 9dc155af
+from: 2d594039
 ---
 
 Çalışma notlarınızın çizimde durmasına veya müşteriye gitmesine gerek yok. Burada üç tür yardım var ve bunları birlikte kullanabilirsiniz.

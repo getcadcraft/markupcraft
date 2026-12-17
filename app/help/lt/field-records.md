@@ -2,7 +2,7 @@
 title: RFI, pateikimų ir kasdienių žurnalų sekimas
 summary: Įdėkite RFI, pateikimus ir kasdienius žurnalus į lapus su numeriais, priskirtaisiais asmenimis, terminais ir atsakymų gijomis; filtruokite pavėluotus; eksportuokite CSV arba BCF; dirbkite neprisijungę ir sujunkite kopijas.
 keywords: rfi, informacijos prašymas, pateikimas, kasdienis žurnalas, lauko ataskaita, statybvietės dienynas, statyba, pavėluota, terminas, priskirta man, gija, priedas, sujungti, neprisijungus, planšetė, bcf, csv, laukas
-from: 95039c5a
+from: 27b21c06
 ---
 
 {{ui:Laukas}} skirtukas laiko tris įrašų rūšis šalia jūsų žymėjimų. Kiekvienas įrašas susietas su lapu; RFI arba pateikimas taip pat turi žymeklį lape, vietoje, kurios jis susijęs.
@@ -50,6 +50,6 @@ Sujungimas yra vienas anuliavimo žingsnis.
 
 ## Apribojimai
 
-- Įrašų dar nebendrina Live TeamWork; naudokite {{ui:Sujungti}}.
+- Įrašų dar nebendrina TeamWork; naudokite {{ui:Sujungti}}.
 - Šioje versijoje įrašams nėra komandų, pranešimų ar debesies projektų.
 - Ištrinus puslapius iš PDF, jų įrašai pasišalina kartu (puslapio patvirtinime nurodomas jų skaičius).

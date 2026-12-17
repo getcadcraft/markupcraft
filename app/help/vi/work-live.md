@@ -1,13 +1,13 @@
 ---
-title: Xem xét một bộ bản vẽ cùng Live TeamWork
-summary: Những gì thay đổi trong MarkupCraft khi bạn ở trong phiên Live TeamWork từ CadCraft Studio: ai đang ở đâu, đánh dấu của mọi người, phản hồi và trạng thái trên cùng bộ bản vẽ, hoàn tác của riêng bạn, và tham gia từ trình duyệt trên cùng mạng.
+title: Xem xét một bộ bản vẽ cùng TeamWork
+summary: Những gì thay đổi trong MarkupCraft khi bạn ở trong phiên TeamWork từ CadCraft Studio: ai đang ở đâu, đánh dấu của mọi người, phản hồi và trạng thái trên cùng bộ bản vẽ, hoàn tác của riêng bạn, và tham gia từ trình duyệt trên cùng mạng.
 keywords: live, live teamwork, studio live, cùng nhau, cộng tác, xem xét cùng nhau, phiên, chia sẻ live, tham gia, phản hồi, trạng thái, punch, hoàn tác, máy chủ
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Bạn sẽ học được gì
 
-Điều gì xảy ra với các đánh dấu khi nhiều người cùng xem xét một bộ bản vẽ. CadCraft Studio bắt đầu và tham gia phiên Live TeamWork (Chia sẻ Live, Tham gia); trang này nói về chính bộ bản vẽ.
+Điều gì xảy ra với các đánh dấu khi nhiều người cùng xem xét một bộ bản vẽ. CadCraft Studio bắt đầu và tham gia phiên TeamWork (Chia sẻ Live, Tham gia); trang này nói về chính bộ bản vẽ.
 
 ## Mọi người cùng đánh dấu
 

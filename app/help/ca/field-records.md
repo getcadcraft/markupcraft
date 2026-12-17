@@ -2,7 +2,7 @@
 title: Segueix les RFI, les aprovacions de materials i els registres diaris
 summary: Col·loqueu les RFI, les aprovacions de materials i els registres diaris als fulls, amb números, responsables, dates límit i fils; filtreu els que tenen retard; exporteu a CSV o BCF; treballeu fora de línia i combineu còpies.
 keywords: rfi, sol·licitud d'informació, aprovació de materials, registre diari, informe d'obra, diari d'obra, construcció, amb retard, data límit, assignats a mi, fil, adjunt, combina, fora de línia, tauleta, bcf, csv, obra
-from: 95039c5a
+from: 27b21c06
 ---
 
 La pestanya {{ui:Obra}} guarda tres tipus de registre al costat dels vostres marcatges. Cadascun està lligat a un full; una RFI o una aprovació de materials també té un marcador al lloc del full al qual fa referència.
@@ -50,6 +50,6 @@ Una combinació és un sol pas de desfer.
 
 ## Límits
 
-- Live TeamWork encara no comparteix els registres; feu servir {{ui:Combina}}.
+- TeamWork encara no comparteix els registres; feu servir {{ui:Combina}}.
 - En aquesta versió no hi ha equips, notificacions ni projectes al núvol per als registres.
 - Les pàgines suprimides del PDF s'emporten els seus registres (la confirmació de pàgina els compta).

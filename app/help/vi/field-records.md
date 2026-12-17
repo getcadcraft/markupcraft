@@ -2,7 +2,7 @@
 title: Theo dõi RFI, hồ sơ trình duyệt và nhật ký hằng ngày
 summary: Đặt RFI, hồ sơ trình duyệt và nhật ký hằng ngày lên các tờ, kèm số, người được giao, hạn chót và chuỗi phản hồi; lọc những mục quá hạn; xuất CSV hoặc BCF; làm việc ngoại tuyến và gộp các bản sao.
 keywords: rfi, yêu cầu thông tin, hồ sơ trình duyệt, nhật ký hằng ngày, báo cáo hiện trường, nhật ký công trường, thi công, quá hạn, hạn chót, giao cho tôi, chuỗi, tệp đính kèm, gộp, ngoại tuyến, máy tính bảng, bcf, csv, hiện trường
-from: 95039c5a
+from: 27b21c06
 ---
 
 Thẻ {{ui:Field}} giữ ba loại bản ghi bên cạnh các đánh dấu của bạn. Mỗi bản ghi gắn với một tờ; RFI hoặc hồ sơ trình duyệt cũng có một ghim tại vị trí trên tờ mà nó liên quan.
@@ -50,6 +50,6 @@ Một lần gộp là một bước hoàn tác.
 
 ## Giới hạn
 
-- Các bản ghi chưa được Live TeamWork chia sẻ; hãy dùng Gộp.
+- Các bản ghi chưa được TeamWork chia sẻ; hãy dùng Gộp.
 - Trong phiên bản này chưa có nhóm, thông báo hay dự án đám mây cho bản ghi.
 - Các trang bị xóa khỏi tệp PDF sẽ kéo theo bản ghi của chúng (hộp xác nhận xóa trang có đếm số bản ghi này).

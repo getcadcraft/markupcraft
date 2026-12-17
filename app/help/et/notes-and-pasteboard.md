@@ -2,7 +2,7 @@
 title: Märkmed, lauapind ja privaatsed märkmed
 summary: Hoia mustandmärkmeid ja pilte lehe kõrval, peida need ühe lülitiga ning tee märkus, mida loed ainult sina. Mitte miski sellest ei trükita ega jõua kliendini.
 keywords: märkmed, peida märkmed, näita märkmeid, mustandiplokk, lauapind, lehest väljas, pilt, privaatne märkus, krüpteeritud märkus, paroolifraas, puhas koopia, kliendi koopia
-from: 9dc155af
+from: 2d594039
 ---
 
 Sinu töömärkmed ei pea olema joonisel ega jõudma kliendini. Siin on kolme liiki abivahendeid, mida saab kasutada koos.

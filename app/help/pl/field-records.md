@@ -2,7 +2,7 @@
 title: Śledź RFI, zgłoszenia do akceptacji i dzienniki dzienne
 summary: Umieszczaj RFI, zgłoszenia do akceptacji i dzienniki dzienne na arkuszach, z numerami, osobami przypisanymi, terminami i wątkami; filtruj przeterminowane rekordy; eksportuj do CSV lub BCF; pracuj offline i scalaj kopie.
 keywords: rfi, wniosek o informację, zgłoszenie do akceptacji, dziennik dzienny, raport z budowy, dziennik budowy, budowa, przeterminowane, termin, przypisane do mnie, wątek, załącznik, scalanie, offline, tablet, bcf, csv, teren
-from: 95039c5a
+from: 27b21c06
 ---
 
 Karta {{ui:Field}} przechowuje trzy rodzaje rekordów obok Twoich adnotacji. Każdy jest przypisany do arkusza; RFI lub zgłoszenie ma także pinezkę w miejscu na arkuszu, którego dotyczy.
@@ -50,6 +50,6 @@ Scalenie to jeden krok cofnięcia.
 
 ## Ograniczenia
 
-- Rekordy nie są jeszcze udostępniane w Live TeamWork; użyj scalania.
+- Rekordy nie są jeszcze udostępniane w TeamWork; użyj scalania.
 - W tej wersji nie ma zespołów, powiadomień ani projektów w chmurze dla rekordów.
 - Strony usunięte z PDF zabierają ze sobą swoje rekordy (potwierdzenie usunięcia strony je liczy).

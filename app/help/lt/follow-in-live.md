@@ -2,10 +2,10 @@
 title: Sekti kitą peržiūrėtoją Live sesijoje
 summary: Live sesijoje sekite asmens vaizdą, kad jūsų vaizdas judėtų kartu su jo, o šeimininkas gali paprašyti visų sekti.
 keywords: sekti, sekti mane, sekti mokytoją, klasės vaizdas, live, live teamwork, dalyvių sąrašas, vedėjas, vadovas, vaizdas, sesija, mokiniai
-from: be65f7ec
+from: 4d0df2ee
 ---
 
-Live sesijoje galite nustatyti, kad jūsų vaizdas sektų kolegos, pavyzdžiui mokytojas, vedantis klasę per lapą. Šis puslapis apie sekimą; sesijos pradžia ir prisijungimas atliekami programoje CadCraft Studio, žr. [Peržiūrėkite vieną planų rinkinį kartu su Live TeamWork](topic:work-live).
+Live sesijoje galite nustatyti, kad jūsų vaizdas sektų kolegos, pavyzdžiui mokytojas, vedantis klasę per lapą. Šis puslapis apie sekimą; sesijos pradžia ir prisijungimas atliekami programoje CadCraft Studio, žr. [Peržiūrėkite vieną planų rinkinį kartu su TeamWork](topic:work-live).
 
 ## Ką darysite
 

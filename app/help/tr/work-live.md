@@ -1,13 +1,13 @@
 ---
-title: Bir plan takımını Live TeamWork ile birlikte gözden geçirin
-summary: CadCraft Studio'daki bir Live TeamWork oturumundayken MarkupCraft'ta neyin değiştiği: kimin nerede olduğu, herkesin işaretlemeleri, yanıtları ve durumları aynı takımda, kendi geri almanız ve aynı ağdaki bir tarayıcıdan katılım.
+title: Bir plan takımını TeamWork ile birlikte gözden geçirin
+summary: CadCraft Studio'daki bir TeamWork oturumundayken MarkupCraft'ta neyin değiştiği: kimin nerede olduğu, herkesin işaretlemeleri, yanıtları ve durumları aynı takımda, kendi geri almanız ve aynı ağdaki bir tarayıcıdan katılım.
 keywords: canlı, live teamwork, studio canlı, birlikte, birlikte çalışma, birlikte gözden geçirme, oturum, canlı paylaş, katıl, yanıtlar, durum, eksik iş, geri al, ev sahibi
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Öğrenecekleriniz
 
-Birkaç kişi aynı plan takımını aynı anda gözden geçirirken işaretlemelere ne olduğu. CadCraft Studio, Live TeamWork oturumunu başlatır ve oturuma katılır (Canlı paylaş, Katıl); bu sayfa takımın kendisiyle ilgilidir.
+Birkaç kişi aynı plan takımını aynı anda gözden geçirirken işaretlemelere ne olduğu. CadCraft Studio, TeamWork oturumunu başlatır ve oturuma katılır (Canlı paylaş, Katıl); bu sayfa takımın kendisiyle ilgilidir.
 
 ## Herkes aynı anda işaretler
 

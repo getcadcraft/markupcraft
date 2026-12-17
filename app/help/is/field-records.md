@@ -2,7 +2,7 @@
 title: Halda utan um RFI, samþykktarbeiðnir og dagbækur
 summary: Settu RFI, samþykktarbeiðnir og dagbækur á blöðin, með númerum, ábyrgðaraðilum, skiladögum og þráðum; síaðu það sem er á eftir áætlun; fluttu út sem CSV eða BCF; vinndu án nettengingar og sameinaðu afrit.
 keywords: rfi, beiðni um upplýsingar, samþykktarbeiðni, dagbók, vettvangsskýrsla, dagbók verkstaðar, bygging, á eftir áætlun, skiladagur, úthlutað mér, þráður, viðhengi, sameina, án nettengingar, spjaldtölva, bcf, csv, vettvangur
-from: 95039c5a
+from: 27b21c06
 ---
 
 Flipinn {{ui:Vettvangur}} geymir þrenns konar skrár við hliðina á merkingum þínum. Hver skrá er tengd við blað; RFI eða samþykktarbeiðni hefur líka nál á þeim stað á blaðinu sem hún varðar.
@@ -50,6 +50,6 @@ Sameining telst eitt afturköllunarskref.
 
 ## Takmarkanir
 
-- Skrár eru ekki deilt með Live TeamWork enn; notaðu {{ui:Sameina}}.
+- Skrár eru ekki deilt með TeamWork enn; notaðu {{ui:Sameina}}.
 - Engin teymi, tilkynningar eða skýjaverkefni fyrir skrár í þessari útgáfu.
 - Síður sem eru eyddar úr PDF-skjalinu fara með skrárnar sínar (staðfestingin fyrir síðurnar telur þær).

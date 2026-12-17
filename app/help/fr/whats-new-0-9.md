@@ -2,7 +2,7 @@
 title: Nouveautés de MarkupCraft 0.9 (version antérieure)
 summary: Notes et plan de travail qui ne s'impriment jamais, notes privées chiffrées et copie propre pour le client, liens par lot pour un jeu de plans complet, un outil Arc à dix méthodes, suivre un autre réviseur en Live, et une correction pour les annotations supprimées qui restaient dans le PDF enregistré.
 keywords: nouveautés 0.9, version antérieure, notes de version, journal des modifications, notes, plan de travail, notes privées, phrase de passe, chiffré, masquer les notes, afficher les notes, copie propre, capture, liens par lot, renvois de feuilles, cartouche, numéro de feuille, addenda, renumérotation, lien PDF, arc, méthodes d'arc, arc à trois points, rayon, suivre, suivez-moi, live, vue de classe, liste des personnes, annotation supprimée, info-bulles, titres d'onglets, modifications, 0.8, 0.8.1, version, nouvelles fonctions, tâche, tâches, responsable, échéance, en retard, vérifier maintenant, ce qui a changé, révisions, comparer, note vocale, décision, corrections, fichier de réponses, dessinateur, assistant, mcp, problèmes, langues, périphériques de saisie, pavé tactile, lignes de la barre d'outils, grille des propriétés, mise à jour
-from: 751d6655
+from: 02bb45c0
 ---
 
 Voici ce qui a changé dans MarkupCraft 0.9, par rapport à la 0.8.1. L'idée principale : vos notes de travail restent hors de la page que reçoit le client, et un jeu de plans complet peut être lié en une seule fois.

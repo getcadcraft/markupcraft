@@ -19,6 +19,7 @@
  */
 
 import { OCR_CODES, defaultLangs, cleanLangs, hasText, ocrScale, ocrMatrix, ocrItems, mediaBox, ocrSummary } from './ocr.js';
+import { createOcrWorker } from '../../../js/ocr-engine.js';   // the engine loader both apps share
 
 const LS_KEY = 'markupcraft.ocr';
 const STOP = Symbol('stop');
@@ -43,12 +44,8 @@ export function installOcr({ root, t, el, dialog, status, libs, files, curSheet,
     const T = (await import('tesseract.js')).default;
     const e = { key, onProgress, worker: null };
     engine = e;
-    e.worker = await T.createWorker(key, T.OEM.LSTM_ONLY, {
-      workerPath: abs(ds.ocrWorker), corePath: abs(ds.ocrCore), langPath: dataDir(),
-      // a language fetched once is kept in this browser (IndexedDB, per data version), so it also works offline afterwards
-      gzip: true, workerBlobURL: false, cacheMethod: 'write', cachePath: 'markupcraft-tessdata-' + dataVersion(),
-      logger: (m) => e.onProgress?.(m),
-      errorHandler: () => {},
+    e.worker = await createOcrWorker(key, {
+      T, worker: ds.ocrWorker, core: ds.ocrCore, data: dataDir(), cache: 'markupcraft-tessdata-' + dataVersion(), logger: (m) => e.onProgress?.(m),
     });
     return e.worker;
   }

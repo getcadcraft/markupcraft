@@ -1,13 +1,13 @@
 ---
-title: Revizuirea unui set de planșe împreună cu Live TeamWork
-summary: Ce se schimbă în MarkupCraft când ești într-o sesiune Live TeamWork din CadCraft Studio: cine unde se află, adnotările, răspunsurile și stările tuturor pe același set, anularea ta și alăturarea dintr-un browser din aceeași rețea.
+title: Revizuirea unui set de planșe împreună cu TeamWork
+summary: Ce se schimbă în MarkupCraft când ești într-o sesiune TeamWork din CadCraft Studio: cine unde se află, adnotările, răspunsurile și stările tuturor pe același set, anularea ta și alăturarea dintr-un browser din aceeași rețea.
 keywords: live, live teamwork, studio live, împreună, colaborare, revizuire împreună, sesiune, partajare live, alăturare, răspunsuri, stare, remediere, anulare, gazdă
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Ce veți învăța
 
-Ce se întâmplă cu adnotările când mai multe persoane revizuiesc același set de planșe în același timp. CadCraft Studio pornește și se alătură sesiunii Live TeamWork (Partajare live, Alăturare); această pagină se referă la setul în sine.
+Ce se întâmplă cu adnotările când mai multe persoane revizuiesc același set de planșe în același timp. CadCraft Studio pornește și se alătură sesiunii TeamWork (Partajare live, Alăturare); această pagină se referă la setul în sine.
 
 ## Toți adnotează în același timp
 

@@ -2,7 +2,7 @@
 title: Jälgi RFI-sid, esitusi ja päevalogi kirjeid
 summary: Lisa lehtedele RFI-d, esitused ja päevalogi kirjed numbrite, vastutajate, tähtaegade ja lõimedega; filtreeri tähtaja ületanud kirjeid; ekspordi CSV või BCF; tööta võrguta ja ühenda koopiad.
 keywords: rfi, teabenõue, esitus, päevalogi, väljaraport, objektipäevik, ehitus, tähtaeg ületatud, tähtaeg, määratud mulle, lõim, manus, ühenda, võrguta, tahvelarvuti, bcf, csv, väli
-from: 95039c5a
+from: 27b21c06
 ---
 
 Vahekaart {{ui:Väli}} hoiab märgistuste kõrval kolme liiki kirjeid. Iga kirje on seotud lehega; RFI-l või esitusel on lisaks naast lehel selle koha juures, millega ta seotud on.
@@ -50,6 +50,6 @@ Kahe koopia kokkuviimiseks ava üks ja vali {{ui:Ühenda}}, seejärel vali sama 
 
 ## Piirangud
 
-- Kirjeid ei jagata veel Live TeamWorkiga; kasuta {{ui:Ühenda}}.
+- Kirjeid ei jagata veel TeamWorkiga; kasuta {{ui:Ühenda}}.
 - Selles versioonis pole kirjete jaoks meeskondi, teavitusi ega pilveprojekte.
 - PDF-ist kustutatud lehed viivad kaasa oma kirjed (lehe kinnitusdialoog loeb need kokku).

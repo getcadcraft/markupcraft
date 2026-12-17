@@ -2,7 +2,7 @@
 title: Urmărirea RFI-urilor, a documentelor de aprobare și a jurnalelor zilnice
 summary: Puneți RFI-urile, documentele de aprobare și jurnalele zilnice pe foi, cu numere, responsabili, termene și conversații; filtrați ce este depășit; exportați CSV sau BCF; lucrați offline și îmbinați copii.
 keywords: rfi, cerere de informații, document de aprobare, jurnal zilnic, raport de teren, jurnal de șantier, construcție, depășit, termen, atribuite mie, conversație, atașament, îmbinare, offline, tabletă, bcf, csv, teren
-from: 95039c5a
+from: 27b21c06
 ---
 
 Fila {{ui:Field}} păstrează trei tipuri de înregistrări alături de adnotări. Fiecare este legată de o foaie; un RFI sau un document de aprobare are și un pin în locul de pe foaie la care se referă.
@@ -50,6 +50,6 @@ Pentru a reuni două copii, deschideți una și alegeți {{ui:Merge}}, apoi aleg
 
 ## Limite
 
-- Înregistrările nu sunt partajate încă de Live TeamWork; folosiți {{ui:Merge}}.
+- Înregistrările nu sunt partajate încă de TeamWork; folosiți {{ui:Merge}}.
 - Nu există echipe, notificări sau proiecte cloud pentru înregistrări în această versiune.
 - Paginile șterse din PDF își iau înregistrările cu ele (confirmarea paginii le numără).

@@ -2,10 +2,10 @@
 title: Fuata mkaguzi mwingine katika kikao cha Live
 summary: Katika kikao cha Live, fuata mtazamo wa mtu ili wako usogee pamoja na wake, na mwenyeji aruhusu kila mtu akufuate.
 keywords: fuata, nifuate, fuata mwalimu, mtazamo wa darasa, live, live teamwork, orodha ya watu, mwasilishaji, kiongozi, mtazamo, kikao, wanafunzi
-from: be65f7ec
+from: 4d0df2ee
 ---
 
-Katika kikao cha Live unaweza kufanya mtazamo wako ufuate wa mwenzako, kwa mfano mwalimu anayeongoza darasa kupitia karatasi. Ukurasa huu unahusu kufuata; kuanza na kujiunga na kikao hufanywa katika CadCraft Studio, angalia [Kagua seti moja ya mipango pamoja na Live TeamWork](topic:work-live).
+Katika kikao cha Live unaweza kufanya mtazamo wako ufuate wa mwenzako, kwa mfano mwalimu anayeongoza darasa kupitia karatasi. Ukurasa huu unahusu kufuata; kuanza na kujiunga na kikao hufanywa katika CadCraft Studio, angalia [Kagua seti moja ya mipango pamoja na TeamWork](topic:work-live).
 
 ## Utakachofanya
 

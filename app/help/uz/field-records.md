@@ -2,7 +2,7 @@
 title: RFI, taqdim etish hujjatlari va kunlik jurnallarni kuzatish
 summary: RFI, taqdim etish hujjatlari va kunlik jurnallarni varaqlarga qoʻying: raqamlar, masʼullar, muddatlar va muhokamalar bilan; muddati oʻtganlarni filtrlang; CSV yoki BCF formatida eksport qiling; oflaynda ishlang va nusxalarni birlashtiring.
 keywords: rfi, axborot soʻrovi, taqdim etish hujjati, kunlik jurnal, dala hisoboti, obyekt kundaligi, qurilish, muddati oʻtgan, muddat, menga biriktirilgan, muhokama, ilova, birlashtirish, oflayn, planshet, bcf, csv, dala
-from: 95039c5a
+from: 27b21c06
 ---
 
 {{ui:Maydon}} yorligʻi belgilaringiz yonida uch turdagi yozuvni saqlaydi. Har biri varaqqa bogʻlangan; RFI yoki taqdim etish hujjati esa u haqida boʻlgan varaqdagi joyga bogʻlangan belgiga ega boʻladi.
@@ -50,6 +50,6 @@ Birlashtirish bitta Ortga qaytarish qadamidir.
 
 ## Cheklovlar
 
-- Yozuvlar hali Live TeamWork orqali ulashilmaydi; Birlashtirishdan foydalaning.
+- Yozuvlar hali TeamWork orqali ulashilmaydi; Birlashtirishdan foydalaning.
 - Bu versiyada yozuvlar uchun jamoalar, bildirishnomalar yoki bulutli loyihalar yoʻq.
 - PDF dan oʻchirilgan sahifalar oʻz yozuvlarini ham olib ketadi (sahifani tasdiqlash oynasida ularning soni koʻrsatiladi).

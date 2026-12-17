@@ -2,7 +2,7 @@
 title: Seuraa RFI-tietopyyntöjä, toimitusasiakirjoja ja päiväkirjoja
 summary: Merkitse RFI-tietopyynnöt, toimitusasiakirjat ja päiväkirjat arkeille numeroilla, vastuuhenkilöillä, määräpäivillä ja keskusteluilla; suodata myöhässä olevat; vie CSV- tai BCF-muodossa; työskentele offline-tilassa ja yhdistä kopiot.
 keywords: rfi, tietopyyntö, toimitusasiakirja, päiväkirja, työmaaraportti, työmaapäiväkirja, rakentaminen, myöhässä, määräpäivä, minulle osoitetut, keskustelu, liite, yhdistä, offline, tabletti, bcf, csv, työmaa
-from: 95039c5a
+from: 27b21c06
 ---
 
 Välilehti {{ui:Työmaa}} säilyttää kolme tietuetyyppiä merkintöjesi vieressä. Jokainen liittyy arkkiin; RFI-tietopyynnöllä tai toimitusasiakirjalla on lisäksi nasta sen arkin kohdassa, jota se koskee.
@@ -50,6 +50,6 @@ Yhdistäminen on yksi kumoamisaskel.
 
 ## Rajoitukset
 
-- Live TeamWork ei vielä jaa tietueita; käytä {{ui:Yhdistä}}-toimintoa.
+- TeamWork ei vielä jaa tietueita; käytä {{ui:Yhdistä}}-toimintoa.
 - Tässä versiossa tietueille ei ole tiimejä, ilmoituksia eikä pilviprojekteja.
 - PDF-tiedostosta poistetut sivut vievät tietueensa mukanaan (sivun vahvistus laskee ne).

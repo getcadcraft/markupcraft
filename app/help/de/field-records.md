@@ -2,7 +2,7 @@
 title: Rückfragen, Einreichungen und Bautagebücher verfolgen
 summary: Rückfragen (RFI), Einreichungen und Bautagebücher auf den Blättern erfassen, mit Nummern, zugewiesenen Personen, Fälligkeitsdaten und Unterhaltungen; überfällige Einträge filtern; als CSV oder BCF exportieren; offline arbeiten und Kopien zusammenführen.
 keywords: rfi, Rückfrage, Informationsanfrage, Einreichung, Bautagebuch, Baustellenbericht, Bau, überfällig, Fälligkeitsdatum, mir zugewiesen, Unterhaltung, Anhang, zusammenführen, offline, Tablet, bcf, csv, Baustelle
-from: 95039c5a
+from: 27b21c06
 ---
 
 Die Registerkarte {{ui:Baustelle}} verwaltet drei Arten von Einträgen neben Ihren Markierungen. Jeder Eintrag ist einem Blatt zugeordnet; eine Rückfrage oder eine Einreichung hat außerdem einen Pin an der Stelle auf dem Blatt, auf die sie sich bezieht.
@@ -50,6 +50,6 @@ Ein Zusammenführen lässt sich mit einem Schritt rückgängig machen.
 
 ## Einschränkungen
 
-- Einträge werden noch nicht über Live TeamWork geteilt; verwenden Sie {{ui:Zusammenführen}}.
+- Einträge werden noch nicht über TeamWork geteilt; verwenden Sie {{ui:Zusammenführen}}.
 - In dieser Version gibt es für Einträge keine Teams, Benachrichtigungen oder Cloud-Projekte.
 - Aus der PDF gelöschte Seiten nehmen ihre Einträge mit (die Bestätigung beim Löschen der Seiten zählt sie).

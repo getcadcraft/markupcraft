@@ -2,7 +2,7 @@
 title: Suivre les DDR, les soumissions et les journaux de chantier
 summary: Placez les DDR, les soumissions et les journaux de chantier sur les feuilles, avec numéros, responsables, échéances et fils de discussion ; filtrez ce qui est en retard ; exportez en CSV ou BCF ; travaillez hors ligne et fusionnez des copies.
 keywords: ddr, demande de renseignements, soumission, journal de chantier, rapport de chantier, cahier de chantier, chantier, construction, en retard, échéance, qui me sont attribués, fil de discussion, pièce jointe, fusionner, hors ligne, tablette, bcf, csv, chantier
-from: 95039c5a
+from: 27b21c06
 ---
 
 L'onglet {{ui:Chantier}} conserve trois types d'enregistrements à côté de vos annotations. Chacun est lié à une feuille ; une DDR ou une soumission a aussi une épingle à l'endroit de la feuille auquel elle se rapporte.
@@ -50,6 +50,6 @@ Une fusion correspond à une seule étape d'annulation.
 
 ## Limites
 
-- Les enregistrements ne sont pas encore partagés par Live TeamWork ; utilisez la fusion.
+- Les enregistrements ne sont pas encore partagés par TeamWork ; utilisez la fusion.
 - Il n'y a pas d'équipes, de notifications ni de projets cloud pour les enregistrements dans cette version.
 - Les pages supprimées du PDF emportent leurs enregistrements (la confirmation de suppression de page les compte).

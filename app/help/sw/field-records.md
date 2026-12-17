@@ -2,7 +2,7 @@
 title: Fuatilia RFI, wasilisho na kumbukumbu za kila siku
 summary: Weka RFI, wasilisho na kumbukumbu za kila siku kwenye karatasi, pamoja na namba, anayepewa, tarehe za mwisho na mazungumzo; chuja zilizochelewa; hamisha kama CSV au BCF; fanya kazi nje ya mtandao na uunganishe nakala.
 keywords: rfi, ombi la taarifa, wasilisho, kumbukumbu ya kila siku, ripoti ya uwanjani, shajara ya eneo la ujenzi, ujenzi, imechelewa, tarehe ya mwisho, nimepewa mimi, mazungumzo, kiambatisho, unganisha, nje ya mtandao, kompyuta kibao, bcf, csv, uwanja
-from: 95039c5a
+from: 27b21c06
 ---
 
 Kichupo cha {{ui:Uwanja}} huhifadhi aina tatu za rekodi karibu na alama zako. Kila moja imeunganishwa na karatasi; RFI au wasilisho pia lina pini mahali kwenye karatasi linapohusika.
@@ -50,6 +50,6 @@ Kuunganisha ni hatua moja ya kutendua.
 
 ## Mipaka
 
-- Rekodi bado hazishirikiwi na Live TeamWork; tumia Unganisha.
+- Rekodi bado hazishirikiwi na TeamWork; tumia Unganisha.
 - Hakuna timu, arifa wala miradi ya wingu kwa rekodi katika toleo hili.
 - Kurasa zilizofutwa kutoka PDF huchukua rekodi zake pamoja nazo (uthibitisho wa kurasa huzihesabu).

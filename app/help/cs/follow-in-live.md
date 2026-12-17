@@ -2,10 +2,10 @@
 title: Sledování jiného revidujícího v relaci Live
 summary: V relaci Live sledujte pohled člověka, aby se váš pohled pohyboval s jeho pohledem, a nechte hostitele požádat všechny o sledování.
 keywords: sledovat, sledovat mě, sledovat učitele, pohled třídy, live, live teamwork, seznam lidí, prezentující, vedoucí, pohled, relace, studenti
-from: be65f7ec
+from: 4d0df2ee
 ---
 
-V relaci Live může váš pohled sledovat pohled kolegy, například učitel, který provádí třídu listem. Tato stránka je o sledování; spuštění a připojení relace se dělá v CadCraft Studio, viz [Revize jedné sady plánů společně přes Live TeamWork](topic:work-live).
+V relaci Live může váš pohled sledovat pohled kolegy, například učitel, který provádí třídu listem. Tato stránka je o sledování; spuštění a připojení relace se dělá v CadCraft Studio, viz [Revize jedné sady plánů společně přes TeamWork](topic:work-live).
 
 ## Co uděláte
 

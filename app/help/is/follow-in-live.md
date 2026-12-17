@@ -2,10 +2,10 @@
 title: Fylgstu með annarri yfirferð í Live-lotu
 summary: Í Live-lotu, fylgdu sýn manns svo þín hreyfist með hennar, og leyfðu stjórnanda að biðja alla um að fylgja.
 keywords: fylgja, fylgja mér, fylgja kennaranum, sýn bekkjar, live, live teamwork, listi fólks, kynnir, leiða, sýn, lota, nemendur
-from: be65f7ec
+from: 4d0df2ee
 ---
 
-Í Live-lotu geturðu látið sýn þína fylgja sýn samstarfsmanns, til dæmis kennara sem leiðir bekk í gegnum blað. Þessi síða fjallar um að fylgja; að byrja og taka þátt í lotunni er gert í CadCraft Studio, sjá [Yfirfara eitt teikningasett saman með Live TeamWork](topic:work-live).
+Í Live-lotu geturðu látið sýn þína fylgja sýn samstarfsmanns, til dæmis kennara sem leiðir bekk í gegnum blað. Þessi síða fjallar um að fylgja; að byrja og taka þátt í lotunni er gert í CadCraft Studio, sjá [Yfirfara eitt teikningasett saman með TeamWork](topic:work-live).
 
 ## Það sem þú gerir
 

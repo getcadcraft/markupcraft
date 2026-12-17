@@ -2,7 +2,7 @@
 title: Jejak RFI, penyerahan dan log harian
 summary: Letakkan RFI, penyerahan dan log harian pada helaian, dengan nombor, penerima tugasan, tarikh akhir dan utas; tapis item yang tertunggak; eksport CSV atau BCF; kerja luar talian dan gabungkan salinan.
 keywords: rfi, permintaan maklumat, penyerahan, log harian, laporan medan, diari tapak, pembinaan, tertunggak, tarikh akhir, ditugaskan kepada saya, utas, lampiran, gabung, luar talian, tablet, bcf, csv, medan
-from: 95039c5a
+from: 27b21c06
 ---
 
 Tab {{ui:Medan}} menyimpan tiga jenis rekod di sebelah markup anda. Setiap rekod dikaitkan dengan satu helaian; RFI atau penyerahan juga mempunyai pin di tempat pada helaian yang berkaitan.
@@ -50,6 +50,6 @@ Satu penggabungan ialah satu langkah {{ui:Buat asal}}.
 
 ## Had
 
-- Rekod belum dikongsi oleh Live TeamWork; gunakan {{ui:Gabung}}.
+- Rekod belum dikongsi oleh TeamWork; gunakan {{ui:Gabung}}.
 - Tiada pasukan, pemberitahuan atau projek awan untuk rekod dalam versi ini.
 - Halaman yang dipadam daripada PDF membawa rekodnya sekali (pengesahan halaman mengira rekod tersebut).

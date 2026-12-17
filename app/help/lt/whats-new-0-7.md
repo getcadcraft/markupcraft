@@ -33,7 +33,7 @@ Tai, kas pasikeitė MarkupCraft 0.7 versijoje, palyginti su 0.6. Didžiausias na
 
 - **0.7 nėra pasirašyta kodu.** Pasirašymas ir Microsoft Store paketas perkelti į 0.8, nes sertifikato patvirtinimas dar negautas. Patikrinkite SHA-256 šalia kiekvieno failo getcadcraft.com/download. Windows sistemoje, jei SmartScreen sustabdo diegimo programą, pasirinkite {{ui:Daugiau informacijos}}, tada {{ui:Vis tiek vykdyti}}. Mac kompiuteryje pirmą kartą dešiniuoju pelės mygtuku spustelėkite CadCraft Studio ir pasirinkite {{ui:Atidaryti}}. CadCraft Studio dar nėra programų parduotuvėje, o iPad ar iPhone versijos dar nėra.
 - {{ui:Vienetai}} kampo ir nuolydžio sąrašai išsaugomi, bet kol kas jų nenuskaito nė viena funkcija.
-- Lauko įrašai nesidalija CadCraft Studio Live sesijoje (Live sesijose perduodami tik žymėjimai); kopijas suvedkite su {{ui:Sujungti}}.
+- Lauko įrašai nesidalija CadCraft TeamWork sesijoje (Live sesijose perduodami tik žymėjimai); kopijas suvedkite su {{ui:Sujungti}}.
 - {{ui:Sujungti}} įrašą paima visą iš paskutiniai pakeistos kopijos: jei du žmonės pakeitė skirtingus vieno įrašo laukus, laimi vėlesnės kopijos laukai. Gijos ir priedų pavadinimai sujungiami.
 - Priedai yra tik pavadinimai; patys failai lieka ten, kur yra. Įrašams nėra komandų, pranešimų ar debesies projektų, o asistentai įrašams įrankių dar neturi.
 - Lauko įrašai išbandyti naršyklėje telefono ir planšetės dydžiais, nutraukus tinklą, bet dar ne rankiniu būdu tikroje planšetėje.

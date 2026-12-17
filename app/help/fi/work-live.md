@@ -1,13 +1,13 @@
 ---
-title: Tarkista yksi arkkisarja yhdessä Live TeamWork -istunnossa
-summary: Mitä muuttuu MarkupCraftissa Live TeamWork -istunnon aikana CadCraft Studiosta: kuka on missä, kaikki merkinnät, vastaukset ja tilat samassa arkkisarjassa, oma kumoaminen ja liittyminen selaimesta samassa verkossa.
+title: Tarkista yksi arkkisarja yhdessä TeamWork -istunnossa
+summary: Mitä muuttuu MarkupCraftissa TeamWork -istunnon aikana CadCraft Studiosta: kuka on missä, kaikki merkinnät, vastaukset ja tilat samassa arkkisarjassa, oma kumoaminen ja liittyminen selaimesta samassa verkossa.
 keywords: live, live teamwork, studio live, yhdessä, tee yhteistyötä, tarkista yhdessä, istunto, jaa live, liity, vastaukset, tila, puutekohta, kumoa, isäntä
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Mitä opit
 
-Mitä merkinnöille tapahtuu, kun useat ihmiset tarkistavat yhtä arkkisarjaa samaan aikaan. CadCraft Studio aloittaa ja liittää Live TeamWork -istunnon (Jaa live, Liity); tämä sivu koskee itse arkkisarjaa.
+Mitä merkinnöille tapahtuu, kun useat ihmiset tarkistavat yhtä arkkisarjaa samaan aikaan. CadCraft Studio aloittaa ja liittää TeamWork -istunnon (Jaa live, Liity); tämä sivu koskee itse arkkisarjaa.
 
 ## Kaikki merkitsevät samaan aikaan
 

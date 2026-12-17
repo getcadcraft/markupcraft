@@ -39,7 +39,7 @@ On your other devices, open the file and unlock with the same passphrase. Collea
 
 **There is no way to recover a forgotten passphrase.** Nobody, including us, can open your private notes without it.
 
-Private notes are not sent to people in a Live session or to assistants, and they cannot be copied to the clipboard. On a shared computer, leave {{ui:Stay unlocked on this device}} off, and use {{ui:Lock}} when you step away. While unlocked, anyone using your computer can see them.
+Private notes are not sent to people in a TeamWork session or to assistants, and they cannot be copied to the clipboard. On a shared computer, leave {{ui:Stay unlocked on this device}} off, and use {{ui:Lock}} when you step away. While unlocked, anyone using your computer can see them.
 
 An earlier copy of a file you saved before making a markup private still has that markup in it. Send the new copy, not the old one.
 

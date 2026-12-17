@@ -2,7 +2,7 @@
 title: Qeydlər, pasteboard və şəxsi qeydlər
 summary: Vərəqin yanında işçi qeydlərini və snapshot-ları saxlayın, hamısını bir keçidlə gizlədin və yalnız sizin oxuya biləcəyiniz qeyd yaradın. Bunların heç biri çap olunmur və müştəriyə çatmır.
 keywords: qeydlər, qeydləri gizlət, qeydləri göstər, eskiz blok, pasteboard, paste board, səhifədən kənar, snapshot, şəxsi qeyd, şifrələnmiş qeyd, parol ifadəsi, təmiz nüsxə, müştəri nüsxəsi
-from: 9dc155af
+from: 2d594039
 ---
 
 İşçi qeydləriniz çertyojda olmaq və ya müştəriyə çatmaq məcburiyyətində deyil. Burada üç növ kömək var və onları birlikdə istifadə edə bilərsiniz.

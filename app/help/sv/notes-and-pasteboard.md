@@ -2,7 +2,7 @@
 title: Anteckningar, urklippsytan och privata anteckningar
 summary: Behåll kladdanteckningar och ögonblicksbilder bredvid bladet, dölj dem med en brytare, och skapa en anteckning som bara du kan läsa. Ingen av dem skrivs ut eller når kunden.
 keywords: anteckningar, dölj anteckningar, visa anteckningar, kladdyta, urklippsyta, utanför sidan, ögonblicksbild, privat anteckning, krypterad anteckning, lösenord, ren kopia, kundkopia
-from: 9dc155af
+from: 2d594039
 ---
 
 Dina arbetsanteckningar behöver inte ligga på ritningen eller nå kunden. Det finns tre slags hjälp här, och du kan använda dem tillsammans.

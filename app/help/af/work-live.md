@@ -1,13 +1,13 @@
 ---
-title: Hersien een planstel saam met Live TeamWork
-summary: Wat in MarkupCraft verander terwyl jy in 'n Live TeamWork-sessie vanaf CadCraft Studio is: wie waar is, almal se opmerkings, antwoorde en statusse op dieselfde stel, jou eie ontdoen, en aansluiting vanaf 'n blaaier op dieselfde netwerk.
+title: Hersien een planstel saam met TeamWork
+summary: Wat in MarkupCraft verander terwyl jy in 'n TeamWork-sessie vanaf CadCraft Studio is: wie waar is, almal se opmerkings, antwoorde en statusse op dieselfde stel, jou eie ontdoen, en aansluiting vanaf 'n blaaier op dieselfde netwerk.
 keywords: lewe, live teamwork, studio lewe, saam, saamwerk, saam hersien, sessie, deel lewe, sluit aan, antwoorde, status, pons, ontdoen, gasheer
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Wat jy sal leer
 
-Wat met opmerkings gebeur terwyl verskeie mense een planstel op dieselfde tyd hersien. CadCraft Studio begin en sluit by die Live TeamWork-sessie aan (Deel lewe, Sluit aan); hierdie bladsy gaan oor die stel self.
+Wat met opmerkings gebeur terwyl verskeie mense een planstel op dieselfde tyd hersien. CadCraft Studio begin en sluit by die TeamWork-sessie aan (Deel lewe, Sluit aan); hierdie bladsy gaan oor die stel self.
 
 ## Almal merk tegelyk op
 

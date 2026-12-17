@@ -11,6 +11,7 @@
 import { assistantPrefs, ASSIST_KEY, getHost } from './host.js';
 import { t as tr } from './i18n.js';
 import { mountShellModules as mountCore } from './shell-mount-core.js';   // the doc's block, shared (0.11 PERF.74)
+import { screenTour } from './screen-tour-stops.js';   // the stops of the Tour of the screen
 
 /** The doc's block, now the shared shell-mount-core.js (0.11 PERF.74), with this app's two differences. */
 export function mountShellModules(host) { return mountCore(host, { opened: () => 'A file was opened.' }); }   // i18n-ignore: the words this app's copy of the block had; modelChanged passes the translated words
@@ -77,6 +78,8 @@ export function markupHost(mc) {
 
 /** Mounts everything and keeps the calc sheets and reasons in step with the open files (open, new set). */
 export function mountMarkupShell(mc) {
+  { const tour = () => window.ccScreenTour?.set(screenTour(tr));   // Help and the start card get "Tour of the screen"
+    if (window.ccScreenTour) tour(); else document.addEventListener('cc-lessons-ready', tour, { once: true }); }
   const host = markupHost(mc);
   mountShellModules(host);
   const reload = () => {

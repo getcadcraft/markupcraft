@@ -1,13 +1,13 @@
 ---
-title: Granska en ritningssats tillsammans med Live TeamWork
-summary: Vad som ändras i MarkupCraft när du är i en Live TeamWork-session från CadCraft Studio: vem som är var, allas markeringar, svar och statusar på samma sats, din egen ångra-funktion och att gå med från en webbläsare på samma nätverk.
+title: Granska en ritningssats tillsammans med TeamWork
+summary: Vad som ändras i MarkupCraft när du är i en TeamWork-session från CadCraft Studio: vem som är var, allas markeringar, svar och statusar på samma sats, din egen ångra-funktion och att gå med från en webbläsare på samma nätverk.
 keywords: live, live teamwork, studio live, tillsammans, samarbeta, granska tillsammans, session, dela live, gå med, svar, status, åtgärdspunkt, ångra, värd
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Vad du får lära dig
 
-Vad som händer med markeringar när flera personer granskar en ritningssats samtidigt. CadCraft Studio startar och ansluter till Live TeamWork-sessionen (Dela live, Gå med); den här sidan handlar om satsen själv.
+Vad som händer med markeringar när flera personer granskar en ritningssats samtidigt. CadCraft Studio startar och ansluter till TeamWork-sessionen (Dela live, Gå med); den här sidan handlar om satsen själv.
 
 ## Alla markerar samtidigt
 

@@ -2,7 +2,7 @@
 title: Piezīmes, laukums un privātās piezīmes
 summary: Glabājiet melnraksta piezīmes un momentuzņēmumus blakus lapai, paslēpiet tos ar vienu slēdzi un izveidojiet piezīmi, ko var izlasīt tikai jūs. Nekas no tā netiek drukāts un nenonāk pie klienta.
 keywords: piezīmes, paslēpt piezīmes, rādīt piezīmes, melnraksts, ievietošanas laukums, ārpus lapas, momentuzņēmums, privāta piezīme, šifrēta piezīme, parole, tīra kopija, klienta kopija
-from: 9dc155af
+from: 2d594039
 ---
 
 Jūsu darba piezīmēm nav jāatrodas uz rasējuma vai jānonāk pie klienta. Šeit ir trīs palīdzības veidi, un tos var izmantot kopā.

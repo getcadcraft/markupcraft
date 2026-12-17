@@ -18,25 +18,12 @@
  */
 
 import { mul, inv, apply } from './geom.js';
+import { OCR_LANGS, langFor, defaultLangs } from '../../../js/ocr-engine.js';
 
-/** Tesseract (tessdata_fast) code per interface language; English is always there. */
-export const OCR_LANGS = {
-  en: 'eng', ar: 'ara', cs: 'ces', de: 'deu', es: 'spa', fr: 'fra', hi: 'hin', id: 'ind', it: 'ita', ja: 'jpn', ko: 'kor',
-  nl: 'nld', pl: 'pol', pt: 'por', ru: 'rus', th: 'tha', tr: 'tur', uk: 'ukr', vi: 'vie', 'zh-Hans': 'chi_sim', 'zh-Hant': 'chi_tra',
-};
+/* the interface language → data code table is shared with CadCraft, beside the engine loader */
+export { OCR_LANGS, langFor, defaultLangs };
 export const OCR_CODES = ['eng', 'ara', 'ces', 'chi_sim', 'chi_tra', 'deu', 'fra', 'hin', 'ind', 'ita', 'jpn', 'kor', 'nld', 'pol', 'por', 'rus', 'spa', 'tha', 'tur', 'ukr', 'vie'];
 
-export function langFor(locale) {
-  const l = String(locale || '');
-  if (OCR_LANGS[l]) return OCR_LANGS[l];
-  if (/^zh-(TW|HK|MO)/i.test(l)) return 'chi_tra';
-  return OCR_LANGS[l.split('-')[0]] || 'eng';
-}
-/** The page language first, then English (Tesseract reads both at once: "deu+eng"). */
-export function defaultLangs(locale) {
-  const c = langFor(locale);
-  return c === 'eng' ? ['eng'] : [c, 'eng'];
-}
 /** A clean language list from untrusted input (settings): known codes, no repeats, at most 3, never empty. */
 export function cleanLangs(list) {
   const out = [];

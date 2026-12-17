@@ -2,7 +2,7 @@
 title: Følg RFI-er, innleveringer og dagsrapporter
 summary: Legg RFI-er, innleveringer og dagsrapporter på arkene, med nummer, mottakere, frister og tråder; filtrer det som har forfalt; eksporter CSV eller BCF; arbeid frakoblet og slå sammen kopier.
 keywords: rfi, forespørsel om informasjon, innlevering, dagsrapport, byggerapport, byggeplass, forfalt, frist, tildelt meg, tråd, vedlegg, slå sammen, frakoblet, nettbrett, bcf, csv, felt
-from: 95039c5a
+from: 27b21c06
 ---
 
 Fanen {{ui:Byggeplass}} holder tre typer poster ved siden av markeringene dine. Hver er knyttet til et ark; en RFI eller en innlevering har også en nål på stedet på arket den gjelder.
@@ -50,6 +50,6 @@ En sammenslåing er ett steg i {{ui:Angre}}.
 
 ## Begrensninger
 
-- Poster deles ikke av Live TeamWork ennå; bruk {{ui:Slå sammen}}.
+- Poster deles ikke av TeamWork ennå; bruk {{ui:Slå sammen}}.
 - Det finnes ingen team, varsler eller skyprosjekter for poster i denne versjonen.
 - Sider som slettes fra PDF-filen tar postene sine med seg (sidebekreftelsen teller dem).

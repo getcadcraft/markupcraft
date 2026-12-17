@@ -2,7 +2,7 @@
 title: Zapiski, odložna površina in zasebni zapiski
 summary: Hranite delovne zapiske in posnetke ob listu, jih skrijte z enim stikalom in naredite zapisek, ki ga lahko prebere samo vi. Nič od tega se ne natisne in ne pride do stranke.
 keywords: zapiski, skrij zapiske, pokaži zapiske, skica, odložna površina, posnetek, zasebni zapisek, šifriran zapisek, geslo, čista kopija, kopija za stranko
-from: 9dc155af
+from: 2d594039
 ---
 
 Vaši delovni zapiski ne rabijo biti na risbi ali poslani stranki. Tu so tri vrste pomoči, ki jih lahko uporabite skupaj.

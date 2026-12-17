@@ -2,7 +2,7 @@
 title: Note, area di appoggio e note private
 summary: Tenere appunti di lavoro e istantanee accanto alla tavola, nasconderli con un unico interruttore e creare una nota che solo chi la scrive può leggere. Niente di tutto questo viene stampato o arriva al cliente.
 keywords: note, nascondi note, mostra note, promemoria, area di appoggio, fuori pagina, istantanea, nota privata, nota cifrata, password, copia pulita, copia per il cliente
-from: 9dc155af
+from: 2d594039
 ---
 
 Le note di lavoro non devono necessariamente stare sul disegno né arrivare al cliente. Ci sono tre tipi di aiuto, che si possono usare insieme.

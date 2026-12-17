@@ -2,7 +2,7 @@
 title: Poznámky, odkládací plocha a soukromé poznámky
 summary: Držte pracovní poznámky a snímky vedle listu, skryjte je jedním přepínačem a vytvořte poznámku, kterou přečtete jen vy. Nic z toho se netiskne ani nedostane ke klientovi.
 keywords: poznámky, skrýt poznámky, zobrazit poznámky, pracovní bloček, odkládací plocha, mimo stránku, snímek, soukromá poznámka, šifrovaná poznámka, heslo, čistá kopie, kopie pro klienta
-from: 9dc155af
+from: 2d594039
 ---
 
 Vaše pracovní poznámky nemusí být na výkresu ani se dostat ke klientovi. Existují tři druhy pomůcek, které lze kombinovat.

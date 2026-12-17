@@ -2,7 +2,7 @@
 title: RFI, iesniegumu un dienas žurnālu izsekošana
 summary: Pievienojiet lapām RFI, iesniegumus un dienas žurnālus ar numuriem, atbildīgajiem, termiņiem un pavedieniem; filtrējiet nokavētos; eksportējiet CSV vai BCF; strādājiet bezsaistē un apvienojiet kopijas.
 keywords: rfi, informācijas pieprasījums, iesniegums, dienas žurnāls, lauka atskaite, būvlaukuma dienasgrāmata, būvniecība, nokavēts, termiņš, piešķirts man, pavediens, pielikums, apvienot, bezsaistē, planšete, bcf, csv, lauks
-from: 95039c5a
+from: 27b21c06
 ---
 
 Cilnē {{ui:Lauks}} blakus jūsu atzīmēm glabājas trīs ierakstu veidi. Katrs ir saistīts ar lapu; RFI vai iesniegumam ir arī tapa lapā tajā vietā, uz kuru tas attiecas.
@@ -50,6 +50,6 @@ Apvienošana ir viens atsaukšanas solis.
 
 ## Ierobežojumi
 
-- Ierakstus vēl nekopīgo Live TeamWork; izmantojiet {{ui:Apvienot}}.
+- Ierakstus vēl nekopīgo TeamWork; izmantojiet {{ui:Apvienot}}.
 - Šajā versijā ierakstiem nav komandu, paziņojumu vai mākoņprojektu.
 - Lapas, kas dzēstas no PDF, aizved līdzi savus ierakstus (lapas apstiprinājumā tiek saskaitīti).

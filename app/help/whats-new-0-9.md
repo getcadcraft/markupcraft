@@ -27,7 +27,7 @@ This is what changed in MarkupCraft 0.9, compared with 0.8.1. The main idea is t
 
 ### Working together
 
-- **Follow a reviewer.** In a Live session choose {{ui:Follow}} beside a person's name and your view moves with theirs; panning or zooming yourself stops it. The host can choose {{ui:Ask everyone to follow me}}. The people list shows each person's color, name, the sheet they are on and when their last edit was. See [Follow another reviewer in a Live session](topic:follow-in-live).
+- **Follow a reviewer.** In a TeamWork session choose {{ui:Follow}} beside a person's name and your view moves with theirs; panning or zooming yourself stops it. The host can choose {{ui:Ask everyone to follow me}}. The people list shows each person's color, name, the sheet they are on and when their last edit was. See [Follow another reviewer in a TeamWork session](topic:follow-in-live).
 
 ## In every app
 
@@ -43,7 +43,7 @@ This is what changed in MarkupCraft 0.9, compared with 0.8.1. The main idea is t
 ## Honest limits
 
 - Batch links were tried on our own test sets. Real sets draw bubbles in many ways, so on a client set some views may be missed. Scanned sheets need {{ui:Read text (OCR)…}} first.
-- Notes, private notes and the pasteboard were tested in a headless browser and in our own files, not with a large real vector set and not in a real two-person Live session. Changing a passphrase is not built. Builds older than 0.9 do not show notes.
+- Notes, private notes and the pasteboard were tested in a headless browser and in our own files, not with a large real vector set and not in a real two-person TeamWork session. Changing a passphrase is not built. Builds older than 0.9 do not show notes.
 - The class view is the people list; it has not been tried with a real teacher and students.
 - Languages other than English are machine drafts until a native speaker reads them.
 - Windows installers are not code-signed (More info, then Run anyway); the macOS disk image is not notarized (right-click, then Open).
@@ -84,7 +84,7 @@ This is what changed in MarkupCraft 0.8 and 0.8.1, compared with 0.7. The big ne
 - **Toolbar rows.** {{ui:Settings}} › {{ui:General}} › {{ui:Toolbar rows}} has {{ui:Wrap}} (the default), {{ui:2 rows}} and {{ui:1 row}}, so the drawing gets more room. See [Arrange the panels](common:arrange-panels).
 - **Property grid.** The Style fields of a markup use the shared grid, with collapsible categories and label and value columns.
 - **Problems panel.** Warnings from the app, such as an overdue task, collect in one Problems panel.
-- **Live and add-ons.** Live sessions are described in [Work together live](common:work-together-live); the add-on list that follows your account is in [Add-ons and your account list](common:addons-basics).
+- **Live and add-ons.** TeamWork sessions are described in [Work together live](common:work-together-live); the add-on list that follows your account is in [Add-ons and your account list](common:addons-basics).
 - **Connect your AI.** CadCraft Studio is the hub for your own assistant: connect once for all eight apps. The apps contain no AI of their own.
 
 ### Fixed in 0.8.1

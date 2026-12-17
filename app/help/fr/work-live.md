@@ -1,13 +1,13 @@
 ---
-title: Revoir un jeu de plans ensemble avec Live TeamWork
-summary: Ce qui change dans MarkupCraft pendant une session Live TeamWork depuis CadCraft Studio : qui est où, les annotations, réponses et états de chacun sur le même jeu, votre propre annulation, et la connexion depuis un navigateur sur le même réseau.
+title: Revoir un jeu de plans ensemble avec TeamWork
+summary: Ce qui change dans MarkupCraft pendant une session TeamWork depuis CadCraft Studio : qui est où, les annotations, réponses et états de chacun sur le même jeu, votre propre annulation, et la connexion depuis un navigateur sur le même réseau.
 keywords: live, live teamwork, studio live, ensemble, collaborer, réviser ensemble, session, partager en direct, rejoindre, réponses, état, réserve, annuler, hôte
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Ce que vous allez apprendre
 
-Ce qui arrive aux annotations lorsque plusieurs personnes revoient un même jeu de plans en même temps. CadCraft Studio démarre et rejoint la session Live TeamWork (Partager en direct, Rejoindre) ; cette page traite du jeu lui-même.
+Ce qui arrive aux annotations lorsque plusieurs personnes revoient un même jeu de plans en même temps. CadCraft Studio démarre et rejoint la session TeamWork (Partager en direct, Rejoindre) ; cette page traite du jeu lui-même.
 
 ## Tout le monde annote en même temps
 

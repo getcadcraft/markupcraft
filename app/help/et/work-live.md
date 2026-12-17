@@ -1,13 +1,13 @@
 ---
-title: Plaanikomplekti ülevaatamine koos Live TeamWorkiga
-summary: Mis muutub MarkupCraftis, kui oled CadCraft Studio Live TeamWorki seansil: kes on kus, kõigi märgistused, vastused ja olekud samal komplektil, oma muudatuste tagasivõtmine ning liitumine brauserist samas võrgus.
+title: Plaanikomplekti ülevaatamine koos TeamWorkiga
+summary: Mis muutub MarkupCraftis, kui oled CadCraft TeamWork TeamWorki seansil: kes on kus, kõigi märgistused, vastused ja olekud samal komplektil, oma muudatuste tagasivõtmine ning liitumine brauserist samas võrgus.
 keywords: live, live teamwork, studio live, koos, koostöö, ülevaatus koos, seanss, jaga live, liitu, vastused, olek, punch, võta tagasi, korraldaja
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Mida õpid
 
-Mis juhtub märgistustega, kui mitu inimest vaatavad sama plaanikomplekti samal ajal üle. CadCraft Studio alustab ja liitub Live TeamWorki seansiga (Jaga live, Liitu); see leht räägib komplektist endast.
+Mis juhtub märgistustega, kui mitu inimest vaatavad sama plaanikomplekti samal ajal üle. CadCraft Studio alustab ja liitub TeamWorki seansiga (Jaga live, Liitu); see leht räägib komplektist endast.
 
 ## Kõik märgivad korraga
 

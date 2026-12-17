@@ -2,7 +2,7 @@
 title: RFI, onay dosyası ve günlük kayıtlarını izleyin
 summary: RFI, onay dosyası ve günlük kayıtlarını sayfalara ekleyin; numaraları, atananları, son tarihleri ve yanıt zincirlerini girin; süresi geçenleri filtreleyin; CSV ya da BCF olarak dışa aktarın; çevrimdışı çalışın ve kopyaları birleştirin.
 keywords: rfi, bilgi talebi, onay dosyası, günlük kayıt, saha raporu, şantiye günlüğü, inşaat, süresi geçmiş, son tarih, bana atananlar, konu, ek, birleştir, çevrimdışı, tablet, bcf, csv, saha
-from: 95039c5a
+from: a60e8e86
 ---
 
 {{ui:Saha}} sekmesi, işaretlemelerinizin yanında üç tür kayıt tutar. Her kayıt bir sayfaya bağlıdır; bir RFI ya da onay dosyasının ayrıca, ilgili olduğu sayfa üzerindeki yerde bir iğnesi vardır.

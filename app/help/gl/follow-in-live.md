@@ -1,11 +1,11 @@
 ---
 title: Seguir a outro revisor nunha sesión en directo
 summary: Nunha sesión en directo, siga a vista dunha persoa para que a súa se mova coa dela, e deixe que o anfitrión pida a todos que a sigan.
-keywords: seguir, seguirme, seguir á profesora, vista da clase, en directo, Live TeamWork, lista de persoas, presentador, guía, vista, sesión, alumnado
-from: be65f7ec
+keywords: seguir, seguirme, seguir á profesora, vista da clase, en directo, TeamWork, lista de persoas, presentador, guía, vista, sesión, alumnado
+from: 4d0df2ee
 ---
 
-Nunha sesión en directo pode facer que a súa vista siga a de unha compañeira ou compañeiro, por exemplo unha docente que guía a clase por unha folla. Esta páxina trata de seguir; iniciar e unirse á sesión faise en CadCraft Studio; vexa [Revisar un conxunto de planos xunto con Live TeamWork](topic:work-live).
+Nunha sesión en directo pode facer que a súa vista siga a de unha compañeira ou compañeiro, por exemplo unha docente que guía a clase por unha folla. Esta páxina trata de seguir; iniciar e unirse á sesión faise en CadCraft Studio; vexa [Revisar un conxunto de planos xunto con TeamWork](topic:work-live).
 
 ## Que vai facer
 

@@ -2,7 +2,7 @@
 title: Monitorare RFI, documenti da approvare e giornali di cantiere
 summary: Inserire RFI, documenti da approvare e giornali di cantiere sulle tavole, con numeri, assegnatari, scadenze e discussioni; filtrare ciò che è in ritardo; esportare in CSV o BCF; lavorare offline e unire le copie.
 keywords: rfi, richiesta di informazioni, documento da approvare, giornale di cantiere, rapporto di cantiere, diario di cantiere, costruzione, in ritardo, scadenza, assegnati a me, discussione, allegato, unisci, offline, tablet, bcf, csv, cantiere
-from: 95039c5a
+from: 27b21c06
 ---
 
 La scheda {{ui:Cantiere}} conserva tre tipi di registrazione accanto alle annotazioni. Ciascuna è legata a una tavola; una RFI o un documento da approvare ha anche una puntina nel punto della tavola a cui si riferisce.
@@ -50,6 +50,6 @@ Un'unione è un solo passo di Annulla.
 
 ## Limiti
 
-- Le registrazioni non sono ancora condivise da Live TeamWork; usare Unisci.
+- Le registrazioni non sono ancora condivise da TeamWork; usare Unisci.
 - In questa versione non ci sono team, notifiche o progetti cloud per le registrazioni.
 - Le pagine eliminate dal PDF portano via con sé le loro registrazioni (la conferma della pagina le conta).

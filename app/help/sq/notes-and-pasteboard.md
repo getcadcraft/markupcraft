@@ -2,7 +2,7 @@
 title: Shënimet, tabela e lirë dhe shënimet private
 summary: Mbaj shënime pune dhe foto pranë fletës, fshihi me një çelës, dhe bëj një shënim që vetëm ti mund ta lexosh. Asgjë nga këto nuk printohet dhe nuk arrin te klienti.
 keywords: shënime, fshih shënimet, shfaq shënimet, bllok shënimesh, tabela e lirë, jashtë faqes, foto, shënim privat, shënim i enkriptuar, frazë kalimi, kopje e pastër, kopje për klientin
-from: 9dc155af
+from: 2d594039
 ---
 
 Shënimet e tua të punës nuk duhet domosdoshmërisht të jenë mbi vizatim ose të arrijnë te klienti. Këtu ka tre lloje ndihme, dhe mund t'i përdorësh bashkë.

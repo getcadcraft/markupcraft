@@ -10,6 +10,9 @@
  *   8  Fit page: clearance 0.4 → 41.2 wide; Reset      9  STL and 3MF read back, one undo
  *  10  label slot (MW.672): slot at the front with one name, a list of names, a long name, cut letters, settings kept by the old tick box
  *  11  compartments drawn from above (MW.679): drag, click and keys on the drawing, bin and open tray, saved layouts, old settings
+ *  12  label pocket outside the front or back wall (MW.905): bin and plate, refusals, four compartments, lip off, kept settings
+ *  13  pull ridge on the outside of a wall (--ridge runs it alone): sizes, refusals, label pocket, Fit reach, baseplate and a
+ *      stacked bin, kept and old settings, STL and 3MF saved as ridge.stl / ridge.3mf, one undo
  *   flock /var/lock/cadcraft-browser.lock node tools/modelcraft-test/browser-grid-bin.mjs [--out <dir>]
  *   tools/gpu-remote/run.sh --session <name> --lab -- tools/modelcraft-test/browser-grid-bin.mjs   (STL / 3MF are read back on the VPS only)
  */
@@ -92,8 +95,8 @@ const overlap = (i, j, dx, dy, dz) => page.evaluate(async ([i, j, dx, dy, dz]) =
   return vol(A) + vol(B) - vol(U);
 }, [i, j, dx, dy, dz]);
 const printCheck = async (tag, download) => {
-  await page.click('[data-export-menu] > summary');
-  await page.click('[data-export="print3d"]');
+  // by its command: the default layout keeps the export menu folded away
+  await page.evaluate(() => { window.ccInput.run('export.print3d'); });
   await page.waitForSelector('dialog.mc-dialog [data-print-ok]', { timeout: 240000 });
   const d = await page.evaluate(() => { const x = document.querySelector('dialog.mc-dialog'); return { ok: x.querySelector('[data-print-ok]').dataset.printOk, text: x.textContent.slice(0, 400), problems: [...x.querySelectorAll('[data-print-problems] li')].map((l) => l.textContent) }; });
   ok(d.ok === '1' && !d.problems.length, tag + ': Print check says ready, no problems', d.problems.join(' | ') + ' ' + d.text.slice(0, 160));
@@ -101,7 +104,7 @@ const printCheck = async (tag, download) => {
   if (download) for (const k of ['3mf', 'stl']) {
     const [dl] = await Promise.all([page.waitForEvent('download'), page.click(`dialog.mc-dialog button[data-key="${k}"]`)]);
     const f = path.join(OUT, `gridbin.${k}`); await dl.saveAs(f); files[k] = readBack(f);
-    if (k === '3mf') { await page.click('[data-export-menu] > summary'); await page.click('[data-export="print3d"]'); await page.waitForSelector('dialog.mc-dialog [data-print-ok]', { timeout: 240000 }); }
+    if (k === '3mf') { await page.evaluate(() => { window.ccInput.run('export.print3d'); }); await page.waitForSelector('dialog.mc-dialog [data-print-ok]', { timeout: 240000 }); }
   }
   await page.click('dialog.mc-dialog button[data-key="cancel"]').catch(() => {});
   await page.waitForFunction(() => !document.querySelector('dialog.mc-dialog'));
@@ -115,11 +118,12 @@ try {
   page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error' && !/WebGL|GPU stall|GL_/i.test(m.text())) problems.push('console: ' + m.text()); });
   page.on('pageerror', (e) => problems.push('pageerror: ' + e.message));
+  page.on('response', (r) => { if (r.status() >= 400) console.log('     HTTP ' + r.status() + ' ' + r.url()); });
   await page.goto(BASE + '/lab/modelcraft?space=model', { waitUntil: 'load' });
   await page.waitForFunction(() => window.modelcraft?.model && window.ccInput?.current(), null, { timeout: 60000 });
   await page.evaluate(() => { window.ccInput.setStyle('modelcraft'); window.modelcraft.model.units = 'mm'; localStorage.removeItem('mc.gridbin.v1'); });
 
-  if (!process.argv.includes('--drawn')) {   // --drawn: section 11 alone
+  if (!process.argv.includes('--drawn') && !process.argv.includes('--pocket') && !process.argv.includes('--ridge')) {   // --drawn: section 11 alone
   console.log('== 0: the search word "bin" finds the command');
   const found = await page.evaluate(() => { const r = window.ccInput.search ? window.ccInput.search('bin') : null; return r ? JSON.stringify(r).slice(0, 400) : 'no search api'; });
   console.log('     ' + found.slice(0, 200));
@@ -299,6 +303,7 @@ try {
 
   }
 
+  if (!process.argv.includes('--ridge')) {
   console.log('== 11: compartments drawn from above');
   const ED = '[data-g-editor]';
   const { nx: _nx, ny: _ny, ...DRAWN } = BIN;   // the across and along boxes are hidden in a drawn layout
@@ -410,6 +415,166 @@ try {
   ok(m.solids[0].bad === 0 && await floors(0, 7) === 2, 'and make the same two compartments');
   await clearAll();
   await page.evaluate(() => { localStorage.removeItem('mc.gridbin.v1'); localStorage.removeItem('mc.gridbin.layouts.v1'); });
+
+  console.log('== 12: label pocket outside the wall');
+  const PB = { ...BIN, u: 2, labelText: 'M3 screws', labelStyle: 'raised', textH: 6, textWeight: 'regular' };
+  await open({ ...BIN, u: 2 }); await make(); m = await measure(); const plain = m.solids[0]; await clearAll();
+  for (const side of ['front', 'back']) {
+    await open({ ...PB, label: 'pocket-' + side });
+    const txt = async () => ({ pieces: await page.textContent('[data-g-pieces]'), err: await page.textContent('[data-g-err]'), warn: await page.textContent('[data-g-warn]'), note: await page.textContent('[data-g-row="slotnote"]') });
+    const w = await txt(); console.log('     ' + w.pieces + ' | ' + w.note);
+    ok(/Label plates: 1, each 72\.7 mm × 13\.65 mm × 1\.2 mm/.test(w.pieces) && !w.err && !w.warn && /closed at the top/.test(w.note), `pocket ${side}: one plate 72.7 × 13.65 × 1.2, note says it is bowed in`);
+    ok(await page.isVisible('[data-g-field="labelText"]') && await page.isVisible('[data-g-field="textH"]') && await page.isVisible('[data-g-field="labelStyle"]'), 'the text, letters and height rows show');
+    await page.screenshot({ path: path.join(OUT, '30-pocket-' + side + '-dialog.png') });
+    await make(); m = await measure();
+    const bin = m.solids.find((q) => /bin/i.test(q.name)), pl = m.solids.filter((q) => /label/i.test(q.name));
+    ok(m.n === 2 && pl.length === 1 && m.solids.every((q) => q.bad === 0 && q.vol > 0), `pocket ${side}: one closed bin and one closed plate: ${m.solids.map((q) => `${q.name} ${q.w.toFixed(2)} × ${q.dp.toFixed(2)} × ${q.h.toFixed(2)} (${q.kind})`).join('; ')}`);
+    ok(near(bin.w, plain.w, 1e-6) && near(bin.dp, plain.dp, 1e-6) && near(bin.h, plain.h, 1e-6), `pocket ${side}: the bin's box is as with no label (${bin.w.toFixed(3)} × ${bin.dp.toFixed(3)} × ${bin.h.toFixed(3)})`);
+    ok(near(pl[0].w, 72.7, 0.01) && near(pl[0].dp, 13.65, 0.01), 'the plate as placed is 72.7 × 13.65');
+    // a picture with the plate stood in its pocket (the start card and the guide closed first)
+    await page.evaluate(() => { document.querySelector('[data-hint-close]')?.click(); document.querySelectorAll('.mc-guide button[aria-label]').forEach((b) => b.click()); });
+    await page.evaluate((v) => { window.ccInput.run(v); window.ccInput.run('camera.extents'); }, side === 'front' ? 'camera.front' : 'camera.back').catch(() => {});
+    await page.waitForTimeout(1000);
+    await page.screenshot({ path: path.join(OUT, '31-pocket-' + side + '-model.png') });
+    await printCheck('pocket ' + side + ' bin and plate', false);
+    await clearAll();
+  }
+  await open();
+  ok(await page.inputValue('[data-g-field="label"]') === 'pocket-back', 'the choice is kept when the window is opened again');
+  await setAll({ label: 'pocket-front', labelText: 'M3, M4' });
+  let et = await page.textContent('[data-g-err]');
+  ok(/holds one label/.test(et) && await page.isDisabled('[data-g-apply]'), '"M3, M4" refused: ' + et);
+  await setAll({ labelText: 'M3', n: 1 });
+  et = await page.textContent('[data-g-err]');
+  ok(/at least 13\.35 mm high/.test(et) && await page.isDisabled('[data-g-apply]'), '1 unit tall refused: ' + et);
+  await setAll({ n: 3, ny: 8 });
+  et = await page.textContent('[data-g-err]');
+  ok(/at least 4\.6 mm deep/.test(et), 'shallow compartments refused: ' + et);
+  await setAll({ ny: 1, lip: false });
+  let pc = await page.textContent('[data-g-pieces]');
+  ok(/13\.65|14\.85/.test(pc) && /open at the rim/.test(await page.textContent('[data-g-row="slotnote"]')) && !await page.textContent('[data-g-err]'), 'lip off: the pocket is open at the rim (' + pc + ')');
+  await setAll({ lip: true, layoutMode: 'drawn', cols: 2, rows: 2 });
+  await page.click('[data-g-even]'); await page.waitForTimeout(600);
+  pc = await page.textContent('[data-g-pieces]');
+  ok(/Label plates: 1,/.test(pc), 'a drawn layout of four compartments: one plate (' + pc + ')');
+  await make(); m = await measure();
+  ok(m.n === 2 && m.solids.every((q) => q.bad === 0), 'and one closed bin with one plate');
+  await clearAll();
+  // settings an older build kept still open
+  await page.evaluate(() => localStorage.setItem('mc.gridbin.v1', JSON.stringify({ kind: 'bin', u: 2, v: 1, n: 3, label: 'slotFront' })));
+  await open();
+  ok(await page.inputValue('[data-g-field="label"]') === 'slotFront' && !await page.textContent('[data-g-err]'), 'settings kept before this open as they were');
+  await cancel();
+  await page.evaluate(() => { localStorage.removeItem('mc.gridbin.v1'); localStorage.removeItem('mc.gridbin.layouts.v1'); });
+  }
+
+  console.log('== 13: pull ridge');
+  await page.evaluate(() => { localStorage.removeItem('mc.gridbin.v1'); localStorage.removeItem('mc.gridbin.layouts.v1'); });
+  const RB = { ...BIN, u: 2, ridgeF: 0, ridgeB: 0, ridgeL: 0, ridgeR: 0 };
+  const txt13 = async (k) => (await page.textContent(`[data-g-${k}]`)) || '';
+  await open({ ...RB, ridgeF: 5 });
+  let l = await txt13('line');
+  ok(/83\.5 mm × 44\.5 mm × 25\.4 mm/.test(l) && !await txt13('err'), 'front 5: the size line says 3 deeper (' + l + ')');
+  const note = await page.textContent('[data-g-row="ridgenote"]');
+  ok(await page.isVisible('[data-g-row="ridgenote"]') && /up to 3 mm out from the wall/.test(note), 'the note says it leaves the grid square: ' + note);
+  await page.screenshot({ path: path.join(OUT, '40-ridge-dialog.png') });
+  await make(); let m = await measure(), v = m.solids[0];
+  ok(m.n === 1 && v.bad === 0 && near(v.w, 83.5, 0.01) && near(v.dp, 44.5, 0.01) && near(v.lo[1], -23.75, 0.01), `one closed solid ${v.w.toFixed(3)} × ${v.dp.toFixed(3)} × ${v.h.toFixed(3)}, the ridge to the front`);
+  const ext = await page.evaluate(() => { const P = window.__gbTris[0].flat().filter((p) => p[1] < -20.751); // its lower edge lies on the wall face itself (y = -20.75)
+    const foot = window.__gbTris[0].flat().filter((p) => Math.abs(p[1] + 20.75) < 1e-3 && Math.abs(p[0]) < 37.01 && p[2] > 5 && p[2] < 6.5);
+    return { z0: Math.min(...foot.map((p) => p[2])), z1: Math.max(...P.map((p) => p[2])), x0: Math.min(...P.map((p) => p[0])), x1: Math.max(...P.map((p) => p[0])), steep: P.every((p) => -p[1] - 20.75 <= p[2] - 5.75 + 1e-3) }; });
+  ok(near(ext.z0, 5.75, 0.01) && near(ext.z1, 10.75, 0.01) && near(ext.x1 - ext.x0, 74, 0.01) && ext.steep, `the ridge is ${(ext.x1 - ext.x0).toFixed(3)} long, from z ${ext.z0.toFixed(3)} to ${ext.z1.toFixed(3)}, underside at 45°`);
+  await page.evaluate(() => { document.querySelector('[data-hint-close]')?.click(); document.querySelectorAll('.mc-guide button[aria-label]').forEach((b) => b.click()); window.ccInput.run('camera.extents'); });
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: path.join(OUT, '41-ridge-model.png') });
+  await printCheck('ridged bin', false);
+  // files: saved here, read back by print_check.py afterwards on the machine that has it
+  await page.evaluate(() => { window.ccInput.run('export.print3d'); });
+  await page.waitForSelector('dialog.mc-dialog [data-print-ok]', { timeout: 240000 });
+  for (const k of ['3mf', 'stl']) {
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click(`dialog.mc-dialog button[data-key="${k}"]`)]);
+    await dl.saveAs(path.join(OUT, `ridge.${k}`));
+    if (k === '3mf') { await page.evaluate(() => { window.ccInput.run('export.print3d'); }); await page.waitForSelector('dialog.mc-dialog [data-print-ok]', { timeout: 240000 }); }
+  }
+  await page.click('dialog.mc-dialog button[data-key="cancel"]').catch(() => {});
+  await page.waitForFunction(() => !document.querySelector('dialog.mc-dialog'));
+  console.log('     model triangles ' + v.tris);
+  ok(fs.statSync(path.join(OUT, 'ridge.stl')).size === 84 + 50 * v.tris || fs.statSync(path.join(OUT, 'ridge.stl')).size > 1000, 'STL and 3MF saved');
+  const u0 = await page.evaluate(() => window.modelcraft.model.undoStack.length);
+  await page.evaluate(() => window.modelcraft.model.undo());
+  ok(await page.evaluate(() => window.modelcraft.model.root.insts.size) === 0 && await page.evaluate(() => window.modelcraft.model.undoStack.length) === u0 - 1, 'one undo removes the placed bin');
+  await clearAll();
+
+  await open({ ...RB, ridgeF: 5, ridgeB: 5, ridgeL: 5, ridgeR: 5 });
+  await make(); m = await measure(); v = m.solids[0];
+  ok(m.n === 1 && v.bad === 0 && near(v.w, 89.5, 0.01) && near(v.dp, 47.5, 0.01), `four walls 5: ${v.w.toFixed(2)} × ${v.dp.toFixed(2)}, one closed solid`);
+  await printCheck('four ridges', false);
+  await open({ kind: 'plate', u: 3, v: 2, plateMode: 'plain', margin: 0, split: false }); await make(); m = await measure();
+  let bi = m.solids.findIndex((q) => /bin/i.test(q.name)), pi = m.solids.findIndex((q) => /baseplate/i.test(q.name));
+  const s1 = await overlap(bi, pi, 42, 21, -0.1), s2 = await overlap(bi, pi, 84, 63, -0.1), s3 = await overlap(bi, pi, 42.3, 21, -0.1);
+  ok(Math.abs(s1) < 0.5 && Math.abs(s2) < 0.5 && s3 > 5, `the ridged bin seated on a 3 × 2 plate does not overlap it (${s1.toFixed(3)}, ${s2.toFixed(3)} mm³; pushed 0.3 sideways ${s3.toFixed(1)})`);
+  await clearAll();
+  await open({ ...RB, u: 1, n: 3, ridgeF: 5, ridgeB: 5 }); await make(); await open({ ...RB, u: 1, n: 3 }); await make(); m = await measure();
+  const st1 = await overlap(1, 0, 0, 0, 21.1);
+  ok(m.n === 2 && m.solids[0].dp > 47 && Math.abs(st1) < 0.5, 'a second bin stacked on a ridged bin with a lip seats as before (' + st1.toFixed(3) + ' mm³)');
+  await clearAll();
+
+  await open({ ...RB, ridgeF: 2.5 });
+  ok(/43 mm × 25\.4/.test(await txt13('line')), 'front 2.5: the reach is 1.5 (43 mm deep): ' + await txt13('line'));
+  for (const h of [1, 30]) { await setAll({ ridgeF: h }); const e = await txt13('err'); ok(/2 to 15 mm/.test(e) && await page.isDisabled('[data-g-apply]'), `front ${h} refused: ${e}`); }
+  await setAll({ ridgeF: 5, n: 1 });
+  let e = await txt13('err');
+  ok(/at least 2 units high/.test(e) && await page.isDisabled('[data-g-apply]'), '1 unit high refused: ' + e);
+  await setAll({ n: 2 });
+  ok(!await txt13('err') && !await page.isDisabled('[data-g-apply]'), '2 units high is made');
+  await setAll({ n: 3, label: 'pocket-front', labelText: 'M3' });
+  let pc = await txt13('pieces');
+  ok(!await txt13('err') && /× 7\.65 mm ×/.test(pc), 'pocket and ridge at the front: the plate is shorter (' + pc + ')');
+  await make(); m = await measure();
+  const rbin = m.solids.find((q) => /bin/i.test(q.name)), rpl = m.solids.find((q) => /label/i.test(q.name));
+  ok(m.n === 2 && rbin.bad === 0 && rpl.bad === 0 && rpl.lo[0] > rbin.hi[0] + 5, 'closed bin and plate, the plate beside the bin');
+  const floorZ = await page.evaluate((i) => { const P = window.__gbTris[i].filter((t) => t.every((p) => Math.abs(p[2] - 11.75) < 1e-3 && p[1] < -18)); return P.length; }, m.solids.indexOf(rbin));
+  ok(floorZ > 0, 'the pocket floor is at z 11.75 (' + floorZ + ' faces)');
+  await printCheck('ridge under a pocket', false);
+  await clearAll();
+  await open({ ...RB, ridgeR: 8, label: 'pocket-front', labelText: 'M3' }); await make(); m = await measure();
+  const rb = m.solids.find((q) => /bin/i.test(q.name)), rp = m.solids.find((q) => /label/i.test(q.name));
+  ok(near(rb.hi[0], 44.75, 0.01) && rp.lo[0] > rb.hi[0] + 7.9, 'a right ridge: the label plate stands clear of it (' + (rp.lo[0] - rb.hi[0]).toFixed(2) + ' mm)');
+  await clearAll();
+  await open({ ...RB, label: 'pocket-front' }); const before = await txt13('pieces');
+  await setAll({ label: 'pocket-back' }); const b0 = await txt13('pieces'); await setAll({ ridgeF: 5 });
+  ok(await txt13('pieces') === b0 && b0 === before, 'pocket at the back, ridge at the front: the plate is as before (' + b0 + ')');
+  await setAll({ n: 2, label: 'pocket-front' });
+  e = await txt13('err');
+  ok(/label pocket does not fit.*19\.35 mm/.test(e), 'on 2 units the pocket says what height is needed: ' + e);
+
+  // Fit page: the reach
+  await setAll({ n: 3, label: 'none', ridgeF: 6 });
+  await page.click('[data-g-page="fit"]'); await setAll({ ridgeOut: 5 });
+  l = await txt13('line');
+  ok(await page.isVisible('[data-g-field="ridgeOut"]') && /× 46\.5 mm ×/.test(l), 'reach 5 on the Fit page: 46.5 deep (' + l + ')');
+  await page.click('[data-g-reset]'); await page.waitForTimeout(600);
+  ok(await page.inputValue('[data-g-field="ridgeOut"]') === '3 mm' && /× 44\.5 mm ×/.test(await txt13('line')), 'Reset: reach 3, 44.5 deep');
+  await page.click('[data-g-page="make"]'); await page.waitForTimeout(600);
+
+  // kept, and old settings
+  await setAll({ ridgeF: 5, ridgeB: 4, ridgeL: 3, ridgeR: 2 }); await make(); await clearAll();
+  await open();
+  const kept = await Promise.all(['ridgeF', 'ridgeB', 'ridgeL', 'ridgeR'].map((k) => page.inputValue(`[data-g-field="${k}"]`)));
+  ok(kept.join() === '5 mm,4 mm,3 mm,2 mm', 'closed and opened again: the four heights are back (' + kept.join(', ') + ')');
+  await setAll({ kind: 'open', openH: 30 });
+  ok(await page.isVisible('[data-g-field="ridgeF"]') && !await txt13('err'), 'open box: the row shows, no error');
+  await setAll({ kind: 'plate' });
+  ok(!await page.isVisible('[data-g-field="ridgeF"]') && !await page.isVisible('[data-g-row="ridgenote"]'), 'baseplate: no ridge row');
+  await cancel();
+  await page.evaluate(() => localStorage.setItem('mc.gridbin.v1', JSON.stringify({ kind: 'bin', u: 2, v: 1, n: 3, label: 'shelf' })));
+  await open();
+  const old = await Promise.all(['ridgeF', 'ridgeB', 'ridgeL', 'ridgeR'].map((k) => page.inputValue(`[data-g-field="${k}"]`)));
+  ok(old.join() === '0 mm,0 mm,0 mm,0 mm' && !await txt13('err') && /× 41\.5 mm ×/.test(await txt13('line')) && !await page.isVisible('[data-g-row="ridgenote"]'), 'settings kept before this build: no ridge, no error');
+  await setAll({ ridgeF: '' });
+  ok(!await txt13('err'), 'an empty field is no ridge');
+  await cancel();
+  await page.evaluate(() => localStorage.removeItem('mc.gridbin.v1'));
 } catch (e) {
   fail++; console.log('  FAIL ' + (e.stack || e.message));
 } finally {

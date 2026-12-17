@@ -2,7 +2,7 @@
 title: Praćenje zahtjeva RFI, podnesaka i dnevnika radova
 summary: Dodajte zahtjeve RFI, podneske i dnevnike radova na listove, s brojevima, osobama zaduženima, rokovima i raspravama; filtrirajte zakašnjele stavke; izvozite u CSV ili BCF; radite offline i spajajte kopije.
 keywords: rfi, zahtjev za informacijama, podnesak, dnevnik radova, izvješće s terena, dnevnik gradilišta, gradnja, zakašnjelo, rok, dodijeljeno meni, rasprava, privitak, spoji, offline, tablet, bcf, csv, teren
-from: 95039c5a
+from: 27b21c06
 ---
 
 Kartica {{ui:Teren}} čuva tri vrste zapisa uz vaše oznake. Svaki je vezan uz list; zahtjev RFI ili podnesak ima i pribadaču na mjestu na listu na koje se odnosi.
@@ -50,6 +50,6 @@ Spajanje je jedan korak poništavanja.
 
 ## Ograničenja
 
-- Zapise još ne dijeli Live TeamWork; koristite spajanje.
+- Zapise još ne dijeli TeamWork; koristite spajanje.
 - U ovoj verziji za zapise nema timova, obavijesti ni projekata u oblaku.
 - Stranice izbrisane iz PDF-a nose sa sobom i svoje zapise (potvrda za stranicu ih broji).

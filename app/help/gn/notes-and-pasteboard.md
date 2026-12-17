@@ -2,7 +2,7 @@
 title: Notas, mesa de trabajo ha notas privadas
 summary: Guarda notas auxiliares y capturas al lado de la hoja, ocultalas con un solo interruptor y hacé una nota que solo vos puedas leer. Nada de esto se imprime ni llega al cliente.
 keywords: notas, ocultar notas, mostrar notas, bloc de notas, mesa de trabajo, fuera de la página, captura, nota privada, nota cifrada, frase de contraseña, copia limpia, copia para el cliente
-from: 9dc155af
+from: 2d594039
 ---
 
 Ne notas de trabajo ndaikatúi oñeikotevẽ plano-pe térã ojegueru cliente-pe. Oĩ mbohapy klase ayuda ko'ápe, ha ikatu ejeporu opavave peteĩ jave.

@@ -2,7 +2,7 @@
 title: Seguir RFI, achegas e diarios de obra
 summary: Poña RFI, achegas e diarios de obra nas follas, con números, persoas asignadas, datas límite e fíos; filtre o que está vencido; exporte CSV ou BCF; traballe sen conexión e combine copias.
 keywords: rfi, solicitude de información, achega, diario de obra, libro de obra, informe de campo, obra, construción, vencido, data límite, asignado a min, fío, anexo, combinar, sen conexión, tableta, bcf, csv, campo
-from: 95039c5a
+from: 27b21c06
 ---
 
 A lapela {{ui:Campo}} garda tres tipos de rexistro xunto ás súas anotacións. Cada un está ligado a unha folla; unha RFI ou unha achega tamén ten unha marca no lugar da folla ao que se refire.
@@ -50,6 +50,6 @@ Unha combinación é un só paso de Desfacer.
 
 ## Límites
 
-- Live TeamWork aínda non comparte os rexistros; use Combinar.
+- TeamWork aínda non comparte os rexistros; use Combinar.
 - Nesta versión non hai equipos, notificacións nin proxectos na nube para os rexistros.
 - As páxinas eliminadas do PDF levan consigo os seus rexistros (a confirmación da páxina os conta).

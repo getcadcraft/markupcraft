@@ -1,13 +1,13 @@
 ---
-title: Buyekeza isethi yamapulani ndawonye ne-Live TeamWork
-summary: Okushintsha ku-MarkupCraft lapho usesikhathini se-Live TeamWork se-CadCraft Studio: ubani onjani, okumakiwe kwabo bonke, izimpendulo nezimo esethini elifanayo, ukuhlehlisa kwakho, nokujoyina kusiphequluli esinethiwekhini elifanayo.
+title: Buyekeza isethi yamapulani ndawonye ne-TeamWork
+summary: Okushintsha ku-MarkupCraft lapho usesikhathini se-TeamWork se-CadCraft Studio: ubani onjani, okumakiwe kwabo bonke, izimpendulo nezimo esethini elifanayo, ukuhlehlisa kwakho, nokujoyina kusiphequluli esinethiwekhini elifanayo.
 keywords: live, live teamwork, studio live, ndawonye, sebenzisana, buyekeza ndawonye, isikhathi, yabelana ngokuphilayo, joyina, izimpendulo, isimo, ipunch, hlehlisa, umphathi
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Okuzofunda
 
-Okwenzeka emakiwen­i ngenkathi abantu abaningi bebuyekeza isethi eyodwa yamapulani ngesikhathi esifanayo. I-CadCraft Studio iqala futhi ijoyine isikhathi se-Live TeamWork (Yabelana ngokuphilayo, Joyina); leli khasi likhuluma ngesethi ngokwayo.
+Okwenzeka emakiwen­i ngenkathi abantu abaningi bebuyekeza isethi eyodwa yamapulani ngesikhathi esifanayo. I-CadCraft Studio iqala futhi ijoyine isikhathi se-TeamWork (Yabelana ngokuphilayo, Joyina); leli khasi likhuluma ngesethi ngokwayo.
 
 ## Wonke umuntu umaka ngesikhathi esisodwa
 

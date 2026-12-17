@@ -2,7 +2,7 @@
 title: Beleške, radna tabla i privatne beleške
 summary: Čuvajte radne beleške i snimke uz list, sakrijte ih jednim prekidačem i napravite belešku koju može da pročita samo vi. Ništa od toga se ne štampa niti stiže do klijenta.
 keywords: beleške, sakrij beleške, prikaži beleške, radna sveska, radna tabla, van strane, snimak, privatna beleška, šifrovana beleška, lozinka, čista kopija, kopija za klijenta
-from: 9dc155af
+from: 2d594039
 ---
 
 Vaše radne beleške ne moraju da budu na crtežu niti da stignu do klijenta. Postoje tri vrste pomoći ovde, i možete ih koristiti zajedno.

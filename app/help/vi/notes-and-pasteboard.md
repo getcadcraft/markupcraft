@@ -2,7 +2,7 @@
 title: Ghi chú, bảng ghi tạm và ghi chú riêng tư
 summary: Giữ ghi chú nháp và ảnh chụp bên cạnh tờ, ẩn chúng bằng một công tắc, và tạo ghi chú chỉ bạn đọc được. Không cái nào được in hay gửi cho khách hàng.
 keywords: ghi chú, ẩn ghi chú, hiện ghi chú, sổ nháp, bảng ghi tạm, ngoài trang, ảnh chụp, ghi chú riêng tư, ghi chú mã hóa, cụm mật khẩu, bản sao sạch, bản sao cho khách hàng
-from: 9dc155af
+from: 2d594039
 ---
 
 Ghi chú làm việc của bạn không nhất thiết phải nằm trên bản vẽ hay đến tay khách hàng. Có ba loại trợ giúp ở đây, và bạn có thể dùng chúng cùng nhau.

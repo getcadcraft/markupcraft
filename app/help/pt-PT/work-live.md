@@ -1,13 +1,13 @@
 ---
-title: Rever um conjunto de desenhos em conjunto com o Live TeamWork
-summary: O que muda no MarkupCraft durante uma sessão Live TeamWork no CadCraft Studio: quem está onde, as anotações, respostas e estados de todos no mesmo conjunto, a sua própria anulação e a entrada a partir de um navegador na mesma rede.
+title: Rever um conjunto de desenhos em conjunto com o TeamWork
+summary: O que muda no MarkupCraft durante uma sessão TeamWork no CadCraft Studio: quem está onde, as anotações, respostas e estados de todos no mesmo conjunto, a sua própria anulação e a entrada a partir de um navegador na mesma rede.
 keywords: live, live teamwork, studio live, juntos, colaborar, rever juntos, sessão, partilhar live, juntar-se, respostas, estado, anomalia, anular, anfitrião
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## O que vai aprender
 
-O que acontece às anotações enquanto várias pessoas revêem o mesmo conjunto de desenhos ao mesmo tempo. O CadCraft Studio inicia e junta-se à sessão Live TeamWork (Partilhar Live, Juntar-se); esta página trata do próprio conjunto.
+O que acontece às anotações enquanto várias pessoas revêem o mesmo conjunto de desenhos ao mesmo tempo. O CadCraft Studio inicia e junta-se à sessão TeamWork (Partilhar Live, Juntar-se); esta página trata do próprio conjunto.
 
 ## Todos anotam ao mesmo tempo
 

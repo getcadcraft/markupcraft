@@ -1,13 +1,13 @@
 ---
-title: Pregled enega kompleta listov skupaj v seji Live TeamWork
-summary: Kaj se spremeni v MarkupCraft med sejo Live TeamWork v CadCraft Studio: kdo je kje, vse označbe, odgovori in stanja na istem kompletu, vaše lastno razveljavljanje in pridružitev iz brskalnika v istem omrežju.
+title: Pregled enega kompleta listov skupaj v seji TeamWork
+summary: Kaj se spremeni v MarkupCraft med sejo TeamWork v CadCraft Studio: kdo je kje, vse označbe, odgovori in stanja na istem kompletu, vaše lastno razveljavljanje in pridružitev iz brskalnika v istem omrežju.
 keywords: live, live teamwork, studio live, skupaj, sodelovanje, skupni pregled, seja, deli v živo, pridruži se, odgovori, stanje, pomanjkljivost, razveljavi, gostitelj
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Kaj boste izvedeli
 
-Kaj se zgodi z označbami, ko več ljudi hkrati pregleduje en komplet listov. CadCraft Studio začne in se pridruži seji Live TeamWork (Deli v živo, Pridruži se); ta stran govori o samem kompletu.
+Kaj se zgodi z označbami, ko več ljudi hkrati pregleduje en komplet listov. CadCraft Studio začne in se pridruži seji TeamWork (Deli v živo, Pridruži se); ta stran govori o samem kompletu.
 
 ## Vsi označujejo hkrati
 

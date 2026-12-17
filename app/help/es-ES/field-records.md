@@ -2,7 +2,7 @@
 title: Seguimiento de RFI, documentos para aprobación y partes diarios
 summary: Añada RFI, documentos para aprobación y partes diarios a las hojas, con números, responsables, fechas límite e hilos; filtre lo vencido; exporte a CSV o BCF; trabaje sin conexión y combine copias.
 keywords: rfi, solicitud de información, documento para aprobación, parte diario, parte de obra, diario de obra, obra, vencido, fecha límite, asignados a mí, hilo, adjunto, combinar, sin conexión, tableta, bcf, csv, obra
-from: 95039c5a
+from: 27b21c06
 ---
 
 La pestaña {{ui:Field}} conserva tres tipos de registros junto a sus marcas. Cada uno está vinculado a una hoja; una RFI o un documento para aprobación también tiene una chincheta en el punto de la hoja al que se refiere.
@@ -50,6 +50,6 @@ Una combinación equivale a un único paso de deshacer.
 
 ## Límites
 
-- Los registros todavía no los comparte Live TeamWork; use Combinar.
+- Los registros todavía no los comparte TeamWork; use Combinar.
 - En esta versión no hay equipos, notificaciones ni proyectos en la nube para los registros.
 - Las páginas eliminadas del PDF se llevan sus registros (la confirmación de página los cuenta).

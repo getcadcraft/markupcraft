@@ -2,7 +2,7 @@
 title: Sledování RFI, předložených podkladů a denních záznamů
 summary: Přidejte k listům RFI, předložené podklady a denní záznamy s čísly, přiřazením, termíny a vlákny; filtrujte, co je po termínu; exportujte do CSV nebo BCF; pracujte offline a sloučte kopie.
 keywords: rfi, žádost o informace, předložený podklad, denní záznam, hlášení z terénu, stavební deník, stavba, po termínu, termín, přiřazeno mně, vlákno, příloha, sloučit, offline, tablet, bcf, csv, terén
-from: 95039c5a
+from: 27b21c06
 ---
 
 Karta {{ui:Terén}} uchovává tři druhy záznamů vedle vašich poznámek. Každý je vázán na list; RFI nebo předložený podklad má navíc špendlík v místě listu, kterého se týká.
@@ -50,6 +50,6 @@ Sloučení je jeden krok funkce Zpět.
 
 ## Omezení
 
-- Záznamy zatím nejsou sdíleny přes Live TeamWork; použijte {{ui:Sloučit}}.
+- Záznamy zatím nejsou sdíleny přes TeamWork; použijte {{ui:Sloučit}}.
 - V této verzi nejsou pro záznamy k dispozici týmy, upozornění ani cloudové projekty.
 - Stránky odstraněné z PDF odnesou své záznamy s sebou (potvrzení stránek je počítá).

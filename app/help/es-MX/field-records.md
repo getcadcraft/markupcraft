@@ -2,7 +2,7 @@
 title: Dar seguimiento a RFI, entregas y bitácoras diarias
 summary: Coloque RFI, entregas y bitácoras diarias en las hojas, con números, responsables, fechas límite y conversaciones; filtre lo vencido; exporte a CSV o BCF; trabaje sin conexión y combine copias.
 keywords: rfi, solicitud de información, entrega, bitácora diaria, reporte de obra, diario de obra, construcción, vencido, fecha límite, asignado a mí, conversación, adjunto, combinar, sin conexión, tableta, bcf, csv, obra
-from: 95039c5a
+from: 27b21c06
 ---
 
 La pestaña {{ui:Obra}} guarda tres tipos de registro junto a sus marcas. Cada uno está vinculado a una hoja; un RFI o una entrega también tiene un marcador en el lugar de la hoja al que se refiere.
@@ -50,6 +50,6 @@ Una combinación es un solo paso de deshacer.
 
 ## Límites
 
-- Live TeamWork todavía no comparte los registros; use {{ui:Combinar}}.
+- TeamWork todavía no comparte los registros; use {{ui:Combinar}}.
 - En esta versión no hay equipos, notificaciones ni proyectos en la nube para registros.
 - Las páginas eliminadas del PDF se llevan sus registros (la confirmación de página los cuenta).

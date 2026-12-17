@@ -2,7 +2,7 @@
 title: Pastabos, šalinė sritis ir privačios pastabos
 summary: Laikykite darbines pastabas ir momentines nuotraukas šalia lapo, paslėpkite jas vienu jungikliu ir sukurkite pastabą, kurią gali perskaityti tik jūs. Nieko iš to nespausdinama ir nepasiekia kliento.
 keywords: pastabos, slėpti pastabas, rodyti pastabas, juodraštis, šalinė sritis, nuotrauka, privati pastaba, užšifruota pastaba, slaptafrazė, švari kopija, kliento kopija
-from: 9dc155af
+from: 2d594039
 ---
 
 Darbinių pastabų nereikia dėti ant brėžinio ar siųsti klientui. Čia yra trys pagalbos tipai, juos galite naudoti kartu.

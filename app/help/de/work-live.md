@@ -1,8 +1,8 @@
 ---
-title: Einen Plansatz gemeinsam mit Live TeamWork prüfen
+title: Einen Plansatz gemeinsam mit TeamWork prüfen
 summary: Was sich in MarkupCraft ändert, während Sie in einer Live-TeamWork-Sitzung aus CadCraft Studio sind: wer wo ist, die Markierungen aller, Antworten und Status am selben Satz, Ihr eigenes Rückgängig und der Beitritt aus einem Browser im selben Netz.
 keywords: live, live teamwork, studio live, zusammen, gemeinsam arbeiten, gemeinsam prüfen, Sitzung, live teilen, beitreten, Antworten, Status, Mängel, Rückgängig, Host
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Was Sie lernen

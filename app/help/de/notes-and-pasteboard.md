@@ -2,7 +2,7 @@
 title: Notizen, Ablagefläche und private Notizen
 summary: Bewahren Sie Notizen und Momentaufnahmen neben dem Blatt auf, blenden Sie sie mit einem Schalter aus und erstellen Sie eine Notiz, die nur Sie lesen können. Nichts davon wird gedruckt oder an den Kunden weitergegeben.
 keywords: Notizen, Notizen ausblenden, Notizen anzeigen, Notizblock, Ablagefläche, neben der Seite, Momentaufnahme, private Notiz, verschlüsselte Notiz, Passphrase, bereinigte Kopie, Kundenkopie
-from: 9dc155af
+from: 2d594039
 ---
 
 Ihre Arbeitsnotizen müssen nicht auf der Zeichnung stehen oder an den Kunden gelangen. Es gibt drei Arten von Hilfe hier, und Sie können sie gemeinsam verwenden.

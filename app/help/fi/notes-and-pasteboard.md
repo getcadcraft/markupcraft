@@ -2,7 +2,7 @@
 title: Muistiinpanot, työalusta ja yksityiset muistiinpanot
 summary: Säilytä luonnosmuistiinpanot ja kuvakaappaukset arkin vieressä, piilota ne yhdellä kytkimellä ja tee muistiinpano, jonka vain sinä voit lukea. Mikään niistä ei tulostu eikä päädy asiakkaalle.
 keywords: muistiinpanot, piilota muistiinpanot, näytä muistiinpanot, luonnospaperi, työalusta, sivun ulkopuolella, kuvakaappaus, yksityinen muistiinpano, salattu muistiinpano, salalause, puhdas kopio, asiakkaan kopio
-from: 9dc155af
+from: 2d594039
 ---
 
 Työmuistiinpanosi eivät ole pakko olla piirroksella eivätkä päätyä asiakkaalle. Tässä on kolme tapaa auttaa, ja niitä voi käyttää yhdessä.

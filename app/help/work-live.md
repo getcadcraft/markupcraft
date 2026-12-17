@@ -1,6 +1,6 @@
 ---
-title: Review one plan set together with Live TeamWork
-summary: What changes in MarkupCraft while you are in a Live TeamWork session from CadCraft Studio: who is where, everyone's markups, replies and statuses on the same set, your own undo, and joining from a browser on the same network.
+title: Review one plan set together with TeamWork
+summary: What changes in MarkupCraft while you are in a TeamWork session from CadCraft Studio: who is where, everyone's markups, replies and statuses on the same set, your own undo, and joining from a browser on the same network.
 section: tasks
 order: 128
 keywords: live, live teamwork, studio live, together, collaborate, review together, session, share live, join, replies, status, punch, undo, host
@@ -8,7 +8,7 @@ keywords: live, live teamwork, studio live, together, collaborate, review togeth
 
 ## What you will learn
 
-What happens to markups while several people review one plan set at the same time. CadCraft Studio starts and joins the Live TeamWork session (Share live, Join); this page is about the set itself.
+What happens to markups while several people review one plan set at the same time. CadCraft Studio starts and joins the TeamWork session (Share live, Join); this page is about the set itself.
 
 ## Everyone marks up at once
 

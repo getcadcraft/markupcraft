@@ -2,7 +2,7 @@
 title: Notas, mesa de traballo e notas privadas
 summary: Garde notas de traballo e instantáneas xunto á folla, ocúltea con un só interruptor, e cree unha nota que só vostede poida ler. Nada disto se imprime nin chega ao cliente.
 keywords: notas, ocultar notas, mostrar notas, bloc de notas, mesa de traballo, fóra da páxina, instantánea, nota privada, nota cifrada, contrasinal, copia limpa, copia para o cliente
-from: 9dc155af
+from: 2d594039
 ---
 
 As súas notas de traballo non teñen que estar sobre o debuxo nin chegar ao cliente. Hai tres tipos de axuda aquí, e pode usalos xuntos.

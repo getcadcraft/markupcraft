@@ -2,7 +2,7 @@
 title: Notes, plan de travail et notes privées
 summary: Gardez des notes de travail et des captures à côté de la feuille, masquez-les d'un seul interrupteur et créez une note que vous seul pouvez lire. Rien de tout cela ne s'imprime ni ne parvient au client.
 keywords: notes, masquer les notes, afficher les notes, bloc-notes, plan de travail, hors de la page, capture, note privée, note chiffrée, phrase de passe, copie épurée, copie client
-from: 9dc155af
+from: 2d594039
 ---
 
 Vos notes de travail n'ont pas à figurer sur le dessin ni à parvenir au client. Il existe trois types d'aides ici, que vous pouvez utiliser ensemble.

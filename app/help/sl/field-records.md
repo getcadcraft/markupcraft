@@ -2,7 +2,7 @@
 title: Spremljanje RFI-jev, predložitev in dnevnih dnevnikov
 summary: Dodajte RFI-je, predložitve in dnevne dnevnike na liste, s številkami, zadolženimi osebami, roki in nitmi; filtrirajte zapadle zapise; izvozite CSV ali BCF; delajte brez povezave in združujte kopije.
 keywords: rfi, zahteva za informacije, predložitev, dnevni dnevnik, poročilo s terena, gradbeni dnevnik, gradnja, zapadlo, rok, dodeljeno meni, nit, priloga, združi, brez povezave, tablični računalnik, bcf, csv, teren
-from: 95039c5a
+from: 27b21c06
 ---
 
 Zavihek {{ui:Teren}} hrani tri vrste zapisov poleg vaših označb. Vsak je vezan na list; RFI ali predložitev ima tudi bucico na mestu na listu, na katerega se nanaša.
@@ -50,6 +50,6 @@ Združitev je en korak razveljavitve.
 
 ## Omejitve
 
-- Zapisov prek Live TeamWork še ni mogoče deliti; uporabite {{ui:Združi}}.
+- Zapisov prek TeamWork še ni mogoče deliti; uporabite {{ui:Združi}}.
 - V tej različici ni ekip, obvestil ali oblačnih projektov za zapise.
 - Strani, izbrisane iz PDF-ja, odnesejo s seboj svoje zapise (potrditev strani jih prešteje).

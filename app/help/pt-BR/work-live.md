@@ -1,13 +1,13 @@
 ---
-title: Revisar um conjunto de plantas junto com o Live TeamWork
-summary: O que muda no MarkupCraft durante uma sessão Live TeamWork do CadCraft Studio: quem está onde, as marcações, respostas e status de todos no mesmo conjunto, seu próprio desfazer e a entrada por um navegador na mesma rede.
+title: Revisar um conjunto de plantas junto com o TeamWork
+summary: O que muda no MarkupCraft durante uma sessão TeamWork do CadCraft Studio: quem está onde, as marcações, respostas e status de todos no mesmo conjunto, seu próprio desfazer e a entrada por um navegador na mesma rede.
 keywords: live, live teamwork, studio live, juntos, colaborar, revisar juntos, sessão, compartilhar live, entrar, respostas, status, pendência, desfazer, anfitrião
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## O que você vai aprender
 
-O que acontece com as marcações enquanto várias pessoas revisam um conjunto de plantas ao mesmo tempo. O CadCraft Studio inicia e entra na sessão Live TeamWork (Compartilhar live, Entrar); esta página trata do próprio conjunto.
+O que acontece com as marcações enquanto várias pessoas revisam um conjunto de plantas ao mesmo tempo. O CadCraft Studio inicia e entra na sessão TeamWork (Compartilhar live, Entrar); esta página trata do próprio conjunto.
 
 ## Todos marcam ao mesmo tempo
 

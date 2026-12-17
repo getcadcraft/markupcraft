@@ -2,7 +2,7 @@
 title: Athugasemdir, klippiborðið og einkaathugasemdir
 summary: Geymdu vinnuathugasemdir og skyndimyndir við hlið blaðsins, feldu þær með einum rofa og búðu til athugasemd sem aðeins þú getur lesið. Ekkert af þessu prentast eða berst til viðskiptavinar.
 keywords: athugasemdir, fela athugasemdir, sýna athugasemdir, minnisblokk, klippiborð, utan síðu, skyndimynd, einkaathugasemd, dulkóðuð athugasemd, lykilsetning, hreint afrit, afrit fyrir viðskiptavin
-from: 9dc155af
+from: 2d594039
 ---
 
 Vinnuathugasemdirnar þínar þurfa ekki að vera á teikningunni eða berast til viðskiptavinarins. Það eru þrjár tegundir hjálpar hér, og þú getur notað þær saman.

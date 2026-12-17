@@ -1,13 +1,13 @@
 ---
-title: Dib-u-eeg hal set qorshe wada oo leh Live TeamWork
-summary: Waxa isbeddela MarkupCraft markaad ku jirto fadhiga Live TeamWork ee CadCraft Studio: qofkasta meesha uu joogo, calaamadaha kulligood, jawaabaha iyo xaaladaha isla set-ka, noqoshadaada gaarka ah, iyo ku biirista browser-ka isla shabakadda.
+title: Dib-u-eeg hal set qorshe wada oo leh TeamWork
+summary: Waxa isbeddela MarkupCraft markaad ku jirto fadhiga TeamWork ee CadCraft Studio: qofkasta meesha uu joogo, calaamadaha kulligood, jawaabaha iyo xaaladaha isla set-ka, noqoshadaada gaarka ah, iyo ku biirista browser-ka isla shabakadda.
 keywords: live, live teamwork, studio live, wada, wada dib-u-eeg, isku-shaqee, fadhi, wadaag live, ku biir, jawaabaha, xaalad, punch, ka noqod, martigeliye
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Waxa aad baran doontid
 
-Waxa calaamadaha ku dhaca markii dhowr qof dib-u-eegayaan isla qorshe set isla waqtiga. CadCraft Studio wuu bilaabaa oo ku biiraa fadhiga Live TeamWork (Wadaag live, Ku biir); bogagan waxay ku saabsan yihiin set-ka laftiisa.
+Waxa calaamadaha ku dhaca markii dhowr qof dib-u-eegayaan isla qorshe set isla waqtiga. CadCraft Studio wuu bilaabaa oo ku biiraa fadhiga TeamWork (Wadaag live, Ku biir); bogagan waxay ku saabsan yihiin set-ka laftiisa.
 
 ## Qof walba isla waqtiga calaamadee
 

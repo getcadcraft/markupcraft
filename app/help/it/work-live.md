@@ -1,13 +1,13 @@
 ---
-title: Rivedere un set di tavole insieme con Live TeamWork
-summary: Cosa cambia in MarkupCraft mentre si è in una sessione Live TeamWork da CadCraft Studio: chi si trova dove, annotazioni, risposte e stati di tutti sullo stesso set, il proprio annullamento e l'accesso da un browser sulla stessa rete.
+title: Rivedere un set di tavole insieme con TeamWork
+summary: Cosa cambia in MarkupCraft mentre si è in una sessione TeamWork da CadCraft Studio: chi si trova dove, annotazioni, risposte e stati di tutti sullo stesso set, il proprio annullamento e l'accesso da un browser sulla stessa rete.
 keywords: live, live teamwork, studio live, insieme, collaborare, rivedere insieme, sessione, condividi live, unirsi, risposte, stato, punch, annulla, host
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Di cosa si tratta
 
-Cosa succede alle annotazioni mentre più persone rivedono lo stesso set di tavole nello stesso momento. CadCraft Studio avvia e unisce la sessione Live TeamWork (Condividi live, Unisciti); questa pagina riguarda il set stesso.
+Cosa succede alle annotazioni mentre più persone rivedono lo stesso set di tavole nello stesso momento. CadCraft Studio avvia e unisce la sessione TeamWork (Condividi live, Unisciti); questa pagina riguarda il set stesso.
 
 ## Tutti annotano insieme
 

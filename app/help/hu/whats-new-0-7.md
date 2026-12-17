@@ -33,7 +33,7 @@ Ez változott a MarkupCraft 0.7-ben, a 0.6-hoz képest. A nagy újdonság a tere
 
 - **A 0.7 nincs kódaláírással ellátva.** Az aláírás és a Microsoft Store-csomag a 0.8-ba került át, mert a tanúsítvány-ellenőrzés még nem érkezett meg. Ellenőrizze minden fájl mellett a SHA-256 értéket a getcadcraft.com/download oldalon. Windowsban, ha a SmartScreen leállítja a telepítőt, válassza a {{ui:További információ}}, majd a {{ui:Futtatás mindenképp}} lehetőséget. Macen először a CadCraft Studio ikonján kattintson jobb gombbal, és válassza a {{ui:Megnyitás}} lehetőséget. A CadCraft Studio még nincs alkalmazásboltban, és iPad- vagy iPhone-változat sincs még.
 - A {{ui:Mértékegységek}} alatti szög- és lejtéslisták mentődnek, de egyetlen mező sem olvassa be őket még.
-- A terepi rekordok nem osztódnak meg a CadCraft Studio Live-munkamenetében (a Live-munkamenetek csak jelöléseket visznek); a másolatokat az {{ui:Egyesítés}} segítségével hozza össze.
+- A terepi rekordok nem osztódnak meg a CadCraft TeamWork-munkamenetében (a Live-munkamenetek csak jelöléseket visznek); a másolatokat az {{ui:Egyesítés}} segítségével hozza össze.
 - Az egyesítés az utoljára módosított másolatból egészben veszi át a rekordot: ha két ember egy rekord különböző mezőit módosította, a későbbi másolat mezői érvényesülnek. A szálak és a mellékletnevek összefűződnek.
 - A mellékletek csak nevek; a fájlok ott maradnak, ahol vannak. A rekordokhoz nincsenek csapatok, értesítések vagy felhőprojektek, az asszisztenseknek pedig egyelőre nincsenek eszközeik a rekordokhoz.
 - A terepi rekordokat böngészőben tesztelték telefon- és táblagép-méreteknél, hálózat nélkül, de még nem próbálták ki kézzel valódi táblagépen.

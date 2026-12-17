@@ -1,13 +1,13 @@
 ---
-title: Semak satu set pelan bersama Live TeamWork
-summary: Apa yang berubah dalam MarkupCraft semasa anda berada dalam sesi Live TeamWork daripada CadCraft Studio: siapa berada di mana, semua markup, balasan dan status pada set yang sama, buat asal anda sendiri, dan menyertai dari pelayar pada rangkaian yang sama.
+title: Semak satu set pelan bersama TeamWork
+summary: Apa yang berubah dalam MarkupCraft semasa anda berada dalam sesi TeamWork daripada CadCraft Studio: siapa berada di mana, semua markup, balasan dan status pada set yang sama, buat asal anda sendiri, dan menyertai dari pelayar pada rangkaian yang sama.
 keywords: live, live teamwork, studio live, bersama, berkolaborasi, semak bersama, sesi, kongsi live, sertai, balasan, status, punch, buat asal, hos
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Apa yang akan anda pelajari
 
-Apa yang berlaku kepada markup semasa beberapa orang menyemak satu set pelan pada masa yang sama. CadCraft Studio memulakan dan menyertai sesi Live TeamWork (Kongsi live, Sertai); halaman ini tentang set itu sendiri.
+Apa yang berlaku kepada markup semasa beberapa orang menyemak satu set pelan pada masa yang sama. CadCraft Studio memulakan dan menyertai sesi TeamWork (Kongsi live, Sertai); halaman ini tentang set itu sendiri.
 
 ## Semua orang menandai pada masa yang sama
 

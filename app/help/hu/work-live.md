@@ -1,13 +1,13 @@
 ---
-title: Egy rajzlapkészlet áttekintése közösen Live TeamWork-ben
-summary: Mi változik a MarkupCraftban, amíg a CadCraft Studio Live TeamWork-munkamenetében van: ki hol van, mindenki jelölései, válaszai és állapotai ugyanazon a készleten, a saját visszavonás, és csatlakozás böngészőből ugyanazon a hálózaton.
+title: Egy rajzlapkészlet áttekintése közösen TeamWork-ben
+summary: Mi változik a MarkupCraftban, amíg a CadCraft TeamWork TeamWork-munkamenetében van: ki hol van, mindenki jelölései, válaszai és állapotai ugyanazon a készleten, a saját visszavonás, és csatlakozás böngészőből ugyanazon a hálózaton.
 keywords: live, live teamwork, studio live, együtt, együttműködés, közös áttekintés, munkamenet, Live megosztása, csatlakozás, válaszok, állapot, hibaszám, visszavonás, házigazda
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Ebben a témakörben
 
-Mi történik a jelölésekkel, amikor többen egyszerre áttekintenek egy rajzlapkészletet. A CadCraft Studio indítja és csatlakoztatja a Live TeamWork-munkamenetet (Live megosztása, Csatlakozás); ez az oldal magáról a készletről szól.
+Mi történik a jelölésekkel, amikor többen egyszerre áttekintenek egy rajzlapkészletet. A CadCraft Studio indítja és csatlakoztatja a TeamWork-munkamenetet (Live megosztása, Csatlakozás); ez az oldal magáról a készletről szól.
 
 ## Mindenki egyszerre jelöl
 

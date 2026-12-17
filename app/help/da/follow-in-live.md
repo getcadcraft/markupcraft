@@ -2,10 +2,10 @@
 title: Følg en anden gennemgangsdeltager i en Live-session
 summary: I en Live-session kan du lade din visning følge en persons, så din bevæger sig med deres, og lade værten bede alle om at følge.
 keywords: følg, følg mig, følg læreren, klassevisning, live, live teamwork, deltagerliste, præsentator, fører, visning, session, elever
-from: be65f7ec
+from: 4d0df2ee
 ---
 
-I en Live-session kan du lade din visning følge en kollegas, f.eks. en lærer, der fører en klasse gennem et ark. Denne side handler om at følge; start og deltagelse i sessionen gøres i CadCraft Studio, se [Gennemgå ét plansæt sammen med Live TeamWork](topic:work-live).
+I en Live-session kan du lade din visning følge en kollegas, f.eks. en lærer, der fører en klasse gennem et ark. Denne side handler om at følge; start og deltagelse i sessionen gøres i CadCraft Studio, se [Gennemgå ét plansæt sammen med TeamWork](topic:work-live).
 
 ## Hvad du gør
 

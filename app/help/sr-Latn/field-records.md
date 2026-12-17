@@ -2,7 +2,7 @@
 title: Pratite RFI, dokumentaciju za odobrenje i dnevne izveštaje
 summary: Dodajte RFI, dokumentaciju za odobrenje i dnevne izveštaje na listove, sa brojevima, zaduženima, rokovima i nizovima odgovora; filtrirajte ono što kasni; izvezite CSV ili BCF; radite van mreže i spajajte kopije.
 keywords: rfi, zahtev za informacije, dokumentacija za odobrenje, dnevni izveštaj, izveštaj sa terena, građevinski dnevnik, gradnja, kasni, rok, dodeljeno meni, niz odgovora, prilog, spoji, van mreže, tablet, bcf, csv, teren
-from: 95039c5a
+from: 27b21c06
 ---
 
 Kartica {{ui:Polje}} čuva tri vrste zapisa uz vaša označavanja. Svaki je vezan za list; RFI ili dokumentacija za odobrenje takođe ima pribadaču na mestu na listu na koje se odnosi.
@@ -50,6 +50,6 @@ Spajanje je jedan korak opoziva.
 
 ## Ograničenja
 
-- Zapise još ne deli Live TeamWork; koristite {{ui:Spoji}}.
+- Zapise još ne deli TeamWork; koristite {{ui:Spoji}}.
 - U ovoj verziji nema timova, obaveštenja ni oblačnih projekata za zapise.
 - Stranice obrisane iz PDF-a nose sa sobom i svoje zapise (potvrda o stranicama ih broji).

@@ -1,13 +1,13 @@
 ---
-title: Live TeamWork로 도면 세트 함께 검토하기
-summary: CadCraft Studio의 Live TeamWork 세션에서 MarkupCraft가 달라지는 점. 누가 어디에 있는지, 모두의 마크업, 답글과 상태, 내 실행 취소, 같은 네트워크의 브라우저로 참여하기.
+title: TeamWork로 도면 세트 함께 검토하기
+summary: CadCraft Studio의 TeamWork 세션에서 MarkupCraft가 달라지는 점. 누가 어디에 있는지, 모두의 마크업, 답글과 상태, 내 실행 취소, 같은 네트워크의 브라우저로 참여하기.
 keywords: live, live teamwork, studio live, 함께, 공동 검토, 함께 검토, 세션, 공유, 참여, 답글, 상태, 펀치, 실행 취소, 호스트
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## 배울 내용
 
-여러 사람이 같은 도면 세트를 동시에 검토할 때 마크업에 무슨 일이 일어나는지 설명합니다. CadCraft Studio가 Live TeamWork 세션을 시작하고 참여합니다(라이브 공유, 참여). 이 페이지는 세트 자체에 관한 내용입니다.
+여러 사람이 같은 도면 세트를 동시에 검토할 때 마크업에 무슨 일이 일어나는지 설명합니다. CadCraft Studio가 TeamWork 세션을 시작하고 참여합니다(라이브 공유, 참여). 이 페이지는 세트 자체에 관한 내용입니다.
 
 ## 모두가 동시에 마크업하기
 

@@ -2,7 +2,7 @@
 title: Acompanhar RFI, submissões e registos diários de obra
 summary: Colocar RFI, submissões e registos diários nas folhas, com números, responsáveis, datas limite e conversas; filtrar o que está atrasado; exportar CSV ou BCF; trabalhar offline e juntar cópias.
 keywords: rfi, pedido de informação, submissão, registo diário, relatório de obra, diário de obra, construção, atrasado, data limite, atribuídos a mim, conversa, anexo, juntar, offline, tablet, bcf, csv, obra
-from: 95039c5a
+from: 27b21c06
 ---
 
 O separador {{ui:Obra}} guarda três tipos de registo junto às suas anotações. Cada um fica associado a uma folha; um RFI ou uma submissão tem também um marcador no ponto da folha a que diz respeito.
@@ -50,6 +50,6 @@ Uma junção é um único passo de anulação.
 
 ## Limitações
 
-- Os registos ainda não são partilhados pelo Live TeamWork; use Juntar.
+- Os registos ainda não são partilhados pelo TeamWork; use Juntar.
 - Nesta versão não há equipas, notificações nem projetos na nuvem para registos.
 - As páginas eliminadas do PDF levam consigo os respetivos registos (a confirmação da página conta-os).

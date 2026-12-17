@@ -242,6 +242,12 @@ export function mountProps(ctx) {
     const common = ed.every((m) => m.status === first.status) ? first.status : '';
     grid.append(...field(t('props.status'), el('select', { id, className: 'mc-select', onchange: (e) => e.target.value && patchSel(t('undo.status'), (m) => ({ status: e.target.value, replies: [...m.replies, statusReply(e.target.value, ST.author)] })) },
       common ? null : el('option', { value: '', selected: true }, t('multi.mixed')), ...STATUSES.map((st) => el('option', { value: st, selected: st === common }, ctx.stname(st)))), id));
+    // the layer of every selected markup at once, as one markup's panel has it (FX.1338); "Mixed" while they differ
+    const lid = fid();
+    const oneLayer = ed.every((m) => (m.layer || '') === (first.layer || ''));
+    const layers = layerSelect(lid, oneLayer ? first.layer : '', async (v) => { const n = v === '\u0001new' ? await askLayerName() : v; if (n === null) { renderProps(); return; } if (n) store.setLayer(n); patchSel(t('undo.layer'), () => ({ layer: n })); });
+    if (!oneLayer) { layers.prepend(el('option', { value: '\u0001mixed', disabled: true }, t('multi.mixed'))); layers.value = '\u0001mixed'; }
+    grid.append(...field(t('props.layer'), layers, lid));
     if (!window.ccPropGrid) grid.append(el('p', { className: 'mc-props-sub' }, t('props.style')));   // the grid has its own Style heading
     grid.append(...styleControls(first.style, (patch) => patchSel(t('undo.style'), (m) => ({ style: { ...m.style, ...patch } })), types));
     wrap.append(grid, ST.notesUi.scopeControl(ed), flatToggle(ed), el('div', { className: 'mc-actions' },

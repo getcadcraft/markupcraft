@@ -1,13 +1,13 @@
 ---
-title: Live TeamWork bilan bitta chizmalar toʻplamini birga koʻrib chiqish
-summary: CadCraft Studioda Live TeamWork seansi davomida MarkupCraftda nima oʻzgaradi: kim qayerda, hammaning belgilari, javoblari va holatlari bir xil toʻplamda, sizning bekor qilishingiz va brauzerdan tarmoq ichida qoʻshilish.
+title: TeamWork bilan bitta chizmalar toʻplamini birga koʻrib chiqish
+summary: CadCraft Studioda TeamWork seansi davomida MarkupCraftda nima oʻzgaradi: kim qayerda, hammaning belgilari, javoblari va holatlari bir xil toʻplamda, sizning bekor qilishingiz va brauzerdan tarmoq ichida qoʻshilish.
 keywords: live, live teamwork, studio live, birga, birgalikda ishlash, birga koʻrib chiqish, seans, jonli ulashish, qoʻshilish, javoblar, holat, punch, bekor qilish, egasi
-from: cbc8f2c1
+from: 5cf8bcae
 ---
 
 ## Nima oʻrganasiz
 
-Bir vaqtda bir nechta kishi bitta chizmalar toʻplamini koʻrib chiqqanda belgilarga nima boʻladi. CadCraft Studio Live TeamWork seansini boshlaydi va unga qoʻshiladi (Jonli ulashish, Qoʻshilish); bu sahifa oʻsha toʻplamning oʻzi haqida.
+Bir vaqtda bir nechta kishi bitta chizmalar toʻplamini koʻrib chiqqanda belgilarga nima boʻladi. CadCraft TeamWork TeamWork seansini boshlaydi va unga qoʻshiladi (Jonli ulashish, Qoʻshilish); bu sahifa oʻsha toʻplamning oʻzi haqida.
 
 ## Hammasi bir vaqtda belgilaydi
 

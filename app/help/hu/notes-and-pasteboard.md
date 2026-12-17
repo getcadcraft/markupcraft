@@ -2,7 +2,7 @@
 title: Jegyzetek, a vázlattábla és a privát jegyzetek
 summary: Tartson vázlatjegyzeteket és pillanatképeket a rajzlap mellett, rejtse el őket egy kapcsolóval, és készítsen olyan jegyzetet, amelyet csak Ön olvashat. Egyik sem nyomtatódik ki, és nem jut el az ügyfélhez.
 keywords: jegyzetek, jegyzetek elrejtése, jegyzetek megjelenítése, vázlatfüzet, vázlattábla, a lapon kívül, pillanatkép, privát jegyzet, titkosított jegyzet, jelmondat, tiszta másolat, ügyfél másolata
-from: 9dc155af
+from: 2d594039
 ---
 
 A munkajegyzeteinek nem kell a rajzon lenniük, és nem kell eljutniuk az ügyfélhez. Háromféle segédeszköz áll rendelkezésére, és ezeket együtt is használhatja.

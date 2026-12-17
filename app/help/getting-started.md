@@ -3,7 +3,7 @@ title: Getting started with MarkupCraft
 summary: Open a plan set, put your first cloud and callout on a sheet, and save a marked-up copy.
 section: start
 order: 10
-keywords: start, first steps, open pdf, review, markup, redline, red pen, plan set, tutorial, quick start
+keywords: start, first steps, open pdf, review, markup, redline, red pen, plan set, tutorial, quick start, list of files, file list, CSV, spreadsheet, file register
 ---
 
 MarkupCraft is for reviewing drawings: you open PDF plan sets, mark them up with clouds, callouts, text, stamps and measurements, track each comment's status, and save a copy of the PDF that any PDF viewer can show.
@@ -49,13 +49,17 @@ You are online. MarkupCraft loads its PDF reader the first time you open a PDF, 
 You are offline. If the bar at the top says "Offline ready", MarkupCraft was saved for offline use in this browser and everything works: opening, marking up, measuring, saving. If it was not, use what has already loaded in this tab and don't reload the page until you are back online. See [Working offline](common:offline).
 :::
 
-**Recent files on the start screen** appear as tiles with a small picture of each file as it looked at its last save; the two buttons beside {{ui:Recent files}} switch to a plain list and back. The pictures stay on this computer, are never sent anywhere, and go when you take a file off the list. {{ui:Add a description}} under a tile or row takes one line of your own words (up to 200 characters); it is kept with that file's entry on this computer only, not written into the file. In Chrome and Edge the list holds the files you open with {{ui:Open}} (and those your computer's file manager hands to the installed app); Firefox and Safari list only the latter. CadCraft Studio lists every file you open there. Press Enter to keep a description, or Escape to leave it as it was. The start screen shows the six newest files and remembers for each app whether you chose tiles or the list. A file not saved since the pictures arrived shows a plain icon until its next save.
+**Recent files on the start screen** appear as tiles with a small picture of each file as it looked at its last save; the two buttons beside {{ui:Recent files}} switch to a plain list and back. The pictures stay on this computer, are never sent anywhere, and go when you take a file off the list. {{ui:Add a description}} under a tile or row takes one line of your own words (up to 200 characters); it is kept with that file's entry on this computer only, not written into the file. In Chrome and Edge the list holds the files you open with {{ui:Open}} (and those your computer's file manager hands to the installed app); Firefox and Safari list only the latter. CadCraft Studio lists every file you open there. Press Enter to keep a description, or Escape to leave it as it was. The start screen shows the six newest files and remembers for each app whether you chose tiles or the list. A file not saved since the pictures arrived shows a plain icon until its next save. In the lab build, {{ui:Save list}} under the list saves recent-files.csv, a spreadsheet file with one line for each file of this app in the recent list: name, folder, size in bytes, last changed, last opened, last saved here and your description. It includes the files past those shown, up to the twenty the app keeps, so it is a list of recent files and not of every file in a folder. In a browser the file is downloaded and the folder column is empty; CadCraft Studio asks where to save it. A file saved as a download has no size. Text that a spreadsheet would run as a formula is kept as text, with an apostrophe in front. A phone's short start card does not show the button.
 
 ## What the app remembers, and what it does not
 
 - **Your markups live in the PDF you save.** Nothing is kept on a server. The app does not save the PDF on its own, but keeps a recovery copy in this browser until you do. Save before you close the tab; the browser asks first if you try to leave with unsaved markups (except on an iPad, see [Review on an iPad or touch screen](topic:review-on-a-tablet)).
 - **Your name, your tool styles and your tool chest** stay in this browser on this computer. Another browser or computer starts fresh, and clearing the browser's site data removes them. See [What stays in this browser](topic:browser-storage).
 - Cloud saving and review sessions shared between people are not available yet.
+
+In the lab build, {{ui:Tour of the screen}} goes over the tools, the page, the pages and lists, Properties, command search and Help, one at a time, on the layout you have. Open it from {{ui:Help}} or from the start card; a part your layout does not show is skipped.
+
+In the lab build, a first start offers a short card: {{ui:Show me around}} opens it, and its second step, {{ui:Choose your layout}}, draws up to four screen layouts with the one in use selected. Pick one and the app changes at once; going on without a pick keeps what you have. The last step offers the {{ui:Tour of the screen}} for the layout you chose. The first thing you draw closes the card, and on a phone the layout step is left out.
 
 ## Where to go next
 

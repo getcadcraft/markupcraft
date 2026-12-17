@@ -2,7 +2,7 @@
 title: Acompanhar RFIs, submittals e diários de obra
 summary: Coloque RFIs, submittals e diários de obra nas folhas, com números, responsáveis, prazos e conversas; filtre o que está atrasado; exporte CSV ou BCF; trabalhe offline e mescle cópias.
 keywords: rfi, pedido de informação, submittal, diário de obra, relatório de obra, diário da obra, construção, atrasado, prazo, atribuídos a mim, conversa, anexo, mesclar, offline, tablet, bcf, csv, obra
-from: 95039c5a
+from: 27b21c06
 ---
 
 A guia {{ui:Obra}} mantém três tipos de registro ao lado das suas marcações. Cada um está vinculado a uma folha; uma RFI ou um submittal também tem um marcador no ponto da folha ao qual se refere.
@@ -50,6 +50,6 @@ Uma mesclagem é uma etapa de desfazer.
 
 ## Limitações
 
-- Os registros ainda não são compartilhados pelo Live TeamWork; use {{ui:Mesclar}}.
+- Os registros ainda não são compartilhados pelo TeamWork; use {{ui:Mesclar}}.
 - Não há equipes, notificações nem projetos na nuvem para registros nesta versão.
 - Páginas excluídas do PDF levam os seus registros junto (a confirmação da página informa quantos são).

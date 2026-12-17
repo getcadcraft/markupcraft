@@ -2,7 +2,7 @@
 title: Notater, opslagstavlen og private notater
 summary: Behold arbejdsnoter og øjebliksbilleder ved siden af arket, skjul dem med én kontakt, og lav et notat, kun du kan læse. Intet af det udskrives eller når kunden.
 keywords: notater, skjul notater, vis notater, kladdeblok, opslagstavle, udenfor siden, øjebliksbillede, privat note, krypteret note, adgangssætning, renset kopi, kundekopi
-from: 9dc155af
+from: 2d594039
 ---
 
 Dine arbejdsnoter behøver ikke ligge på tegningen eller nå kunden. Der er tre former for hjælp her, og du kan bruge dem sammen.

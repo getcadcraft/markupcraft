@@ -2,7 +2,7 @@
 title: Subaybayan ang mga RFI, submittal at daily log
 summary: Ilagay ang mga RFI, submittal at daily log sa mga sheet, kasama ang mga numero, nakatalaga, due date at thread; i-filter ang mga lampas na sa takdang petsa; mag-export ng CSV o BCF; gumana offline at i-merge ang mga kopya.
 keywords: rfi, kahilingan para sa impormasyon, submittal, daily log, field report, talaarawan sa site, konstruksyon, overdue, due date, nakatalaga sa akin, thread, attachment, merge, offline, tablet, bcf, csv, field
-from: 95039c5a
+from: 27b21c06
 ---
 
 Itinatago ng tab na {{ui:Field}} ang tatlong uri ng record sa tabi ng mga markup mo. Bawat isa ay nakakabit sa isang sheet; ang RFI o submittal ay mayroon ding pin sa lugar sa sheet na tinutukoy nito.
@@ -50,6 +50,6 @@ Isang I-undo na hakbang lang ang isang merge.
 
 ## Mga limitasyon
 
-- Hindi pa naibabahagi ng Live TeamWork ang mga record; gamitin ang Merge.
+- Hindi pa naibabahagi ng TeamWork ang mga record; gamitin ang Merge.
 - Walang team, notification o cloud project para sa mga record sa bersyong ito.
 - Kapag binura ang pahina sa PDF, kasama nitong mabubura ang mga record nito (binibilang sila ng kumpirmasyon ng pahina).

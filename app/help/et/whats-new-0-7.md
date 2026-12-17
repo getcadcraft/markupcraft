@@ -33,7 +33,7 @@ Need on muudatused versioonis MarkupCraft 0.7 võrreldes versiooniga 0.6. Suur u
 
 - **0.7 ei ole koodiga allkirjastatud.** Allkirjastamine ja Microsoft Store'i pakett lükkusid versioonile 0.8, sest sertifikaadi kinnitus pole veel tulnud. Kontrolli iga faili kõrval olevat SHA-256 väärtust aadressil getcadcraft.com/download. Windowsis, kui SmartScreen peatab paigaldaja, vali {{ui:Lisateave}}, seejärel {{ui:Käivita siiski}}. Macis vali esmakordsel käivitamisel paremklõpsuga CadCraft Studio ja vali {{ui:Ava}}. CadCraft Studio ei ole veel üheski rakenduste poes ning iPadi ega iPhone'i versiooni veel pole.
 - Nurga- ja kallaloendid jaotises {{ui:Ühikud}} salvestatakse, kuid ükski kast neid veel ei loe.
-- Väljakirjeid ei jagata CadCraft Studio Live-seansil (Live-seansid kannavad ainult märgistusi); too koopiad kokku {{ui:Ühenda}} abil.
+- Väljakirjeid ei jagata CadCraft TeamWork-seansil (Live-seansid kannavad ainult märgistusi); too koopiad kokku {{ui:Ühenda}} abil.
 - Ühendamisel võetakse kirje tervikuna viimati muudetud koopiast: kui kaks inimest muutsid ühe kirje erinevaid välju, võidavad hilisema koopia väljad. Lõimed ja manuste nimed liidetakse kokku.
 - Manused on ainult nimed; failid jäävad sinna, kus need on. Kirjete jaoks ei ole meeskondi, teavitusi ega pilveprojekte ning abilistel pole veel kirjetega töötamise tööriistu.
 - Väljakirjeid testiti brauseris telefoni- ja tahvelarvuti mõõtudes katkestatud võrguga, kuid veel mitte käsitsi päris tahvelarvutil.

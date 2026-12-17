@@ -2,7 +2,7 @@
 title: Notas, área de colagem e notas privadas
 summary: Guardar notas de trabalho e instantâneos junto à folha, ocultá-los com um único interruptor e criar uma nota que só o autor pode ler. Nada disto é impresso nem chega ao cliente.
 keywords: notas, ocultar notas, mostrar notas, bloco de rascunho, área de colagem, fora da página, instantâneo, nota privada, nota cifrada, palavra-passe, cópia limpa, cópia para o cliente
-from: 9dc155af
+from: 2d594039
 ---
 
 As notas de trabalho não têm de estar no desenho nem chegar ao cliente. Há três tipos de ajuda aqui, e podem usar-se em conjunto.

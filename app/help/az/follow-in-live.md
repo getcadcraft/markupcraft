@@ -2,10 +2,10 @@
 title: Live sessiyasında başqa baxıcını izləyin
 summary: Live sessiyasında birinin baxışını izləyin ki, sizinki onunla birlikdə hərəkət etsin və aparıcı hamını izləməyə dəvət etsin.
 keywords: izlə, məni izlə, müəllimi izlə, sinif baxışı, live, live teamwork, iştirakçılar siyahısı, təqdimatçı, aparıcı, baxış, sessiya, tələbələr
-from: be65f7ec
+from: 4d0df2ee
 ---
 
-Live sessiyasında öz baxışınızı həmkarınızınkı ilə izləməsi üçün edə bilərsiniz, məsələn müəllimin sinifə vərəqi göstərərkən. Bu səhifə izləmə barədədir; sessiyanın başlanması və qoşulması CadCraft Studio-da həyata keçirilir, bax: [Live TeamWork ilə bir plan dəstini birlikdə nəzərdən keçirin](topic:work-live).
+Live sessiyasında öz baxışınızı həmkarınızınkı ilə izləməsi üçün edə bilərsiniz, məsələn müəllimin sinifə vərəqi göstərərkən. Bu səhifə izləmə barədədir; sessiyanın başlanması və qoşulması CadCraft Studio-da həyata keçirilir, bax: [TeamWork ilə bir plan dəstini birlikdə nəzərdən keçirin](topic:work-live).
 
 ## Nə edəcəksiniz
 

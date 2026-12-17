@@ -2,7 +2,7 @@
 title: Notes, la zona del costat i notes privades
 summary: Guardeu notes de treball i instantànies al costat del full, amagueu-les amb un sol interruptor i feu una nota que només pugueu llegir vosaltres. Res d'això no s'imprimeix ni arriba al client.
 keywords: notes, amagar notes, mostrar notes, bloc de notes de treball, zona del costat, fora de la pàgina, instantània, nota privada, nota xifrada, contrasenya, còpia neta, còpia per al client
-from: 9dc155af
+from: 2d594039
 ---
 
 Les vostres notes de treball no han d'estar necessàriament sobre el dibuix ni arribar al client. Hi ha tres tipus d'ajuda aquí, i podeu usar-los junts.

@@ -2,7 +2,7 @@
 title: Madokezo, ubao wa kubandika na maelezo ya faragha
 summary: Weka madokezo ya muda na picha kando ya karatasi, yaficha kwa swichi moja, na tengeneza dokezo ambalo wewe peke yako unaweza kulisoma. Hakuna hayo yanayochapishwa wala kumfikia mteja.
 keywords: madokezo, ficha madokezo, onyesha madokezo, kijitabu cha madokezo, ubao wa kubandika, nje ya ukurasa, picha, dokezo la faragha, dokezo lililosimbwa, kaulisiri, nakala safi, nakala ya mteja
-from: 9dc155af
+from: 2d594039
 ---
 
 Madokezo yako ya kazi hayapaswi kuwa juu ya mchoro wala kumfikia mteja. Kuna aina tatu za msaada hapa, na unaweza kuzitumia pamoja.

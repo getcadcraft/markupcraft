@@ -2,7 +2,7 @@
 title: Gjurmo RFI-t, dorëzimet dhe ditarët ditorë
 summary: Vendos RFI-t, dorëzimet dhe ditarët ditorë në fletë, me numra, persona të caktuar, data afati dhe biseda; filtro ato që janë me vonesë; eksporto CSV ose BCF; punon jashtë linje dhe bashko kopjet.
 keywords: rfi, kërkesë për informacion, dorëzim, ditar ditor, raport në terren, ditar pune, ndërtim, me vonesë, data e afatit, caktuar tek unë, bisedë, bashkëngjitje, bashko, jashtë linje, tablet, bcf, csv, terren
-from: 95039c5a
+from: 27b21c06
 ---
 
 Skeda {{ui:Fusha}} mban tre lloje regjistrimesh pranë shënimeve të tua. Secili lidhet me një fletë; një RFI ose një dorëzim ka gjithashtu një shenjë në vendin e fletës ku ka të bëjë.
@@ -50,6 +50,6 @@ Një bashkim është një hap i vetëm zhbërjeje.
 
 ## Kufizime
 
-- Regjistrimet nuk ndahen ende nga Live TeamWork; përdor {{ui:Bashko}}.
+- Regjistrimet nuk ndahen ende nga TeamWork; përdor {{ui:Bashko}}.
 - Nuk ka ekipe, njoftime ose projekte në cloud për regjistrimet në këtë version.
 - Faqet e fshira nga PDF marrin me vete regjistrimet e tyre (konfirmimi i faqes i numëron ato).

@@ -2,7 +2,7 @@
 title: RFI-k, beadványok és napi naplók követése
 summary: RFI-k, beadványok és napi naplók felvétele a rajzlapokra, számokkal, felelősökkel, határidőkkel és szálakkal; a lejárt tételek szűrése; exportálás CSV vagy BCF formátumban; offline munka és másolatok egyesítése.
 keywords: rfi, információkérés, beadvány, napi napló, terepi jelentés, építési napló, építkezés, lejárt, határidő, nekem kiosztva, szál, melléklet, egyesítés, offline, táblagép, bcf, csv, terepi
-from: 95039c5a
+from: 27b21c06
 ---
 
 Az {{ui:Field}} lap három fajta bejegyzést tart nyilván a jelölései mellett. Mindegyik egy rajzlaphoz tartozik; az RFI és a beadvány a rajzlapon arról a helyről is kap egy kitűzőt, amelyre vonatkozik.
@@ -50,6 +50,6 @@ Az egyesítés egy visszavonási lépés.
 
 ## Korlátok
 
-- A bejegyzéseket a Live TeamWork még nem osztja meg; használja a {{ui:Merge}} lehetőséget.
+- A bejegyzéseket a TeamWork még nem osztja meg; használja a {{ui:Merge}} lehetőséget.
 - Ebben a verzióban nincsenek csapatok, értesítések vagy felhőprojektek a bejegyzésekhez.
 - A PDF-ből törölt oldalak magukkal viszik a bejegyzéseiket (az oldaltörlés megerősítése megszámolja őket).

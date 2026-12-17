@@ -2,7 +2,7 @@
 title: Notas, die plakbord en privaat notas
 summary: Hou skrapnotas en momentopnames langs die blad, verberg hulle met een skakelaar, en maak 'n nota wat net jy kan lees. Niks hiervan word gedruk of bereik die kliënt nie.
 keywords: notas, verberg notas, wys notas, skrapblok, plakbord, plak bord, buite die bladsy, momentopname, privaat nota, versleutelde nota, wagfrase, skoon kopie, kliëntkopie
-from: 9dc155af
+from: 2d594039
 ---
 
 Jou werknotas hoef nie op die tekening te staan of die kliënt te bereik nie. Daar is drie soorte hulp hier, en jy kan hulle saam gebruik.

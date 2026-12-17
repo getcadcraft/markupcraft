@@ -2,7 +2,7 @@
 title: Följ upp RFI:er, inlämningar och dagbok
 summary: Lägg RFI:er, inlämningar och dagboksposter på bladen, med nummer, ansvariga, förfallodatum och trådar; filtrera det som är försenat; exportera CSV eller BCF; arbeta offline och slå ihop kopior.
 keywords: rfi, begäran om information, inlämning, dagbok, fältrapport, byggdagbok, byggande, försenad, förfallodatum, tilldelade mig, tråd, bilaga, slå ihop, offline, surfplatta, bcf, csv, fält
-from: 95039c5a
+from: 27b21c06
 ---
 
 Fliken {{ui:Fält}} håller tre typer av poster bredvid dina markeringar. Varje post är kopplad till ett blad; en RFI eller en inlämning har också en nål på den plats på bladet som den gäller.
@@ -50,6 +50,6 @@ En sammanslagning är ett steg i {{ui:Ångra}}.
 
 ## Begränsningar
 
-- Poster delas ännu inte via Live TeamWork; använd Slå ihop.
+- Poster delas ännu inte via TeamWork; använd Slå ihop.
 - Det finns inga team, aviseringar eller molnprojekt för poster i den här versionen.
 - Sidor som tas bort från PDF-filen tar med sig sina poster (sidbekräftelsen räknar dem).
