@@ -15,9 +15,10 @@
 
 import { wrapText, textWidth } from './font.js';
 import { cleanFace } from './font-faces.js';
-import { measure, measureArea } from './units.js';
+import { measureAny, measureAreaAny } from './units.js';
 import { t, locale } from './i18n.js';
 import { arcThrough, arcBeziers, angleAt, angleArc, formatAngle } from './arcs.js';
+import { hatchPath, cleanHatch } from './hatch.js';
 import { ringArea as area } from './geom2d.js';   // shared helpers (0.11 PERF.74; tools/perf/util-copies.mjs)
 export { area };
 
@@ -122,6 +123,41 @@ export function arrowHead(from, tip, w) {
   };
 }
 
+/**
+ * The little picture beside a legend row (WB.4): an arrow reads as an arrow, a line as a line, a circle for a count, and so on.
+ * `at(x, y)` maps the legend's reading frame (x right, y down) to user space; the swatch fills x..x+w, y..y+h of it.
+ */
+export function legendSwatch(row, at, x, y, w, h) {
+  const c = row.color, type = row.type;
+  const p = (fx, fy) => at(x + fx * w, y + fy * h);
+  const path = (d, o = {}) => ({ k: 'path', d, stroke: c, fill: null, w: 1.2, alpha: 1, falpha: 1, cap: 'round', join: 'round', blend: null, ...o });
+  const solid = (d, o = {}) => path(d, { w: 0.6, fill: c, falpha: 0.35, cap: 'butt', join: 'miter', ...o });
+  const line = (a, b, o) => path([['M', a[0], a[1]], ['L', b[0], b[1]]], o);
+  const poly = (list, closed) => P.poly(list.map(([fx, fy]) => p(fx, fy)), closed);
+  const bbox = () => { const a = p(0, 0), b = p(1, 1); return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])]; };
+  switch (type) {
+    case 'arrow': {
+      const a = p(0.02, 0.5), tip = p(0.98, 0.5), base = p(0.62, 0.5), t1 = p(0.6, 0.05), t2 = p(0.6, 0.95);
+      return [line(a, base, { cap: 'butt' }), path([['M', tip[0], tip[1]], ['L', t1[0], t1[1]], ['L', t2[0], t2[1]], ['Z']], { fill: c, w: 0.6, join: 'miter' })];
+    }
+    case 'line': return [line(p(0.02, 0.5), p(0.98, 0.5))];
+    case 'highlight': return [line(p(0.02, 0.5), p(0.98, 0.5), { w: Math.max(2, h * 0.7), alpha: 0.45, cap: 'butt', blend: 'multiply' })];
+    case 'measure': {
+      const a = p(0.04, 0.5), b = p(0.96, 0.5), t1 = [p(0.04, 0.1), p(0.04, 0.9)], t2 = [p(0.96, 0.1), p(0.96, 0.9)];
+      return [path([['M', a[0], a[1]], ['L', b[0], b[1]], ['M', t1[0][0], t1[0][1]], ['L', t1[1][0], t1[1][1]], ['M', t2[0][0], t2[0][1]], ['L', t2[1][0], t2[1][1]]], { cap: 'butt' })];
+    }
+    case 'polyline': case 'pen': return [path(poly([[0.02, 0.85], [0.35, 0.15], [0.65, 0.85], [0.98, 0.15]], false))];
+    case 'arc': { const a = p(0.04, 0.9), m = p(0.5, 0.0), b = p(0.96, 0.9); return [path([['M', a[0], a[1]], ['C', a[0] + (m[0] - a[0]) * 0.9, a[1] + (m[1] - a[1]) * 0.9, b[0] + (m[0] - b[0]) * 0.9, b[1] + (m[1] - b[1]) * 0.9, b[0], b[1]]])]; }
+    case 'angle': return [path(poly([[0.04, 0.1], [0.2, 0.9], [0.96, 0.9]], false), { join: 'miter' })];
+    case 'ellipse': return [solid(P.ellipse(bbox()))];
+    case 'count': { const o = p(0.5, 0.5), r = Math.min(w, h) * 0.5; return [solid(P.circle(o[0], o[1], r), { falpha: 1 })]; }
+    case 'polygon': case 'area': case 'space': return [solid(poly([[0.1, 0.9], [0.0, 0.4], [0.45, 0.0], [1.0, 0.25], [0.9, 0.9]], true))];
+    case 'cloud': case 'cloudrect': { const b = bbox(); return [path(cloudPath([[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], Math.max(2, w / 4)), { w: 0.9 })]; }
+    case 'note': return [solid(P.rect(bbox()), { falpha: 1 })];
+    default: return [solid(P.rect(bbox()))];
+  }
+}
+
 /** Where a callout's leader meets its box: the middle of the box side nearest the knee. */
 export function calloutAttach(rect, knee) {
   const [x0, y0, x1, y1] = rect;
@@ -154,6 +190,17 @@ export function shapes(m, env = {}) {
   const out = [];
   const pts = m.pts || [];
   const labelBack = s.labelBack !== false;   // false = the value drawn with no paper patch behind it (FX.715)
+  // a hatch (WB.1): the fill colour as lines clipped to the outline (plus a faint tint, so a click inside still picks the shape)
+  const hatchId = cleanHatch(s.hatch);
+  const fillItems = (d, extra = {}) => {
+    const solid = fillItem(d);
+    if (!solid) return [];
+    if (!hatchId) return [{ ...solid, ...extra }];
+    const rings = flatten(d).filter((sp) => sp.pts.length > 2).map((sp) => sp.pts);
+    const hd = hatchPath(rings, hatchId, s.hatchGap || 6);
+    const tint = { ...solid, falpha: 0.08 * (s.opacity ?? 1), ...extra };
+    return hd.length ? [tint, { k: 'path', d: hd, stroke: s.fill, fill: null, w: Math.max(0.3, s.hatchWidth || 0.7), alpha: s.opacity ?? 1, falpha: 1, cap: 'butt', join: 'miter', blend: null, nopick: true }] : [{ ...solid, ...extra }];
+  };
   const fillItem = (d) => (s.fill ? { k: 'path', d, stroke: null, fill: s.fill, w: 0, alpha: 1, falpha: (s.fillOpacity ?? 1) * (s.opacity ?? 1), cap: 'butt', join: 'miter', blend: null } : null);
   // the text style of a markup (FX.960): face (helv | times | courier), bold, italic: measured and drawn the same everywhere
   const face = cleanFace(s.face), italic = s.italic === true, tbold = s.bold === true;
@@ -188,8 +235,7 @@ export function shapes(m, env = {}) {
       const shown = rows.length > fit ? rows.slice(0, Math.max(0, fit - 1)) : rows;
       shown.forEach((r, i) => {
         const y = pad * 0.6 + size * 1.8 + i * lh;
-        const sw = box(pad, y + lh * 0.2, pad + size * 1.6, y + lh * 0.75);
-        out.push({ k: 'path', d: P.rect(sw), stroke: r.color, fill: r.color, w: 0.6, alpha: 1, falpha: 0.35, cap: 'butt', join: 'miter', blend: null });
+        out.push(...legendSwatch(r, at, pad, y + lh * 0.2, size * 1.6, lh * 0.55));   // WB.4: the shape the markup really has
         out.push({ ...textItem(box(pad + size * 2.2, y, f.W - pad - size * 3, y + lh), [r.label], size, { align: 'left', valign: 'middle', pad: 0 }), color: s.color });
         out.push({ ...textItem(box(f.W - pad - size * 3, y, f.W - pad, y + lh), [String(r.n)], size, { bold: true, align: 'right', valign: 'middle', pad: 0 }), color: s.color });
       });
@@ -252,13 +298,13 @@ export function shapes(m, env = {}) {
     }
     case 'rect': case 'ellipse': {
       const d = m.type === 'rect' ? P.rect(m.rect) : P.ellipse(m.rect);
-      const f = fillItem(d); if (f) out.push(f);
+      out.push(...fillItems(d));
       if (s.width > 0) out.push(stroke(d, s, { join: 'miter', cap: 'butt' }));
       break;
     }
     case 'polygon': {
       const d = P.poly(pts, true);
-      const f = fillItem(d); if (f) out.push(f);
+      out.push(...fillItems(d));
       out.push(stroke(d, s));
       break;
     }
@@ -267,7 +313,7 @@ export function shapes(m, env = {}) {
       const arcLen = Math.max(4, s.arc || s.width * 6 + 8);
       const d = cloudPath(ring, arcLen);
       if (!d.length) break;
-      const f = fillItem(d); if (f) out.push(f);
+      out.push(...fillItems(d));
       out.push(stroke(d, s));
       break;
     }
@@ -337,11 +383,12 @@ export function shapes(m, env = {}) {
       if (pts.length < 2) break;
       // the outline and its cut-outs (0.4 K8) in one path, filled even-odd so the cut-outs stay open
       const d = [...P.poly(pts, true), ...(m.holes || []).flatMap((h) => P.poly(h, true))];
-      const f = fillItem(d); if (f) out.push({ ...f, rule: 'evenodd' });
+      out.push(...fillItems(d, { rule: 'evenodd' }));
       out.push(stroke(d, s, { join: 'miter' }));
       if (pts.length < 3) break;
-      const v = measureArea(pts, env.cal, m.holes);
-      const lines = env.cal ? [v.area, t('area.perimeter', { v: v.perimeter })] : [m.text || t('status.scale.none')];
+      const v = measureAreaAny(pts, env.cal, m.holes);   // WB.5: no scale yet → sheet points, marked not to scale
+      const typed = (m.text || '').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 4);   // WB.5
+      const lines = typed.length ? typed : [v.area, t('area.perimeter', { v: v.perimeter })];
       const c = centroid(pts);
       out.push(...labelItems(c, lines, s.fontSize, m.rot || 0, s.color, s.opacity ?? 1, labelBack, fxOf(s)));
       break;
@@ -374,7 +421,7 @@ export function shapes(m, env = {}) {
       for (const p of [a, b]) d.push(['M', p[0] - uy * tk, p[1] + ux * tk], ['L', p[0] + uy * tk, p[1] - ux * tk]);
       for (const p of [a, b]) { const dx = (ux - uy) * tk * 0.7, dy = (uy + ux) * tk * 0.7; d.push(['M', p[0] - dx, p[1] - dy], ['L', p[0] + dx, p[1] + dy]); }
       out.push(stroke(d, s, { cap: 'butt' }));
-      const label = env.cal ? measure(len, env.cal) : (m.text || t('status.scale.none'));
+      const label = (m.text || '').trim() || measureAny(len, env.cal);   // WB.5: a typed value replaces the measured one
       const size = s.fontSize;
       const w = textWidth(label, size, tbold, face, italic) + 6, h = size * 1.3;
       let cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2;

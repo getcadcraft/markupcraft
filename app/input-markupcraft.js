@@ -74,6 +74,8 @@ export const COMMANDS = [
   C('tool.angle', 'measure', 'bi-triangle', TL('angle'), { defKeys: ['X'] }),
   C('tool.area', 'measure', 'bi-bounding-box', TL('area'), { defKeys: ['Q'] }),
   C('tool.count', 'measure', 'bi-hash', TL('count'), { defKeys: ['U'] }),
+  C('tool.lengthnote', 'measure', 'bi-chat-square-text', TL('lengthnote')),   // WB.5
+  C('tool.areanote', 'measure', 'bi-chat-square-text', TL('areanote')),
 
   C('edit.undo', 'edit', 'bi-arrow-counterclockwise', A('undo'), { defKeys: ['Ctrl+Z'] }),
   C('edit.redo', 'edit', 'bi-arrow-clockwise', A('redo'), { defKeys: ['Ctrl+Y', 'Ctrl+Shift+Z'] }),
@@ -158,7 +160,7 @@ const RIBBON_TABS = [
   ]),
   rtab('r-measure', [
     ['r-scale', [lg('tool.calibrate')]],
-    ['r-measure', [lg('tool.measure'), lg('tool.area'), sm('tool.angle'), sm('tool.count')]],
+    ['r-measure', [lg('tool.measure'), lg('tool.area'), sm('tool.angle'), sm('tool.count'), sm('tool.lengthnote'), sm('tool.areanote')]],
   ]),
   rtab('r-edit', [
     ['r-clipboard', [lg('edit.paste'), sm('edit.cut'), sm('edit.copy'), sm('edit.duplicate'), sm('edit.paste-in-place'), sm('edit.paste-picture'), sm('edit.insert-picture'), sm('edit.my-objects'), sm('edit.copy-area'), sm('edit.line-up'), sm('edit.save-stamp'), sm('edit.clean-pen'), sm('edit.delete')]],
@@ -191,7 +193,7 @@ const RIBBON_LABELS = {
   'tool.line': 'tool.line', 'tool.arrow': 'tool.arrow', 'tool.arc': 'tool.arc', 'tool.rect': 'tool.rect', 'tool.ellipse': 'tool.ellipse',
   'tool.polyline': 'tool.polyline', 'tool.polygon': 'tool.polygon', 'tool.cloudrect': 'tool.cloudrect', 'tool.cloud': 'tool.cloud',
   'tool.callout': 'tool.callout', 'tool.text': 'tool.text', 'tool.note': 'tool.note', 'tool.stamp': 'tool.stamp', 'tool.calibrate': 'tool.calibrate',
-  'tool.measure': 'tool.measure', 'tool.angle': 'tool.angle', 'tool.area': 'tool.area', 'tool.count': 'tool.count',
+  'tool.measure': 'tool.measure', 'tool.angle': 'tool.angle', 'tool.area': 'tool.area', 'tool.count': 'tool.count', 'tool.lengthnote': 'tool.lengthnote', 'tool.areanote': 'tool.areanote',
   'edit.paste': 'tool.paste', 'edit.cut': 'menu.cut', 'edit.copy': 'tool.copy', 'edit.duplicate': 'menu.duplicate', 'edit.paste-in-place': 'menu.paste_in_place',
   'edit.paste-picture': L('picture'), 'edit.insert-picture': 'menu.insert_picture', 'edit.my-objects': 'menu.my_objects', 'edit.copy-area': 'menu.copy_area', 'edit.line-up': 'menu.line_up', 'edit.save-stamp': 'menu.save_stamp', 'edit.delete': 'menu.delete', 'edit.select-all': 'menu.select_all', 'edit.select-none': 'menu.select_none', 'edit.find': L('find'),
   'panel.list': 'tab.list', 'panel.punch': 'tab.punch', 'panel.field': 'tab.field', 'panel.chest': 'tab.chest', 'panel.compare': 'tab.compare', 'panel.props': 'tab.props',
@@ -219,7 +221,7 @@ export const STYLES = {
       m('view', ['view.prev', 'view.next', 'view.page-mode', 'view.notes-toggle', '-', 'view.zoom-in', 'view.zoom-out', 'view.fit-page', 'view.fit-width', '-', 'view.turn-ccw', 'view.turn-cw', '-', 'tool.pan']),
       m('document', ['pages.rotate-cw', 'pages.rotate-ccw', 'pages.move-up', 'pages.move-down', '-', 'pages.insert-pdf', 'pages.replace', 'pages.insert-blank', 'pages.delete', 'pages.extract', '-', 'pages.ocr', 'pages.slip-sheet', 'pages.batch-links', 'pages.client-review', 'view.takeoff']),
       m('markup', ['tool.select', 'select.box', 'select.ellipse', 'select.lasso', 'tool.content', 'tool.seltext', 'tool.fill', '-', 'tool.pen', 'tool.highlight', 'tool.line', 'tool.arrow', 'tool.arc', 'tool.rect', 'tool.ellipse', 'tool.polyline', 'tool.polygon', '-', 'tool.cloudrect', 'tool.cloud', '-', 'tool.callout', 'tool.text', 'tool.note', 'tool.stamp']),
-      m('measure', ['tool.calibrate', '-', 'tool.measure', 'tool.angle', 'tool.area', 'tool.count']),
+      m('measure', ['tool.calibrate', '-', 'tool.measure', 'tool.angle', 'tool.area', 'tool.count', 'tool.lengthnote', 'tool.areanote']),
       m('review', REVIEW_MENU),
       m('window', ['panel.props', 'panel.list', 'panel.punch', 'panel.field', 'panel.chest', 'panel.compare']),
     ],

@@ -11,7 +11,9 @@ import { ARC_METHODS } from './arc-tool.js';
 import { sizeText } from './pagesize.js';
 import { fieldOk } from './columns.js';
 import { linkTarget } from './link.js';
-import { measure, measureArea } from './units.js';
+import { measure, measureAny, measureAreaAny } from './units.js';
+import { legendKinds, cleanLegendFilter } from './legend.js';
+import { rotatePatch, rotateCenter, turnable } from './rotate.js';
 import { formatAngle, angleAt, arcThrough, arcLength } from './arcs.js';
 
 export function mountProps(ctx) {
@@ -106,6 +108,47 @@ export function mountProps(ctx) {
     box.append(el('p', { className: 'mc-note' }, t('props.sheet.note')));
   }
 
+  /** WB.2: turn the markups by any angle about the middle of them all (one undo step). */
+  function rotateList(list, deg) {
+    const ed = list.filter((m) => !m.locked && turnable(m));
+    if (!ed.length || !Number.isFinite(deg) || deg === 0) return false;
+    if (ed.length === 1 && turnable(ed[0]) === 'orbit') { status(t('rotate.upright')); return false; }
+    const c = rotateCenter(ed);
+    store.change(t('undo.rotate', { n: ed.length, deg: Math.round(deg * 100) / 100 }), (tx) => { for (const m of ed) { const p = rotatePatch(m, deg, c); if (p) tx.update(m.id, p); } });
+    status(t('rotate.done', { n: ed.length, deg: Math.round(deg * 100) / 100 }));
+    refreshAll();
+    return true;
+  }
+  function rotateControls(list) {
+    if (!list.some((m) => !m.locked && turnable(m))) return null;
+    const id = fid();
+    const num = el('input', { type: 'number', id, className: 'mc-input mc-num', min: '-360', max: '360', step: '0.5', value: '15', dataset: { rotateBy: '' }, 'aria-label': t('rotate.by') });
+    const go = (sign) => { const v = parseFloat(num.value); if (Number.isFinite(v)) rotateList(list, sign * v); };
+    const btn = (sign, icon, label) => el('button', { type: 'button', className: 'btn-icon-cc', dataset: { rotate: sign > 0 ? 'ccw' : 'cw' }, 'aria-label': label, title: label, onclick: () => go(sign) }, el('i', { className: 'bi bi-' + icon, 'aria-hidden': 'true' }));
+    return el('div', { className: 'span mc-rotate' }, el('label', { for: id, className: 'mc-k' }, t('rotate.by')),
+      el('span', { className: 'mc-row' }, num, btn(1, 'arrow-counterclockwise', t('rotate.ccw')), btn(-1, 'arrow-clockwise', t('rotate.cw'))),
+      el('p', { className: 'mc-note' }, t('rotate.note')));
+  }
+
+  /** WB.3: leave kinds, layers or names out of a legend. */
+  function legendFilterControls(m) {
+    const kinds = legendKinds(store.all(), { sheet: m.sheet, scope: m.legend?.scope, name: (x) => ctx.tname(x.type) });
+    const f = m.legend?.filter || { types: [], layers: [], text: '' };
+    const set = (next) => { const filter = cleanLegendFilter(next); store.change(t('undo.legend.edit'), (tx) => tx.update(m.id, { legend: { scope: m.legend?.scope === 'set' ? 'set' : 'sheet', ...(filter ? { filter } : {}) } })); refreshAll(); };
+    const toggle = (key, value, on) => { const list = new Set(f[key] || []); if (on) list.add(value); else list.delete(value); set({ ...f, [key]: [...list] }); };
+    const box = (key, value, label, n) => el('label', { className: 'mc-radio mc-legend-skip', dataset: { legendSkip: key + ':' + value } },
+      el('input', { type: 'checkbox', checked: (f[key] || []).includes(value), onchange: (e) => toggle(key, value, e.target.checked) }), ' ', label + ' (' + n + ')');
+    const tid = fid();
+    const wrap = el('div', { className: 'span mc-legend-filter' },
+      el('p', { className: 'mc-props-sub' }, t('legend.filter')),
+      el('p', { className: 'mc-note' }, t('legend.filter.note')),
+      ...kinds.types.map((k) => box('types', k.type, k.name, k.n)),
+      ...(kinds.layers.some((l) => l.layer) ? [el('p', { className: 'mc-k' }, t('legend.filter.layers')), ...kinds.layers.map((l) => box('layers', l.layer, l.layer || t('legend.filter.no_layer'), l.n))] : []),
+      el('label', { for: tid, className: 'mc-k' }, t('legend.filter.text')),
+      el('input', { type: 'text', id: tid, className: 'mc-input', maxlength: '120', value: f.text || '', placeholder: t('legend.filter.text.hint'), onchange: (e) => set({ ...f, text: e.target.value }) }));
+    return wrap;
+  }
+
   function markupProps(m) {
     const wrap = el('div', {});
     const env = envOf(m);
@@ -153,12 +196,18 @@ export function mountProps(ctx) {
       id = fid();
       grid.append(...field(t('legend.title.field'), el('input', { type: 'text', id, className: 'mc-input', maxlength: '60', value: m.label, onchange: (e) => upd(t('undo.legend.edit'), { label: e.target.value.trim().slice(0, 60) }) }), id));
       id = fid();
-      grid.append(...field(t('legend.scope'), el('select', { id, className: 'mc-select', onchange: (e) => upd(t('undo.legend.edit'), { legend: { scope: e.target.value } }) },
+      grid.append(...field(t('legend.scope'), el('select', { id, className: 'mc-select', onchange: (e) => upd(t('undo.legend.edit'), { legend: { ...(m.legend || {}), scope: e.target.value } }) },
         el('option', { value: 'sheet', selected: m.legend?.scope !== 'set' }, t('legend.scope.sheet')), el('option', { value: 'set', selected: m.legend?.scope === 'set' }, t('legend.scope.set'))), id));
+      grid.append(legendFilterControls(m));
     }
     if (m.type === 'space') {
       id = fid();
       grid.append(...field(t('space.name.field'), el('input', { type: 'text', id, className: 'mc-input', maxlength: '60', value: m.label, onchange: (e) => { const v = e.target.value.trim().slice(0, 60); if (v) upd(t('undo.space.rename'), { label: v }); else renderProps(); } }), id));
+    }
+    if (m.type === 'measure' || m.type === 'area') {   // WB.5: say the value instead of measuring it
+      id = fid();
+      grid.append(el('label', { for: id, className: 'mc-k span' }, t(m.type === 'area' ? 'props.override.area' : 'props.override')),
+        el('textarea', { id, className: 'mc-input span', rows: m.type === 'area' ? '2' : '1', maxlength: '200', dataset: { override: '' }, placeholder: t('props.override.hint'), value: m.text, onchange: (e) => upd(t('undo.override'), { text: e.target.value.slice(0, 200) }) }));
     }
     if (m.type === 'count') {
       id = fid();
@@ -173,6 +222,7 @@ export function mountProps(ctx) {
     grid.append(el('label', { for: id, className: 'mc-k span' }, m.type === 'note' ? t('props.note') : t('props.comment')), el('textarea', { id, className: 'mc-input span', rows: '3', value: m.comment, onchange: (e) => upd(t('undo.comment'), { comment: e.target.value }) }));
     if (!window.ccPropGrid) grid.append(el('p', { className: 'mc-props-sub' }, t('props.style')));   // the grid has its own Style heading
     grid.append(...styleControls(m.style, (patch) => upd(t('undo.style'), { style: { ...m.style, ...patch } }), [m.type]));
+    const rc = rotateControls([m]); if (rc) grid.append(rc);   // WB.2
     wrap.append(grid, ctx.threadSection(m));
     // punch item
     const pg = el('div', { className: 'mc-props' });
@@ -214,8 +264,11 @@ export function mountProps(ctx) {
   const spaceRow = (m) => { const v = hasSpaces() ? markupSpace(m) : ''; return v ? [[t('filter.space'), v]] : []; };
   function valueRows(m) {
     const cal = envOf(m).cal;
-    if (m.type === 'measure') return [[t('value.length'), cal ? measure(Math.hypot(m.pts[1][0] - m.pts[0][0], m.pts[1][1] - m.pts[0][1]), cal) : t('value.no_scale')]];
-    if (m.type === 'area') { const v = measureArea(m.pts, cal, m.holes); return cal ? [[t('value.area'), v.area], [t('value.perimeter'), v.perimeter], ...(m.holes?.length ? [[t('value.cutouts'), String(m.holes.length)]] : [])] : [[t('value.area'), t('value.no_scale')]]; }
+    const typed = (m.type === 'measure' || m.type === 'area') ? (m.text || '').split('\n').map((x) => x.trim()).filter(Boolean).join(' · ') : '';   // WB.5: a typed value replaces the measured one
+    if (m.type === 'callout' && m.dim) { const x = (m.text || '').split('\n').map((l) => l.trim()).filter(Boolean).join(' · '); return x ? [[t(m.dim === 'area' ? 'value.area' : 'value.length'), x]] : []; }   // WB.5 dimension note
+    if (typed) return [[t(m.type === 'area' ? 'value.area' : 'value.length'), typed]];
+    if (m.type === 'measure') return [[t('value.length'), measureAny(Math.hypot(m.pts[1][0] - m.pts[0][0], m.pts[1][1] - m.pts[0][1]), cal)]];
+    if (m.type === 'area') { const v = measureAreaAny(m.pts, cal, m.holes); return [[t('value.area'), v.area], [t('value.perimeter'), v.perimeter], ...(m.holes?.length ? [[t('value.cutouts'), String(m.holes.length)]] : [])]; }
     if (m.type === 'count') return [[t('value.count'), String(m.pts.length)], ...spaceRow(m)];
     if (m.type === 'angle' && m.pts.length === 3) return [[t('value.angle'), formatAngle(angleAt(...m.pts))]];
     if (m.type === 'arc' && m.pts.length === 3) { const a = arcThrough(...m.pts); return [[t('value.length'), cal && a ? measure(arcLength(a), cal) : t('value.no_scale')]]; }
@@ -223,9 +276,12 @@ export function mountProps(ctx) {
   }
   /** The value as one line, for lists, CSV and BCF. */
   function valueOf(m) {
+    if (m.type === 'callout' && m.dim) return valueRows(m)[0]?.[1] || '';   // WB.5
     if (m.type === 'count') return t('value.count.line', { group: m.label || t('count.default'), n: m.pts.length });
+    if ((m.type === 'area' || m.type === 'measure') && (m.text || '').trim()) return valueRows(m)[0][1];   // WB.5
     if (m.type === 'area') { const r = valueRows(m); return r.length === 2 ? t('value.area.line', { area: r[0][1], perimeter: r[1][1] }) : ''; }
-    if (m.type === 'measure' || m.type === 'arc') return envOf(m).cal ? valueRows(m)[0]?.[1] || '' : '';
+    if (m.type === 'measure') return valueRows(m)[0]?.[1] || '';
+    if (m.type === 'arc') return envOf(m).cal ? valueRows(m)[0]?.[1] || '' : '';
     if (m.type === 'angle') return valueRows(m)[0]?.[1] || '';
     return '';
   }
@@ -250,6 +306,7 @@ export function mountProps(ctx) {
     grid.append(...field(t('props.layer'), layers, lid));
     if (!window.ccPropGrid) grid.append(el('p', { className: 'mc-props-sub' }, t('props.style')));   // the grid has its own Style heading
     grid.append(...styleControls(first.style, (patch) => patchSel(t('undo.style'), (m) => ({ style: { ...m.style, ...patch } })), types));
+    const rc = rotateControls(ed); if (rc) grid.append(rc);   // WB.2
     wrap.append(grid, ST.notesUi.scopeControl(ed), flatToggle(ed), el('div', { className: 'mc-actions' },
       el('button', { type: 'button', className: 'btn-line btn-sm-cc', onclick: () => ctx.addToPunch() }, t('punch.add.one')),
       el('button', { type: 'button', className: 'btn-line btn-sm-cc', title: t('stamp.save.title'), dataset: { saveStamp: '' }, onclick: () => ctx.saveStamp() }, t('stamp.save')),
@@ -283,5 +340,5 @@ export function mountProps(ctx) {
       onclick: async () => { if (await baseUi.putIntoPage(list)) { ST.sel = new Set(); refreshAll(); } } }, t('base.into'));
   }
 
-  return { renderProps, punchFields, valueOf, setFlat };
+  return { renderProps, punchFields, valueOf, setFlat, rotateList };
 }

@@ -193,6 +193,29 @@ export function measureArea(pts, cal, holes = []) {
   return { area: formatArea(area * cal.mmPerPt * cal.mmPerPt, cal.unit), perimeter: formatLength(perimeter * cal.mmPerPt, cal.unit) };
 }
 
+/**
+ * WB.5: a sheet with no scale yet. A length or area still draws; its value is shown in the sheet's own units (PDF points,
+ * 72 to the inch) and marked "not to scale". The geometry is all that is kept, so the shown value is recomputed from
+ * whatever calibration the sheet has when it is drawn (a typed value in `text` still wins).
+ */
+const ptNum = (v) => (Math.abs(v) >= 100 ? String(Math.round(v)) : String(Number(v.toFixed(2))));
+export const formatPoints = (pt) => (Number.isFinite(pt) ? t('len.pt', { v: ptNum(pt) }) : '');
+export const formatAreaPoints = (pt2) => (Number.isFinite(pt2) ? t('area.sq_pt', { v: ptNum(pt2) }) : '');
+/** A length in points → display string: scaled under a calibration, else points marked not to scale. */
+export function measureAny(ptLength, cal) {
+  if (cal && cal.mmPerPt > 0) return measure(ptLength, cal);
+  return Number.isFinite(ptLength) ? t('scale.nts.value', { v: formatPoints(ptLength) }) : '';
+}
+/** An area markup's { area, perimeter } strings: scaled under a calibration, else in points marked not to scale. */
+export function measureAreaAny(pts, cal, holes = []) {
+  if (cal && cal.mmPerPt > 0) return measureArea(pts, cal, holes);
+  if (!pts || pts.length < 3) return { area: '', perimeter: '' };
+  let { area, perimeter } = polygonAreaPerimeter(pts);
+  for (const h of holes || []) { const c = polygonAreaPerimeter(h); area -= c.area; perimeter += c.perimeter; }
+  area = Math.max(0, area);
+  return { area: t('scale.nts.value', { v: formatAreaPoints(area) }), perimeter: t('scale.nts.value', { v: formatPoints(perimeter) }) };
+}
+
 /** Is a calibration object well-formed? (used on data read from files and imports) */
 export function validCalibration(c) {
   return !!c && typeof c === 'object' && Number.isFinite(c.mmPerPt) && c.mmPerPt > 0 && c.mmPerPt < 1e7 && !!UNIT_MM[c.unit];

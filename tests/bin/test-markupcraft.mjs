@@ -25,6 +25,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { register } from 'node:module';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -37,6 +38,18 @@ const TOOLS = path.join(ROOT, 'tools/markupcraft-test/node_modules');
 if (!fs.existsSync(path.join(TOOLS, 'pdfjs-dist'))) { console.error('Run (cd tools/markupcraft-test && npm install) first.'); process.exit(2); }
 if (!fs.existsSync(PLAN)) { console.error('Missing test drawing: ' + PLAN); process.exit(2); }
 
+// The app's files say '../../../js/x.js' for a shared script (the website's rewrite sends that to the shared folder; the old assets/js/ folder
+// is closed since 2026-12-08). Node has no rewrite, so a resolve hook sends the same address to the tree's assets/scripts/ (the lab's copy).
+const SHARED = path.join(ROOT, 'public_html/assets/scripts');
+register('data:text/javascript,' + encodeURIComponent(`
+  import { pathToFileURL } from 'node:url';
+  const SHARED = ${JSON.stringify(SHARED)};
+  export async function resolve(spec, ctx, next) {
+    const at = spec.indexOf('/js/');
+    if (spec.startsWith('../') && at > 0 && !spec.includes('/js/', at + 1) && spec.endsWith('.js') && ctx.parentURL && ctx.parentURL.includes('/assets/apps/')) return next(pathToFileURL(SHARED + '/' + spec.slice(at + 4)).href, ctx);
+    return next(spec, ctx);
+  }
+`));
 const imp = (f) => import(pathToFileURL(path.join(APP, f)).href);
 const pdfjs = await import(pathToFileURL(path.join(TOOLS, 'pdfjs-dist/legacy/build/pdf.mjs')).href);
 const PDFLib = await import(pathToFileURL(path.join(ROOT, 'public_html/assets/vendor/pdf-lib/current/pdf-lib.esm.js')).href);
@@ -211,7 +224,7 @@ for (const m of all) {
   ok(bw[0] < -5 && bc[0] < -5 && near(bw[0], bc[0], 1), 'outward for both windings', [bw, bc]);
   const lab = shapesM.shapes(all[14], { cal: quarter }).find((i) => i.k === 'text');
   ok(lab.lines[0] === `16'-0"`, 'measure label from the sheet scale', lab.lines);
-  ok(shapesM.shapes(all[14], {}).find((i) => i.k === 'text').lines[0] === 'Not calibrated', 'measure without a scale says so');
+  ok(shapesM.shapes(all[14], {}).find((i) => i.k === 'text').lines[0] === '288 pt (not to scale)', 'measure without a scale: the length in sheet points, marked not to scale (WB.5; was "Not calibrated")');
   {   // FX.715: a value with no paper patch behind it (style.labelBack false)
     const withBack = shapesM.shapes(all[14], { cal: quarter });
     const bare = shapesM.shapes({ ...all[14], style: { ...all[14].style, labelBack: false } }, { cal: quarter });
@@ -783,7 +796,7 @@ section('Area and count');
   ok(units.formatArea(92903.04 * 2.5, 'ft') === '2.50 sq ft' && units.formatArea(645.16 * 3, 'in') === '3.0 sq in', 'area units follow the length unit');
   const lab = shapesM.shapes(area, { cal: quarter }).filter((i) => i.k === 'text').map((i) => i.lines.join('|')).join();
   ok(lab === `128.00 sq ft|P 48'-0"`, 'area label: area and perimeter', lab);
-  ok(shapesM.shapes(area, {}).some((i) => i.k === 'text' && i.lines[0] === 'Not calibrated'), 'area without a scale says so');
+  ok(shapesM.shapes(area, {}).some((i) => i.k === 'text' && i.lines[0] === '41472 sq pt (not to scale)' && i.lines[1] === 'P 864 pt (not to scale)'), 'area without a scale: area and perimeter in sheet points, marked not to scale (WB.5; was "Not calibrated")');
   ok(nearArr(shapesM.centroid([[0, 0], [10, 0], [10, 10], [0, 10]]), [5, 5]), 'label at the centroid');
   const count = model.makeMarkup({ sheet: S, type: 'count', pts: [[500, 900], [540, 900], [580, 900]], label: 'Outlets', author: 'A' });
   const texts = shapesM.shapes(count, {}).filter((i) => i.k === 'text').map((i) => i.lines[0]);

@@ -7,8 +7,8 @@
 import { snap45, apply as applyT, pick, grips, moveBy, applyGrip, pickWindow, simplify, outlineOf, boundsOf } from './geom.js';
 import { lassoSelect, lassoMode, thin } from './lasso-core.js';
 import { t } from './i18n.js';
-import { clone, stampLabel } from './model.js';
-import { measure, measureArea } from './units.js';
+import { clone, stampLabel, DIM_TOOLS } from './model.js';
+import { measure, measureAny, measureAreaAny } from './units.js';
 import { frame as textFrame, NOTE_SIZE } from './shapes.js';
 import { el } from './ui-util.js';
 import { sketchPoint } from './sketch.js';
@@ -153,9 +153,9 @@ export function mountDraw(ctx) {
     if (ST.tool === 'calibrate') { ctx.calibrateDialog(Math.hypot(b[0] - a[0], b[1] - a[1]), [a, b]); return; }
     if (ST.tool === 'measure') {
       const cal = store.calibrations.get(curKey());
-      if (!cal) { status(t('need.scale')); return; }
       const mk = commitNew(newMarkup('measure', { pts: [a, b] }));
-      status(t('measure.done', { value: measure(Math.hypot(b[0] - a[0], b[1] - a[1]), cal), scale: cal.label }));
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      status(cal ? t('measure.done', { value: measure(len, cal), scale: cal.label }) : t('measure.done.nts', { value: measureAny(len, null) }));   // WB.5: no scale yet is allowed
       return mk;
     }
     commitNew(newMarkup(ST.tool, { pts: [a, b] }));
@@ -191,7 +191,8 @@ export function mountDraw(ctx) {
   }
 
   function finishCallout(tip, at) {
-    const st = styleFor('callout');
+    const dim = DIM_TOOLS[ST.tool];   // WB.5: Length note / Area note: a callout whose text is the length or area the reviewer types
+    const st = styleFor(dim ? ST.tool : 'callout');
     const f = textFrame(view.seenRotate, [0, 0, 1, 1]);
     let knee = at;
     if (!knee) knee = [tip[0] + (f.u[0] * 50 - f.v[0] * 40) / view.z, tip[1] + (f.u[1] * 50 - f.v[1] * 40) / view.z];
@@ -202,7 +203,7 @@ export function mountDraw(ctx) {
     const start = along >= 0 ? [knee[0] + f.u[0] * gap, knee[1] + f.u[1] * gap] : [knee[0] - f.u[0] * (gap + w), knee[1] - f.u[1] * (gap + w)];
     const topLeft = [start[0] - f.v[0] * h / 2, start[1] - f.v[1] * h / 2];
     const rect = textBoxAt(topLeft, w, h);
-    startEdit(newMarkup('callout', { rect, pts: [tip, knee] }), true);
+    startEdit(newMarkup('callout', { rect, pts: [tip, knee], ...(dim ? { dim, style: st, subject: t('subject.' + ST.tool) } : {}) }), true);
   }
 
   function finishPoly() {
@@ -214,7 +215,6 @@ export function mountDraw(ctx) {
     const need = ST.tool === 'polyline' ? 2 : 3;
     if (ST.cutFor) { finishCutout(clean); return; }
     if (ST.spaceDraw) { ctx.finishSpace(clean); return; }
-    if (ST.tool === 'area' && !store.calibrations.get(curKey())) { status(t('need.scale')); view.invalidate(); return; }
     if (clean.length < need) { status(t('poly.need', { type: ctx.tlow(ST.tool), n: need })); view.invalidate(); return; }
     commitNew(newMarkup(ST.tool, { pts: clean }));
   }
@@ -267,7 +267,7 @@ export function mountDraw(ctx) {
     if (err) { status(t(err)); view.invalidate(); return; }
     store.change(t('undo.hole.add'), (tx) => tx.update(m.id, { holes: [...(m.holes || []), pts] }));
     ST.sel = new Set([m.id]);
-    const v = measureArea(m.pts, envOf(m).cal, [...(m.holes || []), pts]);
+    const v = measureAreaAny(m.pts, envOf(m).cal, [...(m.holes || []), pts]);
     status(t('hole.added', { area: v.area }));
     setTool('select');
     refreshAll();

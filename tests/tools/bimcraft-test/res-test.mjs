@@ -102,6 +102,26 @@ export async function resMode({ APP, ROOT, WebIFC, IfcModel, quiet, require, arg
     ok(JSON.stringify(RR.edgeWalls(out4, W4)) === '["S","E","N","Wst"]', 'each outline edge finds the wall under it');
     const m1 = RR.parseEdges('S=p:45:450;E=g;N=n;@3=p');
     ok(m1.get('S').kind === 'pitch' && m1.get('S').pitch === 45 && m1.get('S').overhang === 450 && m1.get('E').kind === 'gable' && m1.get('N').kind === 'none' && RR.formatEdges(m1) === 'S=p:45:450;E=g;N=n;@3=p', 'per-wall settings read and written back the same');
+    // MW.1015: an overhang of its own for one wall
+    {
+      const mo = RR.parseEdges('S=p::900;E=g::450');
+      ok(mo.get('S').kind === 'pitch' && mo.get('S').pitch === undefined && mo.get('S').overhang === 900 && RR.formatEdges(mo) === 'S=p::900;E=g::450', 'a wall with only an overhang reads and writes back the same');
+      const ko = RR.edgeKinds(out4, W4, { pitch: 26.565, overhang: 300, edges: 'S=p::900' });
+      ok(ko[0].overhang === 900 && ko.slice(1).every((x) => x.overhang === 300), 'one wall 900 out, the others the roof\'s 300');
+      const go = RR.roofGeometry(out4, ko, { plate: 0, fascia: 0, soffit: false });
+      const xy = go.faces.flatMap((f) => f.poly), xs = xy.map((p) => p[0]), ys = xy.map((p) => p[1]);
+      const plan = go.faces.reduce((s, f) => s + Math.abs(SK.polyArea(f.poly)), 0);
+      ok(near(Math.min(...ys), -1000, 0.5) && near(Math.max(...ys), 6400, 0.5) && near(Math.min(...xs), -400, 0.5) && near(Math.max(...xs), 8400, 0.5) && near(plan, 8800 * 7400, 1), 'the eave is 900 out on that side and 300 on the others (' + (plan / 1e6).toFixed(2) + ' m2 in plan)');
+      ok(RR.edgeKinds(out4, W4, { pitch: 30, overhang: 300, rake: 100, edges: 'S=g::700;E=g' }).map((x) => x.overhang).join() === '700,100,300,300', 'a gable end keeps its own overhang; another takes the gable overhang');
+      const E = RR.edgeEntry;
+      ok(RR.formatEdges(new Map([['S', E({ kind: 'pitch', overhang: 900 }, 'pitch', { kind: 'gable' }, 30)]])) === 'S=g::900'
+        && E({ kind: 'gable', overhang: 900 }, 'gable', { kind: 'pitch' }, 30).overhang === 900
+        && E({ kind: 'pitch', overhang: 900 }, 'pitch', { kind: 'pitch', pitch: 45 }, 30).overhang === 900
+        && E({ kind: 'pitch', overhang: 900 }, 'pitch', { kind: 'none' }, 30).overhang === 900, 'changing the kind or the pitch keeps the typed overhang');
+      ok(E(undefined, 'pitch', { overhang: undefined }, 30) === null && E({ kind: 'pitch', overhang: 900 }, 'pitch', { overhang: undefined }, 30) === null && E(undefined, 'pitch', { kind: 'pitch', pitch: 30 }, 30) === null && E(undefined, 'pitch', { overhang: 300 }, 30).overhang === 300, 'a plain pitched row stores nothing; a typed value equal to the roof\'s is stored');
+      const kept = RR.keepOverhangs(RR.presetEdges(out4, W4, 'gable-short'), RR.parseEdges('S=p::900;E=p::500;N=n::200'));
+      ok(RR.formatEdges(kept) === 'E=g::500;Wst=g;S=p::900;N=p::200' && RR.formatEdges(RR.keepOverhangs(new Map(), new Map())) === '', 'the Ends presets carry each wall\'s typed overhang (' + RR.formatEdges(kept) + ')');
+    }
     const pd = Math.atan(0.5) * 180 / Math.PI;
     const roof0 = { pitch: pd, overhang: 0, edges: '' };
     let k = RR.edgeKinds(out4, W4, roof0);
@@ -1490,7 +1510,7 @@ export async function resMode({ APP, ROOT, WebIFC, IfcModel, quiet, require, arg
     const bp = RR.roofGeometry(outline, kinds, { thickness: 200, plate: 3000 });
     ok(!bp.error && near(bp.barrel.radius, (bp.barrel.span ** 2 / 4 + 1500 ** 2) / 3000, 1e-6) && near(bp.area, bp.arcLength * (10000 + 2 * oo), 1e-3), 'barrel plan: radius worked out from the rise (' + bp.barrel?.radius?.toFixed(1) + '), area = arc length x length');
         ok(near(RR.heightAt(bp, [5000, 3000]), 3000 + 1500, 1e-6) && near(bp.barrel.span, 6000 + 2 * oo, 1e-6) && RR.heightAt(bp, [5000, -oo + 1]) < 3030 && RR.heightAt(bp, [-500, 0]) === null, 'the end walls ask the barrel for its underside: crown 1500 over the plate');
-    ok(RR.roofGeometry([[0, 0], [10, 0], [10, 5], [5, 8], [0, 5]], RR.edgeKinds([[0, 0], [10, 0], [10, 5], [5, 8], [0, 5]], [], { pitch: 30, overhang: 0, shape: { kind: 'barrel', rise: 1 } }), {}).error === 'res.err.barrelrect', 'a barrel over a non-rectangle is refused');
+    ok(!RR.roofGeometry([[0, 0], [10, 0], [10, 5], [5, 8], [0, 5]], RR.edgeKinds([[0, 0], [10, 0], [10, 5], [5, 8], [0, 5]], [], { pitch: 30, overhang: 0, shape: { kind: 'barrel', rise: 1 } }), {}).error, 'a barrel over a non-rectangle is made (FX.1113: cut to the outline)');
     // placed in the model
     ed.modelChange(OPS.placeRoof({ storey: levels[0].guid, seed: [3000, 3000], pitch: 30, overhang: 0, edges: '', fascia: 0, soffit: false, shape: { kind: 'barrel', rise: 1500 } }));
     let s = OPS.snapshotModel(ed), roof = s.derived.roofs[0];
@@ -1558,6 +1578,99 @@ export async function resMode({ APP, ROOT, WebIFC, IfcModel, quiet, require, arg
     await quiet((b) => eng3.load(b))(saved.glazedplane);
     const rp3 = RP.readRoofPlanes(new (await import(path.join(APP, 'model-write.js'))).ModelWriter(new IfcEditor(WebIFC, eng3).W, eng3.api, eng3.mid ?? 0))[0];
     ok(true, 'glazed roof plane saved');
+  }
+
+  // ================================================================================================== MW.1054 a roof from a drawn profile
+  // ================================================================================================== FX.1113 barrel and glazed roofs over any outline
+  if (want('fx1113')) {
+    console.log('== FX.1113 barrel and glazed roofs over a round, an elliptical and an L-shaped outline');
+    const RR = await import(path.join(APP, 'res-roof.js'));
+    const ring = (n, a, b) => Array.from({ length: n }, (_, i) => [Math.round(a * Math.cos(2 * Math.PI * i / n)), Math.round(b * Math.sin(2 * Math.PI * i / n))]);
+    const cases = [['round', ring(24, 4000, 4000)], ['elliptical', ring(32, 6000, 3500)], ['L-shaped', [[0, 0], [9000, 0], [9000, 4000], [4000, 4000], [4000, 8000], [0, 8000]]]];
+    const shoelace = (P) => Math.abs(P.reduce((t, p, i) => t + p[0] * P[(i + 1) % P.length][1] - P[(i + 1) % P.length][0] * p[1], 0) / 2);
+    for (const [name, loop] of cases) {
+      const { ed, levels } = await building({ loops: [loop] });
+      const xs = loop.map((p) => p[0]), ys = loop.map((p) => p[1]), seed = name === 'L-shaped' ? [2000, 2000] : [0, 0];
+      ed.modelChange(OPS.placeRoof({ storey: levels[0].guid, seed, pitch: 30, overhang: 0, edges: '', fascia: 0, soffit: false, shape: { kind: 'barrel', rise: 1200 } }));
+      let s = OPS.snapshotModel(ed), roof = s.derived.roofs[0], txt = txtOf(ed);
+      ok(roof && roof.shape?.kind === 'barrel' && /IFCROOF\([^;]*\.BARREL_ROOF\.\)/.test(txt), name + ': a barrel roof is made (no "needs a rectangle" refusal)');
+      ok(/IFCBOOLEANRESULT\(\.INTERSECTION\./.test(txt), name + ': one arched slab, cut to the outline (INTERSECTION with the outline prism)');
+      const top = await topOf(ed, roof.parts);
+      ok(top.z > 3000 + 1000 && top.z < 3000 + 1200 + 220, name + ': cc-ifc draws it: top at ' + top.z.toFixed(0) + ' (wall top 3000 + rise 1200 + thickness 200)');
+      const qto = qtoOf(new (await import(path.join(APP, 'model-write.js'))).ModelWriter(ed.W, ed.api, ed.mid), roof.id, 'Qto_RoofBaseQuantities');
+      const plan = shoelace(loop) / 1e6;
+      ok(qto.GrossArea > plan && qto.GrossArea < plan * 1.6, name + ': roof area ' + qto.GrossArea.toFixed(2) + ' m2 is the curved area over a plan of ' + plan.toFixed(2) + ' m2');
+      // glazed
+      ed.modelChange(OPS.changeDerived([roof.guid], { shape: { kind: 'barrel', rise: 1200, barsAlong: 1000, barsAcross: 1000, barW: 50, barD: 80 } }));
+      s = OPS.snapshotModel(ed); roof = s.derived.roofs[0]; txt = txtOf(ed);
+      const panes = (txt.match(/IFCPLATE\(/g) || []).length, bars = /IFCMEMBER\([^;]*'Glazing bars'/.test(txt);
+      ok(panes > 10 && bars, name + ': the glazed roof: ' + panes + ' panes and the bars, over the outline');
+      const bb = [[Math.min(...xs) - 400, Math.min(...ys) - 400], [Math.max(...xs) + 400, Math.min(...ys) - 400], [Math.max(...xs) + 400, Math.max(...ys) + 400], [Math.min(...xs) - 400, Math.max(...ys) + 400]];   // the walls' outer faces are a little outside the loop
+      const full = RR.roofGeometry(bb, RR.edgeKinds(bb, [], { pitch: 30, overhang: 0, shape: roof.shape }), { thickness: 200, plate: 3000 }).barrel.glass;
+      const allPanes = full.cols * (full.rows + (full.eaveRows || 0));
+      ok(name === 'L-shaped' ? panes <= allPanes : panes < allPanes, name + ': panes outside the outline are left out (' + panes + ' of the ' + allPanes + ' over the whole rectangle)');
+      saved['fx1113-' + name] = ed.save();
+    }
+    // the plan maths on its own: the end walls rise to the curve, the crown line is inside the outline
+    const outl = ring(24, 4000, 4000);
+    const g = RR.roofGeometry(outl, RR.edgeKinds(outl, [], { pitch: 30, overhang: 0, shape: { kind: 'barrel', rise: 1200 } }), { thickness: 200, plate: 3000 });
+    ok(!g.error && g.gables.length > 10 && g.ridge.length === 1 && Math.abs(g.lengths.ridge - 8000) < 600, 'round plan: end walls on the cross edges, one crown line about 8 m long (' + g.lengths?.ridge?.toFixed(0) + ')');
+  }
+
+  if (want('mw1054')) {
+    console.log('== MW.1054 a roof from a profile');
+    const RR = await import(path.join(APP, 'res-roof.js'));
+    const SM = await import(path.join(APP, 'sweeps-model.js'));
+    const B6 = [[0, 0], [10000, 0], [10000, 6000], [0, 6000]];
+    const { ed, levels } = await building({ loops: [B6] });
+    const Pr = (id, h, mid = 500) => ({ id, name: 'Hump ' + id, insert: [0, 0], face: 'left', loops: [[{ x: 0, y: 0 }, { x: 1000, y: 0 }, { x: mid, y: h }]] });
+    ed.modelChange(SM.saveProfilesOp([Pr('hump', 250)]));
+    const walls0 = OPS.snapshotModel(ed).walls, oo = walls0[0].t / 2;
+    ed.modelChange(OPS.placeRoof({ storey: levels[0].guid, seed: [3000, 3000], pitch: 30, overhang: 0, edges: '', fascia: 0, soffit: false, shape: { kind: 'profile', profile: 'hump' } }));
+    let roof = OPS.snapshotModel(ed).derived.roofs[0];
+    let txt = txtOf(ed);
+    ok(roof?.shape?.kind === 'profile' && roof.shape.profile === 'hump' && near(roof.shape.rise, 250, 1e-6) && /IFCROOF\([^;]*\.FREEFORM\.\)/.test(txt), 'a profile roof in the model (FREEFORM), the line 250 high');
+    ok(roof.parts.length >= 3 && (txt.match(/IFCWALL\([^;]*'Gable end'/g) || []).length === 2, 'one slab and two end walls filled up to the line');
+    const w0 = new (await import(path.join(APP, 'model-write.js'))).ModelWriter(ed.W, ed.api, ed.mid);
+    const qto = qtoOf(w0, roof.id, 'Qto_RoofBaseQuantities');
+    const span = 6000 + 2 * oo, hand = 2 * Math.hypot(span / 2, 250) * (10000 + 2 * oo) / 1e6;
+    ok(near(qto.GrossArea, hand, 0.001), 'area = the line length x the length by hand: ' + hand.toFixed(3) + ' m2 (model ' + qto.GrossArea.toFixed(3) + ')');
+    ok(near((await topOf(ed, roof.parts)).z, 3000 + 250 + 200, 15), 'the slab tops at wall top + 250 + thickness');
+    const rs = await import(path.join(APP, 'res-roofshape.js'));
+    const outline = [[-oo, -oo], [10000 + oo, -oo], [10000 + oo, 6000 + oo], [-oo, 6000 + oo]];
+    const pg = RR.roofGeometry(outline, RR.edgeKinds(outline, walls0, { pitch: 30, overhang: 0, shape: roof.shape }), { thickness: 200, plate: 3000 });
+    ok(!pg.error && near(RR.heightAt(pg, [5000, 3000]), 3250, 1e-6) && near(RR.heightAt(pg, [5000, -oo + 1]), 3000, 2), 'wall tops under the line: 3250 at the crown, the plate at the eave');
+    // the profile edited: the roof follows in the same step
+    ed.modelChange(SM.saveProfilesOp([Pr('hump', 1800)]));
+    roof = OPS.snapshotModel(ed).derived.roofs[0];
+    ok(near(roof.shape.rise, 1800, 1e-6) && near((await topOf(ed, roof.parts)).z, 3000 + 1800 + 200, 15), 'profile redrawn 1800 high (the profile limit is 2 m): the roof is made again (top 5000)');
+    // a change of the roof: flip and springs
+    ed.modelChange(OPS.changeDerived([roof.guid], { shape: { flip: true } }));
+    roof = OPS.snapshotModel(ed).derived.roofs[0];
+    ok(roof.shape.flip === true, 'flip is kept');
+    // save, reopen: still tied to its profile; the profile taken away leaves the roof as it was
+    const saved1 = ed.save();
+    const eng = await quiet(IfcModel.create)(WebIFC, null);
+    await quiet((b) => eng.load(b))(saved1);
+    const ed2 = new IfcEditor(WebIFC, eng);
+    const r2 = OPS.snapshotModel(ed2).derived.roofs[0];
+    ok(r2?.shape?.kind === 'profile' && r2.shape.profile === 'hump' && r2.shape.flip === true && near(r2.shape.rise, 1800, 1e-6) && r2.parts.length >= 3, 'saved and opened again: the same roof, tied to its profile');
+    ed2.modelChange(SM.saveProfilesOp([]));
+    const r3 = OPS.snapshotModel(ed2).derived.roofs[0];
+    ok(r3.shape.gone === true && near(r3.shape.rise, 1800, 1e-6) && r3.parts.length >= 3, 'profile deleted: the roof stays as it was made, marked gone');
+    // a fold-back profile is refused
+    let said = '';
+    try { ed.modelChange(SM.saveProfilesOp([{ id: 'hump', name: 'Bad', insert: [0, 0], face: 'left', loops: [[{ x: 0, y: 0 }, { x: 1000, y: 0 }, { x: 500, y: 250 }, { x: 500, y: 100 }]] }])); } catch (e) { said = e.key || e.message; }
+    roof = OPS.snapshotModel(ed).derived.roofs[0];
+    ok(near(roof.shape.rise, 1800, 1e-6), 'a profile that folds back leaves the roof as it was (' + said + ')');
+    // a barrel is as before
+    ed.modelChange(OPS.changeDerived([roof.guid], { shape: { kind: 'barrel', rise: 1500 } }));
+    roof = OPS.snapshotModel(ed).derived.roofs[0];
+    ok(roof.shape.kind === 'barrel' && /\.BARREL_ROOF\./.test(txtOf(ed)), 'switched to a barrel: as before');
+    // no profile at all: refused
+    let none = false;
+    try { const { ed: e5, levels: l5 } = await building({ loops: [B6] }); e5.modelChange(OPS.placeRoof({ storey: l5[0].guid, seed: [3000, 3000], pitch: 30, overhang: 0, edges: '', fascia: 0, soffit: false, shape: { kind: 'profile', profile: 'nope' } })); } catch (e) { none = e.key === 'res.err.profilegone'; }
+    ok(none, 'a roof from a profile that is not there is refused');
   }
 
   // ================================================================================================== MW.683 railing types

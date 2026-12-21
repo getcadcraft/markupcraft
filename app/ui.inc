@@ -27,7 +27,7 @@ $__tools = [
                ['rect', 'square'], ['ellipse', 'circle'], ['polyline', 'activity'], ['polygon', 'pentagon']],
     'Revise' => [['cloudrect', 'cloud'], ['cloud', 'cloud-haze2']],                                                       // i18n-ignore
     'Annotate' => [['callout', 'chat-left-text'], ['text', 'fonts'], ['note', 'sticky'], ['stamp', 'patch-check']],      // i18n-ignore
-    'Measure' => [['calibrate', 'rulers'], ['measure', 'arrows'], ['angle', 'triangle'], ['area', 'bounding-box'], ['count', 'hash']],   // i18n-ignore
+    'Measure' => [['calibrate', 'rulers'], ['measure', 'arrows'], ['angle', 'triangle'], ['area', 'bounding-box'], ['count', 'hash'], ['lengthnote', 'chat-square-text'], ['areanote', 'chat-square-text']],   // i18n-ignore
     'Edit' => [['act:undo', 'arrow-counterclockwise'], ['act:redo', 'arrow-clockwise'], ['act:copy', 'copy'], ['act:paste', 'clipboard-plus']], // i18n-ignore
 ];
 $__tabs = ['props', 'list', 'punch', 'tasks', 'notes', 'field', 'chest', 'compare'];

@@ -16,11 +16,7 @@ export function mountTools(ctx) {
   async function setTool(name, preset = null) {
     commitEdit();
     ctx.cancelOps();
-    if (ctx.NEEDS_SCALE.has(name) && curSheet() && !store.calibrations.get(curKey())) {
-      status(t('hint.calibrate_first'));
-      ST.afterCalibrate = name;
-      name = 'calibrate';
-    }
+    // WB.5: Length and Area draw on a sheet with no scale yet (values in sheet points, "not to scale"); the scale is set later and they follow it
     if (ST.tool === 'content' && name !== 'content') ctx.baseUi.leave();
     if (ST.tool === 'seltext' && name !== 'seltext') ST.textSel?.leave();
     if (ST.tool === 'areacopy' && name !== 'areacopy') ST.areaUi?.leave();
@@ -46,6 +42,7 @@ export function mountTools(ctx) {
     else if (name === 'count') status(t('hint.count'));
     if (name === 'area') status(t('hint.area'));
     ctx.showArcBar();   // the Arc tool's method chooser (gone for every other tool)
+    if (ctx.NEEDS_SCALE.has(name) && curSheet() && !store.calibrations.get(curKey())) status(t('scale.nts.status'));   // WB.5: say it before the first point
     if (name === 'content') { ST.sel = new Set(); ctx.baseUi.enter(); ctx.renderProps(); view.invalidate(true); }
     if (name === 'seltext') { ST.sel = new Set(); ctx.renderProps(); ST.textSel?.enter(); }
     if (name === 'areacopy') { ST.sel = new Set(); ctx.renderProps(); ST.areaUi?.enter(); }

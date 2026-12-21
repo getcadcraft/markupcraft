@@ -9,6 +9,7 @@ import { el } from './ui-util.js';
 import { mix } from './view.js';
 import { stamps, STAMPS, stampLabel } from './model.js';
 import { FACES, cleanFace } from './font-faces.js';
+import { HATCHES, cleanHatch } from './hatch.js';
 
 export function mountPropsStyle(ctx) {
   const { store, PIC, SIG, isPic, editable, field, fid, refreshAll, ST } = ctx;
@@ -49,6 +50,7 @@ export function mountPropsStyle(ctx) {
     const out = [];
     const hasText = types.some((t) => ctx.TEXT_TYPES.has(t));
     const fillable = types.some((t) => ['rect', 'ellipse', 'polygon', 'cloud', 'cloudrect', 'text', 'callout', 'area'].includes(t));
+    const hatchable = types.some((t) => ['rect', 'ellipse', 'polygon', 'cloud', 'cloudrect', 'area'].includes(t));   // WB.1
     const lineless = types.every((t) => t === 'note');
     const labelled = types.some((t) => t === 'measure' || t === 'angle' || t === 'area' || t === 'count');   // kinds that draw their value on a paper patch (FX.715)
     const hasFont = hasText || labelled;   // FX.960: every markup that draws text takes a face, bold and italic
@@ -60,6 +62,10 @@ export function mountPropsStyle(ctx) {
         rows.push({ id: 'fill', category: S, label: t('props.fill'), type: 'checkbox', value: !!st.fill });
         if (st.fill) rows.push({ id: 'fillColor', category: S, label: t('props.fill_color'), type: 'color', value: st.fill },
           { id: 'fillOpacity', category: S, label: t('props.fill_opacity'), type: 'slider', value: Math.round((st.fillOpacity ?? 1) * 100), min: 0, max: 100, step: 5, unit: '%' });
+        if (st.fill && hatchable) {   // WB.1: lines instead of a solid fill
+          rows.push({ id: 'hatch', category: S, label: t('props.hatch'), type: 'select', value: cleanHatch(st.hatch) || 'none', options: HATCHES.map((h) => ({ value: h, label: t('props.hatch.' + h) })) });
+          if (cleanHatch(st.hatch)) rows.push({ id: 'hatchGap', category: S, label: t('props.hatch_gap'), type: 'number', value: num(st.hatchGap || 6), min: 1, max: 200, step: 0.5 });
+        }
       }
       rows.push({ id: 'opacity', category: S, label: t('props.opacity'), type: 'slider', value: Math.round((st.opacity ?? 1) * 100), min: 5, max: 100, step: 5, unit: '%' });
       if (hasText || types.some((t) => t === 'measure' || t === 'area' || t === 'count')) rows.push({ id: 'fontSize', category: S, label: t('props.text_size'), type: 'number', value: num(st.fontSize), min: 4, max: 144, step: 1 });
@@ -72,6 +78,8 @@ export function mountPropsStyle(ctx) {
         else if (id === 'fill') apply({ fill: v ? (st.fill || mix(st.color, '#ffffff', 0.6)) : null });
         else if (id === 'fillColor') apply({ fill: v });
         else if (id === 'fillOpacity') apply({ fillOpacity: Number(v) / 100 });
+        else if (id === 'hatch') apply({ hatch: v });
+        else if (id === 'hatchGap' && Number(v) >= 1 && Number(v) <= 200) apply({ hatchGap: Number(v) });
         else if (id === 'opacity') apply({ opacity: Number(v) / 100 });
         else if (id === 'labelBack') apply({ labelBack: v ? undefined : false });
         else if (id === 'fontSize' && Number(v) >= 4 && Number(v) <= 144) apply({ fontSize: Number(v) });
@@ -92,6 +100,14 @@ export function mountPropsStyle(ctx) {
       if (st.fill) {
         id = fid();
         out.push(...field(t('props.fill_opacity'), el('input', { type: 'range', id, min: '0', max: '100', step: '5', value: String(Math.round((st.fillOpacity ?? 1) * 100)), onchange: (e) => apply({ fillOpacity: +e.target.value / 100 }) }), id));
+      if (st.fill && hatchable) {   // WB.1
+        id = fid();
+        out.push(...field(t('props.hatch'), el('select', { id, className: 'mc-select', onchange: (e) => apply({ hatch: e.target.value }) }, ...HATCHES.map((h) => el('option', { value: h, selected: h === (cleanHatch(st.hatch) || 'none') }, t('props.hatch.' + h)))), id));
+        if (cleanHatch(st.hatch)) {
+          id = fid();
+          out.push(...field(t('props.hatch_gap'), el('input', { type: 'number', id, className: 'mc-input mc-num', min: '1', max: '200', step: '0.5', value: String(st.hatchGap || 6), onchange: (e) => { const v = parseFloat(e.target.value); if (v >= 1 && v <= 200) apply({ hatchGap: v }); } }), id));
+        }
+      }
       }
     }
     id = fid();

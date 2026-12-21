@@ -37,11 +37,14 @@ process.env.CADCRAFT_BUILD = BUILD;   // contract-load.mjs reads the same folder
 fs.rmSync(OUT, { recursive: true, force: true });
 const mk = (p) => fs.mkdirSync(p, { recursive: true });
 const cp = (src, dst) => { mk(path.dirname(dst)); fs.copyFileSync(src, dst); };
-/** Copy a folder's .js/.mjs files (and lang/en.json), skipping pages, styles, help and tests. */
+/** An add-on's folder (addons/<id>/): never in the package or the public repo (owner 2026-12-21); the host's own addons/*.js stay. */
+const ADDON = /(^|[\\/])addons[\\/][^\\/]+[\\/]/;
+/** Copy a folder's .js/.mjs files (and lang/en.json), skipping pages, styles, help, tests and add-on folders. */
 function copyCode(src, dst) {
   for (const d of fs.readdirSync(src, { withFileTypes: true })) {
     const s = path.join(src, d.name), t = path.join(dst, d.name);
-    if (d.isDirectory()) { if (['help', 'node_modules', 'tests', '.cc-test'].includes(d.name)) continue; if (d.name === 'lang') { if (fs.existsSync(path.join(s, 'en.json'))) cp(path.join(s, 'en.json'), path.join(t, 'en.json')); continue; } copyCode(s, t); continue; }
+    if (d.isDirectory()) { if (['help', 'node_modules', 'tests', '.cc-test'].includes(d.name) || path.basename(src) === 'addons') continue; if (d.name === 'lang') { if (fs.existsSync(path.join(s, 'en.json'))) cp(path.join(s, 'en.json'), path.join(t, 'en.json')); continue; } copyCode(s, t); continue; }
+    if (path.basename(src) === 'addons' && d.name === 'index.json') { mk(dst); fs.writeFileSync(t, JSON.stringify({ addons: [] }) + '\n'); continue; }   // nothing is bundled
     if (/\.(m?js|json)$/.test(d.name) && d.name !== 'manifest.json' && d.name !== 'release.json') cp(s, t);
   }
 }
@@ -54,7 +57,7 @@ function copyClosure(src, dst, entries, { staticOnly = [] } = {}) {
   const seen = new Set(), todo = [...entries];
   while (todo.length) {
     const f = path.normalize(todo.pop());
-    if (seen.has(f) || !fs.existsSync(path.join(src, f))) continue;
+    if (seen.has(f) || ADDON.test(f) || !fs.existsSync(path.join(src, f))) continue;
     seen.add(f);
     const text = fs.readFileSync(path.join(src, f), 'utf8');
     const re = staticOnly.includes(f) ? /(?:from\s*|^\s*import\s+)['"](\.{1,2}\/[^'"]+\.m?js)['"]/gm : /(?:from\s*|import\(\s*|^\s*import\s+)['"](\.{1,2}\/[^'"]+\.m?js)['"]/gm;
@@ -111,7 +114,7 @@ for (const f of ['Containerfile', 'README-CONTAINER.md']) cp(path.join(ROOT, 'to
 cp(path.join(ROOT, 'tools/cli/cadcraft.mjs'), path.join(OUT, 'cli/cadcraft.mjs'));
 for (const f of fs.readdirSync(path.join(ROOT, 'tools/cli/headless'))) if (f.endsWith('.mjs')) cp(path.join(ROOT, 'tools/cli/headless', f), path.join(OUT, 'cli/headless', f));
 for (const a of APPS) copyCode(path.join(ROOT, 'public_html/assets/apps', a, BUILD), path.join(OUT, 'cli/apps', a));
-copyClosure(path.join(ROOT, 'public_html/assets/apps/bimcraft', BUILD), path.join(OUT, 'cli/apps/bimcraft'), ['agents.js', 'ifc-edit.js', 'new-model.js', 'plan-export.js', 'usd-bimcraft.js', 'trust-agents.js', 'batch-run.js', 'ifc-pack.js', 'ifcxml-read.js', 'ifcxml-write.js', 'ifc/json.js'], { staticOnly: ['render-tools.js'] });   // 0.11: plan-export.js (ifc_plan_plot, FIX-0101-PLAN-HEADLESS) and usd-bimcraft.js (usd_export on a model, FX.377) are loaded by name, so they are roots
+copyClosure(path.join(ROOT, 'public_html/assets/apps/bimcraft', BUILD), path.join(OUT, 'cli/apps/bimcraft'), ['agents.js', 'ifc-edit.js', 'new-model.js', 'plan-export.js', 'usd-bimcraft.js', 'trust-agents.js', 'batch-run.js', 'ifc-pack.js', 'ifcxml-read.js', 'ifcxml-write.js', 'ifc/json.js', 'ifc-save-unit.js', 'ifc-save-rooms.js'], { staticOnly: ['render-tools.js'] });   // 0.11: plan-export.js (ifc_plan_plot, FIX-0101-PLAN-HEADLESS) and usd-bimcraft.js (usd_export on a model, FX.377) are loaded by name, so they are roots
 // SuperCad Studio (0.10 BK.59): the project tools (super-agents.js) and the project file reader they import
 copyClosure(path.join(ROOT, 'public_html/assets/apps/supercadcraft', BUILD), path.join(OUT, 'cli/apps/supercadcraft'), ['super-agents.js', 'super-project.js']);
 // CivilCraft (0.7 AS.3): its project and assistant tools, the libraries they import by name (as its import map maps them)

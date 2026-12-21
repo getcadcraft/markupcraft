@@ -1,0 +1,75 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/**
+ * rotate.js — turn a markup by any angle (WB.2). No DOM.
+ * Positive degrees turn counter-clockwise as the sheet is seen (a sheet's own /Rotate never changes that).
+ *
+ *   rotatePatch(m, deg, [cx, cy]) → a patch for store.update(), or null when this kind cannot be turned
+ *   turnable(m)                   → 'pts' | 'box' | 'orbit' | null
+ *       'pts'   every point turns about the centre (lines, arrows, polygons, areas with their cut-outs, clouds, counts, …)
+ *       'box'   a box shape (rectangle, ellipse, cloud box): a quarter turn swaps its sides and stays what it is; any other
+ *               angle makes it its outline (rectangle → polygon, ellipse → 48-sided polygon, cloud box → cloud), same style
+ *       'orbit' text, stamps, pictures, legends, callouts: they read upright, so they only move round the centre
+ *   rotateCenter(list)            → [cx, cy], the middle of the box round everything in the list
+ */
+import { roughBox } from './model.js';
+
+const PTS_TYPES = new Set(['pen', 'highlight', 'line', 'arrow', 'arc', 'angle', 'measure', 'polyline', 'polygon', 'cloud', 'area', 'count', 'space', 'note']);
+const BOX_TYPES = new Set(['rect', 'ellipse', 'cloudrect']);
+const ORBIT_TYPES = new Set(['text', 'stamp', 'image', 'legend', 'callout']);
+const r4 = (v) => Math.round(v * 1e4) / 1e4;
+
+export function turnable(m) {
+  if (!m || m.locked) return null;
+  if (PTS_TYPES.has(m.type) && m.pts?.length) return 'pts';
+  if (BOX_TYPES.has(m.type) && m.rect) return 'box';
+  if (ORBIT_TYPES.has(m.type) && m.rect) return 'orbit';
+  return null;
+}
+
+export function rotateCenter(list) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const m of list) {
+    const b = roughBox(m);
+    if (!b) continue;
+    x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]);
+  }
+  return Number.isFinite(x0) ? [(x0 + x1) / 2, (y0 + y1) / 2] : [0, 0];
+}
+
+const turnPt = (p, c, cos, sin) => [r4(c[0] + (p[0] - c[0]) * cos - (p[1] - c[1]) * sin), r4(c[1] + (p[0] - c[0]) * sin + (p[1] - c[1]) * cos)];
+
+export function rotatePatch(m, deg, center) {
+  const kind = turnable(m);
+  if (!kind || !Number.isFinite(deg)) return null;
+  const a = (deg * Math.PI) / 180;
+  const quarter = Math.abs(((deg % 90) + 90) % 90) < 1e-9 || Math.abs(((deg % 90) + 90) % 90 - 90) < 1e-9;
+  // exact for quarter turns (no 1e-16 left over in the points)
+  const q = ((Math.round(deg / 90) % 4) + 4) % 4;
+  const cos = quarter ? [1, 0, -1, 0][q] : Math.cos(a), sin = quarter ? [0, 1, 0, -1][q] : Math.sin(a);
+  const c = center || rotateCenter([m]);
+  const turn = (p) => turnPt(p, c, cos, sin);
+  if (kind === 'pts') {
+    const patch = { pts: m.pts.map(turn) };
+    if (m.type === 'area' && m.holes?.length) patch.holes = m.holes.map((h) => h.map(turn));
+    return patch;
+  }
+  const [x0, y0, x1, y1] = m.rect;
+  if (kind === 'orbit') {
+    const mid = turn([(x0 + x1) / 2, (y0 + y1) / 2]), w = x1 - x0, h = y1 - y0;
+    const patch = { rect: [r4(mid[0] - w / 2), r4(mid[1] - h / 2), r4(mid[0] + w / 2), r4(mid[1] + h / 2)] };
+    if (m.pts?.length) patch.pts = m.pts.map(turn);   // a callout's tip and knee go round too
+    return patch;
+  }
+  if (quarter) {   // a box turned by a quarter: the same shape, its middle moved, its sides swapped for an odd count
+    const mid = turn([(x0 + x1) / 2, (y0 + y1) / 2]);
+    const w = q % 2 ? y1 - y0 : x1 - x0, h = q % 2 ? x1 - x0 : y1 - y0;
+    return { rect: [r4(mid[0] - w / 2), r4(mid[1] - h / 2), r4(mid[0] + w / 2), r4(mid[1] + h / 2)] };
+  }
+  if (m.type === 'ellipse') {
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = (x1 - x0) / 2, ry = (y1 - y0) / 2, n = 48;
+    const ring = Array.from({ length: n }, (_, i) => turn([cx + rx * Math.cos((2 * Math.PI * i) / n), cy + ry * Math.sin((2 * Math.PI * i) / n)]));
+    return { type: 'polygon', rect: null, pts: ring };
+  }
+  const corners = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(turn);
+  return { type: m.type === 'rect' ? 'polygon' : 'cloud', rect: null, pts: corners };
+}

@@ -14,6 +14,7 @@ import { TYPES, STAMPS, stampLabel } from './model.js';
 import { t as tr } from './i18n.js';   // `t` is a tool in this file
 import { cleanItem, CLIP_MAX } from './clip.js';
 import { cleanContentClip } from './content-clip.js';
+import { cleanHatch, cleanHatchGap } from './hatch.js';
 
 export const CHEST_FORMAT = 'markupcraft-tool-chest';
 const TOOL_TYPES = new Set(Object.keys(TYPES).filter((t) => t !== 'foreign' && t !== 'image'));   // pictures stay in the stamp list
@@ -60,6 +61,7 @@ export function cleanTool(t, i = 0) {
       ...(s.bold === true ? { bold: true } : {}),
       ...(s.italic === true ? { italic: true } : {}),
       ...(s.face === 'times' || s.face === 'courier' ? { face: s.face } : {}),   // FX.960
+      ...(cleanHatch(s.hatch) ? { hatch: cleanHatch(s.hatch), ...(cleanHatchGap(s.hatchGap) ? { hatchGap: cleanHatchGap(s.hatchGap) } : {}) } : {}),   // WB.1
     },
     subject: str(t.subject, 120),
   };

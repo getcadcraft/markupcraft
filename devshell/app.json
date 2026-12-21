@@ -19,19 +19,17 @@
         "partcraft": "PartCraft"
     },
     "vendor": {
-        "cpython-wasi": "3.14.7",
         "noble-ciphers": "2.4.0",
         "noble-curves": "2.4.0",
         "noble-hashes": "2.4.0",
         "pdf-lib": "1.17.1",
         "pdfjs": "6.3.289",
         "tessdata": "4.1.0",
-        "tesseract": "7.0.0",
-        "wasmoon": "1.16.0"
+        "tesseract": "7.0.0"
     },
     "origin": "https://getcadcraft.com",
     "packed": {
-        "at": "2026-12-17T23:40:46Z",
-        "build": "0.15.1"
+        "at": "2026-12-21T21:11:43Z",
+        "build": "0.16"
     }
 }

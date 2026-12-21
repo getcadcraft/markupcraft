@@ -99,13 +99,13 @@ import { mountPages } from './pages-ui.js';
 import { mountLinks } from './links-ui.js';
 import { mountFiles } from './files-ui.js';
 
-const DRAW_TOOLS = new Set(['pen', 'highlight', 'line', 'arrow', 'arc', 'angle', 'rect', 'ellipse', 'polyline', 'polygon', 'cloudrect', 'cloud', 'callout', 'text', 'note', 'stamp', 'measure', 'area', 'count']);
+const DRAW_TOOLS = new Set(['pen', 'highlight', 'line', 'arrow', 'arc', 'angle', 'rect', 'ellipse', 'polyline', 'polygon', 'cloudrect', 'cloud', 'callout', 'text', 'note', 'stamp', 'measure', 'area', 'count', 'lengthnote', 'areanote']);
 const NEEDS_SCALE = new Set(['measure', 'area']);
 const KIND = {
   pen: 'free', highlight: 'free', line: 'two', arrow: 'two', measure: 'two', calibrate: 'two',
   rect: 'box', ellipse: 'box', cloudrect: 'box', text: 'box', stamp: 'box',
   arc: 'arcm', angle: 'three',   // angle: three clicks (0.4 K4); arc: the method's own steps (arc-tool.js)
-  polyline: 'poly', polygon: 'poly', cloud: 'poly', area: 'poly', callout: 'callout', note: 'note', count: 'count',
+  polyline: 'poly', polygon: 'poly', cloud: 'poly', area: 'poly', callout: 'callout', note: 'note', count: 'count', lengthnote: 'callout', areanote: 'callout',
 };
 const KEYS = { f: 'fill', b: 'content', o: 'arc', x: 'angle', v: 'select', h: 'pan', p: 'pen', i: 'highlight', l: 'line', a: 'arrow', r: 'rect', e: 'ellipse', y: 'polyline', g: 'polygon', c: 'cloudrect', k: 'callout', t: 'text', n: 'note', s: 'stamp', m: 'measure', q: 'area', u: 'count' };
 const TYPE_ICON = { image: 'image', arc: 'bezier2', angle: 'triangle', pen: 'pencil', highlight: 'highlighter', line: 'slash-lg', arrow: 'arrow-up-right', rect: 'square', ellipse: 'circle', polyline: 'activity', polygon: 'pentagon', cloudrect: 'cloud', cloud: 'cloud-haze2', callout: 'chat-left-text', text: 'fonts', note: 'sticky', stamp: 'patch-check', measure: 'arrows', area: 'bounding-box', count: 'hash', foreign: 'lock' };
@@ -118,7 +118,7 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); retu
 const CONTRAST = { normal: '', stronger: 'contrast(1.35) brightness(0.92)', strongest: 'contrast(1.8) brightness(0.8)' };
 // pageMode (0.8): 'tabs' = one page at a time (a tab per page in a workspace layout), 'scroll' = the file's pages in one column
 const SET_DEFAULTS = { markColor: '', weight: 'normal', pasteAt: 'pointer', selDrag: 'box', unit: 'ft-in', posUnit: 'in', measureDec: 'auto', contrast: 'normal', pageMode: 'tabs', arcMethod: '3P' };
-const COLOR_TYPES = new Set(['pen', 'line', 'arrow', 'rect', 'ellipse', 'polyline', 'polygon', 'cloudrect', 'cloud', 'callout', 'text']);
+const COLOR_TYPES = new Set(['pen', 'line', 'arrow', 'rect', 'ellipse', 'polyline', 'polygon', 'cloudrect', 'cloud', 'callout', 'text', 'lengthnote', 'areanote']);
 const WEIGHTS = { thin: 0.5, normal: 1, heavy: 1.5 };
 const PASTE_STEP = 12;        // screen pixels down and right for "beside the copy" (each paste of the same copy steps again)
 const TAB = 'tab-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
@@ -251,7 +251,7 @@ function init(root) {
     return ST.sheetMap.get(key) || null;
   };
   const badgeFor = (key) => { const s = sheetByKey(key); return s ? Math.max(7, Math.min(18, Math.hypot(s.page.width, s.page.height) / 160)) : 9; };
-  const legendOf = (m) => legendRows(store.all(), { sheet: m.sheet, scope: m.legend?.scope, name: (x) => tname(x.type) });
+  const legendOf = (m) => legendRows(store.all(), { sheet: m.sheet, scope: m.legend?.scope, name: (x) => tname(x.type), filter: m.legend?.filter });
   const envOf = (m) => { const e = { cal: store.calibrations.get(m.sheet) || null, badge: badgeFor(m.sheet) }; if (m.type === 'legend') { e.legend = legendOf(m); e.legendKey = rowsKey(e.legend); } return e; };
   // markups on hidden layers neither draw nor pick; on locked layers they draw but do not pick (0.4 K3)
   // 0.9 NOTES.1: only what draws and edits on this screen sees notes and private notes (store.everyOn); see model.js
@@ -281,7 +281,7 @@ function init(root) {
     return st;
   }
   // FX.960: the font last chosen in this session (face, bold, italic) is what the next text markup starts with
-  const FONT_TYPES = new Set(['text', 'callout', 'measure', 'angle', 'area', 'count']);
+  const FONT_TYPES = new Set(['text', 'callout', 'measure', 'angle', 'area', 'count', 'lengthnote', 'areanote']);
   function styleFor(type) {
     const st = { ...baseStyle(type), ...(settings.styles[type] || {}), ...(FONT_TYPES.has(type) ? ST.lastFont || {} : {}), ...(ST.toolPreset && ST.toolPreset.type === type ? ST.toolPreset.style : {}) };
     for (const k of ['face', 'bold', 'italic']) if (st[k] === undefined || st[k] === false || st[k] === 'helv') delete st[k];
@@ -403,6 +403,15 @@ function init(root) {
     get layerList() { return layerList; },
     get shellPack() { return shellPack; },
   });
+  // MW.1212: the open PDF for About > Report a problem's "Attach a copy of the open file": the marked-up copy Save writes now, built only at Send
+  if (typeof window !== 'undefined') {
+    const shown = () => curSheet()?.file || files[0];
+    window.ccAboutFile = {
+      name: () => shown()?.name || '',
+      size: () => null,
+      bytes: async () => { commitEdit(); return new Blob([(await bake(shown(), await pdfLib(), { burn: true, keepNotes: true })).bytes], { type: 'application/pdf' }); },
+    };
+  }
 
   /** Sheets as link.js wants them (their place in the list = newest last). */
   function sheetList() { return ST.sheets.map((s) => ({ key: s.page.key, sheetNo: s.page.sheetNo, title: s.page.title, file: s.file, page: s.page })); }

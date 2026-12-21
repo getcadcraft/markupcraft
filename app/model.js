@@ -24,6 +24,7 @@ import { cleanImage } from './imagestamp.js';
 import { cleanAddonData } from './addons.js';
 import { cleanTask } from './tasks.js';   // 0.8 EG.64
 import { cleanVoice, cleanDecision } from './voice.js';   // 0.8 EG.66
+import { cleanLegendFilter } from './legend.js';   // WB.3
 
 /** Markup types. `name` (what the UI calls it) and `subject` (the default PDF /Subj) come from the language file:
  *  type.<type> and subject.<type>. */
@@ -53,6 +54,7 @@ export function defaultStyle(type) {
     case 'pen': return { ...base, width: 1.5 };
     case 'text': return { ...base, width: 0, color: '#d0021b', fontSize: 12 };
     case 'callout': return { ...base, width: 1, fontSize: 12 };
+    case 'lengthnote': case 'areanote': return { ...base, color: '#1e48c8', width: 1, fontSize: 12 };   // WB.5: the dimension-note tools' own style (blue, like measurements)
     case 'note': return { ...base, color: '#f2c230', width: 1 };
     case 'stamp': return { ...base, color: '#1e8c3a', width: 2.5, fontSize: 18 };
     case 'image': return { ...base, width: 0 };
@@ -105,6 +107,10 @@ export function cleanLinkView(v) {
   return id || box || ref ? { id, box, ref } : undefined;
 }
 
+/** WB.5: a callout that only carries a typed length or area (a dimension note): 'length' | 'area' | undefined. Untrusted. */
+export const cleanDim = (v, type) => (type === 'callout' && (v === 'length' || v === 'area') ? v : undefined);
+/** The two tools that place one: tool id → what the note carries. They make an ordinary callout (rect + leader), so every export, the PDF and the undo model treat it as one. */
+export const DIM_TOOLS = { lengthnote: 'length', areanote: 'area' };
 /** What a markup is: 'note', 'private', or undefined for a regular markup (0.9 NOTES.1). Untrusted. */
 export const cleanScope = (s) => (s === 'note' || s === 'private' ? s : undefined);
 /** A markup's box from its own geometry, without drawing it: [x0, y0, x1, y1] or null. */
@@ -131,7 +137,7 @@ export function makeMarkup(fields) {
     text: fields.text ?? '',
     label: fields.label ?? '',
     img: t === 'image' ? String(fields.img ?? '') : '',
-    legend: t === 'legend' ? { scope: fields.legend?.scope === 'set' ? 'set' : 'sheet' } : undefined,
+    legend: t === 'legend' ? { scope: fields.legend?.scope === 'set' ? 'set' : 'sheet', ...(cleanLegendFilter(fields.legend?.filter) ? { filter: cleanLegendFilter(fields.legend.filter) } : {}) } : undefined,
     holes: t === 'area' && Array.isArray(fields.holes) ? fields.holes.map((h) => h.map((p) => [+p[0], +p[1]])) : undefined,
     layer: cleanLayerName(fields.layer),
     fields: cleanFields(fields.fields),   // custom column values (0.4 K19)
@@ -139,6 +145,7 @@ export function makeMarkup(fields) {
     link: String(fields.link ?? '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 60),   // the sheet it jumps to (0.4 K9)
     linkView: fields.link ? cleanLinkView(fields.linkView) : undefined,   // the view on that sheet + the callout it was made from (0.9 SU.1085)
     scope: cleanScope(fields.scope),   // 0.9 NOTES.1: 'note' (shows and hides, never prints) | 'private' (sealed, its writer only) | undefined (a regular markup)
+    dim: cleanDim(fields.dim, t),   // WB.5: a callout that carries a typed length / area
     flat: fields.flat === true ? true : undefined,   // flattened into the page when saved; a markup until then (0.7.1 71.7)
     subject: fields.subject ?? (TYPES[t]?.subject || ''),
     comment: fields.comment ?? '',

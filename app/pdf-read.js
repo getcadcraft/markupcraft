@@ -31,6 +31,7 @@ import { NOTES_KEY, PRIVATE_KEY, PRIVATE_CAL_KEY, PRIVATE_SHEET_KEY, PRIVATE_LAY
 import { readTitleBlock } from './titleblock.js';
 import { cleanImage } from './imagestamp.js';
 import { cleanHoles } from './holes.js';
+import { cleanHatch, cleanHatchGap } from './hatch.js';
 import { readOutline } from './bookmarks.js';
 import { BLANK_KEY, blankInfo } from './blank.js';
 import { freeTextLook, apTextLook } from './freetext.js';
@@ -170,6 +171,7 @@ export function fromPrivate(json, a, sheet) {
     italic: style.italic === true ? true : undefined,
     face: style.face === 'times' || style.face === 'courier' ? style.face : undefined,   // FX.960: optional, anything else is cleaned away (Helvetica)
     labelBack: style.labelBack === false ? false : undefined,
+    hatch: cleanHatch(style.hatch), hatchGap: cleanHatch(style.hatch) ? cleanHatchGap(style.hatchGap) : undefined,   // WB.1
   };
   for (const k of Object.keys(clean)) if (clean[k] === undefined) delete clean[k];
   const mk = makeMarkup({
@@ -177,7 +179,7 @@ export function fromPrivate(json, a, sheet) {
     sheet, type: d.type, pts: d.pts || null, rect: d.rect || null, rot: [0, 90, 180, 270].includes(d.rot) ? d.rot : 0,
     style: clean, text: String(d.text ?? ''), label: String(d.label ?? ''), subject: rawSubject(String(d.subject ?? '')), comment: String(d.comment ?? ''),
     author: String(d.author ?? ''), created: String(d.created || ''), modified: String(d.modified || ''),
-    status: d.status, punch: d.punch && typeof d.punch === 'object' ? d.punch : null, layer: typeof d.layer === 'string' ? d.layer : '', img: d.type === 'image' ? cleanImage(d.img) : '', link: typeof d.link === 'string' ? d.link : '', linkView: d.linkView, legend: d.legend, fields: d.fields, holes: d.type === 'area' ? cleanHoles(d.holes) : undefined, xd: d.xd, task: d.task, voice: d.voice, decision: d.decision, flat: d.flat === true,
+    status: d.status, punch: d.punch && typeof d.punch === 'object' ? d.punch : null, layer: typeof d.layer === 'string' ? d.layer : '', img: d.type === 'image' ? cleanImage(d.img) : '', link: typeof d.link === 'string' ? d.link : '', linkView: d.linkView, legend: d.legend, fields: d.fields, holes: d.type === 'area' ? cleanHoles(d.holes) : undefined, xd: d.xd, task: d.task, voice: d.voice, decision: d.decision, flat: d.flat === true, dim: d.dim,
   });
   return geometryOk(mk) ? mk : null;
 }
