@@ -87,7 +87,7 @@ export function mountPaint(mc) {
     // selection
     for (const id of ST.sel) {
       const m0 = store.get(id);
-      if (!m0 || m0.sheet !== key || (m0.group && !store.shown(m0))) continue;
+      if (!m0 || m0.sheet !== key) continue;
       const m = ST.drag?.live?.find((x) => x.id === id) || m0;
       const hc = m.locked ? view.colors.ink2 : selectionPaint(store, m, handlesByLayer, view.colors.paper, view.colors.action);
       boxOf(boundsOf(m, envOf(m)), hc, m.locked ? [3, 3] : [5, 3]);

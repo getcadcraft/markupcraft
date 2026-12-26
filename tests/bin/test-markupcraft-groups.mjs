@@ -94,6 +94,9 @@ const shown = st.everyOn('f1:0');
 ok([...groups.pickedWith(st, [st.get('a'), st.get('c')], shown, true)].join() === 'c', 'a window that must hold things leaves out a half-held group');
 ok([...groups.pickedWith(st, [st.get('a')], shown, false)].sort().join() === 'a,b', 'a crossing drag takes the whole group');
 ok([...groups.pickedWith(st, [st.get('a'), st.get('b'), st.get('d')], shown, true)].sort().join() === 'a,b,d', 'a window round all of it takes it');
+st.setLayer('L', { hidden: true });
+ok([...groups.withMembers(st, ['a'])].join() === 'a' && [...groups.withMembers(st, ['a'], { hidden: true })].sort().join() === 'a,b', 'a member on a hidden layer is not selected with its group');
+ok(groups.canGroup(st, ['a', 'c']) && groups.makeGroup(st, ['a', 'c'], 'group', word).n === 3 && gid(st, 'b') === gid(st, 'c'), 'but grouping again takes it along, so no group is split');
 
 section('Clipboard');
 st = storeWith(rect('a', 10), rect('b', 100), rect('c', 200));

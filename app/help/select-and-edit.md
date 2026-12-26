@@ -53,7 +53,7 @@ A group is two or more markups on one sheet that are picked, moved and listed as
 
 A new group is named "Group 1", "Group 2" and so on. Rename it in the {{ui:Markups}} tab (the pencil beside its name) or in {{ui:Properties}}. A group of notes shows one "Note" or "Private" tag on the sheet instead of one for each.
 
-Grouping what is already in a group joins it all into one new group; groups do not nest. A group ends when fewer than two members are left. Each of these is one undo step. A group with a member on a locked layer cannot be picked as a whole. Read-only comments that came with the file cannot be grouped. Pasted and duplicated copies of a group are a group of their own.
+Grouping what is already in a group joins it all into one new group; groups do not nest. A group ends when fewer than two members are left. Each of these is one undo step. A group with a member on a locked layer cannot be picked as a whole. A member on a hidden layer is not selected with its group, so moving or deleting the group leaves it where it is. Read-only comments that came with the file cannot be grouped. Pasted and duplicated copies of a group are a group of their own.
 
 ## Copy, paste and duplicate
 

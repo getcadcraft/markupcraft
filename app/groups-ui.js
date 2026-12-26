@@ -44,7 +44,7 @@ export function mountGroups({ ST, store, status, dialog, refreshAll, refreshSele
     const all = groupsOf(store.everything()), ids = list.map((m) => m.id);
     const found = [...new Set(ids.map((id) => all.get(id)))];
     const g = found.length === 1 ? found[0] : null;   // every chosen markup is in this one group
-    const whole = !!g && g.members.length === ids.length;
+    const whole = !!g && g.members.filter((m) => store.shown(m)).length <= ids.length;   // all that can be seen
     const btn = (act, key, onclick) => el('button', { type: 'button', className: 'btn-line btn-sm-cc', dataset: { groupAct: act }, onclick }, t(key));
     const buttons = [
       canGroup(store, ids) ? btn('group', 'menu.group', group) : null,

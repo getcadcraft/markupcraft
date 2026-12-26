@@ -120,7 +120,7 @@ export function mountDraw(ctx) {
   // live previews while dragging: originals hidden on the base canvas, moved copies on the overlay
   function liveMove() {
     view.hidden = new Set(ST.drag.ids);
-    ST.drag.live = ST.drag.m0s.filter((m) => store.shown(m)).map((m) => ({ ...m, ...moveBy(m, ST.drag.d[0], ST.drag.d[1]) }));
+    ST.drag.live = ST.drag.m0s.map((m) => ({ ...m, ...moveBy(m, ST.drag.d[0], ST.drag.d[1]) }));
     view.invalidate(true);
   }
   function liveGrip() {

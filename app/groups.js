@@ -41,11 +41,15 @@ export function groupsOf(markups) {
   return out;
 }
 
-export function withMembers(store, ids) {
+/**
+ * Those ids and the other members of their groups. A member that cannot be seen (a hidden layer, hidden notes) is not added, so
+ * Move, Delete and the rest never change what is out of sight; `hidden: true` takes every member.
+ */
+export function withMembers(store, ids, { hidden = false } = {}) {
   const out = new Set(ids);
   const keys = new Set();
   for (const id of out) { const m = store.get(id); const k = m ? keyOf(m) : ''; if (k) keys.add(k); }
-  if (keys.size) for (const m of store.everything()) if (keys.has(keyOf(m))) out.add(m.id);
+  if (keys.size) for (const m of store.everything()) if (keys.has(keyOf(m)) && (hidden || store.shown(m))) out.add(m.id);
   return out;
 }
 
@@ -72,7 +76,7 @@ export function pickedWith(store, hits, from, inside) {
 function toGroup(store, ids) {
   const chosen = [...ids].map((id) => store.get(id)).filter(groupable);
   if (chosen.some((m) => m.sheet !== chosen[0].sheet)) return [];
-  return [...withMembers(store, chosen.map((m) => m.id))].map((id) => store.get(id));
+  return [...withMembers(store, chosen.map((m) => m.id), { hidden: true })].map((id) => store.get(id));   // regrouping splits no group
 }
 export function canGroup(store, ids) {
   const list = toGroup(store, ids);

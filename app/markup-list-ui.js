@@ -99,7 +99,7 @@ export function mountMarkupList(ctx) {
   function groupBlock(g, shown) {
     const name = g.name || t('grp.unnamed'), n = g.members.length;
     const rows = el('ol', { className: 'mc-list mc-group-members' });
-    const head = el('button', { type: 'button', className: 'mc-item', 'aria-current': g.members.every((m) => ST.sel.has(m.id)) ? 'true' : 'false', onclick: () => selectGroup(g.members.map((m) => m.id)) },
+    const head = el('button', { type: 'button', className: 'mc-item', 'aria-current': g.members.every((m) => ST.sel.has(m.id) || !store.shown(m)) && g.members.some((m) => ST.sel.has(m.id)) ? 'true' : 'false', onclick: () => selectGroup(g.members.map((m) => m.id)) },
       el('span', { className: 'mc-item-icon' }, el('i', { className: 'bi bi-union', 'aria-hidden': 'true' })),
       el('span', { className: 'mc-item-main' },
         el('span', { className: 'mc-item-title' }, name),
@@ -109,10 +109,12 @@ export function mountMarkupList(ctx) {
     return { li: el('li', { dataset: { group: g.id } }, el('div', { className: 'mc-group-head' }, head, edit), rows), rows };
   }
 
-  /** Pick a whole group from a list: show its sheet, then take every member. */
+  /** Pick a whole group from a list: show its sheet, then take the members that can be seen (all of them when none can). */
   async function selectGroup(ids) {
-    await jumpTo(ids[0]);
-    ST.sel = new Set(ids);
+    const seen = ids.filter((id) => store.shown(store.get(id)));
+    const take = seen.length ? seen : ids;
+    await jumpTo(take[0]);
+    ST.sel = new Set(take);
     refreshSelection();
   }
 
