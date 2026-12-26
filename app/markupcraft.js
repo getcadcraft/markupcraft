@@ -43,7 +43,7 @@ import { cleanBookmarks } from './bookmarks.js';
 import { pictureKind } from './imagestamp.js';
 import { mountClientReview } from './review-ui.js';
 import { extractPages } from './pages.js';
-import { UNITS, setMeasureDecimals } from './units.js';
+import { UNITS, setMeasureDecimals, typedValue } from './units.js';
 import { defaultUnit } from './unit-prefs.js';   // 0.7 UNITS: Settings › General › Units
 import { DEFAULT_CHEST, cleanTool } from './chest.js';
 import { t, locale as uiLocale } from './i18n.js';
@@ -1046,7 +1046,7 @@ function init(root) {
   {
     const order = () => { const rank = new Map(ST.sheets.map((x, i) => [x.page.key, i])); return store.all().slice().sort((a, b) => (rank.get(a.sheet) ?? 1e9) - (rank.get(b.sheet) ?? 1e9)); };
     const sayMarkup = (m) => {
-      const text = String((m.type === 'stamp' ? m.label : m.text || valueOf(m)) || '').slice(0, 160);
+      const text = String((m.type === 'stamp' ? m.label : typedValue(m) || m.text || valueOf(m)) || '').slice(0, 160);
       return [t('access.markup.head', { type: tname(m.type), sheet: sheetByKey(m.sheet)?.page.title || '' }), m.status ? stname(m.status) : '', text, m.replies?.length ? t('access.markup.replies', { n: m.replies.length }) : '', m.author ? t('access.markup.by', { author: m.author }) : ''].filter(Boolean).join(', ') + '.';
     };
     const goAccess = () => window.ccAccess.mount({

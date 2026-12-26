@@ -27,7 +27,7 @@ import { shapes, placeText, frame as imgFrame } from './shapes.js';
 import { imageInfo } from './imagestamp.js';
 import { winAnsiHex } from './font.js';
 import { baseFont, fontKey, daName, cleanFace } from './font-faces.js';
-import { measureArea, measureAreaAny } from './units.js';
+import { measureArea, measureAreaAny, typedValue } from './units.js';
 import { TYPES, statusText } from './model.js';
 import { arcThrough } from './arcs.js';
 import { writeOutline } from './bookmarks.js';
@@ -352,9 +352,9 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
       };
       d[PRIVATE_KEY] = txt(privateData(m, rect));
       const areaV = m.type === 'area' ? measureAreaAny(m.pts, pg.cal, m.holes) : null;
-      const contents = m.type === 'text' || m.type === 'callout' ? m.text
+      const contents = m.type === 'text' || m.type === 'callout' ? typedValue(m) || m.text
         : m.type === 'measure' || m.type === 'angle' ? [list.find((i) => i.k === 'text')?.lines[0], m.comment].filter(Boolean).join('\n')
-        : m.type === 'area' ? [(m.text || '').trim() || (areaV.area ? t('pdf.contents.area', { area: areaV.area, perimeter: areaV.perimeter }) : ''), m.comment].filter(Boolean).join('\n')
+        : m.type === 'area' ? [typedValue(m) || (areaV.area ? t('pdf.contents.area', { area: areaV.area, perimeter: areaV.perimeter }) : ''), m.comment].filter(Boolean).join('\n')
         : m.type === 'count' ? [t('count.tag', { group: m.label || t('count.default'), n: m.pts.length }), m.comment].filter(Boolean).join('\n')
         : m.type === 'stamp' ? [m.label, m.comment].filter(Boolean).join('\n') : m.comment;
       d.Contents = txt(contents || '');
@@ -533,7 +533,7 @@ function freeTextAnnot(d, m, k) {
   const fam = { helv: 'Helvetica,sans-serif', times: 'Times New Roman,serif', courier: 'Courier New,monospace' }[face];
   d.DS = PDFString.of('font: ' + fam + ' ' + n(s.fontSize) + 'pt;' + (s.bold ? ' font-weight: bold;' : '') + (s.italic ? ' font-style: italic;' : '') + ' color: ' + tc);   // i18n-ignore (CSS)
   d.Q = 0;
-  const r = m.rect;
+  const r = k.list.find((i) => i.k === 'text')?.box || m.rect;   // WB.5: a dimension note's box may be drawn taller
   d.RD = [r[0] - rect[0], rect[3] - r[3], rect[2] - r[2], r[1] - rect[1]].map((v) => Math.max(0, v));
   if (m.type === 'callout' && m.pts?.length) {
     const lead = k.list.find((i) => i.k === 'path' && i.stroke && !i.fill);

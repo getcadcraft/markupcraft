@@ -160,11 +160,14 @@ section('WB.5 a typed length or area replaces the measured one');
   const measured = textOf(shapesM.shapes(m0, { cal: calib }));
   const typed = textOf(shapesM.shapes(mk('measure', { pts: [[0, 0], [72, 0]], text: "12'-6\" clear" }), { cal: calib }));
   ok(measured.length === 1 && measured[0] !== "12'-6\" clear", 'measured by default', measured);
-  ok(typed[0] === "12'-6\" clear", 'a typed length is drawn instead of the measured one', typed);
-  ok(textOf(shapesM.shapes(mk('measure', { pts: [[0, 0], [72, 0]], text: "12 ft" }), {}))[0] === '12 ft', 'and it needs no scale on the sheet');
+  ok(typed[0] === "12'-6\" clear (typed)", 'a typed length is drawn instead of the measured one, and says it was typed', typed);
+  ok(!/typed/.test(measured[0]), 'a measured length says nothing of the kind', measured);
+  ok(textOf(shapesM.shapes(mk('measure', { pts: [[0, 0], [72, 0]], text: "12 ft" }), {}))[0] === '12 ft (typed)', 'and it needs no scale on the sheet');
   ok(textOf(shapesM.shapes(mk('measure', { pts: [[0, 0], [72, 0]], text: '   ' }), { cal: calib }))[0] === measured[0], 'blank text means the measured value');
   const am = textOf(shapesM.shapes(mk('area', { pts: SQ, text: '450 sq ft\nnet' }), { cal: calib }));
-  ok(am.includes('450 sq ft') && am.includes('net') && am.length === 2, 'a typed area replaces the area and perimeter lines', am);
+  ok(am.length === 2 && am[0] === '450 sq ft' && am[1] === 'net (typed)', 'a typed area replaces the area and perimeter lines, marked as typed', am);
+  const long = textOf(shapesM.shapes(mk('area', { pts: SQ, text: 'a\nb\nc\nd\ne' }), { cal: calib }));
+  ok(long.length === 4 && long[3] === 'd (typed)', 'the words stay when a long typed area is cut to four lines', long);
   ok(textOf(shapesM.shapes(mk('area', { pts: SQ }), { cal: calib })).length === 2, 'an area without text still shows both');
   const back = reader.fromPrivate(writer.privateData(mk('measure', { pts: [[0, 0], [72, 0]], text: '9 ft' }), RECT), { rect: RECT }, 'G:0');
   ok(back?.text === '9 ft', 'the typed value is saved in the file');
@@ -191,8 +194,8 @@ section('WB.5 Length and Area draw before the sheet has a scale');
   const half = { mmPerPt: 25.4 / 72 * 2, unit: 'mm', label: '1:2' };
   ok(/51 mm/.test(textOf(shapesM.shapes(L, { cal: half }))[0]), 'a later scale change recomputes it: the measurement kept only its two points');
   ok(JSON.stringify(L.pts) === '[[0,0],[72,0]]' && L.text === '', 'the markup stores geometry only, no frozen value');
-  ok(textOf(shapesM.shapes(mk('measure', { pts: [[0, 0], [72, 0]], text: '9 ft' }), { cal: null }))[0] === '9 ft', 'a typed value still wins with no scale');
-  ok(textOf(shapesM.shapes(mk('measure', { pts: [[0, 0], [72, 0]], text: '9 ft' }), { cal }))[0] === '9 ft', 'and with a scale');
+  ok(textOf(shapesM.shapes(mk('measure', { pts: [[0, 0], [72, 0]], text: '9 ft' }), { cal: null }))[0] === '9 ft (typed)', 'a typed value still wins with no scale');
+  ok(textOf(shapesM.shapes(mk('measure', { pts: [[0, 0], [72, 0]], text: '9 ft' }), { cal }))[0] === '9 ft (typed)', 'and with a scale');
   const A = mk('area', { pts: SQ });   // 100 x 100 pt square
   const an = textOf(shapesM.shapes(A, { cal: null }));
   ok(an.length === 2 && /10000 sq pt/.test(an[0]) && /not to scale/.test(an[0]) && /400 pt/.test(an[1]), 'an area with no scale reads in sq pt with its perimeter in pt, not to scale', an);
@@ -237,7 +240,7 @@ section('WB.5 a separate note for a typed length or area');
   const ln = mk('callout', { ...CO, text: "12'-6\" clear", dim: 'length' });
   ok(ln.dim === 'length' && mk('callout', { ...CO, dim: 'area' }).dim === 'area', 'a callout can carry dim length or area');
   ok(mk('callout', { ...CO, dim: 'volume' }).dim === undefined && mk('rect', { rect: [0, 0, 5, 5], dim: 'length' }).dim === undefined, 'a bad value, or any other type, carries none (untrusted)');
-  ok(textOf(shapesM.shapes(ln, {}))[0] === "12'-6\" clear", 'it draws as text with a leader, and needs no scale and no measuring');
+  ok(textOf(shapesM.shapes(ln, {})).join(' ') === "12'-6\" clear (typed)", 'it draws as text with a leader, marked as typed, and needs no scale and no measuring');
   ok(shapesM.shapes(ln, {}).some((i) => i.k === 'path'), 'the leader is drawn');
   const back = reader.fromPrivate(writer.privateData(ln, ln.rect), { rect: ln.rect }, 'G:0');
   ok(back?.dim === 'length' && back.text === "12'-6\" clear", 'the kind and the typed value are saved in the file and read back');
@@ -261,6 +264,50 @@ section('WB.5 a separate note for a typed length or area');
   const keys = ['tool.lengthnote', 'tool.lengthnote.title', 'tool.areanote', 'tool.areanote.title', 'type.lengthnote', 'type.lengthnote.lower', 'type.areanote', 'type.areanote.lower', 'subject.lengthnote', 'subject.areanote', 'input.cmd.tool.lengthnote', 'input.cmd.tool.areanote', 'len.pt', 'area.sq_pt', 'scale.nts.value', 'scale.nts.status', 'measure.done.nts'];
   ok(keys.every((k) => typeof en[k] === 'string' && en[k]), 'every new word is in the app\'s own en.json', keys.filter((k) => !en[k]));
   ok(/WB\.5/.test(src('draw-ui.js')) && /DIM_TOOLS\[ST\.tool\]/.test(src('draw-ui.js')), 'the tool makes the callout with its kind and a subject');
+}
+
+section('WB.5 a typed value is always marked as typed, never passed off as measured');
+{
+  const units = await imp('units.js'), csvM = await imp('csv.js'), redM = await imp('redline.js');
+  const len = mk('measure', { pts: [[0, 0], [72, 0]], text: '9 ft' }), area = mk('area', { pts: SQ, text: '450 sq ft' });
+  const note = mk('callout', { rect: [200, 100, 300, 124.4], pts: [[100, 110], [190, 110]], text: '9 ft', dim: 'length', style: { fontSize: 12 } });
+  ok(units.typedValue(len) === '9 ft (typed)' && units.typedValue(area) === '450 sq ft (typed)' && units.typedValue(note) === '9 ft (typed)', 'Length, Area and a dimension note');
+  ok(units.typedValue(mk('measure', { pts: [[0, 0], [72, 0]] })) === '' && units.typedValue(mk('area', { pts: SQ, text: ' \n ' })) === '', 'nothing typed: nothing marked');
+  ok(units.typedValue(mk('callout', { rect: [0, 0, 50, 20], pts: [[0, 0]], text: 'see detail 4' })) === '' && units.typedValue(mk('text', { rect: [0, 0, 50, 20], text: '9 ft' })) === '', 'an ordinary callout or text box is left alone');
+  ok(len.text === '9 ft' && note.text === '9 ft', 'the stored value stays as typed (the words are added where it is shown)');
+  // a note too narrow for the words grows downward as it reads, so the PDF cannot cut them off
+  const textItemOf = (m) => shapesM.shapes(m, {}).find((i) => i.k === 'text');
+  const narrow = mk('callout', { rect: [200, 100, 250, 124.4], pts: [[100, 110], [190, 110]], text: '12 ft 6 in', dim: 'length', style: { fontSize: 12 } });
+  const it = textItemOf(narrow);
+  ok(it.lines.length > 1 && it.lines.join(' ').endsWith('(typed)'), 'the words wrap inside a narrow note', it.lines);
+  ok(it.box[3] === 124.4 && it.box[1] < 100 && it.box[3] - it.box[1] >= 12 * (1.3 + 1.2 * (it.lines.length - 1)) + 8 - 1e-9, 'the box keeps its top and holds every line', it.box);
+  const turned = textItemOf({ ...narrow, rot: 90, rect: [200, 100, 224.4, 150] });
+  ok(turned.box[0] === 200 && turned.box[2] > 224.4 && turned.box[1] === 100 && turned.box[3] === 150, 'on a turned page it grows the way the text reads', turned.box);
+  ok(textItemOf(note).box[1] === 100, 'a note with room keeps its box');
+  // lists and exports
+  const punched = { ...note, punch: { n: 1, assignee: '', due: '', status: 'Open' } };
+  ok(csvM.punchRows([punched], () => ({})).flat().includes('9 ft (typed)'), 'the punch list marks a dimension note');
+  const pkg = redM.buildRedline([note, len], [{ key: 'G:0', view: [0, 0, 600, 400], title: 'A1' }]);
+  ok(pkg.items.length === 2 && pkg.items.every((i) => i.text === '9 ft (typed)'), 'the redline package marks typed values', pkg.items.map((i) => i.text));
+  // the file: comments other programs read say typed; our own private copy keeps the value as typed
+  if (fs.existsSync(PLAN)) {
+    const PDFLib = await import(pathToFileURL(path.join(ROOT, 'public_html/assets/vendor/pdf-lib/current/pdf-lib.esm.js')).href);
+    const bytes = new Uint8Array(fs.readFileSync(PLAN));
+    const out = await writer.writeMarkedUp(PDFLib, bytes, { pages: [{ index: 0, markups: [len, area, note], cal: null }] });
+    const cs = await commentsOf(PDFLib, out.bytes);
+    ok(['9 ft (typed)', '450 sq ft (typed)'].every((v) => cs.includes(v)) && cs.filter((c) => c === '9 ft (typed)').length === 2, 'saved PDF comments say the values were typed', cs);
+    // the inner text box another program would lay the words into is the grown one
+    const grown = await PDFLib.PDFDocument.load((await writer.writeMarkedUp(PDFLib, bytes, { pages: [{ index: 0, markups: [narrow], cal: null }] })).bytes);
+    const annot = grown.context.lookup(grown.getPage(0).node.Annots().get(0));
+    const nums = (k) => annot.lookup(PDFLib.PDFName.of(k)).asArray().map((x) => x.asNumber());
+    ok(near(nums('Rect')[1] + nums('RD')[3], textItemOf(narrow).box[1], 0.01), 'the PDF text box holds every line of a grown note', [nums('Rect'), nums('RD')]);
+  }
+  const back = reader.fromPrivate(writer.privateData(note, note.rect), { rect: note.rect }, 'G:0');
+  ok(back?.text === '9 ft', 'reopened, the value is not marked twice', back?.text);
+  // the places that show a markup's text without drawing it
+  const src = (f) => fs.readFileSync(path.join(APP, f), 'utf8');
+  ok(/typedValue\(m\)/.test(src('props-ui.js')) && /typedValue\(m\) \|\| m\.text/.test(src('markup-list-ui.js')) && /typedValue\(m\) \|\| m\.text/.test(src('markupcraft.js')), 'panel, punch list and spoken list use the marked value');
+  ok(/!m\.dim/.test(src('markup-list-ui.js')) && /!m\.dim/.test(src('bcf.js')), 'the markup list and BCF take a dimension note from its marked value');
 }
 
 section('WB.2 rotate any markup');

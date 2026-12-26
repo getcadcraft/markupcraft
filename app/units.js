@@ -220,3 +220,13 @@ export function measureAreaAny(pts, cal, holes = []) {
 export function validCalibration(c) {
   return !!c && typeof c === 'object' && Number.isFinite(c.mmPerPt) && c.mmPerPt > 0 && c.mmPerPt < 1e7 && !!UNIT_MM[c.unit];
 }
+
+/**
+ * WB.5: the value a person typed on a Length, an Area or a dimension note, saying that it was typed so that it is never read
+ * as measured; '' when nothing was typed (the value is then the measured one). At most `max` lines; the words go on the last.
+ */
+export function typedValue(m, max = Infinity) {
+  if (!(m.type === 'measure' || m.type === 'area' || (m.type === 'callout' && m.dim))) return '';
+  const v = String(m.text || '').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, max).join('\n');
+  return v ? t('value.typed', { v }) : '';
+}

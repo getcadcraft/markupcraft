@@ -11,7 +11,7 @@ import { ARC_METHODS } from './arc-tool.js';
 import { sizeText } from './pagesize.js';
 import { fieldOk } from './columns.js';
 import { linkTarget } from './link.js';
-import { measure, measureAny, measureAreaAny } from './units.js';
+import { measure, measureAny, measureAreaAny, typedValue } from './units.js';
 import { legendKinds, cleanLegendFilter } from './legend.js';
 import { rotatePatch, rotateCenter, turnable } from './rotate.js';
 import { formatAngle, angleAt, arcThrough, arcLength } from './arcs.js';
@@ -264,8 +264,8 @@ export function mountProps(ctx) {
   const spaceRow = (m) => { const v = hasSpaces() ? markupSpace(m) : ''; return v ? [[t('filter.space'), v]] : []; };
   function valueRows(m) {
     const cal = envOf(m).cal;
-    const typed = (m.type === 'measure' || m.type === 'area') ? (m.text || '').split('\n').map((x) => x.trim()).filter(Boolean).join(' · ') : '';   // WB.5: a typed value replaces the measured one
-    if (m.type === 'callout' && m.dim) { const x = (m.text || '').split('\n').map((l) => l.trim()).filter(Boolean).join(' · '); return x ? [[t(m.dim === 'area' ? 'value.area' : 'value.length'), x]] : []; }   // WB.5 dimension note
+    const typed = typedValue(m).replace(/\n/g, ' · ');   // WB.5: a typed value replaces the measured one, and says so
+    if (m.type === 'callout' && m.dim) return typed ? [[t(m.dim === 'area' ? 'value.area' : 'value.length'), typed]] : [];   // WB.5 dimension note
     if (typed) return [[t(m.type === 'area' ? 'value.area' : 'value.length'), typed]];
     if (m.type === 'measure') return [[t('value.length'), measureAny(Math.hypot(m.pts[1][0] - m.pts[0][0], m.pts[1][1] - m.pts[0][1]), cal)]];
     if (m.type === 'area') { const v = measureAreaAny(m.pts, cal, m.holes); return [[t('value.area'), v.area], [t('value.perimeter'), v.perimeter], ...(m.holes?.length ? [[t('value.cutouts'), String(m.holes.length)]] : [])]; }

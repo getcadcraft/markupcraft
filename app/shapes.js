@@ -15,7 +15,7 @@
 
 import { wrapText, textWidth } from './font.js';
 import { cleanFace } from './font-faces.js';
-import { measureAny, measureAreaAny } from './units.js';
+import { measureAny, measureAreaAny, typedValue } from './units.js';
 import { t, locale } from './i18n.js';
 import { arcThrough, arcBeziers, angleAt, angleArc, formatAngle } from './arcs.js';
 import { hatchPath, cleanHatch } from './hatch.js';
@@ -35,6 +35,14 @@ export function frame(rot, box) {
     case 270: return { o: [x1, y1], u: [0, -1], v: [-1, 0], W: y1 - y0, H: x1 - x0 };
     default: return { o: [x0, y1], u: [1, 0], v: [0, -1], W: x1 - x0, H: y1 - y0 };
   }
+}
+
+/** The box, made at least `need` tall as it reads (WB.5); its top stays where it is. */
+function tallEnough(rot, box, need) {
+  const f = frame(rot, box);
+  if (need <= f.H) return box;
+  const xs = [f.o[0], f.o[0] + f.u[0] * f.W + f.v[0] * need], ys = [f.o[1], f.o[1] + f.u[1] * f.W + f.v[1] * need];
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 }
 
 /** Baseline origins of a text item's lines: [{x, y, s}] plus the angle (degrees, CCW in user space). */
@@ -320,17 +328,21 @@ export function shapes(m, env = {}) {
     case 'callout': {
       if (!m.rect) break;
       const tip = pts[0], knee = pts[1] || pts[0];
+      // WB.5: a dimension note says its value was typed; the box grows down when those words need another line
+      const words = typedValue(m) || m.text;
+      const lines = wrapIn(m.rect, words, s.fontSize, 4);
+      const rect = m.dim ? tallEnough(m.rot || 0, m.rect, s.fontSize * (1.3 + LINE_H * (lines.length - 1)) + 8) : m.rect;
       if (tip) {
-        const at = calloutAttach(m.rect, knee);
+        const at = calloutAttach(rect, knee);
         const { head, base } = arrowHead(knee, tip, s.width);
         const lead = Math.hypot(knee[0] - tip[0], knee[1] - tip[1]) > 1e-6 ? [base, knee, at] : [base, at];
         out.push(stroke(P.poly(lead, false), s, { join: 'miter' }));
         out.push({ k: 'path', d: head, stroke: s.color, fill: s.color, w: Math.max(0.1, s.width * 0.5), alpha: s.opacity ?? 1, falpha: s.opacity ?? 1, cap: 'butt', join: 'miter', blend: null });
       }
-      const box = P.rect(m.rect);
+      const box = P.rect(rect);
       out.push({ k: 'path', d: box, stroke: null, fill: s.fill || 'paper', w: 0, alpha: 1, falpha: s.fill ? (s.fillOpacity ?? 1) * (s.opacity ?? 1) : 0.9, cap: 'butt', join: 'miter', blend: null });
       if (s.width > 0) out.push(stroke(box, s, { join: 'miter' }));
-      out.push(textItem(m.rect, wrapIn(m.rect, m.text, s.fontSize, 4), s.fontSize, { color: s.textColor || s.color, bold: !!s.bold }));
+      out.push(textItem(rect, lines, s.fontSize, { color: s.textColor || s.color, bold: !!s.bold }));
       break;
     }
     case 'text': {
@@ -387,8 +399,8 @@ export function shapes(m, env = {}) {
       out.push(stroke(d, s, { join: 'miter' }));
       if (pts.length < 3) break;
       const v = measureAreaAny(pts, env.cal, m.holes);   // WB.5: no scale yet → sheet points, marked not to scale
-      const typed = (m.text || '').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 4);   // WB.5
-      const lines = typed.length ? typed : [v.area, t('area.perimeter', { v: v.perimeter })];
+      const typed = typedValue(m, 4);   // WB.5
+      const lines = typed ? typed.split('\n') : [v.area, t('area.perimeter', { v: v.perimeter })];
       const c = centroid(pts);
       out.push(...labelItems(c, lines, s.fontSize, m.rot || 0, s.color, s.opacity ?? 1, labelBack, fxOf(s)));
       break;
@@ -421,7 +433,7 @@ export function shapes(m, env = {}) {
       for (const p of [a, b]) d.push(['M', p[0] - uy * tk, p[1] + ux * tk], ['L', p[0] + uy * tk, p[1] - ux * tk]);
       for (const p of [a, b]) { const dx = (ux - uy) * tk * 0.7, dy = (uy + ux) * tk * 0.7; d.push(['M', p[0] - dx, p[1] - dy], ['L', p[0] + dx, p[1] + dy]); }
       out.push(stroke(d, s, { cap: 'butt' }));
-      const label = (m.text || '').trim() || measureAny(len, env.cal);   // WB.5: a typed value replaces the measured one
+      const label = typedValue(m).replace(/\n/g, ' ') || measureAny(len, env.cal);   // WB.5: a typed value replaces the measured one, and says so
       const size = s.fontSize;
       const w = textWidth(label, size, tbold, face, italic) + 6, h = size * 1.3;
       let cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2;

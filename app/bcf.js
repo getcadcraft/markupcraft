@@ -179,7 +179,7 @@ export async function buildBcf(topics, { project = 'MarkupCraft', exported = new
     const typeName = TYPES[m.type]?.name || TYPES.foreign.name;
     const what = [m.punch ? '#' + m.punch.n : '', m.subject || typeName].filter(Boolean).join(' ');
     const title = (t.sheetTitle ? tr('bcf.title.on', { what, sheet: t.sheetTitle }) : what).slice(0, 250);
-    const textPart = m.type === 'stamp' ? m.label : m.type === 'text' || m.type === 'callout' ? m.text : '';
+    const textPart = m.type === 'stamp' ? m.label : m.type === 'text' || (m.type === 'callout' && !m.dim) ? m.text : '';   // WB.5: a dimension note's value is in t.value, marked typed
     const description = [textPart, t.value, m.comment, t.sheetTitle ? (t.fileName ? tr('bcf.desc.sheet_file', { sheet: t.sheetTitle, file: t.fileName }) : tr('bcf.desc.sheet', { sheet: t.sheetTitle })) : ''].filter(Boolean).join('\n');
     const labels = [typeName, t.sheetTitle].filter(Boolean);
     const lines = [];
