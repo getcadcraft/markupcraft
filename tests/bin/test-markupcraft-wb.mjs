@@ -266,7 +266,7 @@ section('WB.5 a separate note for a typed length or area');
   ok(/WB\.5/.test(src('draw-ui.js')) && /DIM_TOOLS\[ST\.tool\]/.test(src('draw-ui.js')), 'the tool makes the callout with its kind and a subject');
 }
 
-section('WB.5 a typed value is always marked as typed, never passed off as measured');
+section('a typed value is always marked as typed, never passed off as measured');
 {
   const units = await imp('units.js'), csvM = await imp('csv.js'), redM = await imp('redline.js');
   const len = mk('measure', { pts: [[0, 0], [72, 0]], text: '9 ft' }), area = mk('area', { pts: SQ, text: '450 sq ft' });
@@ -304,10 +304,29 @@ section('WB.5 a typed value is always marked as typed, never passed off as measu
   }
   const back = reader.fromPrivate(writer.privateData(note, note.rect), { rect: note.rect }, 'G:0');
   ok(back?.text === '9 ft', 'reopened, the value is not marked twice', back?.text);
+  // words another program wrote on its own dimension line were not typed here
+  const dimLine = (contents, x = {}) => reader.annotToMarkup({ id: '1R', subtype: 'Line', rect: [0, 0, 100, 20], contentsObj: { str: contents }, annotationFlags: 4 }, { L: [0, 10, 72, 10], IT: 'LineDimension', ...x }, 'G:0').markup;
+  const theirs = dimLine("10'-0\"\nchecked on site");
+  ok(theirs.type === 'measure' && units.typedValue(theirs) === "10'-0\"" && theirs.comment === 'checked on site', 'another program\'s dimension is shown as the file has it, not as typed', [theirs.text, units.typedValue(theirs)]);
+  const reopened = reader.fromPrivate(writer.privateData(theirs, RECT), { rect: RECT }, 'G:0');
+  const pasted = clipM.placeClip(clipM.cleanClip(JSON.parse(JSON.stringify(clipM.makeClip([theirs], { source: 't', sheet: 'G:0' })))), { sheet: 'G:0', author: 'T' })[0];
+  ok(units.typedValue(reopened) === "10'-0\"" && units.typedValue(pasted) === "10'-0\"", 'and still after saving, reopening and pasting', [units.typedValue(reopened), units.typedValue(pasted)]);
+  ok(units.typedValue({ ...reopened, text: '11 ft' }) === '11 ft (typed)', 'typing over it marks the new value');
+  // our own line moved by another program: the measured words are stale there, and a typed value is marked once
+  const movedLine = (m, contents) => dimLine(contents, { MarkupCraft: writer.privateData(m, [500, 500, 600, 520]) });
+  const moved = movedLine(mk('measure', { pts: [[0, 0], [72, 0]] }), '25.40 mm');
+  ok(moved.type === 'measure' && moved.text === '' && units.typedValue(moved) === '', 'a measured length another program moved is measured again', moved.text);
+  const movedTyped = movedLine(mk('measure', { pts: [[0, 0], [72, 0]], text: '9 ft' }), '9 ft (typed)\ngrid B');
+  ok(movedTyped.text === '9 ft' && units.typedValue(movedTyped) === '9 ft (typed)' && movedTyped.comment === 'grid B', 'a typed one keeps its value, marked once', [movedTyped.text, movedTyped.comment]);
+  ok(units.typedValue(movedLine(theirs, "12'-0\"")) === "12'-0\"", 'their words on a line they moved are read again');
+  // a caller that cuts its line keeps the words
+  const wordy = units.typedValue(mk('measure', { pts: [[0, 0], [72, 0]], text: 'x'.repeat(300) }), Infinity, 80);
+  ok(wordy.length === 80 && wordy.endsWith('… (typed)'), 'a long value is shortened ahead of the words, so cutting the line keeps them', wordy);
   // the places that show a markup's text without drawing it
   const src = (f) => fs.readFileSync(path.join(APP, f), 'utf8');
-  ok(/typedValue\(m\)/.test(src('props-ui.js')) && /typedValue\(m\) \|\| m\.text/.test(src('markup-list-ui.js')) && /typedValue\(m\) \|\| m\.text/.test(src('markupcraft.js')), 'panel, punch list and spoken list use the marked value');
-  ok(['tasks-ui.js', 'tasks.js', 'notes-ui.js', 'issues-markup.js', 'sidecar.js', 'agents.js'].every((f) => /typedValue\(m\) \|\| m\.text/.test(src(f))), 'titles made from the text of a markup use the marked value too');
+  const marked = /typedValue\(m(?:, Infinity, \d+)?\) \|\| m\.text/;
+  ok(/typedValue\(m\)/.test(src('props-ui.js')) && marked.test(src('markup-list-ui.js')) && marked.test(src('markupcraft.js')), 'panel, punch list and spoken list use the marked value');
+  ok(['tasks-ui.js', 'tasks.js', 'notes-ui.js', 'issues-markup.js', 'sidecar.js', 'agents.js'].every((f) => marked.test(src(f))), 'titles made from the text of a markup use the marked value too');
   ok(/!m\.dim/.test(src('markup-list-ui.js')) && /!m\.dim/.test(src('bcf.js')), 'the markup list and BCF take a dimension note from its marked value');
 }
 

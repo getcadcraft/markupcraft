@@ -179,9 +179,18 @@ export function fromPrivate(json, a, sheet) {
     sheet, type: d.type, pts: d.pts || null, rect: d.rect || null, rot: [0, 90, 180, 270].includes(d.rot) ? d.rot : 0,
     style: clean, text: String(d.text ?? ''), label: String(d.label ?? ''), subject: rawSubject(String(d.subject ?? '')), comment: String(d.comment ?? ''),
     author: String(d.author ?? ''), created: String(d.created || ''), modified: String(d.modified || ''),
-    status: d.status, punch: d.punch && typeof d.punch === 'object' ? d.punch : null, layer: typeof d.layer === 'string' ? d.layer : '', img: d.type === 'image' ? cleanImage(d.img) : '', link: typeof d.link === 'string' ? d.link : '', linkView: d.linkView, legend: d.legend, fields: d.fields, holes: d.type === 'area' ? cleanHoles(d.holes) : undefined, xd: d.xd, task: d.task, voice: d.voice, decision: d.decision, flat: d.flat === true, dim: d.dim,
+    status: d.status, punch: d.punch && typeof d.punch === 'object' ? d.punch : null, layer: typeof d.layer === 'string' ? d.layer : '', img: d.type === 'image' ? cleanImage(d.img) : '', link: typeof d.link === 'string' ? d.link : '', linkView: d.linkView, legend: d.legend, fields: d.fields, holes: d.type === 'area' ? cleanHoles(d.holes) : undefined, xd: d.xd, task: d.task, voice: d.voice, decision: d.decision, flat: d.flat === true, dim: d.dim, fileValue: d.fileValue,
   });
   return geometryOk(mk) ? mk : null;
+}
+
+/** From our private JSON on a dimension line another program has since moved: what was typed ('' = it was measured), or null when that cannot be told (not ours, unreadable, or words that came with a file and are stale now). */
+function keptText(json) {
+  let d;
+  try { d = JSON.parse(json); } catch { return null; }
+  if (!d || d.v !== 1 || d.type !== 'measure') return null;
+  const v = String(d.text ?? '');
+  return v && v === d.fileValue ? null : v;
 }
 
 /** One note read from a file or a sealed payload (untrusted) → a markup of that scope, with its thread; null when it is not usable (0.9 NOTES.1). */
@@ -259,7 +268,10 @@ export function annotToMarkup(a, x, sheet, rot = 0) {
       let pts = [[L[0], L[1]], [L[2], L[3]]];
       if (arrowStart && !arrowEnd) pts = [pts[1], pts[0]];
       const type = isDim ? 'measure' : arrowEnd || arrowStart ? 'arrow' : 'line';
-      return { markup: makeMarkup({ ...base, type, pts, style: { ...style, fill: null }, text: isDim ? str(a.contentsObj).split('\n')[0] : '', comment: isDim ? str(a.contentsObj).split('\n').slice(1).join('\n') : base.comment }) };
+      // our own moved dimension keeps what was typed, not what we wrote in Contents (that may be the old measured value, or the typed one with its words)
+      const kept = isDim ? keptText(x[PRIVATE_KEY]) : null;
+      const said = isDim ? str(a.contentsObj).split('\n')[0] : '';
+      return { markup: makeMarkup({ ...base, type, pts, style: { ...style, fill: null }, text: kept ?? said, fileValue: kept === null ? said : undefined, comment: isDim ? str(a.contentsObj).split('\n').slice(1).join('\n') : base.comment }) };
     }
     case 'PolyLine': case 'Polygon': {
       const pts = pairs(Array.isArray(x.Vertices) ? x.Vertices : a.vertices ? Array.from(a.vertices) : []);

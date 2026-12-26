@@ -990,7 +990,7 @@ function init(root) {
     const s = sheetByKey(m.sheet), b = boundsOf(m, envOf(m));
     if (!s || !b) return null;
     const snap = regionSnapshot(await segsOf(m.sheet), b);
-    return { kind: 'region', file: s.file.name, sheet: sheetLabel(s), label: (typedValue(m) || m.text || m.comment || tname(m.type)).slice(0, 120), rect: snap.rect, segs: snap.segs, at: new Date().toISOString().replace(/\.\d+Z$/, 'Z') };
+    return { kind: 'region', file: s.file.name, sheet: sheetLabel(s), label: (typedValue(m, Infinity, 120) || m.text || m.comment || tname(m.type)).slice(0, 120), rect: snap.rect, segs: snap.segs, at: new Date().toISOString().replace(/\.\d+Z$/, 'Z') };
   }
   /** The lines of the newer revision of a task's sheet: another open file with the same sheet number, the last one opened. */
   async function regionNow(task, m) {
@@ -1046,7 +1046,7 @@ function init(root) {
   {
     const order = () => { const rank = new Map(ST.sheets.map((x, i) => [x.page.key, i])); return store.all().slice().sort((a, b) => (rank.get(a.sheet) ?? 1e9) - (rank.get(b.sheet) ?? 1e9)); };
     const sayMarkup = (m) => {
-      const text = String((m.type === 'stamp' ? m.label : typedValue(m) || m.text || valueOf(m)) || '').slice(0, 160);
+      const text = String((m.type === 'stamp' ? m.label : typedValue(m, Infinity, 160) || m.text || valueOf(m)) || '').slice(0, 160);
       return [t('access.markup.head', { type: tname(m.type), sheet: sheetByKey(m.sheet)?.page.title || '' }), m.status ? stname(m.status) : '', text, m.replies?.length ? t('access.markup.replies', { n: m.replies.length }) : '', m.author ? t('access.markup.by', { author: m.author }) : ''].filter(Boolean).join(', ') + '.';
     };
     const goAccess = () => window.ccAccess.mount({

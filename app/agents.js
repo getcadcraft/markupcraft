@@ -206,7 +206,7 @@ export function installAgents(app) {
       else if (a.link === 'region') { if (!app.regionLink) throw new Error('Region links need the sheet drawn in this window.'); patch.link = await app.regionLink(m); if (!patch.link) throw new Error('This markup has no area to watch (give it a rectangle or points, on a sheet that is open).'); }
       else if (a.link === 'element') { if (!a.element) throw new Error('link element needs element (its id).'); patch.link = cleanLink({ kind: 'element', app: a.elementApp, file: a.elementFile, element: a.element, state: a.elementState, tol: a.tolerance, label: a.element }); }
       if (!m.task && !patch.title && !patch.assignee && !patch.link) throw new Error('A task needs a title, an assignee or a link.');
-      if (!m.task && !patch.title) patch.title = (typedValue(m) || m.text || m.comment || '').slice(0, 200);
+      if (!m.task && !patch.title) patch.title = (typedValue(m, Infinity, 200) || m.text || m.comment || '').slice(0, 200);
       const t = setTask(app.store, a.id, patch, who(ctx), 'Assistant: task');
       app.refresh?.();
       return { id: a.id, task: taskRow(app.store.get(a.id), title), undo: 'Assistant: task' };

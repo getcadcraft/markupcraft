@@ -37,7 +37,7 @@ export function frame(rot, box) {
   }
 }
 
-/** The box, made at least `need` tall as it reads (WB.5); its top stays where it is. */
+/** The box, made at least `need` tall as it reads; its top stays where it is. */
 function tallEnough(rot, box, need) {
   const f = frame(rot, box);
   if (need <= f.H) return box;
@@ -328,7 +328,7 @@ export function shapes(m, env = {}) {
     case 'callout': {
       if (!m.rect) break;
       const tip = pts[0], knee = pts[1] || pts[0];
-      // WB.5: a dimension note says its value was typed; the box grows down when those words need another line
+      // a dimension note says its value was typed; the box grows down when those words need another line
       const words = typedValue(m) || m.text;
       const lines = wrapIn(m.rect, words, s.fontSize, 4);
       const rect = m.dim ? tallEnough(m.rot || 0, m.rect, s.fontSize * (1.3 + LINE_H * (lines.length - 1)) + 8) : m.rect;
@@ -399,7 +399,7 @@ export function shapes(m, env = {}) {
       out.push(stroke(d, s, { join: 'miter' }));
       if (pts.length < 3) break;
       const v = measureAreaAny(pts, env.cal, m.holes);   // WB.5: no scale yet → sheet points, marked not to scale
-      const typed = typedValue(m, 4);   // WB.5
+      const typed = typedValue(m, 4);
       const lines = typed ? typed.split('\n') : [v.area, t('area.perimeter', { v: v.perimeter })];
       const c = centroid(pts);
       out.push(...labelItems(c, lines, s.fontSize, m.rot || 0, s.color, s.opacity ?? 1, labelBack, fxOf(s)));
@@ -433,7 +433,7 @@ export function shapes(m, env = {}) {
       for (const p of [a, b]) d.push(['M', p[0] - uy * tk, p[1] + ux * tk], ['L', p[0] + uy * tk, p[1] - ux * tk]);
       for (const p of [a, b]) { const dx = (ux - uy) * tk * 0.7, dy = (uy + ux) * tk * 0.7; d.push(['M', p[0] - dx, p[1] - dy], ['L', p[0] + dx, p[1] + dy]); }
       out.push(stroke(d, s, { cap: 'butt' }));
-      const label = typedValue(m).replace(/\n/g, ' ') || measureAny(len, env.cal);   // WB.5: a typed value replaces the measured one, and says so
+      const label = typedValue(m).replace(/\n/g, ' ') || measureAny(len, env.cal);   // a typed value replaces the measured one, and says so
       const size = s.fontSize;
       const w = textWidth(label, size, tbold, face, italic) + 6, h = size * 1.3;
       let cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2;

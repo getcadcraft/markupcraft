@@ -264,8 +264,8 @@ export function mountProps(ctx) {
   const spaceRow = (m) => { const v = hasSpaces() ? markupSpace(m) : ''; return v ? [[t('filter.space'), v]] : []; };
   function valueRows(m) {
     const cal = envOf(m).cal;
-    const typed = typedValue(m).replace(/\n/g, ' · ');   // WB.5: a typed value replaces the measured one, and says so
-    if (m.type === 'callout' && m.dim) return typed ? [[t(m.dim === 'area' ? 'value.area' : 'value.length'), typed]] : [];   // WB.5 dimension note
+    const typed = typedValue(m).replace(/\n/g, ' · ');   // a typed value replaces the measured one, and says so
+    if (m.type === 'callout' && m.dim) return typed ? [[t(m.dim === 'area' ? 'value.area' : 'value.length'), typed]] : [];   // dimension note
     if (typed) return [[t(m.type === 'area' ? 'value.area' : 'value.length'), typed]];
     if (m.type === 'measure') return [[t('value.length'), measureAny(Math.hypot(m.pts[1][0] - m.pts[0][0], m.pts[1][1] - m.pts[0][1]), cal)]];
     if (m.type === 'area') { const v = measureAreaAny(m.pts, cal, m.holes); return [[t('value.area'), v.area], [t('value.perimeter'), v.perimeter], ...(m.holes?.length ? [[t('value.cutouts'), String(m.holes.length)]] : [])]; }

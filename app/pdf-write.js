@@ -147,7 +147,7 @@ export function privateData(m, rect) {
   return JSON.stringify({
     v: 1, id: m.id, type: m.type, pts: m.pts, rect: m.rect, rot: m.rot, style: m.style, text: m.text, label: m.label,
     subject: m.subject, comment: m.comment, author: m.author, created: m.created, modified: m.modified, status: m.status,
-    punch: m.punch, layer: m.layer || undefined, img: m.type === 'image' ? m.img : undefined, link: m.link || undefined, linkView: m.link && m.linkView ? m.linkView : undefined, legend: m.legend || undefined, fields: Object.keys(m.fields || {}).length ? m.fields : undefined, holes: m.holes?.length ? m.holes : undefined, xd: m.xd || undefined, task: m.task || undefined, voice: m.voice || undefined, decision: m.decision || undefined, flat: m.flat === true ? true : undefined, dim: m.dim || undefined, ar: rect.map((v) => Math.round(v * 1000) / 1000),
+    punch: m.punch, layer: m.layer || undefined, img: m.type === 'image' ? m.img : undefined, link: m.link || undefined, linkView: m.link && m.linkView ? m.linkView : undefined, legend: m.legend || undefined, fields: Object.keys(m.fields || {}).length ? m.fields : undefined, holes: m.holes?.length ? m.holes : undefined, xd: m.xd || undefined, task: m.task || undefined, voice: m.voice || undefined, decision: m.decision || undefined, flat: m.flat === true ? true : undefined, dim: m.dim || undefined, fileValue: m.fileValue, ar: rect.map((v) => Math.round(v * 1000) / 1000),
   });
 }
 
@@ -533,7 +533,7 @@ function freeTextAnnot(d, m, k) {
   const fam = { helv: 'Helvetica,sans-serif', times: 'Times New Roman,serif', courier: 'Courier New,monospace' }[face];
   d.DS = PDFString.of('font: ' + fam + ' ' + n(s.fontSize) + 'pt;' + (s.bold ? ' font-weight: bold;' : '') + (s.italic ? ' font-style: italic;' : '') + ' color: ' + tc);   // i18n-ignore (CSS)
   d.Q = 0;
-  const r = k.list.find((i) => i.k === 'text')?.box || m.rect;   // WB.5: a dimension note's box may be drawn taller
+  const r = k.list.find((i) => i.k === 'text')?.box || m.rect;   // a dimension note's box may be drawn taller
   d.RD = [r[0] - rect[0], rect[3] - r[3], rect[2] - r[2], r[1] - rect[1]].map((v) => Math.max(0, v));
   if (m.type === 'callout' && m.pts?.length) {
     const lead = k.list.find((i) => i.k === 'path' && i.stroke && !i.fill);

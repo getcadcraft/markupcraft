@@ -30,7 +30,7 @@ export function markRecords(history, markups, issue, { typeName = (x) => x, shee
   for (const m of markups) {
     const kind = CLOUDS.includes(m.type) ? 'cloud' : 'markup';
     const old = h.records.find((r) => r.target === m.id);
-    h = putRecord(h, { id: old?.id || 'm' + sheetId(m.id), kind, issue: issue.id, ref: old?.ref || nextRef(h, kind), title: String(typedValue(m) || m.text || m.label || typeName(m.type)).slice(0, 200), date: today, by: m.author || '',
+    h = putRecord(h, { id: old?.id || 'm' + sheetId(m.id), kind, issue: issue.id, ref: old?.ref || nextRef(h, kind), title: String(typedValue(m, Infinity, 200) || m.text || m.label || typeName(m.type)).slice(0, 200), date: today, by: m.author || '',
       status: old?.status || 'open', sheets: [sheetLabel(m.sheet)].filter(Boolean), rev: issue.code, app: 'markupcraft', target: m.id, at: new Date().toISOString() });
   }
   return h;

@@ -42,7 +42,7 @@ export function buildSidecar(markups, { pdf = '', autoClose = false, now = new D
     if (!isTask(m)) continue;
     const history = (m.replies || []).map((r) => cleanReply({ ...r, photo: undefined })).filter(Boolean).slice(-MAX_HISTORY)
       .map((r) => ({ id: r.id, author: r.author, date: r.date, kind: r.kind, status: r.status, text: r.text }));
-    tasks.push({ id: m.id, sheet: String(m.sheet || ''), kind: String(m.type || ''), text: line(typedValue(m) || m.text || m.comment || m.label, 200), task: JSON.parse(JSON.stringify(m.task)), rule: rule(m.task), history });
+    tasks.push({ id: m.id, sheet: String(m.sheet || ''), kind: String(m.type || ''), text: line(typedValue(m, Infinity, 200) || m.text || m.comment || m.label, 200), task: JSON.parse(JSON.stringify(m.task)), rule: rule(m.task), history });
   }
   tasks.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   return { format: FORMAT, version: VERSION, pdf: line(pdf, 255), autoClose: !!autoClose, tasks, saved: now.toISOString().replace(/\.\d+Z$/, 'Z') };
