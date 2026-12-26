@@ -5,7 +5,7 @@
  * accessors for the variables init() assigns (read and written as ctx.<name>, exactly as the closure's own variable was).
  */
 import { t } from './i18n.js';
-import { matchSheets, carryMarkups, supersededStamp } from './slip.js';
+import { matchSheets, carryMarkups, supersededStamp, bcfMovedOn } from './slip.js';
 import { el } from './ui-util.js';
 
 export function mountSlip(ctx) {
@@ -54,6 +54,8 @@ export function mountSlip(ctx) {
         res.items.forEach((it, k) => {
           tx.add(it);
           if (it.punch) tx.update(res.sources[k], { punch: null });   // the punch item goes on with the new sheet
+          const moved = bcfMovedOn(store.get(res.sources[k]));   // and so does the BCF issue it was imported as
+          if (moved) tx.update(res.sources[k], moved, { touch: false });
         });
         carried += res.items.length; left += res.left; scaled += res.scaled; closed += res.closed;
         const cal = store.calibrations.get(p.oldKey);

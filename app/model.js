@@ -92,6 +92,8 @@ export const nowIso = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
 
 /** Add-on data on a markup (0.5 AO.6; docs/ADDONS-SPEC.md §5.5): the shared loader's rule (addons.js cleanAddonData). */
 export const cleanXd = cleanAddonData;
+/** The GUID of the BCF topic a markup was imported as (8-4-4-4-12 hex, lowercased) or undefined: a later import or export of that topic finds it wherever it has been moved (LR.17). Untrusted. */
+export const cleanBcfGuid = (v) => (typeof v === 'string' && v.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i) ? v.toLowerCase() : undefined);
 
 /**
  * A sheet link's view (0.9 SU.1085 batch links): { id (detail number, ≤ 8), box ([x0,y0,x1,y1] in the target sheet's PDF user
@@ -159,6 +161,7 @@ export function makeMarkup(fields) {
     decision: cleanDecision(fields.decision),   // 0.8 EG.66: a decision pinned on the plan
     locked: !!fields.locked,
     src: fields.src || null,
+    bcfGuid: cleanBcfGuid(fields.bcfGuid),   // the BCF topic it was imported as
     replies: Array.isArray(fields.replies) ? fields.replies.map(cleanReply).filter(Boolean) : [],
   };
 }

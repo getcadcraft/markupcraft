@@ -10,9 +10,10 @@
  *   planImport(bcf, ctx)     → { updates: [{ id, patch }], adds: [markup fields], matched, added, unplaced, replies }
  *       ctx = { markups, guidOf: Map(topic guid → markup id), replyGuids: Set, sheets: [{ key, title, sheetNo, file,
  *       view }], current (sheet key), author }
- *       A topic MarkupCraft exported (its GUID is the markup's) gets the comments it lacks and the newer status. Any other
- *       topic becomes a note: on the sheet whose title or number is one of its labels, else the sheet named in its
- *       header, else the open sheet; at the camera's place when it is ours (meters of paper), else stacked at the top left.
+ *       A topic MarkupCraft exported (its GUID is the markup's), or one a note holds, gets the comments it lacks and the
+ *       newer status. Any other topic becomes a note: on the sheet whose title or number is one of its labels, else the
+ *       sheet named in its header, else the open sheet; at the camera's place when it is ours (meters of paper), else
+ *       stacked at the top left.
  */
 
 import { STATUSES } from './model.js';
@@ -112,7 +113,7 @@ const statusOf = (s) => { const v = String(s || '').trim(); const hit = STATUSES
 
 export function planImport(bcf, { markups = [], guidOf = new Map(), replyGuids = new Set(), sheets = [], current = '', author = '' } = {}) {
   const byId = new Map(markups.map((m) => [m.id, m]));
-  const updates = [], adds = [];
+  const patches = new Map(), adds = [];   // patches: markup id → its changes (two topics can come back onto one note)
   let matched = 0, added = 0, unplaced = 0, replies = 0;
   const stack = new Map();   // sheet key → notes stacked so far
   const k = 0.0254 / 72;
@@ -124,11 +125,13 @@ export function planImport(bcf, { markups = [], guidOf = new Map(), replyGuids =
     const st = statusOf(tp.status);
     if (id && byId.has(id)) {
       const m = byId.get(id);
-      const patch = {};
-      if (reps.length) patch.replies = [...(m.replies || []), ...reps];
+      const patch = patches.get(id) || {};
+      const thread = patch.replies || m.replies || [];
+      const more = reps.filter((r) => !thread.some((x) => x.id === r.id));
+      if (more.length) patch.replies = [...thread, ...more];
       if (st && st !== m.status) patch.status = st;
-      if (Object.keys(patch).length) updates.push({ id, patch });
-      matched++; replies += reps.length;
+      patches.set(id, patch);
+      matched++; replies += more.length;
       continue;
     }
     // a new topic → a note on the best sheet
@@ -148,5 +151,6 @@ export function planImport(bcf, { markups = [], guidOf = new Map(), replyGuids =
       created: iso(tp.created) || undefined, status: st || 'Open', replies: reps, bcfGuid: tp.guid });
     added++; replies += reps.length;
   }
+  const updates = [...patches].filter(([, patch]) => Object.keys(patch).length).map(([id, patch]) => ({ id, patch }));
   return { updates, adds, matched, added, unplaced, replies };
 }

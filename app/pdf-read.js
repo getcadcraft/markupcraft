@@ -147,6 +147,15 @@ function apLook(lib, ctx, dict) {
   return f ? apTextLook(f.bytes, f.xobject) : null;
 }
 
+/** What a note's private JSON still says when fromPrivate turns the rest down (another program moved it): { id, bcfGuid }, each perhaps undefined. Untrusted: makeMarkup checks bcfGuid. */
+function noteIdentity(json) {
+  try {
+    const d = JSON.parse(json);
+    if (d?.v !== 1) return {};
+    return { id: typeof d.id === 'string' && /^[A-Za-z0-9._-]{1,80}$/.test(d.id) ? d.id : undefined, bcfGuid: d.bcfGuid };
+  } catch { return {}; }
+}
+
 /** Restore one of our own markups from its private JSON; null when the JSON is not usable. */
 export function fromPrivate(json, a, sheet) {
   let d;
@@ -177,6 +186,7 @@ export function fromPrivate(json, a, sheet) {
   const mk = makeMarkup({
     id: typeof d.id === 'string' && /^[A-Za-z0-9._-]{1,80}$/.test(d.id) ? d.id : undefined,
     sheet, type: d.type, pts: d.pts || null, rect: d.rect || null, rot: [0, 90, 180, 270].includes(d.rot) ? d.rot : 0,
+    bcfGuid: d.bcfGuid,
     style: clean, text: String(d.text ?? ''), label: String(d.label ?? ''), subject: rawSubject(String(d.subject ?? '')), comment: String(d.comment ?? ''),
     author: String(d.author ?? ''), created: String(d.created || ''), modified: String(d.modified || ''),
     status: d.status, punch: d.punch && typeof d.punch === 'object' ? d.punch : null, layer: typeof d.layer === 'string' ? d.layer : '', img: d.type === 'image' ? cleanImage(d.img) : '', link: typeof d.link === 'string' ? d.link : '', linkView: d.linkView, legend: d.legend, fields: d.fields, holes: d.type === 'area' ? cleanHoles(d.holes) : undefined, xd: d.xd, task: d.task, voice: d.voice, decision: d.decision, flat: d.flat === true, dim: d.dim,
@@ -307,7 +317,11 @@ export function annotToMarkup(a, x, sheet, rot = 0) {
     }
     case 'Text': {
       const r = a.rect;
-      return { markup: makeMarkup({ ...base, type: 'note', pts: [[r[0], r[3]]], style: { color: color === '#000000' ? '#f2c230' : color } }) };
+      // a note of ours that another program moved still knows the BCF topic it was imported as; openPdf gives it its id back
+      const own = noteIdentity(x[PRIVATE_KEY]);
+      const markup = makeMarkup({ ...base, type: 'note', pts: [[r[0], r[3]]], style: { color: color === '#000000' ? '#f2c230' : color }, bcfGuid: own.bcfGuid });
+      markup.ownId = own.id;
+      return { markup };
     }
     case 'Stamp':
     default:
@@ -417,6 +431,12 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
       pageHasEditable[i] = true;
     }
   }
+  // A moved note gets its id back when nothing else in the file claims it (a pasted copy keeps our private keys too): its BCF
+  // topic and comment GUIDs can be named after it. Before the threads, which know the note's own state reply by the id.
+  const nb = ldoc ? readNotesStream(lib, ldoc) : null;
+  const claims = new Map();
+  for (const id of [...(nb?.notes || []).map((d) => d?.id), ...record.markups.flatMap((m) => [m.id, m.ownId])]) if (id) claims.set(id, (claims.get(id) || 0) + 1);
+  for (const m of record.markups) { if (claims.get(m.ownId) === 1) m.id = m.ownId; delete m.ownId; }
   // threads: replies (ours or another program's, replies to replies too) hang off their root markup;
   // review states log status changes, and the newest one decides a markup's status
   const replyTo = new Map(replies.map((r) => [r.ref, r.to]));
@@ -438,8 +458,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
   for (const m of record.markups) delete m.fromPrivate;
 
   // 0.9 NOTES.1: notes go in with the markups; sealed private notes wait for their writer (markupcraft notes-ui.js)
-  if (ldoc) {
-    const nb = readNotesStream(lib, ldoc);
+  if (nb) {
     for (const d of nb.notes) {
       const key = pages[d?.sheet]?.key;
       const m = key ? noteFromData(d, key, 'note') : null;
