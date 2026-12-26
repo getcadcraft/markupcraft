@@ -7,14 +7,14 @@
  */
 import { t } from './i18n.js';
 import { el } from './ui-util.js';
-import { makeGroup, ungroup as apart, renameGroup, canGroup, canUngroup, groupsOf, withMembers, heldByLayer } from './groups.js';
+import { makeGroup, ungroup as apart, renameGroup, canGroup, canUngroup, groupsOf, withMembers, heldByLayer, lockBars } from './groups.js';
 
 export function mountGroups({ ST, store, status, dialog, refreshAll, refreshSelection }) {
   const nameOf = (g) => g.name || t('grp.unnamed');
 
   function group() {
     const made = makeGroup(store, ST.sel, t('undo.group'), (n) => t('grp.name', { n }));
-    if (!made) { status(t('grp.need')); return; }
+    if (!made) { status(t(lockBars(store, ST.sel) ? 'grp.locked' : 'grp.need')); return; }
     ST.sel = withMembers(store, ST.sel);
     refreshSelection();
     status(t('grp.done', { name: made.name, n: made.n }));
@@ -22,7 +22,7 @@ export function mountGroups({ ST, store, status, dialog, refreshAll, refreshSele
 
   function ungroup() {
     const r = apart(store, ST.sel, t('undo.ungroup'));
-    if (!r.n) { status(t('grp.none')); return; }
+    if (!r.n) { status(t(lockBars(store, ST.sel) ? 'grp.locked' : 'grp.none')); return; }
     refreshSelection();
     status(t('grp.ungrouped', { n: r.n }));
   }
@@ -30,6 +30,7 @@ export function mountGroups({ ST, store, status, dialog, refreshAll, refreshSele
   async function rename(memberId) {
     const g = groupsOf(store.everything()).get(memberId);
     if (!g) return;
+    if (heldByLayer(store, g.members).size) { status(t('grp.held', { name: nameOf(g) })); return; }
     const input = el('input', { type: 'text', className: 'mc-input', id: 'mc-grp-name', maxlength: '80', value: g.name, dataset: { groupName: '' } });
     const r = await dialog({ title: t('grp.rename'), body: [el('label', { for: 'mc-grp-name' }, t('grp.rename.label')), input], submit: 'ok',
       buttons: [['cancel', t('dlg.cancel')], ['ok', t('grp.rename.ok'), 'btn-plot']],
@@ -45,16 +46,18 @@ export function mountGroups({ ST, store, status, dialog, refreshAll, refreshSele
     const found = [...new Set(ids.map((id) => all.get(id)))];
     const g = found.length === 1 ? found[0] : null;   // every chosen markup is in this one group
     const whole = !!g && g.members.filter((m) => store.shown(m)).length <= ids.length;   // all that can be seen
+    const held = !!g && heldByLayer(store, g.members).size > 0;
     const btn = (act, key, onclick) => el('button', { type: 'button', className: 'btn-line btn-sm-cc', dataset: { groupAct: act }, onclick }, t(key));
     const buttons = [
       canGroup(store, ids) ? btn('group', 'menu.group', group) : null,
-      g && !whole && !heldByLayer(store, g.members).size ? btn('select', 'grp.select', () => { ST.sel = withMembers(store, ids); refreshSelection(); }) : null,
-      g ? btn('rename', 'grp.rename', () => rename(ids[0])) : null,
+      g && !whole && !held ? btn('select', 'grp.select', () => { ST.sel = withMembers(store, ids); refreshSelection(); }) : null,
+      g && !held ? btn('rename', 'grp.rename', () => rename(ids[0])) : null,
       canUngroup(store, ids) ? btn('ungroup', 'menu.ungroup', ungroup) : null,
     ].filter(Boolean);
-    if (!buttons.length) return null;
+    if (!buttons.length && !held) return null;
     return el('div', { className: 'mc-flat', dataset: { groupPanel: '' } },
       g ? el('p', { className: 'mc-note' }, t(whole ? 'grp.is' : 'grp.part', { name: nameOf(g) })) : null,
+      held ? el('p', { className: 'mc-note' }, t('grp.held', { name: nameOf(g) })) : null,
       el('div', { className: 'mc-actions' }, ...buttons));
   }
 

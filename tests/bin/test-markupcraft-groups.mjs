@@ -90,6 +90,12 @@ ok(groups.heldByLayer(st, st.everyOn('f1:0')).size === 0, 'nothing held while la
 st.setLayer('L', { locked: true });
 ok([...groups.heldByLayer(st, st.everyOn('f1:0'))].sort().join() === 'a,b', 'a member on a locked layer holds the whole group');
 ok(groups.pickFromList(st, ['a', 'b']).length === 0, 'so a list does not take it either');
+ok(!groups.canUngroup(st, ['a']) && groups.ungroup(st, ['a'], 'ungroup').n === 0 && gid(st, 'a') === gid(st, 'b') && !!gid(st, 'a'), 'nor can it be ungrouped, even from a member on an open layer');
+ok(groups.renameGroup(st, 'a', 'Other', 'rename') === false && st.get('a').group.name !== 'Other', 'or renamed');
+ok(!groups.canGroup(st, ['a', 'c']) && groups.makeGroup(st, ['a', 'c'], 'group', word) === null, 'or grouped into another');
+ok(!groups.canGroup(st, ['b', 'd']) && groups.lockBars(st, ['b', 'd']) && !groups.lockBars(st, ['c', 'd']), 'and no markup on a locked layer is grouped');
+groups.makeGroup(st, ['c', 'd'], 'group', word);
+ok(groups.ungroup(st, ['a', 'c'], 'ungroup').n === 2 && !!gid(st, 'a') && !gid(st, 'c'), 'with a held and a free group chosen, only the free one is taken apart');
 st.setLayer('L', { locked: false });
 const shown = st.everyOn('f1:0');
 ok([...groups.pickedWith(st, [st.get('a'), st.get('c')], shown, true)].join() === 'c', 'a window that must hold things leaves out a half-held group');

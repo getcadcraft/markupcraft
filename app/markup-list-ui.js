@@ -11,7 +11,7 @@ import { compareBy, TYPES_OF_COLUMN, newColumnKey } from './columns.js';
 import { makeClip, placeClip } from './clip.js';
 import { boundsOf } from './geom.js';
 import { toCsv, punchRows } from './csv.js';
-import { groupsOf, pickFromList } from './groups.js';
+import { groupsOf, pickFromList, heldByLayer } from './groups.js';
 
 export function mountMarkupList(ctx) {
   const { ST, findAll, find, ui, store, view, filters, curSheet, curKey, sheetByKey, envOf, status, dialog, askAuthor, dl, goTo, editable, newMarkup, legendOf, styleFor, markupSpace, activeTab, punchFields, valueOf, refreshAll, refreshSelection, root } = ctx;
@@ -106,7 +106,8 @@ export function mountMarkupList(ctx) {
         el('span', { className: 'mc-item-meta' }, [sheetByKey(g.sheet)?.page.title, shown === n ? t('save.markups', { n }) : t('list.count.filtered', { shown, n })].filter(Boolean).join(', '))));
     const edit = el('button', { type: 'button', className: 'mc-x', title: t('grp.rename'), 'aria-label': t('grp.rename.row', { name }), dataset: { groupRename: '' }, onclick: () => ctx.groups.rename(g.members[0].id) },
       el('i', { className: 'bi bi-pencil', 'aria-hidden': 'true' }));
-    return { li: el('li', { dataset: { group: g.id } }, el('div', { className: 'mc-group-head' }, head, edit), rows), rows };
+    const held = heldByLayer(store, g.members).size > 0;   // no Rename while a member's layer is locked
+    return { li: el('li', { dataset: { group: g.id } }, el('div', { className: 'mc-group-head' }, head, held ? null : edit), rows), rows };
   }
 
   /** Pick a whole group from a list: show its sheet, then take what may be taken. A group held by a locked layer is shown

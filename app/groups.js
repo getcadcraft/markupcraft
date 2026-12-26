@@ -12,7 +12,8 @@
  *   withMembers(store, ids)               → Set: those ids and every other member of their groups
  *   heldByLayer(store, markups)           → Set of member ids whose group has a member on a locked layer (not pickable)
  *   pickedWith(store, hits, from, inside) → the ids a drag picked, groups taken whole
- *   canGroup(store, ids) · canUngroup(store, ids)
+ *   canGroup(store, ids) · canUngroup(store, ids)  Group, Ungroup and Rename leave a markup on a locked layer alone
+ *   lockBars(store, ids)                  → is one of those markups, or a member of its group, on a locked layer?
  *   makeGroup(store, ids, label, nameFor) → { id, name, n } | null                                   one undo step
  *   ungroup(store, ids, label)            → { groups, n }                                            one undo step
  *   renameGroup(store, memberId, name, label) → boolean                                              one undo step
@@ -53,11 +54,14 @@ export function withMembers(store, ids, { hidden = false } = {}) {
   return out;
 }
 
+const onLocked = (store, m) => !!m?.layer && store.layerState(m.layer).locked;
+/** Group, Ungroup and Rename write to every member, so a locked layer under any of them bars the command. */
+export const lockBars = (store, ids) => [...withMembers(store, ids, { hidden: true })].some((id) => onLocked(store, store.get(id)));
+
 /** A group with a member on a locked layer is locked as a whole: moving the others would pull it apart. */
 export function heldByLayer(store, markups) {
   const held = new Set();
-  const locked = (m) => !!m.layer && store.layerState(m.layer).locked;
-  for (const [id, g] of groupsOf(markups)) if (g.members.some(locked)) held.add(id);
+  for (const [id, g] of groupsOf(markups)) if (g.members.some((m) => onLocked(store, m))) held.add(id);
   return held;
 }
 
@@ -88,11 +92,11 @@ function toGroup(store, ids) {
 }
 export function canGroup(store, ids) {
   const list = toGroup(store, ids);
-  return list.length > 1 && !(keyOf(list[0]) && list.every((m) => keyOf(m) === keyOf(list[0])));   // not already exactly one group
+  return list.length > 1 && !list.some((m) => onLocked(store, m)) && !(keyOf(list[0]) && list.every((m) => keyOf(m) === keyOf(list[0])));   // not already exactly one group
 }
 export function canUngroup(store, ids) {
-  const groups = groupsOf(store.everything());
-  return [...ids].some((id) => groups.has(id));
+  const all = store.everything(), groups = groupsOf(all), held = heldByLayer(store, all);
+  return [...ids].some((id) => groups.has(id) && !held.has(id));
 }
 
 /** Group the chosen markups. `nameFor(n)` words the nth default name ("Group 3"). */
@@ -110,7 +114,7 @@ export function makeGroup(store, ids, label, nameFor) {
 /** Take apart every group a chosen markup belongs to. */
 export function ungroup(store, ids, label) {
   const groups = groupsOf(store.everything());
-  const found = new Set([...ids].map((id) => groups.get(id)).filter(Boolean));
+  const found = new Set([...ids].map((id) => groups.get(id)).filter((g) => g && !g.members.some((m) => onLocked(store, m))));
   const list = [...found].flatMap((g) => g.members);
   if (list.length) store.change(label, (tx) => { for (const m of list) tx.update(m.id, { group: null }, { touch: false }); });
   return { groups: found.size, n: list.length };
@@ -118,7 +122,7 @@ export function ungroup(store, ids, label) {
 
 export function renameGroup(store, memberId, name, label) {
   const g = groupsOf(store.everything()).get(memberId);
-  if (!g) return false;
+  if (!g || g.members.some((m) => onLocked(store, m))) return false;
   const group = cleanGroup({ id: g.id, name });
   if (!group.name || group.name === g.name) return false;
   store.change(label, (tx) => { for (const m of g.members) tx.update(m.id, { group }, { touch: false }); });
