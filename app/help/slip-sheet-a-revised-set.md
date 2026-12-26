@@ -32,4 +32,5 @@ Result: the markups appear on the new sheets in the same place, with their repli
 - If a new sheet is a different size, the markups are scaled with the page, and the status bar says how many to check.
 - The scale of an old sheet comes along when the new sheet is the same size and has none.
 - Comments other programs made stay on the old sheets: they are read-only here.
+- A carried note made from a [BCF issue](topic:bcf-basics) takes the issue to the new sheet: a later import goes to the note there.
 - Save the new files to keep the carried markups. See [Save the marked-up PDF](topic:save-the-marked-up-pdf).
