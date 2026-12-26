@@ -307,6 +307,7 @@ section('WB.5 a typed value is always marked as typed, never passed off as measu
   // the places that show a markup's text without drawing it
   const src = (f) => fs.readFileSync(path.join(APP, f), 'utf8');
   ok(/typedValue\(m\)/.test(src('props-ui.js')) && /typedValue\(m\) \|\| m\.text/.test(src('markup-list-ui.js')) && /typedValue\(m\) \|\| m\.text/.test(src('markupcraft.js')), 'panel, punch list and spoken list use the marked value');
+  ok(['tasks-ui.js', 'tasks.js', 'notes-ui.js', 'issues-markup.js', 'sidecar.js', 'agents.js'].every((f) => /typedValue\(m\) \|\| m\.text/.test(src(f))), 'titles made from the text of a markup use the marked value too');
   ok(/!m\.dim/.test(src('markup-list-ui.js')) && /!m\.dim/.test(src('bcf.js')), 'the markup list and BCF take a dimension note from its marked value');
 }
 

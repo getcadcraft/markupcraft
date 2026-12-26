@@ -4,6 +4,7 @@
  * The file model and the rules are tasks.js, changes.js, voice.js and redline.js; this file only draws and asks.
  * Recording only: a voice note is a recording with a caption the person types (rule 35: nothing here turns speech into words).
  */
+import { typedValue } from './units.js';
 import { el, shortDate } from './ui-util.js';
 import { t } from './i18n.js';
 import { toCsv } from './csv.js';
@@ -48,7 +49,7 @@ export function installActions(api) {
     const who = k.assignee ? (k.assignee.kind === 'assistant' ? t('tasks.kind.assistant') + (k.assignee.name ? ' · ' + k.assignee.name : '') : k.assignee.name) : t('tasks.unassigned');
     const meta = [sheetTitle(m.sheet), who, k.due ? t(over ? 'tasks.overdue_on' : 'tasks.due_on', { date: shortDate(k.due + 'T12:00:00') }) : '', linkText(k.link)].filter(Boolean).join(', ');
     const head = el('button', { type: 'button', className: 'mc-item', onclick: () => api.jumpTo(m.id) },
-      el('span', { className: 'mc-item-main' }, el('span', { className: 'mc-item-title' }, k.title || m.text || m.comment || ''), el('span', { className: 'mc-item-meta' }, meta),
+      el('span', { className: 'mc-item-main' }, el('span', { className: 'mc-item-title' }, k.title || typedValue(m) || m.text || m.comment || ''), el('span', { className: 'mc-item-meta' }, meta),
         k.closed ? el('span', { className: 'mc-item-text' }, t('tasks.closed.' + k.closed.how) + (k.closed.summary ? ': ' + k.closed.summary : '')) : null),
       el('span', { className: 'mc-chip' }, t('tasks.state.' + skey(k.state))));
     const sel = el('select', { className: 'mc-select', 'aria-label': t('tasks.f.state'), onchange: (e) => { setTask(store, m.id, { state: e.target.value }, api.getAuthor() || ''); api.refresh(); } },

@@ -990,7 +990,7 @@ function init(root) {
     const s = sheetByKey(m.sheet), b = boundsOf(m, envOf(m));
     if (!s || !b) return null;
     const snap = regionSnapshot(await segsOf(m.sheet), b);
-    return { kind: 'region', file: s.file.name, sheet: sheetLabel(s), label: (m.text || m.comment || tname(m.type)).slice(0, 120), rect: snap.rect, segs: snap.segs, at: new Date().toISOString().replace(/\.\d+Z$/, 'Z') };
+    return { kind: 'region', file: s.file.name, sheet: sheetLabel(s), label: (typedValue(m) || m.text || m.comment || tname(m.type)).slice(0, 120), rect: snap.rect, segs: snap.segs, at: new Date().toISOString().replace(/\.\d+Z$/, 'Z') };
   }
   /** The lines of the newer revision of a task's sheet: another open file with the same sheet number, the last one opened. */
   async function regionNow(task, m) {
