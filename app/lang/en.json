@@ -713,6 +713,7 @@
   "punch.due": "Due",
   "punch.item_status": "Item status",
   "value.length": "Length",
+  "value.typed": "{v} (typed)",
   "value.area": "Area",
   "value.perimeter": "Perimeter",
   "value.count": "Count",

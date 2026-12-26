@@ -220,3 +220,18 @@ export function measureAreaAny(pts, cal, holes = []) {
 export function validCalibration(c) {
   return !!c && typeof c === 'object' && Number.isFinite(c.mmPerPt) && c.mmPerPt > 0 && c.mmPerPt < 1e7 && !!UNIT_MM[c.unit];
 }
+
+/**
+ * The value a person typed on a Length, an Area or a dimension note, saying that it was typed so that it is never read as
+ * measured; '' when nothing was typed (the value is then the measured one). At most `max` lines; the words go on the last.
+ * `chars` shortens a long value first, so a caller that cuts its line never cuts those words off. Words another program
+ * wrote on its own dimension line (`fileValue`) are shown as the file has them: nobody typed them here.
+ */
+export function typedValue(m, max = Infinity, chars = Infinity) {
+  if (!(m.type === 'measure' || m.type === 'area' || (m.type === 'callout' && m.dim))) return '';
+  let v = String(m.text || '').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, max).join('\n');
+  if (!v || (m.fileValue !== undefined && m.fileValue === m.text)) return v;
+  const room = chars - t('value.typed', { v: '' }).length;
+  if (v.length > room) v = v.slice(0, Math.max(0, room - 1)) + '…';
+  return t('value.typed', { v });
+}

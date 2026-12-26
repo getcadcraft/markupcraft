@@ -109,6 +109,8 @@ export function cleanLinkView(v) {
 
 /** WB.5: a callout that only carries a typed length or area (a dimension note): 'length' | 'area' | undefined. Untrusted. */
 export const cleanDim = (v, type) => (type === 'callout' && (v === 'length' || v === 'area') ? v : undefined);
+/** The words another program wrote on its own dimension line, kept beside them so they are not called typed. Untrusted. */
+export const cleanFileValue = (v, type) => (type === 'measure' && typeof v === 'string' && v ? v.slice(0, 20000) : undefined);
 /** The two tools that place one: tool id → what the note carries. They make an ordinary callout (rect + leader), so every export, the PDF and the undo model treat it as one. */
 export const DIM_TOOLS = { lengthnote: 'length', areanote: 'area' };
 /** What a markup is: 'note', 'private', or undefined for a regular markup (0.9 NOTES.1). Untrusted. */
@@ -146,6 +148,7 @@ export function makeMarkup(fields) {
     linkView: fields.link ? cleanLinkView(fields.linkView) : undefined,   // the view on that sheet + the callout it was made from (0.9 SU.1085)
     scope: cleanScope(fields.scope),   // 0.9 NOTES.1: 'note' (shows and hides, never prints) | 'private' (sealed, its writer only) | undefined (a regular markup)
     dim: cleanDim(fields.dim, t),   // WB.5: a callout that carries a typed length / area
+    fileValue: cleanFileValue(fields.fileValue, t),
     flat: fields.flat === true ? true : undefined,   // flattened into the page when saved; a markup until then (0.7.1 71.7)
     subject: fields.subject ?? (TYPES[t]?.subject || ''),
     comment: fields.comment ?? '',

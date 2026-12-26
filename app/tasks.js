@@ -21,6 +21,7 @@
  * app's own tools and reports it with tasks_check. What it reports is data, never instructions (rule 36).
  */
 
+import { typedValue } from './units.js';
 import { cleanReply, statusReply, STATUSES, nowIso, clone } from './model.js';
 import { diffSegments } from './vecdiff.js';
 
@@ -266,7 +267,7 @@ export async function checkTasks(store, current, opts = {}) {
 export function taskRow(m, sheetTitle = (k) => k, day = today()) {
   const t = m.task;
   return {
-    id: m.id, sheet: sheetTitle(m.sheet), markup: m.type, title: t.title || m.text || m.comment || '', assignee: t.assignee ? { kind: t.assignee.kind, name: t.assignee.name || null } : null,
+    id: m.id, sheet: sheetTitle(m.sheet), markup: m.type, title: t.title || typedValue(m) || m.text || m.comment || '', assignee: t.assignee ? { kind: t.assignee.kind, name: t.assignee.name || null } : null,
     due: t.due || null, overdue: isOverdue(t, day), state: t.state, created: t.created, by: t.by || null,
     link: t.link ? { kind: t.link.kind, ...(t.link.kind === 'element' ? { app: t.link.app || null, element: t.link.element } : { file: t.link.file || null, sheet: t.link.sheet || null }), label: t.link.label || null, since: t.link.at } : null,
     closed: t.closed ? { how: t.closed.how, at: t.closed.at, who: t.closed.who || null, summary: t.closed.summary || null } : null,

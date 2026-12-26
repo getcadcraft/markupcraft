@@ -7,6 +7,7 @@
 import { el, shortDate } from './ui-util.js';
 import { STATUSES } from './model.js';
 import { t } from './i18n.js';
+import { typedValue } from './units.js';
 import { compareBy, TYPES_OF_COLUMN, newColumnKey } from './columns.js';
 import { makeClip, placeClip } from './clip.js';
 import { boundsOf } from './geom.js';
@@ -67,7 +68,7 @@ export function mountMarkupList(ctx) {
     ui.list.replaceChildren();
     for (const m of list.slice(0, 2000)) {
       const s = sheetByKey(m.sheet);
-      const text = m.type === 'stamp' ? m.label : ctx.TEXT_TYPES.has(m.type) ? m.text : valueOf(m);
+      const text = m.type === 'stamp' ? m.label : ctx.TEXT_TYPES.has(m.type) && !m.dim ? m.text : valueOf(m);
       const nr = m.replies.length;
       const btn = el('button', { type: 'button', className: 'mc-item', 'aria-current': ST.sel.has(m.id) ? 'true' : 'false' },
         el('span', { className: 'mc-item-icon', style: 'color:' + (m.locked ? 'var(--ink-2)' : m.style.color) }, el('i', { className: 'bi bi-' + (ctx.TYPE_ICON[m.type] || 'circle'), 'aria-hidden': 'true' })),   // i18n-ignore
@@ -207,7 +208,7 @@ export function mountMarkupList(ctx) {
         el('span', { className: 'mc-punch-n' }, String(m.punch.n)),
         el('span', { className: 'mc-item-main' },
           el('span', { className: 'mc-item-title' }, m.subject || ctx.tname(m.type)),
-          (ctx.TEXT_TYPES.has(m.type) ? m.text : m.comment) ? el('span', { className: 'mc-item-text' }, ctx.TEXT_TYPES.has(m.type) ? m.text : m.comment) : null,
+          (ctx.TEXT_TYPES.has(m.type) ? typedValue(m) || m.text : m.comment) ? el('span', { className: 'mc-item-text' }, ctx.TEXT_TYPES.has(m.type) ? typedValue(m) || m.text : m.comment) : null,
           el('span', { className: 'mc-item-meta' }, [s?.page.title, m.punch.assignee ? t('punch.assigned', { name: m.punch.assignee }) : '', m.punch.due ? t('punch.due_on', { date: shortDate(m.punch.due + 'T12:00:00') }) : ''].filter(Boolean).join(', '))),
         el('span', { className: 'mc-chip' }, ctx.pstname(m.punch.status)));
       const grid = el('div', { className: 'mc-props mc-punch-edit' }, ...punchFields(m));
