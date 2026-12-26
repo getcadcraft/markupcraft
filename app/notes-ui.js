@@ -23,11 +23,12 @@ import { el } from './ui-util.js';
 import { t } from './i18n.js';
 import { clone, roughBox } from './model.js';
 import { noteFromData } from './pdf-read.js';
+import { groupsOf } from './groups.js';
 import { createKeychain, MIN_PASS } from './private-notes.js';
 
 const LS = 'markupcraft.notesShown';
 
-export function installNotes({ root, store, view, status, dialog, files, curSheet, sheetTitle, author, tname, jumpTo, setTool, clearSelection, saveClean, storage = null }) {
+export function installNotes({ root, store, view, status, dialog, files, curSheet, sheetTitle, author, tname, jumpTo, selectGroup = null, setTool, clearSelection, saveClean, storage = null }) {
   const keychain = createKeychain(storage ? { storage } : {});
   try { store.notesShown = localStorage.getItem(LS) !== '0'; } catch { /* no storage: shown */ }
 
@@ -240,12 +241,20 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
     if (!store.notesShown) return;
     const key = curSheet()?.page.key;
     if (!key) return;
-    for (const m of store.everyOn(key)) {
-      if (store.isShared(m) || m.type === 'foreign' || !store.shown(m)) continue;
-      const b = roughBox(m);
-      if (!b) continue;
-      const [x, y] = view.toScreen([b[0], b[3]]);
-      const priv = m.scope === 'private', text = t(priv ? 'pnotes.tag.private' : 'pnotes.tag.note');
+    const tagged = store.everyOn(key).filter((m) => !store.isShared(m) && m.type !== 'foreign' && store.shown(m));
+    const groups = groupsOf(tagged), done = new Set();
+    for (const m of tagged) {
+      // one tag for a group (NOTES.2), at the top left of all its notes; one for each note outside a group
+      const g = groups.get(m.id);
+      if (g && done.has(g.key)) continue;
+      if (g) done.add(g.key);
+      const list = g ? g.members : [m];
+      const boxes = list.map(roughBox).filter(Boolean);
+      if (!boxes.length) continue;
+      const [x, y] = view.toScreen([Math.min(...boxes.map((b) => b[0])), Math.max(...boxes.map((b) => b[3]))]);
+      const priv = list.some((n) => n.scope === 'private');
+      const words = [...new Set(list.map((n) => t(n.scope === 'private' ? 'pnotes.tag.private' : 'pnotes.tag.note')))].join(' · ');
+      const text = g ? t('grp.tag', { words, n: list.length }) : words;
       ctx.save();
       ctx.font = '600 10px system-ui, sans-serif';   // i18n-ignore
       const w = ctx.measureText(text).width + 8;
@@ -299,10 +308,24 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
     unlockBtn.lastChild.textContent = ' ' + t(st === 'off' ? 'pnotes.setup.btn' : 'pnotes.unlock.btn');
     lockBtn.hidden = moreBtn.hidden = st !== 'open';
     forgetBtn.hidden = st === 'off';
-    list.replaceChildren(...(mine.length ? mine.map((m) => el('li', { dataset: { pnRow: m.scope === 'private' ? 'private' : 'note' } },
+    const row = (m) => el('li', { dataset: { pnRow: m.scope === 'private' ? 'private' : 'note' } },
       el('button', { type: 'button', className: 'mc-linkbtn', onclick: () => { if (!store.notesShown) toggle(true); jumpTo(m.id); } },
         el('i', { className: 'bi ' + (m.scope === 'private' ? 'bi-lock-fill' : 'bi-sticky'), 'aria-hidden': 'true' }), ' ',
-        String(m.text || m.label || m.comment || tname(m.type)).slice(0, 80), ' ', el('span', { className: 'mc-muted' }, sheetTitle(m.sheet))))) : [el('li', { className: 'mc-muted' }, t('pnotes.list.empty'))]));
+        String(m.text || m.label || m.comment || tname(m.type)).slice(0, 80), ' ', el('span', { className: 'mc-muted' }, sheetTitle(m.sheet))));
+    // a group's notes sit together under its name (NOTES.2)
+    const groups = groupsOf(store.everything()), done = new Set(), rows = [];
+    for (const m of mine) {
+      const g = groups.get(m.id);
+      if (!g) { rows.push(row(m)); continue; }
+      if (done.has(g.key)) continue;
+      done.add(g.key);
+      const notes = mine.filter((n) => groups.get(n.id) === g);
+      rows.push(el('li', { dataset: { pnGroup: g.id } },
+        el('button', { type: 'button', className: 'mc-linkbtn', onclick: () => { if (!store.notesShown) toggle(true); selectGroup?.(g.members.map((n) => n.id)); } },
+          el('i', { className: 'bi bi-union', 'aria-hidden': 'true' }), ' ', el('strong', {}, g.name || t('grp.unnamed')), ' ', el('span', { className: 'mc-muted' }, sheetTitle(g.sheet))),
+        el('ol', { className: 'mc-list mc-group-members' }, ...notes.map(row))));
+    }
+    list.replaceChildren(...(rows.length ? rows : [el('li', { className: 'mc-muted' }, t('pnotes.list.empty'))]));
     for (const b of root.querySelectorAll('.mc-nav [data-act="notes-toggle"]')) {
       b.setAttribute('aria-pressed', String(store.notesShown));
       const i = b.querySelector('i'); if (i) i.className = 'bi ' + (store.notesShown ? 'bi-eye' : 'bi-eye-slash');

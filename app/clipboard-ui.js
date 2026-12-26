@@ -11,6 +11,7 @@ import { CONTENT_KEY, cleanContentClip } from './content-clip.js';
 import { AREA_KEY, cleanAreaClip, fitTwoPoints, turnedSize, sameImage } from './areaclip.js';
 import { placeRect, imageInfo, cleanImage, fitBox } from './imagestamp.js';
 import { TYPES } from './model.js';
+import { withMembers } from './groups.js';
 import { el } from './ui-util.js';
 
 export function mountClipboard(mc) {
@@ -346,7 +347,7 @@ export function mountClipboard(mc) {
     if (!curSheet()) return;
     if (ST.tool === 'content') { const all = mc.baseUi.objects() || []; mc.baseUi.select(all.map((x) => x.key)); status(t('base.selected', { n: all.length })); return; }
     if (ST.tool === 'seltext') { ST.textSel?.selectAll(); return; }
-    ST.sel = new Set(pickable().map((m) => m.id));
+    ST.sel = withMembers(store, pickable().map((m) => m.id));   // a group's members on hidden layers go with it (NOTES.2)
     refreshSelection();
     status(ST.sel.size ? t('select.all', { n: ST.sel.size }) : t('select.all.none'));
   }

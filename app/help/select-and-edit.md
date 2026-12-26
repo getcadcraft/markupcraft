@@ -3,7 +3,7 @@ title: Select, move and change markups
 summary: Pick markups by clicking or with a window, move, resize, nudge, cut, copy, paste, paste in place, duplicate, delete and undo.
 section: tasks
 order: 40
-keywords: select, selection, select all, select none, window, crossing, move, resize, grips, handles, nudge, cut, copy, paste, paste in place, duplicate, clipboard, another tab, delete, undo, redo, edit
+keywords: select, selection, select all, select none, window, crossing, move, resize, grips, handles, nudge, cut, copy, paste, paste in place, duplicate, clipboard, another tab, delete, undo, redo, edit, group, ungroup, group markups
 ---
 
 Choose {{ui:Select}} ({{key:V}}) first. Pressing {{key:Esc}} also gets you there: the first press clears the selection, the next one switches back to {{ui:Select}}.
@@ -41,6 +41,20 @@ Read-only comments that came with the file show a gray dashed box and no handles
 - **Stamps:** pick a different stamp in {{ui:Properties}} (double-click opens {{ui:Properties}} for you).
 - **Style:** {{ui:Color}}, {{ui:Line width}}, {{ui:Fill}}, {{ui:Opacity}}, {{ui:Text size}} and, for anything with text, {{ui:Font}} with {{ui:Bold}} and {{ui:Italic}} under "Style" in {{ui:Properties}} (Helvetica, Times or Courier; one undo step per change). With several selected, {{ui:Properties}} shows the kinds you picked and changes them all at once.
 
+## Group markups
+
+A group is two or more markups on one sheet that are picked, moved and listed as one.
+
+- **Group:** select the markups and press {{key:Mod+G}}, or right-click and choose {{ui:Group}}, or choose {{ui:Group}} in {{ui:Properties}}.
+- **Ungroup:** press {{key:Mod+Shift+G}}, or choose {{ui:Ungroup}} in the same places.
+- **The whole group:** click any member. Moving, copying, deleting and restyling then apply to every member.
+- **One member:** hold {{key:Alt}} and click it, or click it under the group in the {{ui:Markups}} tab.
+- **With a window:** a left-to-right window picks a group only when all of it is inside; a right-to-left one picks it when any member is touched.
+
+A new group is named "Group 1", "Group 2" and so on. Rename it in the {{ui:Markups}} tab (the pencil beside its name) or in {{ui:Properties}}. A group of notes shows one "Note" or "Private" tag on the sheet instead of one for each.
+
+Grouping what is already in a group joins it all into one new group; groups do not nest. A group ends when fewer than two members are left. Each of these is one undo step. A group with a member on a locked layer cannot be picked as a whole. A member on a hidden layer is not selected with its group, so moving or deleting the group leaves it where it is. Read-only comments that came with the file cannot be grouped. Pasted and duplicated copies of a group are a group of their own.
+
 ## Copy, paste and duplicate
 
 The toolbar's {{ui:Edit}} group has {{ui:Copy}} and {{ui:Paste}}; its {{ui:More}} menu has all of these, each with its key.
@@ -65,7 +79,7 @@ Pasted copies are new markups: they get your name, today's date, the status Open
 
 **Between tabs:** what you copy is also kept in this browser, so another MarkupCraft tab in the same browser can paste it. Copying markups does not use the computer's clipboard: you cannot paste them into another program, and text you copied elsewhere does not paste as a markup.
 
-**Right-click menu:** right-click a markup (or empty paper) for {{ui:Cut}}, {{ui:Copy}}, {{ui:Paste here}}, {{ui:Paste in place}}, {{ui:Duplicate}}, {{ui:Delete}}, {{ui:Save selection as a stamp…}}, {{ui:Flatten into the page when saved}}, {{ui:Insert a picture here…}} and {{ui:Select all}}. Right-clicking a markup that is not selected selects it first. Dragging with the right button still pans. On a touch screen, a long press on a markup opens the same menu (on text, it starts editing the text). The menu key or {{key:Shift+F10}} opens it at the selection.
+**Right-click menu:** right-click a markup (or empty paper) for {{ui:Cut}}, {{ui:Copy}}, {{ui:Paste here}}, {{ui:Paste in place}}, {{ui:Duplicate}}, {{ui:Group}}, {{ui:Ungroup}}, {{ui:Delete}}, {{ui:Save selection as a stamp…}}, {{ui:Flatten into the page when saved}}, {{ui:Insert a picture here…}} and {{ui:Select all}}. Right-clicking a markup that is not selected selects it first. Dragging with the right button still pans. On a touch screen, a long press on a markup opens the same menu (on text, it starts editing the text). The menu key or {{key:Shift+F10}} opens it at the selection.
 
 Page content selected with the {{ui:Content}} tool copies and pastes too: see [Change the page's own lines, pictures and text](topic:page-content).
 

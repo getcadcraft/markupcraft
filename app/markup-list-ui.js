@@ -11,6 +11,7 @@ import { compareBy, TYPES_OF_COLUMN, newColumnKey } from './columns.js';
 import { makeClip, placeClip } from './clip.js';
 import { boundsOf } from './geom.js';
 import { toCsv, punchRows } from './csv.js';
+import { groupsOf, pickFromList } from './groups.js';
 
 export function mountMarkupList(ctx) {
   const { ST, findAll, find, ui, store, view, filters, curSheet, curKey, sheetByKey, envOf, status, dialog, askAuthor, dl, goTo, editable, newMarkup, legendOf, styleFor, markupSpace, activeTab, punchFields, valueOf, refreshAll, refreshSelection, root } = ctx;
@@ -65,6 +66,7 @@ export function mountMarkupList(ctx) {
     const list = filteredMarkups().sort(listOrder(sortSel?.value || ''));
     ui.listCount.textContent = list.length === all.length ? t('save.markups', { n: all.length }) : t('list.count.filtered', { shown: list.length, n: all.length });
     ui.list.replaceChildren();
+    const groups = groupsOf(all), blocks = new Map();   // NOTES.2: a group's rows sit together under its name, where its first one falls
     for (const m of list.slice(0, 2000)) {
       const s = sheetByKey(m.sheet);
       const text = m.type === 'stamp' ? m.label : ctx.TEXT_TYPES.has(m.type) ? m.text : valueOf(m);
@@ -80,9 +82,41 @@ export function mountMarkupList(ctx) {
           el('span', { className: 'mc-chip mc-st-' + m.status.toLowerCase() }, m.locked ? t('props.read_only') : ctx.stname(m.status)),
           nr ? el('span', { className: 'mc-replies', title: t('list.replies', { n: nr }) }, el('i', { className: 'bi bi-chat-left-text', 'aria-hidden': 'true' }), ' ' + nr, el('span', { className: 'visually-hidden' }, ' ' + t('list.replies.word', { n: nr }))) : null));
       btn.addEventListener('click', () => { if (!window.ccState?.select([{ kind: 'markup', id: m.id }], 'reveal')) jumpTo(m.id); });   // 0.11 UI.25: the row goes through the one state
-      ui.list.append(el('li', {}, btn));
+      const g = groups.get(m.id);
+      if (!g) { ui.list.append(el('li', {}, btn)); continue; }
+      if (!blocks.has(g.key)) {
+        const shown = list.filter((x) => groups.get(x.id) === g).length;
+        const block = groupBlock(g, shown);
+        blocks.set(g.key, block.rows);
+        ui.list.append(block.li);
+      }
+      blocks.get(g.key).append(el('li', {}, btn));
     }
     if (!list.length) ui.list.append(el('li', { className: 'mc-note' }, all.length ? t('list.no_match') : t('list.empty')));
+  }
+
+  /** A group's heading in the list (NOTES.2): its name (a click picks the group), how many it holds, and Rename. */
+  function groupBlock(g, shown) {
+    const name = g.name || t('grp.unnamed'), n = g.members.length;
+    const rows = el('ol', { className: 'mc-list mc-group-members' });
+    const head = el('button', { type: 'button', className: 'mc-item', 'aria-current': g.members.every((m) => ST.sel.has(m.id) || !store.shown(m)) && g.members.some((m) => ST.sel.has(m.id)) ? 'true' : 'false', onclick: () => selectGroup(g.members.map((m) => m.id)) },
+      el('span', { className: 'mc-item-icon' }, el('i', { className: 'bi bi-union', 'aria-hidden': 'true' })),
+      el('span', { className: 'mc-item-main' },
+        el('span', { className: 'mc-item-title' }, name),
+        el('span', { className: 'mc-item-meta' }, [sheetByKey(g.sheet)?.page.title, shown === n ? t('save.markups', { n }) : t('list.count.filtered', { shown, n })].filter(Boolean).join(', '))));
+    const edit = el('button', { type: 'button', className: 'mc-x', title: t('grp.rename'), 'aria-label': t('grp.rename.row', { name }), dataset: { groupRename: '' }, onclick: () => ctx.groups.rename(g.members[0].id) },
+      el('i', { className: 'bi bi-pencil', 'aria-hidden': 'true' }));
+    return { li: el('li', { dataset: { group: g.id } }, el('div', { className: 'mc-group-head' }, head, edit), rows), rows };
+  }
+
+  /** Pick a whole group from a list: show its sheet, then take what may be taken. A group held by a locked layer is shown
+   *  but not picked, as on the sheet. */
+  async function selectGroup(ids) {
+    const take = pickFromList(store, ids);
+    await jumpTo(take[0] ?? ids.find((id) => store.shown(store.get(id))) ?? ids[0]);
+    ST.sel = new Set(take);
+    refreshSelection();
+    if (!take.length) status(t('grp.held', { name: groupsOf(ids.map((id) => store.get(id))).get(ids[0])?.name || t('grp.unnamed') }));
   }
 
   /** The list's order: by sheet (then when made), or by a column — built-in or custom (0.4 K19). */
@@ -222,5 +256,5 @@ export function mountMarkupList(ctx) {
     status(t('punch.exported', { n: items.length }));
   }
 
-  return { filteredMarkups, sheetOrder, renderList, copyToSheets, addLegend, editColumns, jumpTo, renderPunch, exportPunchCsv };
+  return { filteredMarkups, sheetOrder, renderList, copyToSheets, addLegend, editColumns, jumpTo, selectGroup, renderPunch, exportPunchCsv };
 }

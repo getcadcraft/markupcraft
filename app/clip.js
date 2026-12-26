@@ -4,8 +4,9 @@
  *
  * A clip is { format: 'markupcraft-clip', v: 1, source, sheet, at, items: [item…] }: `source` names the browser tab
  * that copied, `sheet` the sheet key it was copied from ("<fileId>:<pageIndex>" — only meaningful in that tab), `at`
- * the time. Items keep only what draws a markup (type, pts, rect, rot, style, text, label, subject, comment, layer): a paste
- * is a new markup with a new id, the paster's name, today's dates, status Open, no punch item and an empty thread.
+ * the time. Items keep only what draws a markup (type, pts, rect, rot, style, text, label, subject, comment, layer) and its
+ * group: a paste is a new markup with a new id, the paster's name, today's dates, status Open, no punch item and an empty
+ * thread; markups copied together as a group paste as a new group (groups.js regroup).
  * markupcraft.js keeps the clip in memory and in localStorage "markupcraft.clipboard", so another tab can paste it;
  * whatever is read back is untrusted and checked field by field as a markup read from a file (`cleanClip`).
  *
@@ -18,7 +19,8 @@
 import { cleanImage } from './imagestamp.js';
 import { cleanHoles } from './holes.js';
 import { cleanHatch, cleanHatchGap } from './hatch.js';
-import { makeMarkup, geometryOk, TYPES } from './model.js';
+import { makeMarkup, geometryOk, cleanGroup, TYPES } from './model.js';
+import { regroup } from './groups.js';
 
 export const CLIP_FORMAT = 'markupcraft-clip';
 export const CLIP_KEY = 'markupcraft.clipboard';
@@ -42,6 +44,7 @@ function itemOf(m) {
     rot: m.rot || 0,
     style: { ...(m.style || {}) },
     text: m.text || '', label: m.label || '', subject: m.subject || '', comment: m.comment || '', layer: m.layer || '', link: m.link || '', linkView: m.linkView ? JSON.parse(JSON.stringify(m.linkView)) : undefined, legend: m.legend, fields: { ...(m.fields || {}) }, img: m.type === 'image' ? m.img : '', holes: m.holes?.length ? m.holes.map((h) => h.map((p) => [p[0], p[1]])) : undefined, xd: m.xd ? JSON.parse(JSON.stringify(m.xd)) : undefined, flat: m.flat === true ? true : undefined, dim: m.dim || undefined,
+    group: cleanGroup(m.group),
   };
 }
 
@@ -75,7 +78,7 @@ export function cleanItem(d) {
   const m = makeMarkup({
     sheet: '', type: d.type, scope: d.scope === 'note' ? 'note' : undefined, pts: d.pts || null, rect: d.rect || null,
     rot: [0, 90, 180, 270].includes(d.rot) ? d.rot : 0, style,
-    text: str(d.text, 20000), label: str(d.label, 200), subject: str(d.subject, 200), comment: str(d.comment, 20000), layer: str(d.layer, 60), link: str(d.link, 60), linkView: d.linkView, legend: d.legend, fields: d.fields, img: d.type === 'image' ? cleanImage(d.img) : '', holes: d.type === 'area' ? cleanHoles(d.holes) : undefined, xd: d.xd, flat: d.flat === true, dim: d.dim,
+    text: str(d.text, 20000), label: str(d.label, 200), subject: str(d.subject, 200), comment: str(d.comment, 20000), layer: str(d.layer, 60), link: str(d.link, 60), linkView: d.linkView, legend: d.legend, fields: d.fields, img: d.type === 'image' ? cleanImage(d.img) : '', holes: d.type === 'area' ? cleanHoles(d.holes) : undefined, xd: d.xd, flat: d.flat === true, dim: d.dim, group: d.group,
   });
   return geometryOk(m) ? itemOf(m) : null;
 }
@@ -109,7 +112,7 @@ export function placeClip(clip, { sheet, author = '', rot = null, delta = null, 
   if (!clip?.items?.length) return [];
   let [dx, dy] = delta || [0, 0];
   if (center) { const b = clipBounds(clip.items); if (b) { dx = center[0] - (b[0] + b[2]) / 2; dy = center[1] - (b[1] + b[3]) / 2; } }
-  return clip.items.map((it) => makeMarkup({
+  return regroup(clip.items.map((it) => makeMarkup({
     ...it,
     sheet, author,
     rot: rot === null ? it.rot : rot,
@@ -117,5 +120,5 @@ export function placeClip(clip, { sheet, author = '', rot = null, delta = null, 
     rect: it.rect ? [it.rect[0] + dx, it.rect[1] + dy, it.rect[2] + dx, it.rect[3] + dy] : null,
     holes: it.holes ? it.holes.map((h) => h.map(([x, y]) => [x + dx, y + dy])) : undefined,
     style: { ...it.style },
-  }));
+  })));
 }

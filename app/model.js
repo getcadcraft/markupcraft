@@ -8,6 +8,7 @@
  *     rotation, so text reads upright), style: {color, width, fill, fillOpacity, opacity, fontSize},
  *     text, label (stamp), subject, comment, author, created, modified (ISO), status,
  *     punch: null | {n, assignee, due, status}, locked (read-only: kept from the file as it was),
+ *     group: {id, name} | undefined (grouped with the other markups on the sheet that carry the id: groups.js),
  *     src: null | {ref, subtype} (the annotation it was read from) }
  * Geometry by type: pen/highlight/polyline/polygon/cloud → pts; line/arrow/measure → pts[2]; arc → pts [start,
  * a point on the arc, end]; angle → pts [arm end, vertex, arm end] (0.4 K4);
@@ -113,6 +114,11 @@ export const cleanDim = (v, type) => (type === 'callout' && (v === 'length' || v
 export const DIM_TOOLS = { lengthnote: 'length', areanote: 'area' };
 /** What a markup is: 'note', 'private', or undefined for a regular markup (0.9 NOTES.1). Untrusted. */
 export const cleanScope = (s) => (s === 'note' || s === 'private' ? s : undefined);
+/** The group a markup belongs to (NOTES.2; groups.js): { id, name } or undefined. Untrusted. */
+export function cleanGroup(v) {
+  if (!v || typeof v !== 'object' || typeof v.id !== 'string' || !/^[A-Za-z0-9._-]{1,80}$/.test(v.id)) return undefined;
+  return { id: v.id, name: String(v.name ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 80) };
+}
 /** A markup's box from its own geometry, without drawing it: [x0, y0, x1, y1] or null. */
 export function roughBox(m) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -157,6 +163,7 @@ export function makeMarkup(fields) {
     task: cleanTask(fields.task),           // 0.8 EG.64: a markup that acts (tasks.js)
     voice: cleanVoice(fields.voice),        // 0.8 EG.66: a recorded note (voice.js)
     decision: cleanDecision(fields.decision),   // 0.8 EG.66: a decision pinned on the plan
+    group: cleanGroup(fields.group),   // NOTES.2: grouped markups are picked and edited as one (groups.js)
     locked: !!fields.locked,
     src: fields.src || null,
     replies: Array.isArray(fields.replies) ? fields.replies.map(cleanReply).filter(Boolean) : [],

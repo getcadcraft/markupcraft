@@ -83,6 +83,8 @@ import { mountDraw } from './draw-ui.js';
 import { mountPointer } from './pointer-ui.js';
 import { mountCtxMenu } from './ctx-menu-ui.js';
 import { mountClipboard } from './clipboard-ui.js';
+import { heldByLayer, canGroup, canUngroup } from './groups.js';
+import { mountGroups } from './groups-ui.js';
 import { mountActions } from './act-ui.js';
 import { mountTools } from './tools-ui.js';
 import { mountSheetList } from './sheet-list-ui.js';
@@ -266,7 +268,8 @@ function init(root) {
     return off;
   };
   const pageMarkups = () => store.everyOn(curKey()).filter((m) => store.shown(m));
-  const pickable = () => store.everyOn(curKey()).filter((m) => store.open(m));
+  // a group with a member on a locked layer is locked as a whole (NOTES.2, groups.js)
+  const pickable = () => { const all = store.everyOn(curKey()), held = heldByLayer(store, all); return all.filter((m) => store.open(m) && !held.has(m.id)); };
   ST.curLayer = '';                 // the layer new markups go on ('' = none)
   // Touch (0.4 S.8): with a finger, picking and grips take a bigger target (the last pointer used decides)
   ST.touchMode = false;
@@ -561,6 +564,7 @@ function init(root) {
     get baseUi() { return baseUi; },
     get saveStamp() { return saveStamp; },
     get duplicate() { return duplicate; },
+    get groups() { return groupsUi; },
     get selectAll() { return selectAll; },
     get startLineUp() { return startLineUp; },
     get calibrateDialog() { return calibrateDialog; },
@@ -740,6 +744,8 @@ function init(root) {
   });
   window.markupcraft.base = baseUi;
 
+  const groupsUi = mountGroups({ ST, store, status, dialog, refreshAll, refreshSelection });   // NOTES.2
+
   const { patchSel, styleControls, stampChooser } = mountPropsStyle({
     ST, store, PIC, SIG, isPic, editable, field, fid, refreshAll,
     get TEXT_TYPES() { return TEXT_TYPES; },
@@ -747,6 +753,7 @@ function init(root) {
 
   const { renderProps, punchFields, valueOf, setFlat } = mountProps({
     ST, ui, store, settings, saveSettings, curSheet, curKey, sheetByKey, envOf, styleFor, status, sheetList, followLink, layerSelect, askLayerName, PIC, SIG, LS_SIG, isPic, currentPicture, choosePicture, drawSignature, signatures, useSignature, dropSignature, uploadSignature, sizeOf, sizeNameOrient, deleteSelection, hasSpaces, markupSpace, startCutout, setArcMethod, startEdit, field, fid, baseUi, stampChooser, styleControls, patchSel, refreshAll,
+    get groups() { return groupsUi; },
     get calibrateDialog() { return calibrateDialog; },
     get threadSection() { return threadSection; },
     get addToPunch() { return addToPunch; },
@@ -767,8 +774,9 @@ function init(root) {
     ST, ui, store, status, askAuthor, pictureFrom, showPhoto, fid, refreshAll,
   });
 
-  const { filteredMarkups, sheetOrder, renderList, copyToSheets, addLegend, editColumns, jumpTo, renderPunch, exportPunchCsv } = mountMarkupList({
+  const { filteredMarkups, sheetOrder, renderList, copyToSheets, addLegend, editColumns, jumpTo, selectGroup, renderPunch, exportPunchCsv } = mountMarkupList({
     ST, findAll, find, ui, store, view, filters, curSheet, curKey, sheetByKey, envOf, status, dialog, askAuthor, dl, goTo, editable, newMarkup, legendOf, styleFor, markupSpace, activeTab, punchFields, valueOf, refreshAll, refreshSelection, root,
+    get groups() { return groupsUi; },
     get setName() { return setName; },
     get stname() { return stname; },
     get tname() { return tname; },
@@ -967,6 +975,8 @@ function init(root) {
     for (const a of ['paste', 'paste-in-place']) all(a, !curSheet() || !hasClip());
     all('select-all', !curSheet());
     all('select-none', ST.tool === 'content' ? !baseUi.selection.length : !ST.sel.size);
+    all('group', ST.tool === 'content' || !canGroup(store, ST.sel));
+    all('ungroup', ST.tool === 'content' || !canUngroup(store, ST.sel));
     q('save').disabled = !files.length;
     q('close').disabled = !files.length;
     all('print', !files.length);
@@ -1229,7 +1239,7 @@ function init(root) {
   showPageMode();
   ST.textSel = installTextSelect({ view, curSheet, sheetText, status, t });
   ST.notesUi = installNotes({ root, store, view, status, dialog, files: () => files, curSheet, sheetTitle: (k) => sheetByKey(k)?.page.title || '', author: () => ST.author, tname,
-    jumpTo, setTool: (x) => setTool(x), clearSelection: () => { ST.sel = new Set(); refreshToolbar(); }, saveClean });
+    jumpTo, selectGroup: (ids) => selectGroup(ids), setTool: (x) => setTool(x), clearSelection: () => { ST.sel = new Set(); refreshToolbar(); }, saveClean });
   window.markupcraft.notes = ST.notesUi;
   ST.areaUi = installAreaCopy({ root, view, curSheet, status, t, tab: TAB, onToBoard: (c) => ST.notesUi.placeSnapshot(c),
     markupLists: (s) => store.onSheet(s.page.key).filter((m) => store.shown(m) && m.type !== 'foreign').map((m) => displayOf(m, envOf(m)).list),
