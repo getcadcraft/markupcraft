@@ -185,11 +185,20 @@ export function fromPrivate(json, a, sheet) {
 }
 
 /**
- * A dimension line another program has since moved. From our private JSON: what was typed ('' = it was measured), when
- * `first`, the first line of its text now, is still what this app wrote there, or is empty. null when it is not (another
- * program's words, which stay) or when that cannot be told (not ours, unreadable, words that came with a file and are stale).
+ * Whether a lone CR ends a line in a dimension's text: on one of ours, unless the value we stored holds one itself. Another
+ * program's own line is split as it always was.
  */
-function keptText(json, first) {
+function crEnds(json) {
+  try { return !String(JSON.parse(json).text ?? '').includes('\r'); } catch { return false; }
+}
+
+/**
+ * A dimension line another program has since moved. From our private JSON and `rows`, the lines of its text now: what was
+ * typed ('' = it was measured) and how many rows that was, when the first is still what this app wrote there, or is empty.
+ * null when it is not (another program's words, which stay) or when that cannot be told (not ours, unreadable, words that
+ * came with a file and are stale).
+ */
+function keptText(json, rows) {
   let d;
   try { d = JSON.parse(json); } catch { return null; }
   if (!d || d.v !== 1 || d.type !== 'measure') return null;
@@ -197,8 +206,12 @@ function keptText(json, first) {
   if (v && v === d.fileValue) return null;
   // a file saved before `line1` was kept: only a typed value can be recognised, written there alone
   const typed = v.split('\n').map((x) => x.trim()).filter(Boolean);
+  // the released app wrote a value typed on several lines as it was: all of those rows are the value, none a comment
+  const lines = v.trim().split('\n');
+  if (typeof d.line1 !== 'string' && lines.length > 1 && lines.every((x, i) => rows[i]?.trim() === x.trim())) return { value: v, count: lines.length };
   const ours = typeof d.line1 === 'string' ? [d.line1] : typed.length ? [typed[0], t('value.typed', { v: typed.join(' ') })] : [];
-  return !first.trim() || ours.some((x) => x.trim() === first.trim()) ? v : null;
+  const first = (rows[0] || '').trim();
+  return !first || ours.some((x) => x.trim() === first) ? { value: v, count: 1 } : null;
 }
 
 /** One note read from a file or a sealed payload (untrusted) → a markup of that scope, with its thread; null when it is not usable (0.9 NOTES.1). */
@@ -277,10 +290,10 @@ export function annotToMarkup(a, x, sheet, rot = 0) {
       if (arrowStart && !arrowEnd) pts = [pts[1], pts[0]];
       const type = isDim ? 'measure' : arrowEnd || arrowStart ? 'arrow' : 'line';
       // our own moved dimension keeps what was typed, not what we wrote in Contents (that may be the old measured value, or the typed one with its words)
-      const rows = isDim ? str(a.contentsObj).split(/\r\n|\r|\n/) : [];   // other programs end lines with CR too
+      const rows = isDim ? str(a.contentsObj).split(crEnds(x[PRIVATE_KEY]) ? /\r\n|\r|\n/ : /\r?\n/) : [];
       const said = rows[0] || '';
-      const kept = isDim ? keptText(x[PRIVATE_KEY], said) : null;
-      return { markup: makeMarkup({ ...base, type, pts, style: { ...style, fill: null }, text: kept ?? said, fileValue: kept === null ? said : undefined, comment: isDim ? rows.slice(1).join('\n') : base.comment }) };
+      const kept = isDim ? keptText(x[PRIVATE_KEY], rows) : null;
+      return { markup: makeMarkup({ ...base, type, pts, style: { ...style, fill: null }, text: kept?.value ?? said, fileValue: kept ? undefined : said, comment: isDim ? rows.slice(kept?.count ?? 1).join('\n') : base.comment }) };
     }
     case 'PolyLine': case 'Polygon': {
       const pts = pairs(Array.isArray(x.Vertices) ? x.Vertices : a.vertices ? Array.from(a.vertices) : []);

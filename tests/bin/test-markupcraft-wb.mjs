@@ -340,6 +340,13 @@ section('a typed value is always marked as typed, never passed off as measured')
   ok(old.text === '25.40 mm' && units.typedValue(old) === '25.40 mm', 'saved before the first line was kept: a measured one keeps the words it has, unmarked', shows(old));
   const oldTyped = movedLine(nine(), '9 ft\ngrid B'), oldRemark = movedLine(nine(), 'VERIFY ON SITE');
   ok(units.typedValue(oldTyped) === '9 ft (typed)' && oldRemark.text === 'VERIFY ON SITE', 'and a typed one is known by its value', [shows(oldTyped), shows(oldRemark)]);
+  const tall = () => mk('measure', { pts: [[0, 0], [72, 0]], text: 'Wall A\n9 ft' });
+  const tallOld = movedLine(tall(), 'Wall A\n9 ft\ngrid B'), tallNew = movedLine(tall(), 'Wall A 9 ft (typed)\ngrid B', 'Wall A 9 ft (typed)');
+  ok([tallOld, tallNew].every((m) => m.text === 'Wall A\n9 ft' && m.comment === 'grid B'), 'a value typed on two lines is read once, saved before the first line was kept or after', [shows(tallOld), shows(tallNew)]);
+  const crOne = dimLine('Wall A\r12\'-0"'), crLead = dimLine('\r12\'-0"');
+  ok(crOne.text === 'Wall A\r12\'-0"' && crLead.text === '\r12\'-0"' && !crOne.comment && !crLead.comment, 'another program\'s own line is not split at a lone CR', [shows(crOne), shows(crLead)]);
+  const savedOnce = movedLine(crOne, 'Wall A\r12\'-0"', 'Wall A\r12\'-0"');
+  ok(savedOnce.text === 'Wall A\r12\'-0"' && !savedOnce.comment, 'and it stays whole after it was saved here and then moved', shows(savedOnce));
   // a caller that cuts its line keeps the words
   const wordy = units.typedValue(mk('measure', { pts: [[0, 0], [72, 0]], text: 'x'.repeat(300) }), Infinity, 80);
   ok(wordy.length === 80 && wordy.endsWith('… (typed)'), 'a long value is shortened ahead of the words, so cutting the line keeps them', wordy);
