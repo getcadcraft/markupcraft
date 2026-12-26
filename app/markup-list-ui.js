@@ -11,7 +11,7 @@ import { compareBy, TYPES_OF_COLUMN, newColumnKey } from './columns.js';
 import { makeClip, placeClip } from './clip.js';
 import { boundsOf } from './geom.js';
 import { toCsv, punchRows } from './csv.js';
-import { groupsOf } from './groups.js';
+import { groupsOf, pickFromList } from './groups.js';
 
 export function mountMarkupList(ctx) {
   const { ST, findAll, find, ui, store, view, filters, curSheet, curKey, sheetByKey, envOf, status, dialog, askAuthor, dl, goTo, editable, newMarkup, legendOf, styleFor, markupSpace, activeTab, punchFields, valueOf, refreshAll, refreshSelection, root } = ctx;
@@ -109,13 +109,14 @@ export function mountMarkupList(ctx) {
     return { li: el('li', { dataset: { group: g.id } }, el('div', { className: 'mc-group-head' }, head, edit), rows), rows };
   }
 
-  /** Pick a whole group from a list: show its sheet, then take the members that can be seen (all of them when none can). */
+  /** Pick a whole group from a list: show its sheet, then take what may be taken. A group held by a locked layer is shown
+   *  but not picked, as on the sheet. */
   async function selectGroup(ids) {
-    const seen = ids.filter((id) => store.shown(store.get(id)));
-    const take = seen.length ? seen : ids;
-    await jumpTo(take[0]);
+    const take = pickFromList(store, ids);
+    await jumpTo(take[0] ?? ids.find((id) => store.shown(store.get(id))) ?? ids[0]);
     ST.sel = new Set(take);
     refreshSelection();
+    if (!take.length) status(t('grp.held', { name: groupsOf(ids.map((id) => store.get(id))).get(ids[0])?.name || t('grp.unnamed') }));
   }
 
   /** The list's order: by sheet (then when made), or by a column — built-in or custom (0.4 K19). */

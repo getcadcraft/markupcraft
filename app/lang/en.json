@@ -581,6 +581,7 @@
   },
   "grp.is": "Group: {name}",
   "grp.part": "Part of the group {name}.",
+  "grp.held": "{name} has a member on a locked layer. Unlock the layer to select the group.",
   "grp.select": "Select the whole group",
   "grp.rename": "Rename group",
   "grp.rename.row": "Rename the group {name}",

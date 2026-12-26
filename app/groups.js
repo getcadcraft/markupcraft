@@ -61,6 +61,14 @@ export function heldByLayer(store, markups) {
   return held;
 }
 
+/** What a list may take of a whole group: nothing when a member is on a locked layer, else the members that can be seen (all of
+ *  them when none can). */
+export function pickFromList(store, ids) {
+  if (heldByLayer(store, ids.map((id) => store.get(id)).filter(Boolean)).size) return [];
+  const seen = ids.filter((id) => store.shown(store.get(id)));
+  return seen.length ? seen : ids;
+}
+
 /** What a window or lasso picked. A drag that must hold things inside takes a group only when it holds every member it could pick. */
 export function pickedWith(store, hits, from, inside) {
   const got = new Set(hits.map((m) => m.id));

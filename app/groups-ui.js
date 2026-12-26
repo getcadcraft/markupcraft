@@ -7,7 +7,7 @@
  */
 import { t } from './i18n.js';
 import { el } from './ui-util.js';
-import { makeGroup, ungroup as apart, renameGroup, canGroup, canUngroup, groupsOf, withMembers } from './groups.js';
+import { makeGroup, ungroup as apart, renameGroup, canGroup, canUngroup, groupsOf, withMembers, heldByLayer } from './groups.js';
 
 export function mountGroups({ ST, store, status, dialog, refreshAll, refreshSelection }) {
   const nameOf = (g) => g.name || t('grp.unnamed');
@@ -48,7 +48,7 @@ export function mountGroups({ ST, store, status, dialog, refreshAll, refreshSele
     const btn = (act, key, onclick) => el('button', { type: 'button', className: 'btn-line btn-sm-cc', dataset: { groupAct: act }, onclick }, t(key));
     const buttons = [
       canGroup(store, ids) ? btn('group', 'menu.group', group) : null,
-      g && !whole ? btn('select', 'grp.select', () => { ST.sel = withMembers(store, ids); refreshSelection(); }) : null,
+      g && !whole && !heldByLayer(store, g.members).size ? btn('select', 'grp.select', () => { ST.sel = withMembers(store, ids); refreshSelection(); }) : null,
       g ? btn('rename', 'grp.rename', () => rename(ids[0])) : null,
       canUngroup(store, ids) ? btn('ungroup', 'menu.ungroup', ungroup) : null,
     ].filter(Boolean);

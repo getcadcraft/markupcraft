@@ -24,7 +24,7 @@ const reader = await imp('pdf-read.js');
 const writer = await imp('pdf-write.js');
 const clipM = await imp('clip.js');
 const liveM = await imp('live.js');
-const env = { pdfjs, pdfLib: PDFLib, docOptions: { standardFontDataUrl: path.join(TOOLS, 'pdfjs-dist/standard_fonts/') } };
+const env = { pdfjs, pdfLib: PDFLib, docOptions: { standardFontDataUrl: path.join(TOOLS, 'pdfjs-dist/standard_fonts') + '/' } };
 
 let pass = 0, fail = 0;
 const ok = (c, label, d) => { if (c) { pass++; console.log('  ok   ' + label); } else { fail++; console.log('  FAIL ' + label + (d !== undefined ? ' — ' + JSON.stringify(d)?.slice(0, 300) : '')); } };
@@ -89,12 +89,15 @@ groups.makeGroup(st, ['a', 'b'], 'group', word);
 ok(groups.heldByLayer(st, st.everyOn('f1:0')).size === 0, 'nothing held while layers are open');
 st.setLayer('L', { locked: true });
 ok([...groups.heldByLayer(st, st.everyOn('f1:0'))].sort().join() === 'a,b', 'a member on a locked layer holds the whole group');
+ok(groups.pickFromList(st, ['a', 'b']).length === 0, 'so a list does not take it either');
 st.setLayer('L', { locked: false });
 const shown = st.everyOn('f1:0');
 ok([...groups.pickedWith(st, [st.get('a'), st.get('c')], shown, true)].join() === 'c', 'a window that must hold things leaves out a half-held group');
 ok([...groups.pickedWith(st, [st.get('a')], shown, false)].sort().join() === 'a,b', 'a crossing drag takes the whole group');
 ok([...groups.pickedWith(st, [st.get('a'), st.get('b'), st.get('d')], shown, true)].sort().join() === 'a,b,d', 'a window round all of it takes it');
+ok(groups.pickFromList(st, ['a', 'b']).sort().join() === 'a,b', 'unlocked, a list takes all of it');
 st.setLayer('L', { hidden: true });
+ok(groups.pickFromList(st, ['a', 'b']).join() === 'a', 'and only the members that can be seen');
 ok([...groups.withMembers(st, ['a'])].join() === 'a' && [...groups.withMembers(st, ['a'], { hidden: true })].sort().join() === 'a,b', 'a member on a hidden layer is not selected with its group');
 ok(groups.canGroup(st, ['a', 'c']) && groups.makeGroup(st, ['a', 'c'], 'group', word).n === 3 && gid(st, 'b') === gid(st, 'c'), 'but grouping again takes it along, so no group is split');
 
