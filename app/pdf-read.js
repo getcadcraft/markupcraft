@@ -184,13 +184,21 @@ export function fromPrivate(json, a, sheet) {
   return geometryOk(mk) ? mk : null;
 }
 
-/** From our private JSON on a dimension line another program has since moved: what was typed ('' = it was measured), or null when that cannot be told (not ours, unreadable, or words that came with a file and are stale now). */
-function keptText(json) {
+/**
+ * A dimension line another program has since moved. From our private JSON: what was typed ('' = it was measured), when
+ * `first`, the first line of its text now, is still what this app wrote there, or is empty. null when it is not (another
+ * program's words, which stay) or when that cannot be told (not ours, unreadable, words that came with a file and are stale).
+ */
+function keptText(json, first) {
   let d;
   try { d = JSON.parse(json); } catch { return null; }
   if (!d || d.v !== 1 || d.type !== 'measure') return null;
   const v = String(d.text ?? '');
-  return v && v === d.fileValue ? null : v;
+  if (v && v === d.fileValue) return null;
+  // a file saved before `line1` was kept: only a typed value can be recognised, written there alone
+  const typed = v.split('\n').map((x) => x.trim()).filter(Boolean);
+  const ours = typeof d.line1 === 'string' ? [d.line1] : typed.length ? [typed[0], t('value.typed', { v: typed.join(' ') })] : [];
+  return !first.trim() || ours.some((x) => x.trim() === first.trim()) ? v : null;
 }
 
 /** One note read from a file or a sealed payload (untrusted) → a markup of that scope, with its thread; null when it is not usable (0.9 NOTES.1). */
@@ -269,9 +277,10 @@ export function annotToMarkup(a, x, sheet, rot = 0) {
       if (arrowStart && !arrowEnd) pts = [pts[1], pts[0]];
       const type = isDim ? 'measure' : arrowEnd || arrowStart ? 'arrow' : 'line';
       // our own moved dimension keeps what was typed, not what we wrote in Contents (that may be the old measured value, or the typed one with its words)
-      const kept = isDim ? keptText(x[PRIVATE_KEY]) : null;
-      const said = isDim ? str(a.contentsObj).split('\n')[0] : '';
-      return { markup: makeMarkup({ ...base, type, pts, style: { ...style, fill: null }, text: kept ?? said, fileValue: kept === null ? said : undefined, comment: isDim ? str(a.contentsObj).split('\n').slice(1).join('\n') : base.comment }) };
+      const rows = isDim ? str(a.contentsObj).split(/\r\n|\r|\n/) : [];   // other programs end lines with CR too
+      const said = rows[0] || '';
+      const kept = isDim ? keptText(x[PRIVATE_KEY], said) : null;
+      return { markup: makeMarkup({ ...base, type, pts, style: { ...style, fill: null }, text: kept ?? said, fileValue: kept === null ? said : undefined, comment: isDim ? rows.slice(1).join('\n') : base.comment }) };
     }
     case 'PolyLine': case 'Polygon': {
       const pts = pairs(Array.isArray(x.Vertices) ? x.Vertices : a.vertices ? Array.from(a.vertices) : []);

@@ -60,7 +60,7 @@ export function installActions(api) {
   function taskDialog(markups) {
     const m0 = markups[0];
     const f = (label, node, id) => [el('label', { for: id }, label), node];
-    const title = el('input', { id: 'mc-tk-title', className: 'mc-input', type: 'text', maxlength: '200', value: (m0.text || m0.comment || '').slice(0, 200) });
+    const title = el('input', { id: 'mc-tk-title', className: 'mc-input', type: 'text', maxlength: '200', value: (typedValue(m0, Infinity, 200) || m0.text || m0.comment || '').slice(0, 200) });
     const kind = el('select', { id: 'mc-tk-kind', className: 'mc-select' }, el('option', { value: 'person' }, t('tasks.kind.person')), el('option', { value: 'assistant' }, t('tasks.kind.assistant')));
     const name = el('input', { id: 'mc-tk-name', className: 'mc-input', type: 'text', maxlength: '120' });
     const due = el('input', { id: 'mc-tk-due', className: 'mc-input', type: 'date' });

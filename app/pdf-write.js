@@ -142,12 +142,13 @@ export function measureSpec(cal) {
   }
 }
 
-/** The private JSON kept with each annotation: everything needed to reopen it exactly. */
-export function privateData(m, rect) {
+/** The private JSON kept with each annotation: everything needed to reopen it exactly. `line1`: what was written as the first
+ *  line of a dimension line's text, so that words another program puts there later are not taken for ours. */
+export function privateData(m, rect, line1) {
   return JSON.stringify({
     v: 1, id: m.id, type: m.type, pts: m.pts, rect: m.rect, rot: m.rot, style: m.style, text: m.text, label: m.label,
     subject: m.subject, comment: m.comment, author: m.author, created: m.created, modified: m.modified, status: m.status,
-    punch: m.punch, layer: m.layer || undefined, img: m.type === 'image' ? m.img : undefined, link: m.link || undefined, linkView: m.link && m.linkView ? m.linkView : undefined, legend: m.legend || undefined, fields: Object.keys(m.fields || {}).length ? m.fields : undefined, holes: m.holes?.length ? m.holes : undefined, xd: m.xd || undefined, task: m.task || undefined, voice: m.voice || undefined, decision: m.decision || undefined, flat: m.flat === true ? true : undefined, dim: m.dim || undefined, fileValue: m.fileValue, ar: rect.map((v) => Math.round(v * 1000) / 1000),
+    punch: m.punch, layer: m.layer || undefined, img: m.type === 'image' ? m.img : undefined, link: m.link || undefined, linkView: m.link && m.linkView ? m.linkView : undefined, legend: m.legend || undefined, fields: Object.keys(m.fields || {}).length ? m.fields : undefined, holes: m.holes?.length ? m.holes : undefined, xd: m.xd || undefined, task: m.task || undefined, voice: m.voice || undefined, decision: m.decision || undefined, flat: m.flat === true ? true : undefined, dim: m.dim || undefined, fileValue: m.fileValue, ar: rect.map((v) => Math.round(v * 1000) / 1000), line1,
   });
 }
 
@@ -350,10 +351,11 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
         BS: { Type: 'Border', W: Math.max(0, s.width || 0), S: 'S' },
         AP: { N: apRef },
       };
-      d[PRIVATE_KEY] = txt(privateData(m, rect));
+      const label = m.type === 'measure' || m.type === 'angle' ? list.find((i) => i.k === 'text')?.lines[0] : undefined;
+      d[PRIVATE_KEY] = txt(privateData(m, rect, m.type === 'measure' ? label : undefined));
       const areaV = m.type === 'area' ? measureAreaAny(m.pts, pg.cal, m.holes) : null;
       const contents = m.type === 'text' || m.type === 'callout' ? typedValue(m) || m.text
-        : m.type === 'measure' || m.type === 'angle' ? [list.find((i) => i.k === 'text')?.lines[0], m.comment].filter(Boolean).join('\n')
+        : m.type === 'measure' || m.type === 'angle' ? [label, m.comment].filter(Boolean).join('\n')
         : m.type === 'area' ? [typedValue(m) || (areaV.area ? t('pdf.contents.area', { area: areaV.area, perimeter: areaV.perimeter }) : ''), m.comment].filter(Boolean).join('\n')
         : m.type === 'count' ? [t('count.tag', { group: m.label || t('count.default'), n: m.pts.length }), m.comment].filter(Boolean).join('\n')
         : m.type === 'stamp' ? [m.label, m.comment].filter(Boolean).join('\n') : m.comment;

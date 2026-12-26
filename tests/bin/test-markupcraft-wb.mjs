@@ -313,12 +313,33 @@ section('a typed value is always marked as typed, never passed off as measured')
   ok(units.typedValue(reopened) === "10'-0\"" && units.typedValue(pasted) === "10'-0\"", 'and still after saving, reopening and pasting', [units.typedValue(reopened), units.typedValue(pasted)]);
   ok(units.typedValue({ ...reopened, text: '11 ft' }) === '11 ft (typed)', 'typing over it marks the new value');
   // our own line moved by another program: the measured words are stale there, and a typed value is marked once
-  const movedLine = (m, contents) => dimLine(contents, { MarkupCraft: writer.privateData(m, [500, 500, 600, 520]) });
-  const moved = movedLine(mk('measure', { pts: [[0, 0], [72, 0]] }), '25.40 mm');
+  const movedLine = (m, contents, line1) => dimLine(contents, { MarkupCraft: writer.privateData(m, [500, 500, 600, 520], line1) });   // no line1: a file saved before it was kept
+  const moved = movedLine(mk('measure', { pts: [[0, 0], [72, 0]] }), '25.40 mm', '25.40 mm');
   ok(moved.type === 'measure' && moved.text === '' && units.typedValue(moved) === '', 'a measured length another program moved is measured again', moved.text);
   const movedTyped = movedLine(mk('measure', { pts: [[0, 0], [72, 0]], text: '9 ft' }), '9 ft (typed)\ngrid B');
   ok(movedTyped.text === '9 ft' && units.typedValue(movedTyped) === '9 ft (typed)' && movedTyped.comment === 'grid B', 'a typed one keeps its value, marked once', [movedTyped.text, movedTyped.comment]);
   ok(units.typedValue(movedLine(theirs, "12'-0\"")) === "12'-0\"", 'their words on a line they moved are read again');
+  // words another program wrote over the first line of ours stay, whatever ends its lines
+  {
+    const PDFLib = await import(pathToFileURL(path.join(ROOT, 'public_html/assets/vendor/pdf-lib/current/pdf-lib.esm.js')).href), bytes = new Uint8Array(fs.readFileSync(PLAN));
+    const saved = await PDFLib.PDFDocument.load((await writer.writeMarkedUp(PDFLib, bytes, { pages: [{ index: 0, markups: [mk('measure', { pts: [[0, 0], [72, 0]] }), mk('measure', { pts: [[0, 40], [72, 40]], text: '9 ft', comment: 'grid B' })], cal: null }] })).bytes);
+    const lines = [0, 1].map((i) => { const a = saved.context.lookup(saved.getPage(0).node.Annots().get(i)), s = (k) => a.lookup(PDFLib.PDFName.of(k)).decodeText(); return [JSON.parse(s('MarkupCraft')).line1, s('Contents').split('\n')[0]]; });
+    ok(lines.every(([kept, written]) => kept && kept === written), 'a saved dimension line records the first line it wrote', lines);
+  }
+  const plain = () => mk('measure', { pts: [[0, 0], [72, 0]] }), nine = () => mk('measure', { pts: [[0, 0], [72, 0]], text: '9 ft' });
+  const shows = (m) => [m.text, units.typedValue(m), m.comment];
+  const remark = movedLine(plain(), 'VERIFY ON SITE\r\n25.40 mm', '25.40 mm');
+  ok(remark.text === 'VERIFY ON SITE' && units.typedValue(remark) === 'VERIFY ON SITE' && remark.comment === '25.40 mm', 'a remark put on the first line of a measured length stays', shows(remark));
+  const corrected = movedLine(nine(), "10 ft\rgrid B", '9 ft (typed)');
+  ok(corrected.text === '10 ft' && units.typedValue(corrected) === '10 ft' && corrected.comment === 'grid B', 'a value corrected there replaces the old typed one and keeps the comment (CR)', shows(corrected));
+  const cr = movedLine(nine(), '9 ft (typed)\rgrid B', '9 ft (typed)');
+  ok(cr.text === '9 ft' && units.typedValue(cr) === '9 ft (typed)' && cr.comment === 'grid B', 'CR line breaks keep the comment and the typed mark', shows(cr));
+  const emptied = movedLine(nine(), '', '9 ft (typed)');
+  ok(emptied.text === '9 ft', 'a text another program dropped leaves the typed value', shows(emptied));
+  const old = movedLine(plain(), '25.40 mm');
+  ok(old.text === '25.40 mm' && units.typedValue(old) === '25.40 mm', 'saved before the first line was kept: a measured one keeps the words it has, unmarked', shows(old));
+  const oldTyped = movedLine(nine(), '9 ft\ngrid B'), oldRemark = movedLine(nine(), 'VERIFY ON SITE');
+  ok(units.typedValue(oldTyped) === '9 ft (typed)' && oldRemark.text === 'VERIFY ON SITE', 'and a typed one is known by its value', [shows(oldTyped), shows(oldRemark)]);
   // a caller that cuts its line keeps the words
   const wordy = units.typedValue(mk('measure', { pts: [[0, 0], [72, 0]], text: 'x'.repeat(300) }), Infinity, 80);
   ok(wordy.length === 80 && wordy.endsWith('… (typed)'), 'a long value is shortened ahead of the words, so cutting the line keeps them', wordy);
@@ -327,6 +348,7 @@ section('a typed value is always marked as typed, never passed off as measured')
   const marked = /typedValue\(m(?:, Infinity, \d+)?\) \|\| m\.text/;
   ok(/typedValue\(m\)/.test(src('props-ui.js')) && marked.test(src('markup-list-ui.js')) && marked.test(src('markupcraft.js')), 'panel, punch list and spoken list use the marked value');
   ok(['tasks-ui.js', 'tasks.js', 'notes-ui.js', 'issues-markup.js', 'sidecar.js', 'agents.js'].every((f) => marked.test(src(f))), 'titles made from the text of a markup use the marked value too');
+  ok(/value: \(typedValue\(m0, Infinity, 200\) \|\| m0\.text/.test(src('tasks-ui.js')), 'Make task fills its title with the marked value');
   ok(/!m\.dim/.test(src('markup-list-ui.js')) && /!m\.dim/.test(src('bcf.js')), 'the markup list and BCF take a dimension note from its marked value');
 }
 
