@@ -125,6 +125,8 @@
   "menu.paste_in_place": "Paste in place",
   "menu.duplicate": "Duplicate",
   "menu.delete": "Delete",
+  "menu.group": "Group",
+  "menu.ungroup": "Ungroup",
   "menu.select_all": "Select all",
   "menu.select_none": "Select none",
   "sheets.h": "Sheets",
@@ -560,6 +562,35 @@
     "other": "Selected {n} markups on this sheet."
   },
   "select.all.none": "No markups on this sheet.",
+  "grp.name": "Group {n}",
+  "grp.unnamed": "Group",
+  "grp.tag": "{words} ×{n}",
+  "grp.need": "Select two or more markups on one sheet to group them.",
+  "grp.none": "Select a grouped markup to ungroup.",
+  "grp.done": {
+    "one": "{name}: {n} markup grouped.",
+    "other": "{name}: {n} markups grouped. Alt+click picks one of them."
+  },
+  "grp.selected": {
+    "one": "{name}: {n} markup selected.",
+    "other": "{name}: {n} markups selected. Alt+click picks one of them."
+  },
+  "grp.ungrouped": {
+    "one": "Ungrouped {n} markup.",
+    "other": "Ungrouped {n} markups."
+  },
+  "grp.is": "Group: {name}",
+  "grp.part": "Part of the group {name}.",
+  "grp.select": "Select the whole group",
+  "grp.rename": "Rename group",
+  "grp.rename.row": "Rename the group {name}",
+  "grp.rename.label": "Group name",
+  "grp.rename.ok": "Rename",
+  "grp.rename.empty": "Type a name for the group.",
+  "grp.renamed": "Group renamed to {name}.",
+  "undo.group": "Group markups",
+  "undo.ungroup": "Ungroup markups",
+  "undo.group.name": "Rename group",
   "undo.add": "Add {type}",
   "coords.mm": "X {x} mm, Y {y} mm",
   "coords.in": "X {x} in, Y {y} in",
@@ -1705,6 +1736,8 @@
   "input.cmd.edit.paste-in-place": "Paste in place",
   "input.cmd.edit.duplicate": "Duplicate",
   "input.cmd.edit.delete": "Delete",
+  "input.cmd.edit.group": "Group",
+  "input.cmd.edit.ungroup": "Ungroup",
   "input.cmd.edit.select-all": "Select all",
   "input.cmd.edit.select-none": "Select none",
   "input.cmd.edit.find": "Find text",

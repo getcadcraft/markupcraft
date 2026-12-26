@@ -9,6 +9,7 @@ import { shapes } from './shapes.js';
 import { SCREEN_FONT } from './font.js';
 import { mix } from './view.js';
 import { readHandlesSetting, selectionPaint } from './handles-layer.js';   // 0.15 VX.9: outline and grips in the layer's color
+import { groupsOf } from './groups.js';
 
 export function mountPaint(mc) {
   const { ST, store, view, cmp, curSheet, curKey, envOf, pageMarkups, styleFor, found, paintLineUp, newMarkup } = mc;
@@ -86,7 +87,7 @@ export function mountPaint(mc) {
     // selection
     for (const id of ST.sel) {
       const m0 = store.get(id);
-      if (!m0 || m0.sheet !== key) continue;
+      if (!m0 || m0.sheet !== key || (m0.group && !store.shown(m0))) continue;
       const m = ST.drag?.live?.find((x) => x.id === id) || m0;
       const hc = m.locked ? view.colors.ink2 : selectionPaint(store, m, handlesByLayer, view.colors.paper, view.colors.action);
       boxOf(boundsOf(m, envOf(m)), hc, m.locked ? [3, 3] : [5, 3]);
@@ -102,6 +103,16 @@ export function mountPaint(mc) {
           else { const d = 6 * gs; ctx.moveTo(x, y - d); ctx.lineTo(x + d, y); ctx.lineTo(x, y + d); ctx.lineTo(x - d, y); ctx.closePath(); }
           ctx.fill(); ctx.stroke(); ctx.restore();
         }
+      }
+    }
+    // NOTES.2: one frame round each group that is picked whole
+    if (ST.sel.size > 1) {
+      for (const g of new Set(groupsOf(pageMarkups()).values())) {
+        if (!g.members.every((m) => ST.sel.has(m.id))) continue;
+        const boxes = g.members.map((m) => boundsOf(ST.drag?.live?.find((x) => x.id === m.id) || m, envOf(m))).filter(Boolean);
+        if (!boxes.length) continue;
+        const pad = 5 / view.z;
+        boxOf([Math.min(...boxes.map((b) => b[0])) - pad, Math.min(...boxes.map((b) => b[1])) - pad, Math.max(...boxes.map((b) => b[2])) + pad, Math.max(...boxes.map((b) => b[3])) + pad], view.colors.action);
       }
     }
     if (ST.tool === 'content') mc.baseUi.paintOver(ctx);

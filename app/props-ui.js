@@ -235,6 +235,7 @@ export function mountProps(ctx) {
       pg.append(el('span', { className: 'span' }, el('button', { type: 'button', className: 'btn-line btn-sm-cc', onclick: () => ctx.addToPunch([m.id]) }, t('punch.add.one'))));
     }
     wrap.append(pg);
+    if (!m.locked) { const gp = ctx.groups.panel([m]); if (gp) wrap.append(gp); }   // NOTES.2
     if (!m.locked) wrap.append(ST.notesUi.scopeControl([m]), flatToggle([m]));
     wrap.append(el('div', { className: 'mc-actions' },
       el('button', { type: 'button', className: 'btn-line btn-sm-cc', onclick: () => ctx.saveToChest(m) }, t('chest.save.one')),
@@ -307,6 +308,7 @@ export function mountProps(ctx) {
     if (!window.ccPropGrid) grid.append(el('p', { className: 'mc-props-sub' }, t('props.style')));   // the grid has its own Style heading
     grid.append(...styleControls(first.style, (patch) => patchSel(t('undo.style'), (m) => ({ style: { ...m.style, ...patch } })), types));
     const rc = rotateControls(ed); if (rc) grid.append(rc);   // WB.2
+    const gp = ctx.groups.panel(ed); if (gp) wrap.append(gp);   // NOTES.2
     wrap.append(grid, ST.notesUi.scopeControl(ed), flatToggle(ed), el('div', { className: 'mc-actions' },
       el('button', { type: 'button', className: 'btn-line btn-sm-cc', onclick: () => ctx.addToPunch() }, t('punch.add.one')),
       el('button', { type: 'button', className: 'btn-line btn-sm-cc', title: t('stamp.save.title'), dataset: { saveStamp: '' }, onclick: () => ctx.saveStamp() }, t('stamp.save')),

@@ -19,11 +19,13 @@
  * annotations off. PDF text is untrusted: it only ever reaches the page as text nodes.
  * Replies (Text with /IRT, also replies to replies and other programs' replies on read-only annotations)
  * become each markup's thread and are rewritten on save; review states set the status.
+ * Grouped annotations (/IRT with /RT /Group, from any program) are markups of their own, grouped (groups.js).
  * Sheet names: typed by hand (/MarkupCraftSheet) > page label > title block (titleblock.js, from
  * getTextContent) > "<file> — page n".
  */
 
 import { makeMarkup, geometryOk, cleanReply, statusText, STATUSES, TYPES } from './model.js';
+import { joinPdfGroups } from './groups.js';
 import { t } from './i18n.js';
 import { validCalibration } from './units.js';
 import { unpackRecords } from './records.js';
@@ -115,7 +117,9 @@ export function extrasOf(lib, ctx, id) {
   const dict = ctx.lookupMaybe(lib.PDFRef.of(+m[1], +(m[2] || 0)), lib.PDFDict);
   if (!dict) return {};
   const out = {};
-  for (const k of [PRIVATE_PHOTO_KEY, 'NM', 'Subj', 'IC', 'CA', 'BE', 'IT', 'CL', 'RD', 'L', 'LE', 'Vertices', 'InkList', 'Name', 'DA', PRIVATE_KEY]) {
+  // a grouped annotation's own words, color and dates: pdf.js hands out the first member's in their place
+  const own = plain(lib, dict.get(lib.PDFName.of('RT'))) === 'Group' ? ['T', 'Contents', 'C', 'M', 'CreationDate'] : [];
+  for (const k of [PRIVATE_PHOTO_KEY, 'NM', 'Subj', 'IC', 'CA', 'BE', 'IT', 'CL', 'RD', 'L', 'LE', 'Vertices', 'InkList', 'Name', 'DA', PRIVATE_KEY, ...own]) {
     const v = dict.get(lib.PDFName.of(k));
     if (v !== undefined) out[k] = plain(lib, ctx.lookup(v));
   }
@@ -179,7 +183,7 @@ export function fromPrivate(json, a, sheet) {
     sheet, type: d.type, pts: d.pts || null, rect: d.rect || null, rot: [0, 90, 180, 270].includes(d.rot) ? d.rot : 0,
     style: clean, text: String(d.text ?? ''), label: String(d.label ?? ''), subject: rawSubject(String(d.subject ?? '')), comment: String(d.comment ?? ''),
     author: String(d.author ?? ''), created: String(d.created || ''), modified: String(d.modified || ''),
-    status: d.status, punch: d.punch && typeof d.punch === 'object' ? d.punch : null, layer: typeof d.layer === 'string' ? d.layer : '', img: d.type === 'image' ? cleanImage(d.img) : '', link: typeof d.link === 'string' ? d.link : '', linkView: d.linkView, legend: d.legend, fields: d.fields, holes: d.type === 'area' ? cleanHoles(d.holes) : undefined, xd: d.xd, task: d.task, voice: d.voice, decision: d.decision, flat: d.flat === true, dim: d.dim,
+    group: d.group, status: d.status, punch: d.punch && typeof d.punch === 'object' ? d.punch : null, layer: typeof d.layer === 'string' ? d.layer : '', img: d.type === 'image' ? cleanImage(d.img) : '', link: typeof d.link === 'string' ? d.link : '', linkView: d.linkView, legend: d.legend, fields: d.fields, holes: d.type === 'area' ? cleanHoles(d.holes) : undefined, xd: d.xd, task: d.task, voice: d.voice, decision: d.decision, flat: d.flat === true, dim: d.dim,
   });
   return geometryOk(mk) ? mk : null;
 }
@@ -211,8 +215,14 @@ export function annotToMarkup(a, x, sheet, rot = 0) {
   const sub = a.subtype;
   if (!sub || IGNORED_SUBTYPES.has(sub)) return null;
   if (sub === 'FileAttachment' && x[PRIVATE_PHOTO_KEY] !== undefined) return null;   // our photo attachment: the photo travels on its reply
-  if (a.inReplyTo && sub === 'Text') {
-    if (a.replyType && a.replyType !== 'R') return null;   // grouped annotations are not replies
+  const grouped = !!a.inReplyTo && a.replyType === 'Group';
+  if (grouped) {
+    const mine = (k, as) => (typeof x[k] === 'string' ? { [as]: { str: x[k] } } : {});
+    a = { ...a, ...mine('T', 'titleObj'), ...mine('Contents', 'contentsObj'), ...(x.M ? { modificationDate: x.M } : {}), ...(x.CreationDate ? { creationDate: x.CreationDate } : {}),
+      ...(Array.isArray(x.C) && x.C.length === 3 ? { color: x.C.map((v) => v * 255) } : {}) };
+  }
+  if (a.inReplyTo && sub === 'Text' && !grouped) {
+    if (a.replyType && a.replyType !== 'R') return null;
     return { reply: {
       ref: a.id, to: a.inReplyTo, nm: typeof x.NM === 'string' ? x.NM : '', model: String(a.stateModel || ''), state: String(a.state || ''),
       author: str(a.titleObj), text: str(a.contentsObj), date: pdfDate(a.modificationDate) || pdfDate(a.creationDate),
@@ -381,6 +391,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
   const pageHasEditable = new Array(pages.length).fill(false);
   const replies = [];
   const byRef = new Map();
+  const grouped = [];   // [markups of one annotation, the id of the annotation it is grouped under]
   for (let i = 0; i < pages.length; i++) {
     const pg = pages[i];
     if (ldoc) {
@@ -413,6 +424,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
       if (r.foreign) { pageHasForeign[i] = true; record.markups.push(r.foreign); record.foreignCount++; byRef.set(a.id, r.foreign); continue; }
       const list = r.markups || [r.markup];
       for (const m of list) { record.markups.push(m); if (m.src?.ref) byRef.set(m.src.ref, m); }
+      if (a.inReplyTo && a.replyType === 'Group') grouped.push([list, a.inReplyTo]);
       record.removeRefs.add(a.id);
       pageHasEditable[i] = true;
     }
@@ -436,6 +448,8 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
     if (r && !m.replies.some((x) => x.id === r.id)) m.replies.push(r);
   }
   for (const m of record.markups) delete m.fromPrivate;
+  // groups other programs made (/IRT with /RT /Group); ours already carry theirs
+  joinPdfGroups(grouped.flatMap(([list, ref]) => (byRef.has(ref) ? list.map((m) => [m, byRef.get(ref)]) : [])));
 
   // 0.9 NOTES.1: notes go in with the markups; sealed private notes wait for their writer (markupcraft notes-ui.js)
   if (ldoc) {
@@ -484,6 +498,7 @@ export function dropTakenAnnots(lib, ldoc, removeRefs, pageIndexes) {
       if (removeRefs.has(refKey(it.objectNumber, it.generationNumber))) return false;
       const d = ctx.lookupMaybe(it, lib.PDFDict);
       const irt = d?.get(lib.PDFName.of('IRT'));
+      if (d?.get(lib.PDFName.of('RT')) === lib.PDFName.of('Group')) return true;   // grouped, not a reply: drawn unless taken itself
       return !(irt instanceof lib.PDFRef && removeRefs.has(refKey(irt.objectNumber, irt.generationNumber)));
     });
     node.set(lib.PDFName.of('Annots'), ctx.obj(keep));

@@ -17,6 +17,8 @@ Choose the {{ui:Markups}} tab on the right. Every markup of every open file is l
 
 The line above the list counts them: "38 markups", or "12 of 38 markups" when filtered.
 
+Grouped markups are listed together under the group's name, with the members indented below it. Click the name to select the whole group, or a member to select only that one. The pencil beside the name renames it. See [Group markups](topic:select-and-edit#group-markups).
+
 ## Jump to a markup
 
 Click a row. MarkupCraft shows that sheet, selects the markup, and zooms to it when it is off-screen or too small to see. {{ui:Properties}} has its details and thread when you switch back to that tab.
@@ -90,5 +92,5 @@ The whole import is one step: {{key:Mod+Z}} takes it back. See [BCF basics](topi
 
 ## What the list does not do yet
 
-- Grouping the list (sort, then filter, instead).
+- Grouping the list by a column (sort, then filter, instead). Groups of markups that you make yourself are listed together.
 - Editing values in the list (edit in {{ui:Properties}}; punch fields are editable in the {{ui:Punch list}} tab).

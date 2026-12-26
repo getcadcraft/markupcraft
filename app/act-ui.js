@@ -90,6 +90,8 @@ export function mountActions(ctx) {
     'my-objects': () => { window.markupcraft.myObjects?.open(); },   // 0.12 PO.3
     'save-stamp': async () => { if (ST.tool === 'content') { const cc = await ctx.baseUi.copy(); if (cc) ctx.saveStamp({ content: cc }); } else ctx.saveStamp(); },
     'duplicate': () => { ctx.duplicate(); },
+    'group': () => { ctx.groups.group(); },
+    'ungroup': () => { ctx.groups.ungroup(); },
     'select-all': () => { ctx.selectAll(); },
     'seltext': () => { setTool('seltext'); }, // 0.7.1 71.10: Select text (Edit › More)
     'copy-area': () => { setTool('areacopy'); }, // 0.8 D8.15: Copy area (Edit › More)

@@ -25,6 +25,7 @@ A note is a markup that shows and hides with one switch.
 - To make new markups notes, set {{ui:New markups are}} in {{ui:Notes}}.
 - To change one markup, select it and use {{ui:This markup is}} in {{ui:Properties}}.
 - To hide or show all notes, press **Shift+H** or use {{ui:Notes}} in the bar under the sheet.
+- Each note shows a small "Note" tag on the sheet. To stop tags piling up, [group the notes](topic:select-and-edit#group-markups): a group shows one tag with a count.
 
 Notes do not print, are left out of flattened copies, lists, summaries and exports, and other PDF readers do not show them. Your saved PDF keeps them for the next time you open it. Anyone who opens that file in MarkupCraft can see its notes, so use a private note for anything only you should read.
 

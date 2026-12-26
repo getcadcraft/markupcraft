@@ -37,6 +37,7 @@ Every one is saved with:
 - Each reply is saved as a reply comment linked to its markup, with its author, date and text. Replies have no icon of their own on the sheet.
 - Each status change is saved as a reply carrying a review state. Other review tools show it as Accepted, Rejected or Completed; Open is saved as no state.
 - A markup with a status other than Open but no logged status change gets one review-state reply, so other programs see the status too.
+- A group of markups is saved as grouped annotations, the standard PDF way, and each member keeps its own author, comment, dates and color in MarkupCraft. Some other viewers treat a group as one comment and show the first member's author and comment for all of it. Groups made in other programs come in as groups.
 - Replies on read-only comments from the original file are saved the same way, linked to that comment.
 
 ## Each sheet
