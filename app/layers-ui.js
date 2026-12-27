@@ -7,6 +7,7 @@
 import { el } from './ui-util.js';
 import { t } from './i18n.js';
 import { cleanLayerName, cleanLayerColor } from './model.js';
+import { keptOnLock } from './groups.js';
 
 export function mountLayers(ctx) {
   const { ST, $, find, store, status, dialog, refreshAll } = ctx;
@@ -58,7 +59,7 @@ export function mountLayers(ctx) {
     const st = store.layerState(n);
     switch (b.dataset.layerAct) {
       case 'eye': store.setLayer(n, { hidden: !st.hidden }); if (!st.hidden) { ST.sel = new Set([...ST.sel].filter((id) => store.open(store.get(id) || {}))); } break;
-      case 'lock': store.setLayer(n, { locked: !st.locked }); if (!st.locked) ST.sel = new Set([...ST.sel].filter((id) => store.open(store.get(id) || {}))); break;
+      case 'lock': store.setLayer(n, { locked: !st.locked }); if (!st.locked) ST.sel = new Set(keptOnLock(store, ST.sel)); break;
       case 'current': ST.curLayer = n; if (n && st.hidden) store.setLayer(n, { hidden: false }); renderLayers(); status(n ? t('layer.current', { name: n }) : t('layer.current.none')); break;
       case 'rename': {
         const nn = await askLayerName(n);

@@ -12,6 +12,7 @@
  *   withMembers(store, ids)               → Set: those ids and every other member of their groups
  *   heldByLayer(store, markups)           → Set of member ids whose group has a member on a locked layer (not pickable)
  *   pickedWith(store, hits, from, inside) → the ids a drag picked, groups taken whole
+ *   keptOnLock(store, ids)                → the chosen ids that stay chosen after a layer is locked
  *   canGroup(store, ids) · canUngroup(store, ids)  Group, Ungroup and Rename leave a markup on a locked layer alone
  *   lockBars(store, ids)                  → is one of those markups, or a member of its group, on a locked layer?
  *   makeGroup(store, ids, label, nameFor) → { id, name, n } | null                                   one undo step
@@ -63,6 +64,12 @@ export function heldByLayer(store, markups) {
   const held = new Set();
   for (const [id, g] of groupsOf(markups)) if (g.members.some((m) => onLocked(store, m))) held.add(id);
   return held;
+}
+
+/** The chosen markups that stay chosen once a layer is locked: not those on it, nor a member of a group it now holds. */
+export function keptOnLock(store, ids) {
+  const held = heldByLayer(store, store.everything());
+  return [...ids].filter((id) => store.open(store.get(id) || {}) && !held.has(id));
 }
 
 /** What a list may take of a whole group: nothing when a member is on a locked layer, else the members that can be seen (all of
