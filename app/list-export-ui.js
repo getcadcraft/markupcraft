@@ -39,12 +39,22 @@ export function mountListExport(ctx) {
       try { bcf = await readBcf(new Uint8Array(await file.arrayBuffer())); } catch { throw new Error(t('bcfin.bad', { file: file.name })); }
       if (!bcf.topics.length) throw new Error(t('bcfin.empty', { file: file.name }));
       const all = store.all();
+      // An issue that came in before is found by the topic GUID its note holds, wherever the note is now, also when it does not
+      // print (New markups are notes or private, the pasteboard). Of two holders, the first in sheet order, as export chooses.
+      const inOrder = (list) => [...list].sort((a, b) => sheetOrder(a) - sheetOrder(b));
+      const holders = [...inOrder(all), ...inOrder(store.everything().filter((m) => !store.isShared(m)))].filter((m) => m.bcfGuid);
+      const targets = [...new Set([...all, ...holders])];
       const guidOf = new Map(), replyGuids = new Set();
-      for (const m of all) {
+      for (const m of targets) {
         guidOf.set(await guidFor('topic:' + m.id), m.id);
-        for (const r of m.replies || []) { replyGuids.add(await guidFor('comment:' + m.id + ':' + r.id)); if (/^bcf-/.test(r.id)) replyGuids.add(r.id.slice(4)); }
+        for (const r of m.replies || []) {
+          // a comment written here is named after the markup, or after the topic the note holds (bcf.js)
+          for (const key of m.bcfGuid ? [m.id, m.bcfGuid] : [m.id]) replyGuids.add(await guidFor('comment:' + key + ':' + r.id));
+          if (/^bcf-/.test(r.id)) replyGuids.add(r.id.slice(4));
+        }
       }
-      const plan = planImport(bcf, { markups: all, guidOf, replyGuids, current: curKey(), author: ctx.author,
+      for (const m of holders) if (!guidOf.has(m.bcfGuid)) guidOf.set(m.bcfGuid, m.id);   // a name-based GUID of ours comes first
+      const plan = planImport(bcf, { markups: targets, guidOf, replyGuids, current: curKey(), author: ctx.author,
         sheets: ctx.sheets.map((s) => ({ key: s.page.key, title: s.page.title, sheetNo: s.page.sheetNo, file: s.file.name, view: s.page.view })) });
       if (!plan.updates.length && !plan.adds.length) { status(t('bcfin.nothing', { n: bcf.topics.length })); return; }
       const made = store.change(t('undo.bcfin'), (tx) => {
@@ -129,7 +139,7 @@ export function mountListExport(ctx) {
         const png = pic ? pic.png : null, box = pic ? pic.box : (boundsOf(m, envOf(m)) || m.rect);
         topics.push({ markup: m, sheetTitle: s?.page.title || '', fileName: s?.file.name || '', value: valueOf(m), box, png });
       }
-      const { bytes, count } = await buildBcf(topics, { project: setName() });
+      const { bytes, count } = await buildBcf(topics, { project: setName(), records: [...store.records.values()] });
       dl(bytes, t('export.list.file', { set: setName() }) + '.bcfzip', 'application/octet-stream');
       status(t(filtered ? 'bcf.done.listed' : 'bcf.done', { n: count, size: fmtBytes(bytes.length) }));
     } catch (e) {

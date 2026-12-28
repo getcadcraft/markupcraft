@@ -54,7 +54,7 @@
   "tool.calibrate": "Kalibrovať",
   "tool.calibrate.title": "Kalibrovať tento list: vyberte dva body so známou vzdialenosťou alebo zvoľte mierku",
   "tool.measure": "Dĺžka",
-  "tool.measure.title": "Zmerať dĺžku (M): dve kliknutia. Najprv kalibrujte list",
+  "tool.measure.title": "Zmerať dĺžku (M): dve kliknutia. Bez mierky sa hodnota zobrazuje v bodoch listu, nie v mierke",
   "tool.lengthnote": "Poznámka dĺžky",
   "tool.lengthnote.title": "Poznámka dĺžky: stlačte na bode, potiahnite na miesto textu a zadajte dĺžku, ktorú poznáte, namiesto merania",
   "tool.areanote": "Poznámka plochy",
@@ -225,7 +225,7 @@
   "set.dec": "Desatinné miesta pri meraniach",
   "set.dec.auto": "Automaticky (podľa jednotky)",
   "set.pos": "Poloha na liste",
-  "set.measure.hint": "„Zobrazovať dĺžky v“ je to, čo dialóg mierky listu ponúkne ako prvé pri kalibrácii podľa dvoch bodov; už kalibrované listy si ponechajú svoju jednotku. Poloha na liste je poloha na papieri zobrazená vľavo dole.",
+  "set.measure.hint": "“Zobrazovať dĺžky v” je prvá možnosť v dialógu mierky listu, keď kalibrujete z dvoch bodov; listy, ktoré ste už kalibrovali, si zachovajú svoju jednotku. Poloha na liste je poloha na papieri zobrazená vľavo dole. “Desatinné miesta pri meraniach” zaokrúhľuje dĺžky a plochy zapísané na liste; Automaticky zachováva vlastnú jednotku každej (tri pre metre, dve pre stopy).",
   "set.group.keys": "Klávesy a príkazy",
   "set.group.markups": "Vaše poznámky",
   "set.group.view": "Zobrazenie strany a jednotky",
@@ -825,7 +825,7 @@
   "cal.done": "Mierka nastavená: {scale}. Na meranie zvoľte Dĺžka (M).",
   "compare.sheet_in_file": "{sheet} ({file})",
   "compare.need": "Zvoľte starý a nový list.",
-  "compare.need.two": "Zvoľte dva rôzne listy.",
+  "compare.need.two": "Starý a nový list sú ten istý list, takže sú identické. Na porovnanie vyberte dva rôzne listy.",
   "compare.lines.same": "Žiadne rozdiely: oba listy majú rovnaké čiary, takže sú identické.",
   "compare.on": "Porovnáva sa {old} (starý) s {new} (nový). Poznámky na novom liste zostávajú upraviteľné.",
   "compare.moved": "Starý list posunutý o {dx} pt doprava, {dy} pt nahor.",
@@ -3184,5 +3184,12 @@
     "few": "Otočené {n} poznámky o {deg} °.",
     "other": "Otočených {n} poznámok o {deg} °."
   },
-  "undo.rotate": "Otočiť {n} o {deg} °"
+  "undo.rotate": "Otočiť {n} o {deg} °",
+  "issues.kind.change": "Zmenový príkaz",
+  "issues.status.change.open": "Navrhnutý",
+  "issues.status.change.approved": "Schválený",
+  "issues.status.change.closed": "Zamietnutý",
+  "issues.r.change": "Zmeňte ho v Etapách projektu",
+  "issues.r.filter": "Zobraziť",
+  "issues.r.filter.all": "Všetky záznamy"
 }

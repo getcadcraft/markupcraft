@@ -54,7 +54,7 @@
   "tool.calibrate": "Linganisa",
   "tool.calibrate.title": "Linganisa lelishidi: khetha amaphoyinti amabili ebekwe ibanga elaziwayo, noma khetha isikali",
   "tool.measure": "Ubude",
-  "tool.measure.title": "Linganisa ubude (M): chofoza kabili. Qala ngokulinganisa ishidi",
+  "tool.measure.title": "Linganisa ubude (M): ukuchofoza kabili. Ngaphandle kwesikali kufundwa ngamaphoyinti ephepha, hhayi ngesikali",
   "tool.lengthnote": "Inothi lobude",
   "tool.lengthnote.title": "Inothi lobude: cindezela iphoyinti, hudula uye lapho umbhalo uzoya khona, bese uthayipha ubude obaziwayo esikhundleni sokulinganisa",
   "tool.areanote": "Inothi lendawo",
@@ -225,7 +225,7 @@
   "set.dec": "Izinhlamvu zedesimali ezilinganisweni",
   "set.dec.auto": "Okuzenzakalelayo (ngeyunithi)",
   "set.pos": "Indawo eshidini",
-  "set.measure.hint": "“Bonisa ubude nge-” yisikhethwa sokuqala esivela ezingxoxweni zesikali seshidi uma silinganiswa kusuka kumaphoyinti amabili; amashidi aselinganisiwe agcina iyunithi yawo. Indawo eshidini iyindawo yephepha ebonakala ngakwesobunxele ngezansi.",
+  "set.measure.hint": "“Bonisa ubude ngo-” yiyo okuqala ingxoxo yesikali sephepha ekunikeza yona uma uhlaziya kusukela kumaphoyinti amabili; amashidi osewuhlaziye agcina iyunithi yawo. Isikhundla esephepheni yisikhundla sephepha esibonakala ngaphansi kwesobunxele. “Izingxenye zedesimali kwezilinganiso” zijikelezela ubude nezindawo ezibhalwe ishidini; Okuzenzakalelayo kugcina iyunithi ngayinye yayo (amathathu wemitha, amabili wezinyawo).",
   "set.group.keys": "Okhiye nemiyalo",
   "set.group.markups": "Okumakiwe kwakho",
   "set.group.view": "Ukubuka kwekhasi nemiyunithi",
@@ -784,7 +784,7 @@
   "cal.done": "Isikali sisethiwe: {scale}. Khetha Ubude (M) ukuze ulinganise.",
   "compare.sheet_in_file": "{sheet} ({file})",
   "compare.need": "Khetha ishidi elidala nelisha.",
-  "compare.need.two": "Khetha amashidi amabili ahlukile.",
+  "compare.need.two": "Ishidi elidala nelisha yishidi elifanayo, ngakho afana ngokuphelele. Khetha amashidi amabili ahlukile ukuze uqhathanise.",
   "compare.lines.same": "Akukho mehluko: amashidi amabili anemigqa efanayo, ngakho afana.",
   "compare.on": "Kuqhathaniswa: {old} (elidala) nelisha: {new}. Amamaka kwishidi elisha asalungiseka.",
   "compare.moved": "Ishidi elidala lihanjiswe: {dx} pt ngakwesokudla, {dy} pt phezulu.",
@@ -3002,5 +3002,12 @@
     "one": "Kuphendulwe ukumaka {n} ngamadigri {deg}.",
     "other": "Kuphendulwe izimaka {n} ngamadigri {deg}."
   },
-  "undo.rotate": "Phendula {n} ngamadigri {deg}"
+  "undo.rotate": "Phendula {n} ngamadigri {deg}",
+  "issues.kind.change": "Isicelo sokushintsha",
+  "issues.status.change.open": "Iphakanyisiwe",
+  "issues.status.change.approved": "Ivunyelwe",
+  "issues.status.change.closed": "Yenqatshiwe",
+  "issues.r.change": "Shintsha ezigabeni zephrojekthi",
+  "issues.r.filter": "Bonisa",
+  "issues.r.filter.all": "Wonke amarekhodi"
 }

@@ -19,13 +19,14 @@
  *     pack? { label, note, row, build(issueId) → { error? } }   a package of an issue: a tick in Record an issue (spec.package; it also
  *                                       lets an issue without sheets be recorded) and a button on each issue's row
  *     download(name, text, type) · today() → 'YYYY-MM-DD' · who() → name · stage?() → the project stage word
- *     kinds?                            the record kinds offered (default: all of RECORD_KINDS but 'cloud')
+ *     kinds?                            the record kinds offered (default: all of RECORD_KINDS but 'cloud' and 'change')
+ *                                       a change order is listed, filtered and selected here, never added, edited or removed (no approval without a name)
  *     openRecord?(record)               shows what a record points at (its `target`: a markup, a linked model)
  *     actions?() → [{ id, label, run() → text | void }]   the host's own buttons beside Add a record (MarkupCraft: record the selected markups)
  *     cls? { button, input, table, muted, note }   class names (the host's own look)
  *   }
  */
-import { PURPOSES, RECORD_KINDS, RECORD_STATES, nextCode, nextRef, putRecord, dropRecord, removeIssue, changelog, changelogTable, changelogCsv, historyJson, readHistoryJson, mergeHistory, cleanHistory, textPrint } from './history.js';
+import { PURPOSES, RECORD_KINDS, RECORD_STATES, nextCode, nextRef, putRecord, dropRecord, removeIssue, changelog, changelogTable, changelogCsv, historyJson, readHistoryJson, mergeHistory, cleanHistory, textPrint, statusKey } from './history.js';
 
 function el(tag, attrs = {}, ...kids) {
   const n = document.createElement(tag);
@@ -64,8 +65,8 @@ export function mountIssuePanel(root, host) {
   style();
   const t = (k, v) => host.t(k, v);   // full keys (issues.*), so each host's language check finds them
   const C = { button: 'btn-line btn-sm-cc', input: 'form-control form-control-sm', table: 'table table-sm', muted: 'text-muted', note: 'small', ...(host.cls || {}) };
-  const kinds = host.kinds || RECORD_KINDS.filter((k) => k !== 'cloud');
-  const S = { form: false, recForm: false, edit: null, changes: null, changesOf: '', busy: false, msg: '', err: false, pick: null, snapshot: true, pack: false };
+  const kinds = (host.kinds || RECORD_KINDS.filter((k) => k !== 'cloud')).filter((k) => k !== 'change');
+  const S = { form: false, recForm: false, edit: null, changes: null, changesOf: '', busy: false, msg: '', err: false, pick: null, snapshot: true, pack: false, filter: '' };
   const H = () => cleanHistory(host.get());
   const say = (text, err = false) => { S.msg = text; S.err = err; };
   const btn = (label, attr, fn, extra = {}) => el('button', { type: 'button', className: C.button, [attr]: true, onClick: fn, ...extra }, label);
@@ -148,7 +149,7 @@ export function mountIssuePanel(root, host) {
         }) : el('p', { className: C.muted, 'data-il-nosheets': true }, t('issues.nosheets'))),
       host.canSnapshot ? el('label', { className: 'il-check' }, el('input', { type: 'checkbox', 'data-il-snapshot': true, checked: S.snapshot, onChange: (e) => { S.snapshot = e.target.checked; } }), ' ', t('issues.f.snapshot')) : null,
       host.pack ? [el('label', { className: 'il-check' }, el('input', { type: 'checkbox', 'data-il-pack': true, checked: S.pack, onChange: (e) => { S.pack = e.target.checked; const go = q('[data-il-issue-go]'); if (go) go.disabled = S.busy || (!sheets.length && !S.pack); } }), ' ', host.pack.label),
-        el('p', { className: C.muted + ' ' + C.note, 'data-il-pack-note': true }, host.pack.note)] : null,
+        el('p', { className: C.muted + ' ' + C.note, 'data-il-pack-note': true }, host.pack.note), host.pack.extra?.() || null] : null,   // MW.1639: the host's own choice beside the package (BimCraft: For party)
       el('p', { className: C.muted + ' ' + C.note }, t('issues.f.help')),
       el('div', { className: 'il-row' }, btn(t('issues.btn.issue.go'), 'data-il-issue-go', doIssue, { disabled: S.busy || (!sheets.length && !(host.pack && S.pack)) }), ' ', btn(t('issues.btn.cancel'), 'data-il-cancel', () => { S.form = false; render(); })));
   }
@@ -201,6 +202,9 @@ export function mountIssuePanel(root, host) {
     const canIssue = !!(host.issue && host.sheets);
     const T = changelogTable(h, { sheet: t('issues.h.sheet'), title: t('issues.h.title'), current: t('issues.h.current') }, { records: own });
     const ownIds = new Set(h.records.map((r) => r.id));
+    const present = [...new Set(L.records.map((r) => r.kind))];
+    if (!present.includes(S.filter) || !present.includes('change')) S.filter = '';
+    const shown = S.filter ? L.records.filter((r) => r.kind === S.filter) : L.records;
     root.replaceChildren(el('div', { className: 'il-panel', 'data-il': true },
       el('p', { className: C.muted }, t('issues.intro')),
       S.msg ? el('p', { className: S.err ? 'il-err' : 'il-ok', role: 'status', 'data-il-msg': S.err ? 'error' : 'ok' }, S.msg) : null,
@@ -226,17 +230,18 @@ export function mountIssuePanel(root, host) {
         : el('p', { className: C.muted, 'data-il-none': true }, t('issues.none')),
       changesBox(h),
       el('h4', {}, t('issues.h.records.title')),
+      present.includes('change') ? field(t('issues.r.filter'), (() => { const f = select('data-il-filter', [['', t('issues.r.filter.all')], ...present.map((k) => [k, t('issues.kind.' + k)])], S.filter); f.addEventListener('change', () => { S.filter = f.value; render(); }); return f; })()) : null,
       L.records.length ? el('div', { className: 'il-scroll' }, el('table', { className: C.table, 'data-il-records': true },
         el('thead', {}, el('tr', {}, [t('issues.h.ref'), t('issues.h.kind'), t('issues.h.issue'), t('issues.h.date'), t('issues.h.title'), t('issues.h.status'), ''].map((x) => el('th', {}, x)))),
-        el('tbody', {}, L.records.map((r) => el('tr', { 'data-il-record-row': r.id, 'data-il-record-kind': r.kind },
+        el('tbody', {}, shown.map((r) => el('tr', { 'data-il-record-row': r.id, 'data-il-record-kind': r.kind },
           el('td', {}, r.ref), el('td', {}, t('issues.kind.' + r.kind)), el('td', {}, r.issueCode), el('td', {}, r.date),
           el('td', {}, r.title, r.sheets.length ? el('span', { className: C.muted }, ' ' + r.sheets.join(' ') + (r.rev ? ' ' + t('issues.rev', { rev: r.rev }) : '')) : null,
             r.link ? [' ', /^https?:\/\//.test(r.link) ? el('a', { href: r.link, target: '_blank', rel: 'noopener noreferrer' }, t('issues.r.open')) : el('span', { className: C.muted }, r.link)] : null,   // i18n-ignore: a link attribute
             r.file ? el('span', { className: C.muted, 'data-il-record-file': true }, ' ' + r.file.name) : null,
             r.target && host.openRecord ? [' ', el('button', { type: 'button', className: 'btn-link-cc il-link', 'data-il-record-show': true, onClick: () => host.openRecord(r) }, t('issues.r.show'))] : null,
             r.elements.length && host.select ? [' ', el('button', { type: 'button', className: 'btn-link-cc il-link', 'data-il-record-els': true, onClick: () => host.select(r.elements) }, t('issues.r.elements', { n: r.elements.length }))] : null),
-          el('td', {}, t('issues.status.' + r.status)),
-          el('td', {}, ownIds.has(r.id) ? [btn(t('issues.btn.edit'), 'data-il-record-edit', () => { S.edit = r.id; S.recForm = true; render(); }), ' ',
+          el('td', {}, t('issues.' + statusKey(r))),
+          el('td', {}, r.kind === 'change' ? el('span', { className: C.muted, 'data-il-record-change': true }, t('issues.r.change')) : ownIds.has(r.id) ? [btn(t('issues.btn.edit'), 'data-il-record-edit', () => { S.edit = r.id; S.recForm = true; render(); }), ' ',
             btn(t('issues.btn.remove'), 'data-il-record-remove', () => { host.set(dropRecord(h, r.id), t('issues.undo.record.remove', { ref: r.ref })); render(); }, { className: C.button + ' btn-danger' })] : el('span', { className: C.muted }, t('issues.r.fromapp'))))))))
         : el('p', { className: C.muted, 'data-il-norecords': true }, t('issues.norecords')),
       el('h4', {}, t('issues.h.changelog')),
@@ -250,7 +255,9 @@ export function mountIssuePanel(root, host) {
   function words() {
     const w = { sheet: t('issues.h.sheet'), title: t('issues.h.title'), current: t('issues.h.current'), issue: t('issues.h.issue'), date: t('issues.h.date'), purpose: t('issues.h.purpose'), name: t('issues.h.name'), by: t('issues.f.by'), sheets: t('issues.h.sheets'), first: t('issues.w.first'), revised: t('issues.w.revised'), unchanged: t('issues.w.unchanged'), records: t('issues.h.records'), note: t('issues.f.note'), ref: t('issues.h.ref'), kind: t('issues.h.kind'), status: t('issues.h.status'), rev: t('issues.h.rev'), link: t('issues.r.link'), none: t('issues.none') };
     for (const p of PURPOSES) w['purpose.' + p] = t('issues.purpose.' + p);
-    for (const k of RECORD_KINDS) w['kind.' + k] = t('issues.kind.' + k);
+    const changes = H().records.some((r) => r.kind === 'change');   // asked for only when there are change orders, so a host without them needs no words for them
+    for (const k of RECORD_KINDS) if (k !== 'change' || changes) w['kind.' + k] = t('issues.kind.' + k);
+    if (changes) for (const s of ['open', 'approved', 'closed']) w['status.change.' + s] = t('issues.status.change.' + s);
     for (const s of RECORD_STATES) w['status.' + s] = t('issues.status.' + s);
     return w;
   }

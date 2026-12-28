@@ -25,11 +25,12 @@
         "pdf-lib": "1.17.1",
         "pdfjs": "6.3.289",
         "tessdata": "4.1.0",
-        "tesseract": "7.0.0"
+        "tesseract": "7.0.0",
+        "typescript": "5.9.3"
     },
     "origin": "https://getcadcraft.com",
     "packed": {
-        "at": "2026-12-21T21:11:43Z",
-        "build": "0.16"
+        "at": "2026-12-28T04:42:37Z",
+        "build": "0.17"
     }
 }

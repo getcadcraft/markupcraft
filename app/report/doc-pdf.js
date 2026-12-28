@@ -261,6 +261,7 @@ function layout(blocks, { paper = 'a4', page = (n, of) => n + ' / ' + of, footer
     else if (b.t === 'ul' || b.t === 'ol') { b.items.forEach((it, i) => flow(it, { x: left + 7, width: right - left - 7, after: 0.8, marker: b.t === 'ul' ? '•' : (i + 1) + '.' })); y -= 1.4; }
     else if (b.t === 'hr') { ensure(4); y -= 2; rule(left, right, y, 0.25); y -= 2; }
     else if (b.t === 'table') tableBlock(b);
+    else if (b.t === 'pagebreak') { if (y < top) newPage(); }   // the next block starts on a new page
   }
   // footers, now that the page count is known
   const of = pages.length;

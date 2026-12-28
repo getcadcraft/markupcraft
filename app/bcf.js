@@ -11,10 +11,12 @@
  *   <topic guid>/viewpoint.bcfv     an orthogonal top view (a sheet has no model coordinates: the camera looks
  *                                   down on the markup's place on the sheet, in meters of paper)
  *   <topic guid>/snapshot.png       the markup's area of the sheet (made by the page)
- * GUIDs are name-based (UUID v5 of the markup / reply id), so exporting again gives the same topics.
+ * GUIDs are name-based (UUID v5 of the markup / reply id), so exporting again gives the same topics. A topic or a comment
+ * that came from a BCF file goes out under the GUID it came with (a note's bcfGuid; a reply id "bcf-<guid>"); the other
+ * comments of such a note, and its viewpoint, are named after that topic GUID, so a new markup id does not change them.
  */
 
-import { TYPES, STATUSES } from './model.js';
+import { TYPES, STATUSES, cleanBcfGuid } from './model.js';
 import { RECORD_STATUSES } from './records.js';
 import { t as tr } from './i18n.js';   // `t` is a topic in this file
 
@@ -161,20 +163,43 @@ async function recordTopicFiles(files, t, index, exported) {
 
 /**
  * topics: [{ markup, sheetTitle, fileName, value (measured value or ''), box: [x0,y0,x1,y1] (pt), png: Uint8Array | null }]
- * opts: { project (name), exported (Date) }. Returns { bytes, count }.
+ * opts: { project (name), exported (Date), records (the set's field records: no markup takes their topic GUIDs) }.
+ * Returns { bytes, count }.
  */
-export async function buildBcf(topics, { project = 'MarkupCraft', exported = new Date() } = {}) {
+export async function buildBcf(topics, { project = 'MarkupCraft', exported = new Date(), records = [] } = {}) {
   const files = [];
   files.push({ name: 'bcf.version', data: '<?xml version="1.0" encoding="UTF-8"?>\n<Version VersionId="2.1">\n\t<DetailedVersion>2.1</DetailedVersion>\n</Version>\n' });
   const pid = await guidFor('project:' + project);
   files.push({ name: 'project.bcfp', data: '<?xml version="1.0" encoding="UTF-8"?>\n<ProjectExtension>\n\t<Project ProjectId="' + pid + '">\n\t\t<Name>' + xml(project) + '</Name>\n\t</Project>\n\t<ExtensionSchema>extensions.xsd</ExtensionSchema>\n</ProjectExtension>\n' });
   files.push({ name: 'extensions.xsd', data: extensionsXsd() });
   let index = 0;
+  // No GUID that came from a file is used twice (a topic's GUID is its folder): a second holder of one, or one that is the
+  // name-based GUID of another topic or comment here or of a field record's topic, gets the name-based GUID of its own.
+  const names = [...topics.map((t) => 'topic:' + (t.record || t.markup).id), ...records.map((r) => 'topic:' + r.id),
+    ...topics.flatMap((t) => (t.record ? [] : (t.markup.replies || []).map((r) => 'comment:' + t.markup.id + ':' + r.id)))];
+  const taken = new Set(await Promise.all(names.map((n) => guidFor(n))));
+  const keptGuid = async (came, name) => {
+    const own = await guidFor(name);
+    if (!came || (came !== own && taken.has(came))) return own;
+    taken.add(came);
+    return came;
+  };
+  // The topics first: the comments written here under a kept topic GUID are named after it, so those GUIDs are taken too.
+  const topicGuids = new Map();
+  for (const { record, markup: m } of topics) {
+    if (record) continue;
+    const held = cleanBcfGuid(m.bcfGuid);
+    topicGuids.set(m, await keptGuid(held, 'topic:' + m.id));
+    if (held && topicGuids.get(m) === held) for (const r of m.replies || []) if (!String(r.id).startsWith('bcf-')) taken.add(await guidFor('comment:' + held + ':' + r.id));
+  }
   for (const t of topics) {
     if (t.record) { await recordTopicFiles(files, t, ++index, exported); continue; }
     const m = t.markup;
-    const g = await guidFor('topic:' + m.id);
-    const vg = await guidFor('viewpoint:' + m.id);
+    const held = cleanBcfGuid(m.bcfGuid);
+    const g = topicGuids.get(m);
+    const lost = !!held && g !== held;   // the topic it holds is not its own here: its comments are new ones too
+    const key = held && !lost ? held : m.id;   // what its viewpoint and the comments written here are named after
+    const vg = await guidFor('viewpoint:' + key);
     const type = TOPIC_TYPE[m.type] || TOPIC_TYPE.foreign;
     const typeName = TYPES[m.type]?.name || TYPES.foreign.name;
     const what = [m.punch ? '#' + m.punch.n : '', m.subject || typeName].filter(Boolean).join(' ');
@@ -196,7 +221,8 @@ export async function buildBcf(topics, { project = 'MarkupCraft', exported = new
     if (description) lines.push('\t\t<Description>' + xml(description) + '</Description>');
     lines.push('\t</Topic>');
     for (const r of m.replies || []) {
-      const cg = await guidFor('comment:' + m.id + ':' + r.id);
+      const rid = String(r.id);   // an imported comment's id is "bcf-<its GUID>"
+      const cg = await keptGuid(!lost && rid.startsWith('bcf-') ? cleanBcfGuid(rid.slice(4)) : undefined, 'comment:' + key + ':' + rid);
       lines.push('\t<Comment Guid="' + cg + '">', '\t\t<Date>' + isoDate(r.date) + '</Date>', '\t\t<Author>' + xml(r.author || 'Unknown') + '</Author>',
         '\t\t<Comment>' + xml(r.text) + '</Comment>', '\t\t<Viewpoint Guid="' + vg + '"/>', '\t</Comment>');
     }

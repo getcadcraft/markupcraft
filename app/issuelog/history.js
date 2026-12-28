@@ -42,9 +42,9 @@
 
 export const FORMAT = 'cadcraft-issues', VERSION = 1;
 export const PURPOSES = Object.freeze(['information', 'concept', 'submission', 'tender', 'construction', 'record']);
-export const RECORD_KINDS = Object.freeze(['instruction', 'shop-drawing', 'markup', 'linked-model', 'cloud', 'note']);
+export const RECORD_KINDS = Object.freeze(['instruction', 'shop-drawing', 'markup', 'linked-model', 'cloud', 'note', 'change']);
 export const RECORD_STATES = Object.freeze(['open', 'answered', 'approved', 'approved-as-noted', 'revise', 'closed']);
-export const REF_PREFIX = Object.freeze({ instruction: 'SI', 'shop-drawing': 'SD', markup: 'MK', 'linked-model': 'LM', cloud: 'RC', note: 'N' });
+export const REF_PREFIX = Object.freeze({ instruction: 'SI', 'shop-drawing': 'SD', markup: 'MK', 'linked-model': 'LM', cloud: 'RC', note: 'N', change: 'CO' });
 export const LIMITS = Object.freeze({ issues: 500, sheets: 2000, records: 5000, elements: 60000, text: 2000, ids: 500 });
 
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -113,6 +113,8 @@ export function cleanRecord(x) {
     link: str(x.link, 500), file: cleanFile(x.file), app: str(x.app, 40), target: str(x.target, 120), at: str(x.at, 40),
   };
 }
+/** The word a record's status is shown with. A change order (kind `change`, CO-001: made and decided only in the app that owns it) is proposed, approved or rejected: its own words over the shared states. */
+export const statusKey = (r) => (r.kind === 'change' ? 'status.change.' + (r.status === 'approved' || r.status === 'closed' ? r.status : 'open') : 'status.' + r.status);
 export const emptyHistory = () => ({ format: FORMAT, version: VERSION, issues: [], records: [] });
 export function cleanHistory(raw) {
   const h = emptyHistory();
@@ -286,7 +288,7 @@ export function changelogCsv(history, words = {}, opts = {}) {
   out.push([], T.head, ...T.rows);
   if (L.records.length) {
     out.push([], [w('ref', 'Reference'), w('kind', 'Kind'), w('issue', 'Issue'), w('date', 'Date'), w('title', 'Title'), w('status', 'Status'), w('sheets', 'Sheets'), w('rev', 'Revision'), w('by', 'By'), w('link', 'Link or file'), w('note', 'Note')]);   // i18n-ignore: defaults
-    for (const r of L.records) out.push([r.ref, W(words, 'kind.' + r.kind, r.kind), r.issueCode, r.date, r.title, W(words, 'status.' + r.status, r.status), r.sheets.join(' '), r.rev, r.by, r.link || r.file?.name || '', r.note]);
+    for (const r of L.records) out.push([r.ref, W(words, 'kind.' + r.kind, r.kind), r.issueCode, r.date, r.title, W(words, statusKey(r), r.status), r.sheets.join(' '), r.rev, r.by, r.link || r.file?.name || '', r.note]);
   }
   return out.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
 }
@@ -298,7 +300,7 @@ export function changelogMarkdown(history, words = {}, opts = {}) {
   const parts = [mdRows([w('issue', 'Issue'), w('date', 'Date'), w('purpose', 'Purpose'), w('sheets', 'Sheets'), w('revised', 'Revised'), w('note', 'Note')],   // i18n-ignore: defaults
     L.issues.map((i) => [i.code, i.date, W(words, 'purpose.' + i.purpose, i.purpose), i.sheets, i.revised, [i.name, i.note].filter(Boolean).join(': ')])), mdRows(T.head, T.rows)];
   if (L.records.length) parts.push(mdRows([w('ref', 'Reference'), w('kind', 'Kind'), w('issue', 'Issue'), w('date', 'Date'), w('title', 'Title'), w('status', 'Status')],   // i18n-ignore: defaults
-    L.records.map((r) => [r.ref, W(words, 'kind.' + r.kind, r.kind), r.issueCode, r.date, r.title, W(words, 'status.' + r.status, r.status)])));
+    L.records.map((r) => [r.ref, W(words, 'kind.' + r.kind, r.kind), r.issueCode, r.date, r.title, W(words, statusKey(r), r.status)])));
   return parts.join('\n\n');
 }
 

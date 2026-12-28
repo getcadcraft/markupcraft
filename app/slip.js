@@ -15,10 +15,11 @@
  *       from/to = the two pages ({ width, height, view }). Same page size: the markups keep their place. Another size:
  *       they are scaled with the page (one factor, so text and clouds keep their shape) and counted in `scaled`.
  *       Read-only annotations from the file cannot be carried (`left`); skipClosed leaves Accepted/Rejected/Completed.
+ *   bcfMovedOn(source) → what a markup imported from BCF changes to once it is carried (the copy keeps the issue), or null.
  *   supersededStamp(page, { label, author, sheet }) → stamp markup fields, across the top middle of the page as it reads.
  */
 
-import { clone } from './model.js';
+import { clone, newId } from './model.js';
 
 export const CLOSED = new Set(['Accepted', 'Rejected', 'Completed']);   // i18n-ignore (stored status values)
 
@@ -74,11 +75,18 @@ export function carryMarkups(markups, toKey, { from, to, skipClosed = false } = 
       scaled++;
       c.style = { ...c.style, width: Math.round(c.style.width * k * 100) / 100, fontSize: Math.max(4, Math.round(c.style.fontSize * k * 10) / 10) };
     }
-    c.replies = (c.replies || []).map((r) => ({ ...r, id: undefined }));
+    // the copy's replies are new, but for a BCF issue it holds: there the reply ids name the comments' GUIDs (bcf.js)
+    c.replies = (c.replies || []).map((r) => ({ ...r, id: c.bcfGuid ? r.id : undefined }));
     items.push(c);
     sources.push(m.id);
   }
   return { items, sources, left, scaled, closed };
+}
+
+/** The BCF issue a carried markup was imported as goes on with it (LR.17): what the one left behind changes to, or null. */
+export function bcfMovedOn(m) {
+  if (!m.bcfGuid) return null;
+  return { bcfGuid: null, replies: (m.replies || []).map((r) => (String(r.id).startsWith('bcf-') ? { ...r, id: newId() } : r)) };
 }
 
 export function supersededStamp(page, { label, author = '', sheet }) {

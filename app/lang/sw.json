@@ -54,7 +54,7 @@
   "tool.calibrate": "Rekebisha",
   "tool.calibrate.title": "Sawazisha karatasi hii: chagua nukta mbili zenye umbali unaojulikana, au chagua skeli",
   "tool.measure": "Urefu",
-  "tool.measure.title": "Pima urefu (M): mibofyo miwili. Sawazisha karatasi kwanza",
+  "tool.measure.title": "Pima urefu (M): mibofyo miwili. Bila skeli hupima kwa pointi za karatasi, si kwa skeli",
   "tool.lengthnote": "Kumbuka urefu",
   "tool.lengthnote.title": "Kumbuka urefu: bonyeza nukta, buruta hadi mahali maandishi yatakapokuwa, kisha chapa urefu unaoujua badala ya kuupima",
   "tool.areanote": "Kumbuka eneo",
@@ -225,7 +225,7 @@
   "set.dec": "Desimali kwenye vipimo",
   "set.dec.auto": "Otomatiki (kwa kipimo)",
   "set.pos": "Nafasi kwenye karatasi",
-  "set.measure.hint": "“Onyesha urefu kwa” ndicho kisanduku cha skeli ya karatasi kinachotoa kwanza unaposawazisha kwa nukta mbili; karatasi ulizokwisha kusawazisha huhifadhi kipimo chake. Nafasi kwenye karatasi ni nafasi ya karatasi inayoonekana chini kushoto.",
+  "set.measure.hint": "“Onyesha urefu kwa” ndiyo kidirisha cha skeli ya karatasi kinachotoa kwanza unaporekebisha kutoka nukta mbili; karatasi ulizorekebisha tayari zinabaki na kipimo chake. Nafasi kwenye karatasi ni nafasi ya karatasi inayoonyeshwa kwenye kona ya chini kushoto. “Desimali kwenye vipimo” huzungusha urefu na maeneo yaliyoandikwa kwenye karatasi; Otomatiki huweka kila kipimo chake (tatu kwa mita, mbili kwa futi).",
   "set.group.keys": "Vitufe na amri",
   "set.group.markups": "Alama zako",
   "set.group.view": "Mwonekano wa ukurasa na vipimo",
@@ -784,7 +784,7 @@
   "cal.done": "Skeli imewekwa: {scale}. Chagua Urefu (M) kupima.",
   "compare.sheet_in_file": "{sheet} ({file})",
   "compare.need": "Chagua karatasi ya zamani na karatasi mpya.",
-  "compare.need.two": "Chagua karatasi mbili tofauti.",
+  "compare.need.two": "Karatasi ya zamani na mpya ni karatasi ile ile, hivyo ni sawa. Chagua karatasi mbili tofauti za kulinganisha.",
   "compare.lines.same": "Hakuna tofauti: karatasi zote mbili zina mistari ile ile, kwa hiyo zinafanana.",
   "compare.on": "Inalinganisha {old} (ya zamani) na {new} (mpya). Alama kwenye karatasi mpya bado zinaweza kuhaririwa.",
   "compare.moved": "Karatasi ya zamani imehamishwa {dx} pt kulia, {dy} pt juu.",
@@ -3002,5 +3002,12 @@
     "one": "Alama {n} imezungushwa kwa digrii {deg}.",
     "other": "Alama {n} zimezungushwa kwa digrii {deg}."
   },
-  "undo.rotate": "Zungusha {n} kwa digrii {deg}"
+  "undo.rotate": "Zungusha {n} kwa digrii {deg}",
+  "issues.kind.change": "Agizo la mabadiliko",
+  "issues.status.change.open": "Imependekezwa",
+  "issues.status.change.approved": "Imeidhinishwa",
+  "issues.status.change.closed": "Imekataliwa",
+  "issues.r.change": "Badilisha kwenye Hatua za mradi",
+  "issues.r.filter": "Onyesha",
+  "issues.r.filter.all": "Rekodi zote"
 }

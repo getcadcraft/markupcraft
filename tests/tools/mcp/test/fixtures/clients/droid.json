@@ -1,5 +1,0 @@
-{
-  "mcpServers": {
-    "other": { "type": "stdio", "command": "o" }
-  }
-}

@@ -54,7 +54,7 @@
   "tool.calibrate": "Hagaaji",
   "tool.calibrate.title": "Qiyaas xaashidan: dooro laba barta masaafo la yaqaan, ama dooro miisaan",
   "tool.measure": "Dherer",
-  "tool.measure.title": "Qiyaas dherer (M): laba riix. Marka hore xaashida qiyaas",
+  "tool.measure.title": "Cabbir dherer (M): laba dhagsii. Miisaan la'aan wuxuu ku akhrisanayaa dhibcaha xaashida, ma aha miisaan",
   "tool.lengthnote": "Calaamadda dherer",
   "tool.lengthnote.title": "Calaamadda dherer: riix barta, jiid meesha qoraalka ku yaal, oo ku qor dherer aad taqaanno halkii aad cabbirto",
   "tool.areanote": "Calaamadda bedka",
@@ -225,7 +225,7 @@
   "set.dec": "Tobanka cabbirrada",
   "set.dec.auto": "Si toos ah (sida unugu yahay)",
   "set.pos": "Booska xaashida",
-  "set.measure.hint": "“Muuji dherarka oo ku jira” waa wixii miisaanka xaashida uu marka hore soo jeediyo markaad ka qiyaasayso laba barood; xaashiyada aad hore u qiyaastay unuggooda way hayaan. Booska xaashida waa booska warqadda ee hoose bidixda lagu muujiyo.",
+  "set.measure.hint": "“Show lengths in” waa waxa uu miisaanka xaashida ku bixiyaa marka ugu horreysa markii aad ka cabbirto laba bar. Xaashiyada hore loo cabbiray waxay sii haynayaan cutubkooda. Booska xaashida waa booska warqadda oo lagu muujiyay hoose bidix. “Decimals on measurements” wuxuu dherarka iyo bedka lagu qoro xaashida u wareejiyaa; Si toos ah wuxuu xafidaa midka unit kasta (saddex meter, laba fut).",
   "set.group.keys": "Furayaasha iyo amarrada",
   "set.group.markups": "Calaamadahaaga",
   "set.group.view": "Muuqaalka bogga iyo unugyada",
@@ -784,7 +784,7 @@
   "cal.done": "Miisaanka waa la dejiyay: {scale}. Dooro Dherer (M) si aad u qiyaasto.",
   "compare.sheet_in_file": "{sheet} ({file})",
   "compare.need": "Dooro xaashida hore iyo xaashida cusub.",
-  "compare.need.two": "Dooro laba xaashi oo kala duwan.",
+  "compare.need.two": "Xaashida hore iyo tan cusub waa isla xaashi, sidaas darteed waa isku mid. Dooro laba xaashi oo kala duwan si aad u barbardhigto.",
   "compare.lines.same": "Ma jiro wax kala duwan: labada xaashi waxay leeyihiin isla khadadka, sidaas darteed waa isku mid.",
   "compare.on": "Waxaa la barbardhigayaa {old} (hore) iyo {new} (cusub). Calaamadinta xaashida cusub weli way wax ka beddeli kartaa.",
   "compare.moved": "Xaashida hore waxay u guurtay {dx} pt midig (tirada taban = bidix), {dy} pt sare.",
@@ -3002,5 +3002,12 @@
     "one": "Waxaa la leexiyay {n} calaamadin {deg} darajo.",
     "other": "Waxaa la leexiyay {n} calaamadin {deg} darajo."
   },
-  "undo.rotate": "Leexo {n} {deg} darajo"
+  "undo.rotate": "Leexo {n} {deg} darajo",
+  "issues.kind.change": "Amarka beddelka",
+  "issues.status.change.open": "La soo jeediyay",
+  "issues.status.change.approved": "La ansixiyay",
+  "issues.status.change.closed": "La diiday",
+  "issues.r.change": "Ka beddel Marxaladaha mashruuca",
+  "issues.r.filter": "Muuji",
+  "issues.r.filter.all": "Dhammaan diiwaanada"
 }
