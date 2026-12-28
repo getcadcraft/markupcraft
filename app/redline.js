@@ -19,6 +19,7 @@
  */
 
 import { cleanReply, statusReply, nowIso } from './model.js';
+import { typedValue } from './units.js';
 
 export const FORMAT = 'cc-redline', ANSWERS = 'cc-redline-answers', VERSION = 1;
 /** What a markup asks the drafter to do, from its type. Not a guess about words: the text is carried as written. */
@@ -57,7 +58,7 @@ export function buildRedline(markups, sheets, { project = '', revision = '', by 
       id: m.id, sheet: s.sheetNo || s.title, kind: KIND_OF[m.type] || 'note', type: m.type,
       frac: { box: [lo[0], lo[1], hi[0], hi[1]], ...(m.pts && m.pts.length && !m.rect ? { pts: m.pts.map((p) => f(p[0], p[1])) } : {}) },
       pt: { box: b.map(r3), ...(m.pts && m.pts.length ? { pts: m.pts.map((p) => [r3(p[0]), r3(p[1])]) } : {}) },
-      text: m.text || '', comment: m.comment || '', label: m.label || '', author: m.author || '', date: m.modified || m.created || '', status: m.status,
+      text: typedValue(m) || m.text || '', comment: m.comment || '', label: m.label || '', author: m.author || '', date: m.modified || m.created || '', status: m.status,
       replies: (m.replies || []).filter((r) => r.kind !== 'status').map((r) => ({ author: r.author || '', date: r.date || '', text: r.text || '' })),
       ...(m.task ? { task: { title: m.task.title, assignee: m.task.assignee, due: m.task.due || null, state: m.task.state, link: m.task.link ? { kind: m.task.link.kind, app: m.task.link.app || null, element: m.task.link.element || null } : null } } : {}),
     });
