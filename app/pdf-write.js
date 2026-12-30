@@ -17,7 +17,8 @@
  * A group (NOTES.2, groups.js) is written the standard way: every member after the first names the first with /IRT and
  * /RT /Group, so other viewers that know grouped annotations treat them as one (they show the first member's author and
  * comment for the group). Except a sticky note: the released readers would drop one written that way, so only MarkupCraft
- * sees it in the group. A kept annotation another program grouped with one of our markups is pointed at its new object.
+ * sees it in the group. A kept annotation another program grouped with one of our markups is pointed at its new object, unless
+ * it named a sticky note that was itself grouped: then it stands on its own, for the same readers.
  * Each markup's thread (also on read-only annotations kept from the file) is written as reply
  * annotations: Text, /IRT → the markup, /RT /R, /T /M /Contents /NM, an empty appearance (no icon on the
  * sheet); status entries add /StateModel Review /State, which other review tools show as status
@@ -269,7 +270,11 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
           if (irt instanceof PDFRef && removeRefs.has(refKey(irt.objectNumber, irt.generationNumber))) {
             // a reply goes with its markup (written again below); a grouped annotation is one of its own and stays
             if (dict.get(N('RT')) !== N('Group')) { if (item instanceof PDFRef) dropped.push(item); continue; }
-            regrouped.push([dict, refKey(irt.objectNumber, irt.generationNumber)]);
+            // Not when that one is a sticky note itself grouped: the released readers leave such a note alone, so they keep this
+            // one; naming the note as it is written again would have them drop it. It then stands on its own.
+            const up = ctx.lookupMaybe(irt, PDFDict);
+            const chained = up?.get(N('Subtype')) === N('Text') && up.get(N('RT')) === N('Group');
+            regrouped.push([dict, chained ? '' : refKey(irt.objectNumber, irt.generationNumber)]);
           }
           const parent = dict.get(N('Parent'));
           const sub = dict.get(N('Subtype'));
@@ -415,7 +420,7 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
     }
     for (const [dict, was] of regrouped) {
       const now = newRefs.get(was);
-      if (now) dict.set(N('IRT'), now); else { dict.delete(N('IRT')); dict.delete(N('RT')); }   // its markup was deleted
+      if (now) dict.set(N('IRT'), now); else { dict.delete(N('IRT')); dict.delete(N('RT')); }   // its markup was deleted, or was chained (above)
     }
     page.node.set(N('Annots'), ctx.obj(keep));
 

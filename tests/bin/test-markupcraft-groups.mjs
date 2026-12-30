@@ -221,6 +221,22 @@ ok(other.markups.filter((m) => m.group).length === 3 && new Set(other.markups.fi
 const gone = await save(other.bytes, other.markups.filter((m) => !m.group), other.removeRefs);
 annots = await raw(gone.bytes);
 ok(annots.length === 3 && !annots.find((x) => x.nm === 'st1').irt && !annots.find((x) => x.nm === 'st1').rt, 'the group deleted: the read-only one is left, grouped with nothing');
+// Their stamp names their sticky note, which is itself grouped with a square. The released readers leave that note alone and so
+// keep the stamp; naming the note as it is written again would have them drop the stamp.
+async function chained() {
+  const d = await PDFLib.PDFDocument.create();
+  const page = d.addPage([612, 792]);
+  const add = (o) => d.context.register(d.context.obj({ Type: 'Annot', F: 4, ...o }));
+  const a = add({ Subtype: 'Square', Rect: [100, 100, 200, 160] });
+  const b = add({ Subtype: 'Text', Rect: [220, 138, 242, 160], IRT: a, RT: 'Group' });
+  const c = add({ Subtype: 'Stamp', Rect: [100, 300, 200, 340], IRT: b, RT: 'Group' });
+  page.node.set(N('Annots'), d.context.obj([a, b, c]));
+  return d.save({ useObjectStreams: false });
+}
+const chain = await chained();
+const opened = await open(chain);
+annots = await raw((await save(chain, opened.markups, opened.removeRefs)).bytes);
+ok(annots.length === 3 && annots.every((x) => !x.irt && !x.rt), 'a read-only annotation grouped with their sticky note stands on its own, so the released readers keep it', annots.map((x) => [x.sub, x.irt, x.rt]));
 
 section('Untrusted group data');
 ok(model.cleanGroup(null) === undefined && model.cleanGroup('x') === undefined && model.cleanGroup({ id: '../x' }) === undefined, 'a bad group is dropped');
