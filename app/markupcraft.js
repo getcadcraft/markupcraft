@@ -906,7 +906,7 @@ function init(root) {
       const [{ mountWorkspaces }, { createMarkupcraftWorkspace }] = await Promise.all([import('cc-workspace'), import('./workspace-markupcraft.js')]);
       const ws = await createMarkupcraftWorkspace({ root, app: {
         sheets: () => ST.sheets, cur: () => ST.cur, goTo: (i) => goTo(i), files: () => files, dirty: anyDirty, busy: () => !ui.busy.hidden,
-        sel: () => ST.sel, tool: () => ST.tool, setTool: (n) => setTool(n), status, pageMode: () => settings.pageMode, setViews: (l) => viewports.set(l),
+        sel: () => ST.sel, tool: () => ST.tool, setTool: (n) => setTool(n), status, renderList, pageMode: () => settings.pageMode, setViews: (l) => viewports.set(l),
         // 0.11 UI.25 (ccState): what a selected markup is, and the reverse channel (select on its sheet; jump = the markups list's own show)
         kindOf: (id) => store.get(id)?.type || '', jump: jumpTo, sheetIndex: (key) => ST.sheets.findIndex((s) => s.page.key === key),
         selectIds: async (ids) => {
