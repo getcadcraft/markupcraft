@@ -87,6 +87,7 @@ Use it to bring drawing review comments into BIM coordination tools that read BC
 
 - Issues that came from MarkupCraft's own BCF export find their markups again: new replies are added to the thread, and a new status (Closed counts as Completed) is set. Replies already there are not added twice.
 - Other issues become notes, with their title, description, author and comments. A note goes on the sheet whose number or name the issue's labels give, else on the open sheet; a BIM camera has no place on paper, so such notes are stacked at the top left of the sheet for you to move.
+- A note made from an issue remembers it: move the note, import that issue again, and its new comments go to the same note.
 
 The whole import is one step: {{key:Mod+Z}} takes it back. See [BCF basics](topic:bcf-basics).
 

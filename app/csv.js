@@ -7,6 +7,7 @@
 
 import { TYPES, statusName, punchStatusName } from './model.js';
 import { t } from './i18n.js';
+import { typedValue } from './units.js';
 
 const head = (keys) => keys.map((k) => t('csv.' + k));
 
@@ -45,7 +46,7 @@ export function punchRows(markups, sheetOf) {
   const rows = [head(['no', 'sheet', 'file', 'page', 'item', 'comment', 'assignee', 'due', 'status', 'markup_status', 'author', 'created'])];
   for (const m of markups.filter((x) => x.punch).sort((a, b) => a.punch.n - b.punch.n)) {
     const s = sheetOf(m) || {};
-    rows.push([m.punch.n, s.title || '', s.file || '', s.page ?? '', m.subject || TYPES[m.type]?.name || '', m.type === 'text' || m.type === 'callout' ? [m.text, m.comment].filter(Boolean).join(' — ') : m.comment,
+    rows.push([m.punch.n, s.title || '', s.file || '', s.page ?? '', m.subject || TYPES[m.type]?.name || '', m.type === 'text' || m.type === 'callout' ? [typedValue(m) || m.text, m.comment].filter(Boolean).join(' — ') : m.comment,
       m.punch.assignee, m.punch.due, punchStatusName(m.punch.status), statusName(m.status), m.author, day(m.created)]);
   }
   return rows;

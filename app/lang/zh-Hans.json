@@ -54,7 +54,7 @@
   "tool.calibrate": "校准",
   "tool.calibrate.title": "校准此图纸：选取相距已知距离的两点，或选择一个比例",
   "tool.measure": "长度",
-  "tool.measure.title": "测量长度（M）：点击两次。请先校准图纸",
+  "tool.measure.title": "测量长度 (M)：两次点击。未设置比例时以图纸点为单位显示，并非按比例计算",
   "tool.lengthnote": "长度注释",
   "tool.lengthnote.title": "长度注释：在点上按下，拖到文字位置，然后输入已知长度，无需测量",
   "tool.areanote": "面积注释",
@@ -225,7 +225,7 @@
   "set.dec": "测量值的小数位数",
   "set.dec.auto": "自动（按单位）",
   "set.pos": "图纸上的位置",
-  "set.measure.hint": "“长度显示单位”是你用两点校准时校准对话框首先提供的单位；已校准的图纸保留其单位。图纸上的位置是显示在左下角的图纸位置。",
+  "set.measure.hint": "“长度显示单位”是通过两点校准时，图纸比例对话框首先提供的选项；已校准的图纸保留其原单位。图纸上的位置即左下角显示的图纸位置。“测量小数位数”用于对图纸上标注的长度和面积取整；“自动”则保留各单位自身的位数（米为三位，英尺为两位）。",
   "set.group.keys": "按键和命令",
   "set.group.markups": "批注",
   "set.group.view": "页面视图和单位",
@@ -743,7 +743,7 @@
   "cal.done": "比例已设置：{scale}。选择“长度”（M）即可测量。",
   "compare.sheet_in_file": "{sheet}（{file}）",
   "compare.need": "请选择旧图纸和新图纸。",
-  "compare.need.two": "请选择两张不同的图纸。",
+  "compare.need.two": "旧图纸与新图纸为同一张图纸，因此完全相同。选择两张不同的图纸进行比较。",
   "compare.lines.same": "没有差异：两张图纸的线条相同，因此完全一致。",
   "compare.on": "正在比较{old}（旧）与{new}（新）。新图纸上的批注仍可编辑。",
   "compare.moved": "旧图纸已向右移动{dx} pt，向上移动{dy} pt。",
@@ -2823,5 +2823,12 @@
   "rotate.done": {
     "other": "已将{n}个批注旋转{deg}度。"
   },
-  "undo.rotate": "将{n}旋转{deg}度"
+  "undo.rotate": "将{n}旋转{deg}度",
+  "issues.kind.change": "变更单",
+  "issues.status.change.open": "已提出",
+  "issues.status.change.approved": "已批准",
+  "issues.status.change.closed": "已拒绝",
+  "issues.r.change": "在项目阶段中更改",
+  "issues.r.filter": "显示",
+  "issues.r.filter.all": "全部记录"
 }

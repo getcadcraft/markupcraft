@@ -19,6 +19,7 @@
  *   installNotes(o) → { takeFiled(), adopt(file), packFor(file, remap), stateFor(file), restore(file, st), ready, keychain, toggle(on?), setScope(list, scope),
  *                       scopeControl(list), paintTags(ctx), showBoard(), placeSnapshot(clip), lock(), sync() }
  */
+import { typedValue } from './units.js';
 import { el } from './ui-util.js';
 import { t } from './i18n.js';
 import { clone, roughBox } from './model.js';
@@ -311,7 +312,7 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
     const row = (m) => el('li', { dataset: { pnRow: m.scope === 'private' ? 'private' : 'note' } },
       el('button', { type: 'button', className: 'mc-linkbtn', onclick: () => { if (!store.notesShown) toggle(true); jumpTo(m.id); } },
         el('i', { className: 'bi ' + (m.scope === 'private' ? 'bi-lock-fill' : 'bi-sticky'), 'aria-hidden': 'true' }), ' ',
-        String(m.text || m.label || m.comment || tname(m.type)).slice(0, 80), ' ', el('span', { className: 'mc-muted' }, sheetTitle(m.sheet))));
+        String(typedValue(m, Infinity, 80) || m.text || m.label || m.comment || tname(m.type)).slice(0, 80), ' ', el('span', { className: 'mc-muted' }, sheetTitle(m.sheet))));
     // a group's notes sit together under its name (NOTES.2)
     const groups = groupsOf(store.everything()), done = new Set(), rows = [];
     for (const m of mine) {

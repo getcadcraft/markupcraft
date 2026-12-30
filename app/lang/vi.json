@@ -54,7 +54,7 @@
   "tool.calibrate": "Hiệu chuẩn",
   "tool.calibrate.title": "Hiệu chuẩn tờ này: chọn hai điểm cách nhau một khoảng đã biết, hoặc chọn một tỷ lệ",
   "tool.measure": "Chiều dài",
-  "tool.measure.title": "Đo chiều dài (M): hai lần nhấp. Hãy hiệu chuẩn tờ trước",
+  "tool.measure.title": "Đo chiều dài (M): hai lần nhấp. Không có tỷ lệ thì đọc theo điểm trên tờ, không theo tỷ lệ",
   "tool.lengthnote": "Ghi chú độ dài",
   "tool.lengthnote.title": "Ghi chú độ dài: nhấn vào điểm, kéo đến nơi đặt văn bản, và nhập độ dài bạn đã biết thay vì đo",
   "tool.areanote": "Ghi chú diện tích",
@@ -225,7 +225,7 @@
   "set.dec": "Số thập phân trên phép đo",
   "set.dec.auto": "Tự động (theo đơn vị)",
   "set.pos": "Vị trí trên tờ",
-  "set.measure.hint": "“Hiện chiều dài theo” là lựa chọn đầu tiên mà hộp thoại tỷ lệ của tờ đưa ra khi bạn hiệu chuẩn từ hai điểm; các tờ đã hiệu chuẩn giữ đơn vị của chúng. Vị trí trên tờ là vị trí trên giấy hiển thị ở góc dưới bên trái.",
+  "set.measure.hint": "“Hiển thị chiều dài theo” là mục đầu tiên hộp thoại tỷ lệ tờ đưa ra khi bạn hiệu chuẩn từ hai điểm; các tờ đã hiệu chuẩn trước đó giữ nguyên đơn vị. Vị trí trên tờ là vị trí giấy hiển thị ở góc dưới bên trái. “Số thập phân khi đo” làm tròn chiều dài và diện tích ghi trên tờ; Tự động giữ số lẻ riêng của từng đơn vị (ba chữ số với mét, hai chữ số với feet).",
   "set.group.keys": "Phím và lệnh",
   "set.group.markups": "Đánh dấu của bạn",
   "set.group.view": "Xem trang và đơn vị",
@@ -743,7 +743,7 @@
   "cal.done": "Đã đặt tỷ lệ: {scale}. Chọn Chiều dài (M) để đo.",
   "compare.sheet_in_file": "{sheet} ({file})",
   "compare.need": "Chọn tờ cũ và tờ mới.",
-  "compare.need.two": "Chọn hai tờ khác nhau.",
+  "compare.need.two": "Tờ cũ và tờ mới là cùng một tờ, nên chúng giống nhau. Chọn hai tờ khác nhau để so sánh.",
   "compare.lines.same": "Không có khác biệt: hai tờ có cùng các đường nét nên giống hệt nhau.",
   "compare.on": "Đang so sánh {old} (cũ) với {new} (mới). Các đánh dấu trên tờ mới vẫn sửa được.",
   "compare.moved": "Tờ cũ đã dịch {dx} pt sang phải, {dy} pt lên trên.",
@@ -2825,5 +2825,12 @@
   "rotate.done": {
     "other": "Đã xoay {n} đánh dấu {deg} độ."
   },
-  "undo.rotate": "Xoay {n} theo {deg} độ"
+  "undo.rotate": "Xoay {n} theo {deg} độ",
+  "issues.kind.change": "Lệnh thay đổi",
+  "issues.status.change.open": "Đề xuất",
+  "issues.status.change.approved": "Đã duyệt",
+  "issues.status.change.closed": "Từ chối",
+  "issues.r.change": "Đổi trong Giai đoạn dự án",
+  "issues.r.filter": "Hiển thị",
+  "issues.r.filter.all": "Tất cả bản ghi"
 }

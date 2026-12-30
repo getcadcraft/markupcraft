@@ -54,7 +54,7 @@
   "tool.calibrate": "Kalibriraj",
   "tool.calibrate.title": "Kalibrirajte ta list: izberite dve točki z znano razdaljo ali izberite merilo",
   "tool.measure": "Dolžina",
-  "tool.measure.title": "Merjenje dolžine (M): dva klika. Najprej kalibrirajte list",
+  "tool.measure.title": "Izmerite dolžino (M): dva klika. Brez merila se prikaže v točkah lista, ne v pravem merilu",
   "tool.lengthnote": "Opomba z dolžino",
   "tool.lengthnote.title": "Opomba z dolžino: pritisnite na točko, povlecite tja, kamor gre besedilo, in vnesite dolžino, ki jo poznate, namesto da jo izmerite",
   "tool.areanote": "Opomba s površino",
@@ -225,7 +225,7 @@
   "set.dec": "Decimalna mesta pri merjenju",
   "set.dec.auto": "Samodejno (glede na enoto)",
   "set.pos": "Položaj na listu",
-  "set.measure.hint": "„Prikaži dolžine v“ je to, kar pogovorno okno za merilo lista ponudi najprej, ko kalibrirate iz dveh točk; že kalibrirani listi ohranijo svojo enoto. Položaj na listu je položaj na papirju, prikazan spodaj levo.",
+  "set.measure.hint": "„Prikaži dolžine v“ je prvo, kar ponudi pogovorno okno za merilo lista, ko merilo kalibrirate z dvema točkama; listi, ki so že kalibrirani, ohranijo svojo enoto. Položaj na listu je položaj na papirju, prikazan spodaj levo. „Decimalna mesta pri meritvah“ zaokroži dolžine in površine, zapisane na listu; Samodejno ohrani lastno število za vsako enoto (tri za metre, dve za čevlje).",
   "set.group.keys": "Tipke in ukazi",
   "set.group.markups": "Vaše označbe",
   "set.group.view": "Pogled strani in enote",
@@ -866,7 +866,7 @@
   "cal.done": "Merilo je nastavljeno: {scale}. Za merjenje izberite Dolžina (M).",
   "compare.sheet_in_file": "{sheet} ({file})",
   "compare.need": "Izberite stari in novi list.",
-  "compare.need.two": "Izberite dva različna lista.",
+  "compare.need.two": "Stari in novi list sta isti list, zato sta enaka. Za primerjavo izberite dva različna lista.",
   "compare.lines.same": "Ni razlik: lista imata enake črte, zato sta istovetna.",
   "compare.on": "Primerjava: {old} (staro) z {new} (novo). Označbe na novem listu ostanejo urejljive.",
   "compare.moved": "Premik starega lista: {dx} pt vodoravno, {dy} pt navpično.",
@@ -3365,5 +3365,12 @@
     "few": "Zasukane {n} označbe za {deg} deg.",
     "other": "Zasukanih {n} označb za {deg} deg."
   },
-  "undo.rotate": "Zasukaj {n} za {deg} deg"
+  "undo.rotate": "Zasukaj {n} za {deg} deg",
+  "issues.kind.change": "Naročilo za spremembo",
+  "issues.status.change.open": "Predlagano",
+  "issues.status.change.approved": "Odobreno",
+  "issues.status.change.closed": "Zavrnjeno",
+  "issues.r.change": "Spremenite jo v Fazah projekta",
+  "issues.r.filter": "Prikaži",
+  "issues.r.filter.all": "Vsi zapisi"
 }

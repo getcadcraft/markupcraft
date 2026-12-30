@@ -54,7 +54,7 @@
   "tool.calibrate": "Kalibre et",
   "tool.calibrate.title": "Bu sayfayı kalibre edin: bilinen bir mesafe ara veren iki nokta seçin ya da bir ölçek seçin",
   "tool.measure": "Uzunluk",
-  "tool.measure.title": "Uzunluk ölç (M): iki tıklama. Önce sayfayı kalibre edin",
+  "tool.measure.title": "Bir uzunluğu ölçün (M): iki tıklama. Ölçek yoksa sayfa noktası cinsinden okunur, gerçek ölçekte değil",
   "tool.lengthnote": "Uzunluk notu",
   "tool.lengthnote.title": "Uzunluk notu: noktaya basın, metnin gideceği yere sürükleyin ve ölçmek yerine bildiğiniz uzunluğu yazın",
   "tool.areanote": "Alan notu",
@@ -225,7 +225,7 @@
   "set.dec": "Ölçümlerde ondalık basamak",
   "set.dec.auto": "Otomatik (birime göre)",
   "set.pos": "Sayfadaki konum",
-  "set.measure.hint": "“Uzunlukları şöyle göster”, iki noktadan kalibre ederken sayfa ölçeği iletişim kutusunun ilk sunduğu seçenektir; zaten kalibre edilmiş sayfalar birimini korur. Sayfadaki konum, sol altta gösterilen kâğıt konumudur.",
+  "set.measure.hint": "“Uzunlukları şu birimde göster”, iki noktadan kalibre ederken ölçek iletişim kutusunun ilk sunduğu seçenektir; zaten kalibre edilmiş sayfalar kendi birimini korur. Sayfadaki konum, sol altta gösterilen kâğıt konumudur. “Ölçümlerde ondalık basamak”, sayfaya yazılan uzunluk ve alanları yuvarlar; Otomatik, her birimin kendi değerini kullanır (metre için üç, fit için iki).",
   "set.group.keys": "Tuşlar ve komutlar",
   "set.group.markups": "İşaretlemeleriniz",
   "set.group.view": "Sayfa görünümü ve birimler",
@@ -784,7 +784,7 @@
   "cal.done": "Ölçek ayarlandı: {scale}. Ölçmek için Uzunluk (M) seçin.",
   "compare.sheet_in_file": "{sheet} ({file})",
   "compare.need": "Eski ve yeni sayfayı seçin.",
-  "compare.need.two": "İki farklı sayfa seçin.",
+  "compare.need.two": "Eski ve yeni sayfa aynı sayfa olduğundan birbirinin aynıdır. Karşılaştırmak için iki farklı sayfa seçin.",
   "compare.lines.same": "Fark yok: iki sayfanın çizgileri aynı, dolayısıyla birebir aynı.",
   "compare.on": "{old} (eski) ile {new} (yeni) karşılaştırılıyor. Yeni sayfadaki işaretlemeler düzenlenebilir kalır.",
   "compare.moved": "Eski sayfa {dx} pt sağa, {dy} pt yukarı taşındı.",
@@ -3002,5 +3002,12 @@
     "one": "{n} işaretleme {deg} derece döndürüldü.",
     "other": "{n} işaretleme {deg} derece döndürüldü."
   },
-  "undo.rotate": "Döndür: {n}, {deg} derece"
+  "undo.rotate": "Döndür: {n}, {deg} derece",
+  "issues.kind.change": "Değişiklik emri",
+  "issues.status.change.open": "Önerildi",
+  "issues.status.change.approved": "Onaylandı",
+  "issues.status.change.closed": "Reddedildi",
+  "issues.r.change": "Proje aşamalarında değiştirin",
+  "issues.r.filter": "Göster",
+  "issues.r.filter.all": "Tüm kayıtlar"
 }

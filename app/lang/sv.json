@@ -54,7 +54,7 @@
   "tool.calibrate": "Kalibrera",
   "tool.calibrate.title": "Kalibrera det här bladet: välj två punkter med känt avstånd, eller välj en skala",
   "tool.measure": "Längd",
-  "tool.measure.title": "Mät en längd (M): två klick. Kalibrera bladet först",
+  "tool.measure.title": "Mät en längd (M): två klick. Utan skala visas den i bladpunkter, inte i skala",
   "tool.lengthnote": "Längdnotering",
   "tool.lengthnote.title": "Längdnotering: tryck på punkten, dra dit texten ska och skriv en längd du känner till i stället för att mäta den",
   "tool.areanote": "Areanotering",
@@ -225,7 +225,7 @@
   "set.dec": "Decimaler vid mätningar",
   "set.dec.auto": "Automatisk (efter enhet)",
   "set.pos": "Position på bladet",
-  "set.measure.hint": "”Visa längder i” är vad dialogrutan för bladets skala erbjuder först när du kalibrerar från två punkter; blad du redan kalibrerat behåller sin enhet. Positionen på bladet är pappersläget som visas nere till vänster.",
+  "set.measure.hint": "”Visa längder i” är det första som skaladialogen för bladet erbjuder när du kalibrerar från två punkter; blad som du redan kalibrerat behåller sin enhet. Positionen på bladet är pappersposition som visas längst ned till vänster. ”Decimaler på mätningar” avrundar längderna och areorna som skrivs på bladet; Automatisk behåller varje enhets egna (tre för meter, två för fot).",
   "set.group.keys": "Tangenter och kommandon",
   "set.group.markups": "Dina markeringar",
   "set.group.view": "Sidvy och enheter",
@@ -784,7 +784,7 @@
   "cal.done": "Skalan angiven: {scale}. Välj Längd (M) för att mäta.",
   "compare.sheet_in_file": "{sheet} ({file})",
   "compare.need": "Välj det gamla och det nya bladet.",
-  "compare.need.two": "Välj två olika blad.",
+  "compare.need.two": "De gamla och nya bladen är samma blad, så de är identiska. Välj två olika blad att jämföra.",
   "compare.lines.same": "Inga skillnader: de två bladen har samma linjer, så de är identiska.",
   "compare.on": "Jämför {old} (gammalt) med {new} (nytt). Markeringar på det nya bladet går fortfarande att redigera.",
   "compare.moved": "Det gamla bladet flyttades {dx} pt i sidled, {dy} pt uppåt.",
@@ -3002,5 +3002,12 @@
     "one": "Roterade {n} markering med {deg} grader.",
     "other": "Roterade {n} markeringar med {deg} grader."
   },
-  "undo.rotate": "Rotera {n} med {deg} grader"
+  "undo.rotate": "Rotera {n} med {deg} grader",
+  "issues.kind.change": "Ändringsorder",
+  "issues.status.change.open": "Föreslagen",
+  "issues.status.change.approved": "Godkänd",
+  "issues.status.change.closed": "Avslagen",
+  "issues.r.change": "Ändra i Projektetapper",
+  "issues.r.filter": "Visa",
+  "issues.r.filter.all": "Alla poster"
 }

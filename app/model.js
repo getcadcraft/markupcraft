@@ -93,6 +93,8 @@ export const nowIso = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
 
 /** Add-on data on a markup (0.5 AO.6; docs/ADDONS-SPEC.md §5.5): the shared loader's rule (addons.js cleanAddonData). */
 export const cleanXd = cleanAddonData;
+/** The GUID of the BCF topic a markup was imported as (8-4-4-4-12 hex, lowercased) or undefined: a later import or export of that topic finds it wherever it has been moved (LR.17). Untrusted. */
+export const cleanBcfGuid = (v) => (typeof v === 'string' && v.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i) ? v.toLowerCase() : undefined);
 
 /**
  * A sheet link's view (0.9 SU.1085 batch links): { id (detail number, ≤ 8), box ([x0,y0,x1,y1] in the target sheet's PDF user
@@ -110,6 +112,8 @@ export function cleanLinkView(v) {
 
 /** WB.5: a callout that only carries a typed length or area (a dimension note): 'length' | 'area' | undefined. Untrusted. */
 export const cleanDim = (v, type) => (type === 'callout' && (v === 'length' || v === 'area') ? v : undefined);
+/** The words another program wrote on its own dimension line, kept beside them so they are not called typed. Untrusted. */
+export const cleanFileValue = (v, type) => (type === 'measure' && typeof v === 'string' && v ? v.slice(0, 20000) : undefined);
 /** The two tools that place one: tool id → what the note carries. They make an ordinary callout (rect + leader), so every export, the PDF and the undo model treat it as one. */
 export const DIM_TOOLS = { lengthnote: 'length', areanote: 'area' };
 /** What a markup is: 'note', 'private', or undefined for a regular markup (0.9 NOTES.1). Untrusted. */
@@ -152,6 +156,7 @@ export function makeMarkup(fields) {
     linkView: fields.link ? cleanLinkView(fields.linkView) : undefined,   // the view on that sheet + the callout it was made from (0.9 SU.1085)
     scope: cleanScope(fields.scope),   // 0.9 NOTES.1: 'note' (shows and hides, never prints) | 'private' (sealed, its writer only) | undefined (a regular markup)
     dim: cleanDim(fields.dim, t),   // WB.5: a callout that carries a typed length / area
+    fileValue: cleanFileValue(fields.fileValue, t),
     flat: fields.flat === true ? true : undefined,   // flattened into the page when saved; a markup until then (0.7.1 71.7)
     subject: fields.subject ?? (TYPES[t]?.subject || ''),
     comment: fields.comment ?? '',
@@ -166,6 +171,7 @@ export function makeMarkup(fields) {
     group: cleanGroup(fields.group),   // NOTES.2: grouped markups are picked and edited as one (groups.js)
     locked: !!fields.locked,
     src: fields.src || null,
+    bcfGuid: cleanBcfGuid(fields.bcfGuid),   // the BCF topic it was imported as
     replies: Array.isArray(fields.replies) ? fields.replies.map(cleanReply).filter(Boolean) : [],
   };
 }
@@ -249,11 +255,11 @@ export class Store {
   }
   layerState(name) { return this.layers.get(name) || { hidden: false, locked: false }; }
   /** The color a layer shows in (0.15 VX.9): its own when set, else the palette's by its place in the layer list. '' for no layer. */
-  layerColor(name) {
+  layerColor(name, names = null) {
     if (!name) return '';
     const own = this.layers.get(name)?.color;
     if (own) return own;
-    const i = this.layerNames().indexOf(name);
+    const i = (names || this.layerNames()).indexOf(name);   // `names`: a caller drawing every row passes the list once (PERF.76)
     return LAYER_PALETTE[(i < 0 ? 0 : i) % LAYER_PALETTE.length];
   }
   /** Add a layer, or change whether it shows / is locked. */

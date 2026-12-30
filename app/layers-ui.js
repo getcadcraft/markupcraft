@@ -27,29 +27,44 @@ export function mountLayers(ctx) {
       check: () => (cleanLayerName(input.value) ? '' : t('layer.name.need')) });
     return r.key === 'ok' ? cleanLayerName(input.value) : null;
   }
+  // PERF.76: a row is made again only when what it shows changed (name, hidden, locked, color, count, current).
+  const kept = new Map();   // name ('' = no layer) → { sig, li }
+  function keep(name, sig, make) {
+    const had = kept.get(name);
+    if (had && had.sig === sig) return had.li;
+    const li = make();
+    kept.set(name, { sig, li });
+    return li;
+  }
+  function setRows(list, rows) {
+    rows.forEach((r, i) => { if (list.childNodes[i] !== r) list.insertBefore(r, list.childNodes[i] || null); });
+    while (list.childNodes.length > rows.length) list.lastChild.remove();
+  }
   function renderLayers() {
     if (!layerUi.list) return;
     const names = store.layerNames();
     const count = new Map();
     for (const m of store.all()) count.set(m.layer || '', (count.get(m.layer || '') || 0) + 1);
     const row = (n) => {
-      const st = store.layerState(n);
-      return el('li', { className: 'mc-layer mc-layer-c' + (n === ST.curLayer ? ' is-current' : ''), dataset: { layer: n } },
+      const st = store.layerState(n), color = store.layerColor(n, names);
+      return keep(n, JSON.stringify([!!st.hidden, !!st.locked, color, count.get(n) || 0, n === ST.curLayer]), () => el('li', { className: 'mc-layer mc-layer-c' + (n === ST.curLayer ? ' is-current' : ''), dataset: { layer: n } },
         el('button', { type: 'button', className: 'mc-layer-btn', 'aria-pressed': st.hidden ? 'false' : 'true', title: t(st.hidden ? 'layer.show' : 'layer.hide', { name: n }), dataset: { layerAct: 'eye' } },
           el('i', { className: 'bi bi-' + (st.hidden ? 'eye-slash' : 'eye'), 'aria-hidden': 'true' }), el('span', { className: 'visually-hidden' }, t(st.hidden ? 'layer.show' : 'layer.hide', { name: n }))),   // i18n-ignore: Bootstrap icon class
         el('button', { type: 'button', className: 'mc-layer-btn', 'aria-pressed': st.locked ? 'true' : 'false', title: t(st.locked ? 'layer.unlock' : 'layer.lock', { name: n }), dataset: { layerAct: 'lock' } },
           el('i', { className: 'bi bi-' + (st.locked ? 'lock' : 'unlock'), 'aria-hidden': 'true' }), el('span', { className: 'visually-hidden' }, t(st.locked ? 'layer.unlock' : 'layer.lock', { name: n }))),   // i18n-ignore: Bootstrap icon class
-        el('input', { type: 'color', className: 'mc-color mc-layer-color', value: store.layerColor(n), title: t('layer.color', { name: n }), 'aria-label': t('layer.color', { name: n }), dataset: { layerColor: '' },
+        el('input', { type: 'color', className: 'mc-color mc-layer-color', value: color, title: t('layer.color', { name: n }), 'aria-label': t('layer.color', { name: n }), dataset: { layerColor: '' },
           onchange: (e) => { const c = cleanLayerColor(e.target.value); if (c) { store.setLayer(n, { color: c }); refreshAll(); } } }),   // 0.15 VX.9: the app's own color picker
         el('button', { type: 'button', className: 'mc-layer-name', title: t('layer.current.title', { name: n }), 'aria-current': n === ST.curLayer ? 'true' : 'false', dataset: { layerAct: 'current' } }, n),
         el('span', { className: 'mc-muted mc-layer-n' }, String(count.get(n) || 0)),
-        el('button', { type: 'button', className: 'mc-layer-btn', title: t('layer.more', { name: n }), dataset: { layerAct: 'rename' } }, el('i', { className: 'bi bi-pencil', 'aria-hidden': 'true' }), el('span', { className: 'visually-hidden' }, t('layer.more', { name: n }))));
+        el('button', { type: 'button', className: 'mc-layer-btn', title: t('layer.more', { name: n }), dataset: { layerAct: 'rename' } }, el('i', { className: 'bi bi-pencil', 'aria-hidden': 'true' }), el('span', { className: 'visually-hidden' }, t('layer.more', { name: n })))));
     };
-    layerUi.list.replaceChildren(
-      el('li', { className: 'mc-layer mc-layer-c' + (!ST.curLayer ? ' is-current' : ''), dataset: { layer: '' } }, el('span', { className: 'mc-layer-pad' }),
+    setRows(layerUi.list, [
+      keep('', JSON.stringify([count.get('') || 0, !ST.curLayer]), () => el('li', { className: 'mc-layer mc-layer-c' + (!ST.curLayer ? ' is-current' : ''), dataset: { layer: '' } }, el('span', { className: 'mc-layer-pad' }),
         el('button', { type: 'button', className: 'mc-layer-name', 'aria-current': !ST.curLayer ? 'true' : 'false', dataset: { layerAct: 'current' }, title: t('layer.current.none') }, t('layer.none')),
-        el('span', { className: 'mc-muted mc-layer-n' }, String(count.get('') || 0))),
-      ...names.map(row));
+        el('span', { className: 'mc-muted mc-layer-n' }, String(count.get('') || 0)))),
+      ...names.map(row)]);
+    const live = new Set(names);
+    for (const n of kept.keys()) if (n && !live.has(n)) kept.delete(n);
     if (layerUi.cur) layerUi.cur.textContent = ST.curLayer ? t('layer.current', { name: ST.curLayer }) : '';
   }
   layerUi.list?.addEventListener('click', async (e) => {

@@ -54,7 +54,7 @@
   "tool.calibrate": "Kalibrlash",
   "tool.calibrate.title": "Bu varaqning masshtabini sozlash: ma'lum masofadagi ikki nuqtani tanlang yoki masshtabni tanlang",
   "tool.measure": "Uzunlik",
-  "tool.measure.title": "Uzunlikni oʻlchash (M): ikki marta bosing. Avval varaqni sozlang",
+  "tool.measure.title": "Uzunlikni oʻlchash (M): ikki marta bosing. Masshtabsiz u varaq nuqtalarida hisoblanadi, haqiqiy oʻlchamda emas",
   "tool.lengthnote": "Uzunlik izohi",
   "tool.lengthnote.title": "Uzunlik izohi: nuqtani bosing, matn joylashadigan joyga suring va oʻlchash oʻrniga maʼlum uzunlikni kiriting",
   "tool.areanote": "Maydon izohi",
@@ -225,7 +225,7 @@
   "set.dec": "Oʻlchovlardagi oʻnlik kasrlar",
   "set.dec.auto": "Avtomatik (birlik boʻyicha)",
   "set.pos": "Varaqdagi joylashuv",
-  "set.measure.hint": "“Uzunliklarni koʻrsatish birligi” ikki nuqta boʻyicha sozlashda masshtab oynasida birinchi taklif qilinadi; avval sozlangan varaqlar oʻz birligini saqlaydi. Varaqdagi joylashuv pastki chapda koʻrsatilgan qogʻoz joyi.",
+  "set.measure.hint": "“Uzunliklarni koʻrsatish birligi” ikki nuqta boʻyicha kalibrlashda masshtab muloqot oynasida birinchi boʻlib taklif qilinadigan parametr; avval kalibrlangan varaqlar oʻz birligini saqlab qoladi. Varaqdagi joylashuv pastki chap burchakda koʻrsatilgan qogʻoz joyidir. “Oʻlchovlarda kasr xonalari” varaqqa yozilgan uzunlik va maydonlarni yaxlitlaydi; Avtomatik har bir birlikning oʻz qiymatini saqlaydi (metr uchun uchta, fut uchun ikkita).",
   "set.group.keys": "Tugmalar va buyruqlar",
   "set.group.markups": "Sizning belgilashlaringiz",
   "set.group.view": "Sahifa koʻrinishi va birliklar",
@@ -784,7 +784,7 @@
   "cal.done": "Masshtab oʻrnatildi: {scale}. Oʻlchash uchun Uzunlik (M) ni tanlang.",
   "compare.sheet_in_file": "{sheet} ({file})",
   "compare.need": "Eski va yangi varaqni tanlang.",
-  "compare.need.two": "Ikkita turli varaqni tanlang.",
+  "compare.need.two": "Eski va yangi varaqlar bir xil varaq, shuning uchun ular bir xil. Solishtirish uchun ikkita har xil varaqni tanlang.",
   "compare.lines.same": "Farq yoʻq: ikkala varaqda chiziqlar bir xil, shuning uchun ular aynan bir xil.",
   "compare.on": "{old} (eski) va {new} (yangi) solishtirilmoqda. Yangi varaqdagi belgilashlar tahrirlanishi mumkin.",
   "compare.moved": "Eski varaq {dx} pt oʻngga, {dy} pt yuqoriga surildi.",
@@ -3002,5 +3002,12 @@
     "one": "{n} ta belgilash {deg} gradusga aylantirildi.",
     "other": "{n} ta belgilash {deg} gradusga aylantirildi."
   },
-  "undo.rotate": "{n} ni {deg} gradusga aylantirish"
+  "undo.rotate": "{n} ni {deg} gradusga aylantirish",
+  "issues.kind.change": "Oʻzgartirish buyurtmasi",
+  "issues.status.change.open": "Taklif qilingan",
+  "issues.status.change.approved": "Tasdiqlangan",
+  "issues.status.change.closed": "Rad etilgan",
+  "issues.r.change": "Loyiha bosqichlari boʻlimida oʻzgartiring",
+  "issues.r.filter": "Koʻrsatish",
+  "issues.r.filter.all": "Barcha yozuvlar"
 }

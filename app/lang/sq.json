@@ -54,7 +54,7 @@
   "tool.calibrate": "Kalibro",
   "tool.calibrate.title": "Kalibro këtë fletë: zgjidh dy pika në një distancë të njohur, ose zgjidh një shkallë",
   "tool.measure": "Gjatësi",
-  "tool.measure.title": "Mat një gjatësi (M): dy klikime. Kalibro fletën së pari",
+  "tool.measure.title": "Mat një gjatësi (M): dy klikime. Pa shkallë lexohet në pika fletë, jo në përmasë reale",
   "tool.lengthnote": "Shënim gjatësie",
   "tool.lengthnote.title": "Shënim gjatësie: shtyp mbi pikën, tërhiq te vendi ku shkon teksti, dhe shkruaj një gjatësi që e di, në vend që ta matësh",
   "tool.areanote": "Shënim sipërfaqeje",
@@ -225,7 +225,7 @@
   "set.dec": "Decimale në matje",
   "set.dec.auto": "Automatike (sipas njësisë)",
   "set.pos": "Pozicioni në fletë",
-  "set.measure.hint": "“Trego gjatësitë në” është ajo që dialogu i shkallës së fletës ofron së pari kur kalibron nga dy pika; fletët që ke kalibruar tashmë mbajnë njësinë e tyre. Pozicioni në fletë është pozicioni në letër i treguar poshtë majtas.",
+  "set.measure.hint": "“Shfaq gjatësitë në” është ajo që dialogu i shkallës së fletës ofron së pari kur kalibrohet nga dy pika; fletët e kalibruara më parë e mbajnë njësinë e tyre. Pozicioni në fletë është pozicioni në letër i shfaqur në fund majtas. “Decimalet në matje” rrumbullakos gjatësitë dhe sipërfaqet e shkruara në fletë; Automatik mban numrin e vet për çdo njësi (tre për metra, dy për këmbë).",
   "set.group.keys": "Tastet dhe komandat",
   "set.group.markups": "Shënimet e tua",
   "set.group.view": "Pamja e faqes dhe njësitë",
@@ -784,7 +784,7 @@
   "cal.done": "Shkalla u caktua: {scale}. Zgjidh Gjatësi (M) për të matur.",
   "compare.sheet_in_file": "{sheet} ({file})",
   "compare.need": "Zgjidh fletën e vjetër dhe atë të re.",
-  "compare.need.two": "Zgjidh dy fletë të ndryshme.",
+  "compare.need.two": "Fleta e vjetër dhe ajo e re janë e njëjta fletë, prandaj janë identike. Përzgjidh dy fletë të ndryshme për të krahasuar.",
   "compare.lines.same": "Nuk ka dallime: të dy fletët kanë të njëjtat vija, prandaj janë identike.",
   "compare.on": "Po krahasohen {old} (e vjetër) me {new} (e re). Shënimet në fletën e re mbeten të ndryshueshme.",
   "compare.moved": "Fleta e vjetër u zhvendos {dx} pt djathtas, {dy} pt lart.",
@@ -3005,5 +3005,12 @@
     "one": "U rrotullua {n} shënim për {deg} gradë.",
     "other": "U rrotulluan {n} shënime për {deg} gradë."
   },
-  "undo.rotate": "Rrotullo {n} për {deg} gradë"
+  "undo.rotate": "Rrotullo {n} për {deg} gradë",
+  "issues.kind.change": "Urdhër ndryshimi",
+  "issues.status.change.open": "Propozuar",
+  "issues.status.change.approved": "Miratuar",
+  "issues.status.change.closed": "Refuzuar",
+  "issues.r.change": "Ndrysho në Fazat e projektit",
+  "issues.r.filter": "Shfaq",
+  "issues.r.filter.all": "Të gjitha regjistrimet"
 }

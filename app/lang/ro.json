@@ -54,7 +54,7 @@
   "tool.calibrate": "Calibrare",
   "tool.calibrate.title": "Calibrați această foaie: alegeți două puncte la o distanță cunoscută sau alegeți o scară",
   "tool.measure": "Lungime",
-  "tool.measure.title": "Măsurați o lungime (M): două clicuri. Calibrați mai întâi foaia",
+  "tool.measure.title": "Măsurare lungime (M): două clicuri. Fără scară, valoarea este în puncte de foaie, nu la scară",
   "tool.lengthnote": "Notă de lungime",
   "tool.lengthnote.title": "Notă de lungime: apăsați pe punct, trageți până unde va fi textul și tastați o lungime cunoscută, în loc să o măsurați",
   "tool.areanote": "Notă de arie",
@@ -225,7 +225,7 @@
   "set.dec": "Zecimale la măsurători",
   "set.dec.auto": "Automat (după unitate)",
   "set.pos": "Poziția pe foaie",
-  "set.measure.hint": "„Afișare lungimi în” este prima opțiune din caseta de scară a foii când calibrați din două puncte; foile deja calibrate își păstrează unitatea. Poziția pe foaie este poziția pe hârtie afișată jos în stânga.",
+  "set.measure.hint": "„Afișare lungimi în” este prima opțiune oferită de caseta de dialog a scării foii când se calibrează din două puncte; foile deja calibrate își păstrează unitatea. Poziția pe foaie este poziția pe hârtie afișată în stânga jos. „Zecimale la măsurători” rotunjește lungimile și ariile scrise pe foaie; Automat păstrează unitatea proprie a fiecărei unități (trei pentru metri, două pentru picioare).",
   "set.group.keys": "Taste și comenzi",
   "set.group.markups": "Adnotările dumneavoastră",
   "set.group.view": "Vizualizarea paginii și unități",
@@ -825,7 +825,7 @@
   "cal.done": "Scară setată: {scale}. Alegeți Lungime (M) pentru a măsura.",
   "compare.sheet_in_file": "{sheet} ({file})",
   "compare.need": "Alegeți foaia veche și foaia nouă.",
-  "compare.need.two": "Alegeți două foi diferite.",
+  "compare.need.two": "Foile vechi și noi sunt aceeași foaie, deci sunt identice. Selectați două foi diferite pentru comparare.",
   "compare.lines.same": "Nicio diferență: cele două foi au aceleași linii, deci sunt identice.",
   "compare.on": "Se compară {old} (veche) cu {new} (nouă). Adnotările de pe foaia nouă rămân editabile.",
   "compare.moved": "Foaia veche mutată {dx} pt pe orizontală, {dy} pt în sus.",
@@ -3181,5 +3181,12 @@
     "few": "Rotite {n} adnotări cu {deg} grade.",
     "other": "Rotite {n} de adnotări cu {deg} de grade."
   },
-  "undo.rotate": "Rotire {n} cu {deg} grade"
+  "undo.rotate": "Rotire {n} cu {deg} grade",
+  "issues.kind.change": "Ordin de modificare",
+  "issues.status.change.open": "Propus",
+  "issues.status.change.approved": "Aprobat",
+  "issues.status.change.closed": "Respins",
+  "issues.r.change": "Modificați în Etapele proiectului",
+  "issues.r.filter": "Afișare",
+  "issues.r.filter.all": "Toate înregistrările"
 }

@@ -54,7 +54,7 @@
   "tool.calibrate": "校正",
   "tool.calibrate.title": "校正此圖紙：選取兩個已知距離的點，或選擇比例",
   "tool.measure": "長度",
-  "tool.measure.title": "量測長度（M）：點按兩下。請先校正圖紙",
+  "tool.measure.title": "量測長度 (M)：點選兩次。未設定比例時，以圖紙點數顯示，非實際比例",
   "tool.lengthnote": "長度附註",
   "tool.lengthnote.title": "長度附註：在起點按下，拖曳到文字要放的位置，然後輸入已知的長度，不必量測",
   "tool.areanote": "面積附註",
@@ -225,7 +225,7 @@
   "set.dec": "量測的小數位數",
   "set.dec.auto": "自動（依單位）",
   "set.pos": "圖紙上的位置",
-  "set.measure.hint": "「長度顯示單位」是你以兩點校正時，比例對話框最先提供的單位；已校正的圖紙則保留其原有單位。圖紙上的位置即左下角所示的紙張位置。",
+  "set.measure.hint": "「長度顯示單位」是以兩點校正時，圖紙比例對話方塊最先提供的選項；已校正的圖紙會保留其單位。圖紙上的位置即左下角顯示的紙面位置。「量測小數位數」會對圖紙上標示的長度與面積進行捨入；「自動」會保留各單位的預設位數（公尺為三位、英尺為兩位）。",
   "set.group.keys": "按鍵與指令",
   "set.group.markups": "標記",
   "set.group.view": "頁面檢視與單位",
@@ -743,7 +743,7 @@
   "cal.done": "已設定比例：{scale}。選擇「長度（M）」即可量測。",
   "compare.sheet_in_file": "{sheet}（{file}）",
   "compare.need": "請選擇舊圖紙與新圖紙。",
-  "compare.need.two": "請選擇兩張不同的圖紙。",
+  "compare.need.two": "舊圖紙與新圖紙為同一張圖紙，因此內容相同。選取兩張不同的圖紙以進行比較。",
   "compare.lines.same": "無差異：兩張圖紙的線條相同，因此完全一致。",
   "compare.on": "正在比對 {old}（舊）與 {new}（新）。新圖紙上的標註仍可編輯。",
   "compare.moved": "舊圖紙已移動 {dx} pt（向右），{dy} pt（向上）。",
@@ -2823,5 +2823,12 @@
   "rotate.done": {
     "other": "已旋轉{n}個標記{deg}度。"
   },
-  "undo.rotate": "旋轉{n}個標記{deg}度"
+  "undo.rotate": "旋轉{n}個標記{deg}度",
+  "issues.kind.change": "變更單",
+  "issues.status.change.open": "已提出",
+  "issues.status.change.approved": "已核准",
+  "issues.status.change.closed": "已駁回",
+  "issues.r.change": "於專案階段中變更",
+  "issues.r.filter": "顯示",
+  "issues.r.filter.all": "全部紀錄"
 }

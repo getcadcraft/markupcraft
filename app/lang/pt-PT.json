@@ -54,7 +54,7 @@
   "tool.calibrate": "Calibrar",
   "tool.calibrate.title": "Calibrar esta folha: escolha dois pontos a uma distância conhecida ou escolha uma escala",
   "tool.measure": "Comprimento",
-  "tool.measure.title": "Medir um comprimento (M): dois cliques. Calibre primeiro a folha",
+  "tool.measure.title": "Medir um comprimento (M): dois cliques. Sem escala, mede em pontos da folha, não à escala",
   "tool.lengthnote": "Nota de comprimento",
   "tool.lengthnote.title": "Nota de comprimento: prima sobre o ponto, arraste até onde vai o texto e escreva um comprimento conhecido em vez de o medir",
   "tool.areanote": "Nota de área",
@@ -225,7 +225,7 @@
   "set.dec": "Decimais nas medições",
   "set.dec.auto": "Automático (por unidade)",
   "set.pos": "Posição na folha",
-  "set.measure.hint": "«Mostrar comprimentos em» é o que a caixa de escala da folha propõe primeiro quando calibra a partir de dois pontos; as folhas que já calibrou mantêm a sua unidade. A posição na folha é a posição no papel mostrada no canto inferior esquerdo.",
+  "set.measure.hint": "«Mostrar comprimentos em» é o que a caixa de diálogo da escala da folha oferece primeiro quando calibra a partir de dois pontos; as folhas já calibradas mantêm a sua unidade. A posição na folha é a posição no papel indicada no canto inferior esquerdo. «Casas decimais nas medições» arredonda os comprimentos e áreas escritos na folha; «Automático» mantém as de cada unidade (três para metros, duas para pés).",
   "set.group.keys": "Teclas e comandos",
   "set.group.markups": "As suas anotações",
   "set.group.view": "Vista da página e unidades",
@@ -784,7 +784,7 @@
   "cal.done": "Escala definida: {scale}. Escolha Comprimento (M) para medir.",
   "compare.sheet_in_file": "{sheet} ({file})",
   "compare.need": "Escolha a folha antiga e a nova.",
-  "compare.need.two": "Escolha duas folhas diferentes.",
+  "compare.need.two": "As folhas antiga e nova são a mesma folha, por isso são idênticas. Escolha duas folhas diferentes para comparar.",
   "compare.lines.same": "Sem diferenças: as duas folhas têm as mesmas linhas, logo são idênticas.",
   "compare.on": "A comparar {old} (antiga) com {new} (nova). As anotações na folha nova continuam editáveis.",
   "compare.moved": "Folha antiga movida {dx} pt na horizontal, {dy} pt para cima.",
@@ -3002,5 +3002,12 @@
     "one": "Rodou {n} anotação em {deg} graus.",
     "other": "Rodou {n} anotações em {deg} graus."
   },
-  "undo.rotate": "Rodar {n} em {deg} graus"
+  "undo.rotate": "Rodar {n} em {deg} graus",
+  "issues.kind.change": "Ordem de alteração",
+  "issues.status.change.open": "Proposta",
+  "issues.status.change.approved": "Aprovada",
+  "issues.status.change.closed": "Rejeitada",
+  "issues.r.change": "Altere-a em Fases do projeto",
+  "issues.r.filter": "Mostrar",
+  "issues.r.filter.all": "Todos os registos"
 }

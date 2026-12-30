@@ -645,7 +645,7 @@ section('Read text from scans: OCR with the vendored Tesseract, Find, Select tex
   const evil = ocrM.cleanOcrState([{ index: 9, items: [] }, { index: 1, items: [{ str: 'x', transform: [1, 2], width: 1 }, { str: 1 }], pdf: new Uint8Array([1, 2, 3]), matrix: [1, 0, 0, 1, 0, 0] }, 'junk'], 5);
   ok(!evil.has(9) && evil.get(1)?.items.length === 0 && evil.get(1).pdf === null, 'autosave: pages past the end, bad items and a non-PDF text layer are dropped');
   const mf = JSON.parse(fs.readFileSync(path.join(APP, 'manifest.json'), 'utf8'));
-  ok(/tessdata\/current\/eng\.traineddata\.gz$/.test(mf.ocrData) && /tesseract\/current\/core\/$/.test(mf.ocrCore), 'manifest: the engine folder, and only the English data file (Save for offline adds the interface language)');
+  ok(/tessdata\/(current|\d+\.\d+\.\d+)\/eng\.traineddata\.gz$/.test(mf.ocrData) && /tesseract\/(current|\d+\.\d+\.\d+)\/core\/$/.test(mf.ocrCore), 'manifest: the engine folder, and only the English data file (Save for offline adds the interface language)');
 
   let T = null;
   try { T = (await import(pathToFileURL(path.join(TOOLS, 'tesseract.js/src/index.js')).href)).default; } catch { T = null; }
