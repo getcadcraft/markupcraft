@@ -16,7 +16,8 @@
  * (/IT /CountMarks, a ring per mark, /Contents "<group>: n").
  * A group (NOTES.2, groups.js) is written the standard way: every member after the first names the first with /IRT and
  * /RT /Group, so other viewers that know grouped annotations treat them as one (they show the first member's author and
- * comment for the group). A kept annotation another program grouped with one of our markups is pointed at its new object.
+ * comment for the group). Except a sticky note: the released readers would drop one written that way, so only MarkupCraft
+ * sees it in the group. A kept annotation another program grouped with one of our markups is pointed at its new object.
  * Each markup's thread (also on read-only annotations kept from the file) is written as reply
  * annotations: Text, /IRT → the markup, /RT /R, /T /M /Contents /NM, an empty appearance (no icon on the
  * sheet); status entries add /StateModel Review /State, which other review tools show as status
@@ -385,8 +386,10 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
         continue;
       }
       if (m.layer && ocgOf.has(m.layer)) d.OC = ocgOf.get(m.layer);
+      // A sticky note (/Text) never names a markup of ours: the released readers (0.16, 0.17) take a /Text with /IRT for a reply or
+      // skip it before they look at /MarkupCraft, and drop it on save. Its group is then in its private data alone.
       const gid = m.group?.id || '';
-      if (gid && primaries.has(gid)) { d.IRT = primaries.get(gid); d.RT = 'Group'; }
+      if (gid && primaries.has(gid) && d.Subtype !== 'Text') { d.IRT = primaries.get(gid); d.RT = 'Group'; }
       else {
         // grouped by another program with an annotation we leave as it is: still grouped with it
         const was = refOf(m.src?.ref), old = was ? ctx.lookupMaybe(was, PDFDict) : null;

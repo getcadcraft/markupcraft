@@ -35,6 +35,9 @@ const open = (bytes) => reader.openPdf(env, bytes.slice(), { fileId: 'f1', name:
 const pageOf = (i, markups) => ({ index: i, markups, cal: null, calCleared: true, badge: 0, sheetName: null, legendOf: () => [] });
 const save = (bytes, markups, removeRefs = new Set(), notes = null) => writer.writeMarkedUp(PDFLib, bytes, { pages: [pageOf(0, markups)], removeRefs, notes });
 async function blankPdf() { const d = await PDFLib.PDFDocument.create(); d.addPage([612, 792]); return d.save({ useObjectStreams: false }); }
+/** The sticky notes the released readers (0.16, 0.17) lose on open and save: they never read a /Text with /IRT and /RT /Group as a
+ *  markup (not even with our private data on it), and saving drops it when the annotation it names is one they rewrite. */
+const releasedLose = (annots) => annots.filter((a) => a.sub === 'Text' && a.rt === 'Group' && annots.some((h) => h.ref === a.irt && h.mine)).map((a) => a.nm);
 /** The first page's annotations as the file holds them. */
 async function raw(bytes) {
   const d = await PDFLib.PDFDocument.load(bytes, { updateMetadata: false });
@@ -148,7 +151,7 @@ groups.renameGroup(st, 'a', 'Doors', 'rename');
 const first = await save(base, st.everyOn('f1:0'));
 annots = await raw(first.bytes);
 const head = annots.find((a) => a.nm === 'a');
-ok(head && !head.irt && annots.filter((a) => a.irt === head.ref && a.rt === 'Group').map((a) => a.nm).sort().join() === 'b,n', 'the others name the first with /IRT and /RT /Group', annots.map((a) => [a.nm, a.irt, a.rt]));
+ok(head && !head.irt && annots.filter((a) => a.irt === head.ref && a.rt === 'Group').map((a) => a.nm).join() === 'b', 'the others name the first with /IRT and /RT /Group, a sticky note does not', annots.map((a) => [a.nm, a.irt, a.rt]));
 ok(!annots.find((a) => a.nm === 'c').irt, 'a markup outside the group does not');
 let back = await open(first.bytes);
 const bm = (id) => back.markups.find((m) => m.id === id);
@@ -156,7 +159,7 @@ ok(back.markups.length === 4 && ['a', 'b', 'n'].every((id) => bm(id)?.group?.id 
 ok(bm('b').comment === 'second words' && bm('n').comment === 'note words' && bm('n').type === 'note' && back.replyCount === 0, 'each member keeps its own words; none reads as a reply');
 const again = await save(back.bytes, back.markups, back.removeRefs);
 annots = await raw(again.bytes);
-ok(annots.length === 4 && annots.filter((a) => a.rt === 'Group').length === 2 && annots.every((a) => !a.irt || annots.some((h) => h.ref === a.irt)), 'saved again: the same annotations, pointing at each other');
+ok(annots.length === 4 && annots.filter((a) => a.rt === 'Group').length === 1 && annots.every((a) => !a.irt || annots.some((h) => h.ref === a.irt)), 'saved again: the same annotations, pointing at each other');
 st = storeWith(...back.markups);
 groups.ungroup(st, ['a'], 'ungroup');
 const apart = await save(back.bytes, st.everything(), back.removeRefs);
@@ -165,6 +168,24 @@ ok(annots.length === 4 && annots.every((a) => !a.irt && !a.rt) && (await open(ap
 const noteFile = await save(base, [rect('a', 10, { group: { id: 'gx', name: 'Mixed' } })], new Set(), { notes: [{ ...rect('s', 300, { group: { id: 'gx', name: 'Mixed' } }), scope: 'note', sheet: 0, v: 1 }], sealed: [] });
 back = await open(noteFile.bytes);
 ok(back.markups.length === 2 && back.markups.every((m) => m.group?.id === 'gx'), 'a note keeps its group in the notes stream', back.markups.map((m) => [m.id, m.group]));
+
+section('Sticky notes in a group and the released readers');
+const note = (id, x) => model.makeMarkup({ id, sheet: 'f1:0', type: 'note', pts: [[x, 400]], comment: 'words of ' + id, author: 'Ann' });
+st = storeWith(rect('a', 10), note('n', 50), note('m', 90), rect('b', 100), note('p', 300), note('q', 340), rect('r', 400));
+groups.makeGroup(st, ['a', 'n', 'm', 'b'], 'group', word);
+groups.makeGroup(st, ['p', 'q', 'r'], 'group', word);   // a sticky note is first here
+const sticky = await save(base, st.everyOn('f1:0'));
+const resticky = await open(sticky.bytes);
+const sticky2 = await save(resticky.bytes, resticky.markups, resticky.removeRefs);
+for (const [when, out] of [['saved', sticky], ['reopened and saved again', sticky2]]) {
+  annots = await raw(out.bytes);
+  ok(annots.length === 7 && releasedLose(annots).length === 0, when + ': the released readers keep every sticky note', releasedLose(annots));
+  const ref = (nm) => annots.find((x) => x.nm === nm).ref, irt = (nm) => annots.find((x) => x.nm === nm).irt;
+  ok(irt('b') === ref('a') && irt('r') === ref('p'), when + ': shapes still name the first member, a sticky note too', annots.map((x) => [x.nm, x.irt, x.rt]));
+  back = await open(out.bytes);
+  const of = (id) => back.markups.find((m) => m.id === id);
+  ok(['n', 'm', 'b'].every((id) => of(id)?.group?.id === of('a').group.id) && ['q', 'r'].every((id) => of(id)?.group?.id === of('p').group.id) && of('a').group.id !== of('p').group.id && back.replyCount === 0, when + ': every note is still in its group here', back.markups.map((m) => [m.id, m.group?.id]));
+}
 
 section('Groups from another program');
 async function theirs() {
@@ -194,6 +215,7 @@ annots = await raw(resaved.bytes);
 const lead = annots.find((x) => x.nm === A.id), kept = annots.find((x) => x.nm === 'st1'), circle = annots.find((x) => x.sub === 'Circle'), stamp2 = annots.find((x) => x.nm === 'st2');
 ok(annots.length === 6 && kept && kept.irt === lead.ref && kept.rt === 'Group', 'the read-only member stays, pointed at the rewritten first one', annots.map((x) => [x.sub, x.nm, x.irt, x.rt]));
 ok(circle.irt === stamp2.ref && circle.rt === 'Group', 'a markup grouped with a read-only annotation still is after a save');
+ok(releasedLose(annots).length === 0, 'their sticky note is written so that the released readers keep it', releasedLose(annots));
 other = await open(resaved.bytes);
 ok(other.markups.filter((m) => m.group).length === 3 && new Set(other.markups.filter((m) => m.group).map((m) => m.group.id)).size === 1, 'the group survives the round trip');
 const gone = await save(other.bytes, other.markups.filter((m) => !m.group), other.removeRefs);
