@@ -63,7 +63,7 @@ function app(tool) {
   // What a browser sends for one press and release, and what it then does by itself.
   const mousedown = () => { if (!over.fire('mousedown').defaultPrevented) over.focus(); };
   const dialog = element('dialog');   // the scale's: modal, so it covers the sheet
-  const covers = (s, x, y) => x >= parseFloat(s.left) && x <= parseFloat(s.left) + parseFloat(s.width) && y >= parseFloat(s.top) && y <= parseFloat(s.top) + parseFloat(s.height);
+  const covers = ({ left, top, width, height }, x, y) => x >= parseFloat(left) && x <= parseFloat(left) + parseFloat(width) && y >= parseFloat(top) && y <= parseFloat(top) + parseFloat(height);
   async function press(x, y, pointerType = 'mouse') {
     const at = { pointerType, pointerId: 1, button: 0, detail: 0, clientX: x, clientY: y };
     const down = over.fire('pointerdown', at);
