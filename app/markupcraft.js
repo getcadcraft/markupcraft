@@ -651,7 +651,7 @@ function init(root) {
   });
 
   const { longPress } = mountPointer({
-    ST, view, cmp, envOf, pickable, tolerance, status, startEdit, commitEdit, finishPoly, selectDown, finishTwo, constrain, placeNote, countClick, showCoords, hover, liveMove, liveGrip, finishFree, finishBox, finishCallout, endMove, endGrip, endWindow, lassoMove, endLasso, setTool, updateCursor, lineUpClick, over, localXY, openCtxMenu, root,
+    ST, view, cmp, envOf, pickable, tolerance, status, startEdit, commitEdit, finishPoly, selectDown, finishTwo, constrain, placeNote, countClick, showCoords, hover, liveMove, liveGrip, finishFree, finishBox, finishCallout, endMove, endGrip, endWindow, lassoMove, endLasso, setTool, updateCursor, lineUpClick, over, localXY, openCtxMenu, closeMenus, root,
     get alignClick() { return alignClick; },
     get baseUi() { return baseUi; },
     get finishThree() { return finishThree; },

@@ -43,7 +43,7 @@ const { mountTextEdit } = await load('text-edit-ui.js');
 const KIND = { select: 'select', note: 'note', text: 'box', callout: 'callout', calibrate: 'two' };
 
 function app(tool) {
-  const over = element('canvas'), edit = element('textarea'), scale = element('input'), added = [];
+  const over = element('canvas'), edit = element('textarea'), scale = element('input'), added = [], menus = { closed: 0 };
   edit.hidden = true;
   doc.activeElement = null;
   const style = { fontSize: 12, color: '#c00', textColor: '#c00', face: 'sans' };
@@ -58,7 +58,7 @@ function app(tool) {
     newMarkup: (type, geom) => ({ id: 'm' + added.length, type, style, comment: '', text: '', ...geom }),
     calibrateDialog: () => scale.focus(),
   });
-  mountPointer({ ...shared, ...text, ...draw, over, localXY: (e) => [e.clientX, e.clientY], root: element('div'), openCtxMenu: none, finishPoly: none });
+  mountPointer({ ...shared, ...text, ...draw, over, localXY: (e) => [e.clientX, e.clientY], root: element('div'), openCtxMenu: none, finishPoly: none, closeMenus: () => { menus.closed++; } });
 
   // What a browser sends for one press and release, and what it then does by itself.
   const mousedown = () => { if (!over.fire('mousedown').defaultPrevented) over.focus(); };
@@ -76,7 +76,7 @@ function app(tool) {
     }
     await turn();
   }
-  return { ST, over, edit, scale, added, press };
+  return { ST, over, edit, scale, added, menus, press };
 }
 
 for (const kind of ['mouse', 'pen', 'touch']) {
@@ -84,6 +84,7 @@ for (const kind of ['mouse', 'pen', 'touch']) {
     const a = app(tool);
     await a.press(100, 100, kind);
     ok(!a.edit.hidden && doc.activeElement === a.edit && !a.added.length, kind + ' ' + tool + ': the box stays open with the focus, nothing kept yet', { hidden: a.edit.hidden, focus: doc.activeElement?.tag, added: a.added.length });
+    ok(a.menus.closed === (kind === 'touch' ? 1 : 0), kind + ' ' + tool + ': the toolbar\'s menus are closed here only when no click will follow', a.menus.closed);
     a.edit.value = 'door';
     await a.press(400, 400, kind);
     ok(a.edit.hidden && doc.activeElement === a.over && a.added.length === 1 && a.added[0][tool === 'note' ? 'comment' : 'text'] === 'door', kind + ' ' + tool + ': a press outside keeps what was typed', { focus: doc.activeElement?.tag, added: a.added });
