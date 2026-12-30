@@ -109,6 +109,14 @@ export function mountPointer(ctx) {
   over.addEventListener('pointerup', touchEnd);
   over.addEventListener('pointercancel', touchEnd);
 
+  // A press on the sheet can open a box to type in (the note, the text tools, the scale and a space's name). The browser
+  // sends its own mousedown after pointerdown (after the release, for a finger), and by default that takes the focus back:
+  // the box closed at once and the next keys picked tools. onDown() focuses the sheet itself, so a box that holds the
+  // focus by now was opened by this press: it keeps it.
+  const keepTyping = (e) => { if (document.activeElement?.matches('input, textarea')) e.preventDefault(); };
+  over.addEventListener('mousedown', keepTyping);
+  over.addEventListener('touchend', keepTyping);
+
   over.addEventListener('pointerdown', onDown);
   function onDown(e) {
     if (!view.page) return;
