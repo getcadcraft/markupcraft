@@ -1117,9 +1117,9 @@ function init(root) {
   window.markupcraft.autosave = autosave;
   function fileState(f) {
     const idx = new Map(f.pages.map((pg) => [pg.key, pg.index]));
-    const markups = [], calibrations = {}, sheetNames = {};
+    const markups = [], calibrations = {}, sheetNames = {}, ids = store.idsInFile(f.id + ':');
     for (const pg of f.pages) {
-      for (const m of store.onSheet(pg.key)) markups.push({ ...clone(m), sheet: pg.index });
+      for (const m of store.onSheet(pg.key)) markups.push({ ...clone(m), id: ids.get(m.id) || m.id, sheet: pg.index });
       const cal = store.calibrations.get(pg.key); if (cal) calibrations[pg.index] = cal;
       const nm = store.sheetNames.get(pg.key); if (nm) sheetNames[pg.index] = nm;
     }

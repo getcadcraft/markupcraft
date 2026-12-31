@@ -245,6 +245,8 @@ export class Store {
     this.notesShown = true;           // 0.9 NOTES.1: the Show notes switch (a view state, not undoable)
     this.defaultScope = undefined;    // what new markups are: undefined | 'note' | 'private'
     this.offPage = null;              // (markup) → wholly on the pasteboard? Set by the app, which knows the pages; such a markup counts as a note
+    this.fileIds = new Map();         // id here → id in its file, for a markup that came in while another one had its id (load)
+    this.sharedGone = new Set();      // ids removed in a live session: anyone's Undo can bring them back (live.js)
   }
 
   // ---- layers (0.4 K3) ----
@@ -463,17 +465,47 @@ export class Store {
     this.markups = new Map(entries);
   }
 
-  /** Replace everything for one file's sheets (used when a file opens). Not undoable. */
+  /**
+   * Bring in what one file's sheets hold (used when a file opens). Not undoable. Ids come from the file, and a copy of an open file has
+   * the same ones: a markup whose id is taken gets a new one here, so it never takes the other's place. It is saved under its own id
+   * again (idsInFile), as BCF topics, tasks files and merges know it by that; only the second of two in one file has lost its claim.
+   */
   load(markups, calibrations = {}, sheetNames = {}, layers = [], columns = []) {
     for (const c of cleanColumns(columns)) if (!this.columns.some((x) => x.key === c.key || x.name === c.name)) this.columns.push(c);
     for (const l of Array.isArray(layers) ? layers : []) { const n = cleanLayerName(l?.name); if (n && !this.layers.has(n)) { const color = cleanLayerColor(l.color); this.layers.set(n, { hidden: !!l.hidden, locked: !!l.locked, ...(color ? { color } : {}) }); } }
-    for (const m of markups) this.markups.set(m.id, m);
+    const taken = this.#takenIds(this.markups), read = new Set();
+    for (const id of this.sharedGone) taken.add(id);
+    for (const m of markups) {
+      const id = m.id;
+      if (taken.has(id) || read.has(id)) {
+        m.id = newId();
+        if (!read.has(id)) this.fileIds.set(m.id, id);
+      }
+      read.add(id);
+      this.markups.set(m.id, m);
+    }
     for (const [k, v] of Object.entries(calibrations)) this.calibrations.set(k, v);
     for (const [k, v] of Object.entries(sheetNames)) this.sheetNames.set(k, v);
     let max = 0;
     for (const m of this.markups.values()) if (m.punch?.n > max) max = m.punch.n;
     this.punchNext = Math.max(this.punchNext, max + 1);
     this.emit('load');
+  }
+
+  /** The ids in use among the markups or the records: of the ones here, and of those Undo or Redo can bring back. */
+  #takenIds(map) {
+    const ids = new Set(map.keys());
+    for (const step of [...this.undoStack, ...this.redoStack]) for (const o of step.ops) if (o.id && (o.op === 'rec') === (map === this.records)) ids.add(o.id);
+    return ids;
+  }
+
+  /** The markups on one file's sheets that have another id in the file than here: Map(id here → id in the file). */
+  idsInFile(prefix) {
+    const out = new Map();
+    if (!this.fileIds.size) return out;
+    const list = this.everything().filter((m) => m.sheet.startsWith(prefix)), used = new Set(list.map((m) => m.id));
+    for (const m of list) { const id = this.fileIds.get(m.id); if (id && !used.has(id)) { used.add(id); out.set(m.id, id); } }
+    return out;
   }
 
   /** Forget one file's sheets (closing it). Not undoable; clears history touching them. */
@@ -483,15 +515,17 @@ export class Store {
     for (const k of [...this.sheetNames.keys()]) if (k.startsWith(prefix)) this.sheetNames.delete(k);
     for (const k of [...this.base.keys()]) if (k.startsWith(prefix)) this.base.delete(k);
     for (const [id, r] of this.records) if (r.sheet.startsWith(prefix)) this.records.delete(id);
-    if (!prefix) { this.layers.clear(); this.columns = []; }
+    if (!prefix) { this.layers.clear(); this.columns = []; this.fileIds.clear(); }
     this.undoStack = []; this.redoStack = [];
     this.emit('load');
   }
 
-  /** Records (cleaned by records.js) read from a file: not undoable. */
+  /** Records (cleaned by records.js) read from a file: not undoable. Returns the ones left out, whose id is in use here (a copy of their file is open). */
   loadRecords(list) {
-    for (const r of list) if (!this.records.has(r.id)) this.records.set(r.id, r);
+    const taken = this.#takenIds(this.records), left = [];
+    for (const r of list) if (taken.has(r.id)) left.push(r); else { taken.add(r.id); this.records.set(r.id, r); }
     this.emit('load');
+    return left;
   }
   /** The records people see (not removed), as a list. */
   liveRecords() { return [...this.records.values()].filter((r) => !r.removed); }

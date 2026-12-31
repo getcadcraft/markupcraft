@@ -430,6 +430,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
   // a damaged one where pdf-lib does not find the pages pdf.js shows still opens, and no scale or name goes to the wrong sheet
   if (extracted) { try { if (ldoc?.getPageCount() !== pages.length) ldoc = null; } catch { ldoc = null; } }
   const ctx = ldoc?.context;
+  const lastOf = new Map(ldoc ? pages.map((pg, i) => [ldoc.getPage(i)?.node, i]) : []);   // a page object the file lists twice is one page: its markups are read once, for the last sheet, or each save would write them once more
   const pageHasForeign = new Array(pages.length).fill(false);
   const pageHasEditable = new Array(pages.length).fill(false);
   const replies = [];
@@ -438,6 +439,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
     const pg = pages[i];
     if (ldoc) {
       const node = ldoc.getPage(i)?.node;
+      if (node && lastOf.get(node) !== i) raw[i] = [];
       const calRaw = node ? plain(lib, node.get(lib.PDFName.of(PRIVATE_CAL_KEY))) : null;
       let cal = null;
       if (typeof calRaw === 'string') { try { cal = JSON.parse(calRaw); } catch { cal = null; } }
@@ -511,7 +513,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
     for (const d of nb.notes) {
       const key = pages[d?.sheet]?.key;
       const m = key ? noteFromData(d, key, 'note') : null;
-      if (m && !record.markups.some((x) => x.id === m.id)) record.markups.push(m);
+      if (m) record.markups.push(m);   // one with the id of a markup here is still one of its own (pages of an older copy put in): Store.load tells them apart
     }
     record.sealed = nb.sealed;
     record.notesUid = nb.uid;   // the host's file of sealed notes for this PDF (notes-ui.js)

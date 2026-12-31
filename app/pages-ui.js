@@ -10,6 +10,7 @@ import { parsePageList, rotatePages, movePages, insertPages, insertBlank, delete
 import { askReplace } from './replace-ui.js';
 import { pageSize, sizeText } from './pagesize.js';
 import { openPdf, closePdf } from './pdf-read.js';
+import { newId } from './model.js';
 
 export function mountPages(ctx) {
   const { ST, $, ui, store, files, viewStates, curSheet, status, busy, pdfLib, dialog, ask, dl, bake, labelsOf, refreshAll } = ctx;
@@ -91,7 +92,8 @@ export function mountPages(ctx) {
         const idx = await askPages(f, t('pages.delete.title'), t('pages.delete.text'), t('pages.delete.ok'), true);
         if (!idx) return;
         if (idx.length >= n) { await ask(t('pages.delete.title'), t('pages.err.all'), [['cancel', t('dlg.ok'), 'btn-plot']]); return; }
-        const lost = idx.reduce((a, k) => a + store.onSheet(f.pages[k].key).length + store.onSheetRecords(f.pages[k].key).length, 0);
+        const recs = (ST.fieldUi?.stateFor(f) || []).filter((r) => !r.removed);   // the ones kept with a second copy too, which no list shows
+        const lost = idx.reduce((a, k) => a + store.onSheet(f.pages[k].key).length + recs.filter((r) => r.sheet === k).length, 0);
         if (lost && await ask(t('pages.delete.title'), t('pages.delete.markups', { n: lost, pages: idx.length }), [['cancel', t('dlg.cancel')], ['ok', t('pages.delete.ok'), 'btn-plot btn-danger']]) !== 'ok') return;
         run = (lib, b) => deletePages(lib, b, idx, { labels });
         remap = (k) => (idx.includes(k) ? -1 : k - idx.filter((d) => d < k).length);
@@ -108,9 +110,9 @@ export function mountPages(ctx) {
     await frame();
     try {
       const lib = await pdfLib();
-      const { bytes: baked } = await bake(f, lib, { rot, remap, keepNotes: true });
+      const { bytes: baked } = await bake(f, lib, { rot, remap, keepNotes: true, back: true });
       const out = await run(lib, baked);
-      await replaceFile(f, out, show);
+      await replaceFile(f, out, show, kind === 'page-insert-pdf' ? remap : null);
       status((typeof done === 'function' ? done() : done) + ' ' + t('pages.no_undo'));
     } catch (e) {
       busy('');
@@ -158,9 +160,9 @@ export function mountPages(ctx) {
     await frame();
     try {
       const lib = await pdfLib();
-      const { bytes: before } = await bake(f, lib, { remap, keepNotes: true });
+      const { bytes: before } = await bake(f, lib, { remap, keepNotes: true, back: true });
       const r = await replacePages(lib, before, src, a, { indices: ans.indices, count: R, labels, keepMarkups: ans.keep });
-      await replaceFile(f, r.bytes, a);
+      await replaceFile(f, r.bytes, a, remap);
       let step = null;
       const swap = async (bytes, which) => {
         busy(t('pages.working'));
@@ -169,7 +171,7 @@ export function mountPages(ctx) {
           const cur = files.find((x) => x.id === id);
           if (!cur) return;
           ctx.commitEdit(); ctx.cancelOps();
-          await replaceFile(cur, bytes, a);
+          await replaceFile(cur, bytes, a, which === 'undo' ? null : remap);
           // reading the file back clears the history; the one step goes back where it now belongs
           if (which === 'undo') { store.undoStack = []; store.redoStack = [step]; } else { store.undoStack = [step]; store.redoStack = []; }
           status(t(which === 'undo' ? 'replace.undone' : 'replace.redone'));
@@ -188,10 +190,30 @@ export function mountPages(ctx) {
     busy('');
   }
 
-  /** Put a changed copy of a file in place of the file: read it back, its sheets marked unsaved, and show page `show`. */
-  async function replaceFile(f, bytes, show = 0) {
+  /**
+   * Pages that came from a copy of this PDF carry the ids of its markups: the ones that were here keep them, the ones that came in get
+   * new ones. The ones that were here are on the page `remap` gives, after what came in with it (pages.js replacePages).
+   */
+  function freshIds(f, rec, remap) {
+    const ours = new Map();   // id → the sheet its markup is on now; '' = not one of these
+    for (const m of store.everything()) {
+      if (!m.sheet.startsWith(f.id + ':')) continue;
+      const to = remap(+m.sheet.slice(f.id.length + 1)), own = store.fileIds.get(m.id);
+      if (to < 0) continue;   // went with its page
+      ours.set(m.id, m.scope === 'private' ? '' : f.id + ':' + to);   // a private note is still sealed here: read after these
+      if (own && !ours.has(own)) ours.set(own, '');
+    }
+    for (const m of [...rec.markups].reverse()) {
+      if (!ours.has(m.id)) continue;
+      if (ours.get(m.id) === m.sheet) ours.set(m.id, ''); else m.id = newId();
+    }
+  }
+
+  /** Put a changed copy of a file in place of the file: read it back, its sheets marked unsaved, and show page `show`. `remap`: where its pages went, when pages of another PDF came in. */
+  async function replaceFile(f, bytes, show = 0, remap = null) {
     ctx.stopCompare();
     const rec = await openPdf(pageEnv(), bytes, { fileId: f.id, name: f.name });
+    if (remap) freshIds(f, rec, remap);
     const at = files.indexOf(f);
     for (const k of [...store.dirtySheets]) if (k.startsWith(f.id + ':')) store.dirtySheets.delete(k);
     for (const k of [...viewStates.keys()]) if (k.startsWith(f.id + ':')) viewStates.delete(k);
