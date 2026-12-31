@@ -59,7 +59,7 @@ export function mountListExport(ctx) {
       if (!plan.updates.length && !plan.adds.length) { status(t('bcfin.nothing', { n: bcf.topics.length })); return; }
       const made = store.change(t('undo.bcfin'), (tx) => {
         for (const u of plan.updates) tx.update(u.id, u.patch);
-        return plan.adds.map((a) => tx.add(makeMarkup({ ...a, style: styleFor('note') })));
+        return plan.adds.map((a) => tx.add(makeMarkup({ ...a, rot: ctx.sheets.find((s) => s.page.key === a.sheet)?.page.rotate, style: styleFor('note') })));
       });
       ctx.sel = new Set(made.filter((m) => m.sheet === curKey()).map((m) => m.id));
       const parts = [t('bcfin.done', { file: file.name, n: bcf.topics.length })];
