@@ -260,14 +260,19 @@ for (const [what, at, count, pages, added, keep] of [CASES[0], CASES[3]]) {
   kept2.set(uid, JSON.parse(stored0));
 }
 // a crash before the save: the recovery copy (its PDF and its notes) has the new pages, the store still the old ones
-a = await opened(filed);
-await a.replace('set.pdf', 0, 1, revised, '1-2', true);
-const { sealed } = await a.notes.stateFor(a.files[0]), found = app({ keys: { get: async () => undefined, set: async () => {} } });   // its passphrase is typed again
-await found.open(['set.pdf', a.files[0].bytes]);
-await found.notes.restore(found.files[0], { sealed });
-await found.notes.ensureOpen();
-await found.settled();
-ok(same(found.whole('set.pdf').marks, after.marks), 'recovered after a crash: the private notes are on the new pages', diff(after, found.whole('set.pdf')));
+const { now } = Date;
+for (const back of [0, 864e5]) {   // and on a computer whose clock was a day ahead at the last save
+  Date.now = () => now() - back;
+  a = await opened(filed);
+  await a.replace('set.pdf', 0, 1, revised, '1-2', true);
+  const { sealed } = await a.notes.stateFor(a.files[0]), found = app({ keys: { get: async () => undefined, set: async () => {} } });   // its passphrase is typed again
+  Date.now = now;
+  await found.open(['set.pdf', a.files[0].bytes]);
+  await found.notes.restore(found.files[0], { sealed });
+  await found.notes.ensureOpen();
+  await found.settled();
+  ok(same(found.whole('set.pdf').marks, after.marks), 'recovered after a crash' + (back ? ', the clock put back since the save' : '') + ': the private notes are on the new pages', diff(after, found.whole('set.pdf')));
+}
 // an older copy of the PDF: saved by somebody else, it still has the private notes inside, and the store got newer ones since
 const byBo = app(bo);   // unlocked above, and remembered
 await byBo.open(['set.pdf', set]);
@@ -286,6 +291,43 @@ ok(stored() === '[]', 'saved without its private notes: the store has none of th
 await a.undo();
 const again = (await opened(await a.save('set.pdf'))).whole('set.pdf');
 ok(same(again, AS_SAVED), 'undone and saved: they are all back', diff(AS_SAVED, again));
+// a store that answers late: the pages are replaced, the file is saved, or the notes are locked, before the ones it keeps have come in
+const host = window.ccPrivateNotesStore, { read } = host, one = (tx) => tx.add(mk({ id: 'mc-extra', sheet: 'f1:0', type: 'text', text: 'one more', scope: 'private' }));
+const withOne = [...AS_SAVED.marks, [0, 'one more', 'private', 'mc-extra']].sort();
+const late = async (work) => {
+  kept2.set(uid, JSON.parse(stored0));
+  let answer;
+  host.read = async (id) => { await new Promise((r) => { answer = r; }); return read(id); };
+  a = await opened(filed);
+  host.read = read;
+  const job = work();
+  await wait(500); answer(); await job; await a.settled();
+};
+await late(() => a.replace('set.pdf', 0, 1, revised, '1-2', true));
+ok(same(a.whole('set.pdf'), after), 'replaced before the store has answered: everything is on its page', diff(after, a.whole('set.pdf')));
+await a.undo();
+let late1 = (await opened(await a.save('set.pdf'))).whole('set.pdf');
+ok(same(late1, AS_SAVED), 'undone and saved: the file as it was', diff(AS_SAVED, late1));
+await late(async () => { a.store.change('private', one); await a.save('set.pdf'); });
+late1 = (await opened(filed)).whole('set.pdf').marks;
+ok(same(late1, withOne), 'saved before the store has answered: it has the old ones and the new one', late1);
+await late(async () => { a.store.change('private', one); await a.notes.lock(); });
+await a.notes.ensureOpen();
+ok(same(a.whole('set.pdf').marks, withOne), 'locked before the store has answered: all of them open again', a.whole('set.pdf').marks);
+// a store that cannot be read: it is not written either, and what is new waits in the PDF
+const broken = async (work) => { kept2.set(uid, JSON.parse(stored0)); host.read = async () => { throw new Error('no answer'); }; a = await opened(filed); await work(); host.read = read; };
+let unread;
+await broken(async () => { a.store.change('private', one); unread = await a.save('set.pdf'); });
+const readAgain = await opened(unread);
+ok(stored() === stored0 && same(readAgain.whole('set.pdf').marks, withOne), 'saved while the store cannot be read: it is as it was, and the new note is there with the old ones', readAgain.whole('set.pdf').marks);
+await readAgain.save('set.pdf');
+ok(same((await opened(filed)).whole('set.pdf').marks, withOne), 'and in the store after the next save', (await opened(filed)).whole('set.pdf').marks);
+await broken(async () => { a.store.change('private', one); await a.notes.lock(); unread = await a.save('set.pdf'); await a.notes.ensureOpen(); });
+ok(stored() === stored0 && same((await opened(unread)).whole('set.pdf').marks, withOne), 'locked and saved while it cannot be read: the same', (await opened(unread)).whole('set.pdf').marks);
+await broken(() => a.replace('set.pdf', 0, 1, revised, '1-2', true));
+await a.undo();
+late1 = (await opened(await a.save('set.pdf'))).whole('set.pdf');
+ok(same(late1, AS_SAVED), 'replaced while it cannot be read, then undone and saved: the file as it was', diff(AS_SAVED, late1));
 delete window.ccPrivateNotesStore;
 
 console.log(`\n${pass} checks passed, ${fail} failed`);

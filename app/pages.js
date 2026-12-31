@@ -33,10 +33,9 @@
  * gets its page number. Without `labels` the old ranges are removed (they would name the wrong pages).
  */
 
-import { writeByPage } from './pdf-write.js';
 import { t } from './i18n.js';
 import { drawGrid } from './blank.js';
-import { PRIVATE_TURN_KEY } from './pdf-write.js';
+import { PRIVATE_TURN_KEY, writeByPage } from './pdf-write.js';
 
 export const ROTATIONS = [90, 180, 270];
 
