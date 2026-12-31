@@ -10,6 +10,7 @@ import { openPdf, closePdf } from './pdf-read.js';
 import { linkTarget } from './link.js';
 import { writeMarkedUp } from './pdf-write.js';
 import { fillForm } from './forms.js';
+import { turnWithPage } from './rotate.js';
 
 export function mountFiles(ctx) {
   const { ST, ui, store, view, files, viewStates, curSheet, badgeFor, legendOf, fileDirty, anyDirty, status, busy, loadLibs, pdfLib, ask, host, PDF_TYPES, sheetList, refreshAll, refreshToolbar, checkAllTasks, syncAutosave } = ctx;
@@ -161,7 +162,7 @@ export function mountFiles(ctx) {
 
   /**
    * A file's markups written into its bytes — the marked-up copy Save downloads. `flatten` ('all' | Set of ids) draws those
-   * markups into the pages instead; `rot` (page index → degrees) turns the text of that page's markups to read upright.
+   * markups into the pages instead; `rot` (page index → degrees) turns that page's text, stamps and pictures, box and all, to read upright.
    * `burn` (Save, extract): markups marked "Flatten into the page when saved" (0.7.1 71.7) are drawn in too; page
    * operations leave it off, so they stay markups while the file is open. `keepNotes`: only this person's own working copy (Save, page
    * operations) keeps notes and sealed private notes (0.9 NOTES.1); print, flattened copies, extracts and clean copies have none.
@@ -173,7 +174,7 @@ export function mountFiles(ctx) {
     }
     const src = await ctx.baseUi.bytesFor(f);   // the working copy when the page's own content was edited (0.6 DF.14)
     const pages = f.pages.map((pg) => ({ index: pg.index,
-      markups: store.onSheet(pg.key).map((m) => (rot?.has(pg.index) && !m.locked ? { ...m, rot: rot.get(pg.index) } : m)),
+      markups: store.onSheet(pg.key).map((m) => (rot?.has(pg.index) && !m.locked ? { ...m, ...turnWithPage(m, rot.get(pg.index), pg.view) } : m)),
       cal: store.calibrations.get(pg.key) || null, calCleared: !store.calibrations.get(pg.key), badge: badgeFor(pg.key), sheetName: store.sheetNames.get(pg.key) || null, legendOf }));
     // sheet numbers typed by hand become the file's page labels (other pages keep theirs)
     const renamed = f.pages.some((pg) => store.sheetNames.get(pg.key)?.number);

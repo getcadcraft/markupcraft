@@ -113,6 +113,13 @@ export function cleanLinkView(v) {
 export const cleanDim = (v, type) => (type === 'callout' && (v === 'length' || v === 'area') ? v : undefined);
 /** The words another program wrote on its own dimension line, kept beside them so they are not called typed. Untrusted. */
 export const cleanFileValue = (v, type) => (type === 'measure' && typeof v === 'string' && v ? v.slice(0, 20000) : undefined);
+/** The box of what reads upright before and after its page was turned, { from, to } (rotate.js turnWithPage), or undefined. Untrusted. */
+export function cleanTurned(v) {
+  const box = (r) => Array.isArray(r) && r.length === 4 && r.every((n) => Number.isFinite(n) && Math.abs(n) < 1e7) && r[2] > r[0] && r[3] > r[1];
+  const { from, to } = v || {}, same = (a, b) => Math.abs(a - b) < 1e-3;
+  if (!box(from) || !box(to)) return undefined;
+  return same(from[2] - from[0], to[3] - to[1]) && same(from[3] - from[1], to[2] - to[0]) ? { from: [...from], to: [...to] } : undefined;   // the same box, its sides swapped
+}
 /** The two tools that place one: tool id → what the note carries. They make an ordinary callout (rect + leader), so every export, the PDF and the undo model treat it as one. */
 export const DIM_TOOLS = { lengthnote: 'length', areanote: 'area' };
 /** What a markup is: 'note', 'private', or undefined for a regular markup (0.9 NOTES.1). Untrusted. */
@@ -151,6 +158,7 @@ export function makeMarkup(fields) {
     scope: cleanScope(fields.scope),   // 0.9 NOTES.1: 'note' (shows and hides, never prints) | 'private' (sealed, its writer only) | undefined (a regular markup)
     dim: cleanDim(fields.dim, t),   // WB.5: a callout that carries a typed length / area
     fileValue: cleanFileValue(fields.fileValue, t),
+    turned: cleanTurned(fields.turned),   // its box before the page was turned, so turning back puts it back
     flat: fields.flat === true ? true : undefined,   // flattened into the page when saved; a markup until then (0.7.1 71.7)
     subject: fields.subject ?? (TYPES[t]?.subject || ''),
     comment: fields.comment ?? '',
