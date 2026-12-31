@@ -50,7 +50,7 @@ The box grows downward as the lines wrap. If the text runs past the edge of the 
 
 Text has no border by default. To give it one, raise {{ui:Line width}} in {{ui:Properties}}. To give it a background, tick {{ui:Fill}}.
 
-To change the words later: with {{ui:Select}} on, double-click the text, or select it and press {{key:Enter}}, or choose {{ui:Edit on the sheet}} in {{ui:Properties}}. You can also edit it in the {{ui:Text}} box in {{ui:Properties}}.
+To change the words later: with {{ui:Select}} on, double-click the text, or select it and press {{key:Enter}}, or choose {{ui:Edit on the sheet}} in {{ui:Properties}}. You can also edit it in the {{ui:Text}} box in {{ui:Properties}}: the box on the sheet grows and is moved back onto the sheet in the same way.
 
 ## Arrows and lines
 
