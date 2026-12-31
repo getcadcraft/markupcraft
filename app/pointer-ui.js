@@ -10,7 +10,7 @@ import { t } from './i18n.js';
 import { PadDetector } from './wheel-pad.js';
 
 export function mountPointer(ctx) {
-  const { ST, view, cmp, envOf, pickable, tolerance, status, startEdit, commitEdit, finishPoly, selectDown, finishTwo, constrain, placeNote, countClick, showCoords, hover, liveMove, liveGrip, finishFree, finishBox, finishCallout, endMove, endGrip, endWindow, lassoMove, endLasso, setTool, updateCursor, lineUpClick, over, localXY, openCtxMenu, root } = ctx;
+  const { ST, view, cmp, envOf, pickable, tolerance, status, startEdit, commitEdit, finishPoly, selectDown, finishTwo, constrain, placeNote, countClick, showCoords, hover, liveMove, liveGrip, finishFree, finishBox, finishCallout, endMove, endGrip, endWindow, lassoMove, endLasso, setTool, updateCursor, lineUpClick, over, localXY, openCtxMenu, closeMenus, root } = ctx;
 
   // ---- touch: one finger draws and selects (the handlers below); two fingers pinch-zoom about their
   // middle and pan. Tools that act on a press (count, note, polyline points, the second click of a
@@ -108,6 +108,18 @@ export function mountPointer(ctx) {
   };
   over.addEventListener('pointerup', touchEnd);
   over.addEventListener('pointercancel', touchEnd);
+
+  // A press on the sheet can open a box to type in (the note, the text tools, the scale and a space's name). The browser
+  // sends its own mousedown after pointerdown (after the release, for a finger), and by default that takes the focus back:
+  // the box closed at once and the next keys picked tools. onDown() focuses the sheet itself, so a box that holds the
+  // focus by now was opened by this press: it keeps it.
+  const keepTyping = (e) => {
+    if (!document.activeElement?.matches('input, textarea')) return;
+    e.preventDefault();
+    if (e.type === 'touchend') closeMenus();   // a tap cancelled here sends no click, which is what closes the toolbar's menus
+  };
+  over.addEventListener('mousedown', keepTyping);
+  over.addEventListener('touchend', keepTyping);
 
   over.addEventListener('pointerdown', onDown);
   function onDown(e) {
