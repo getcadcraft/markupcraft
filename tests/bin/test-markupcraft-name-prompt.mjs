@@ -69,7 +69,7 @@ function app() {
   const pictures = mountPictures({ ...shared, ...text, ...name, $: () => null, newMarkup, cancelOps: none, setTool: none });
   const boxes = () => root.kids.filter((d) => d.open);
   return {
-    kept, boxes, ...name, ...pictures, name: () => ST.author, made: () => store.all(), undo: () => store.undo(),
+    kept, boxes, ...name, ...pictures, name: () => ST.author, made: () => store.all(), undo: () => store.undo(), redo: () => store.redo(),
     /** A note placed and typed; it is finished by finish(), or by the next press elsewhere. */
     note(words) { text.startEdit(newMarkup('note', { pts: [[10, 10]] }), true); edit.value = words; },
     finish: () => text.commitEdit(),
@@ -135,6 +135,22 @@ for (const typed of [null, 'Ann']) {
   if (typed) await a.answer('save', typed); else await a.answer('cancel');
   ok(a.boxes().length === 0, 'one answer is enough', a.boxes().length);
   ok((await Promise.race([Promise.all(placed), turn(50)]))?.join() === 'true,true' && a.authors().join('|') === (typed ? 'Ann|Ann' : '|'), 'and both pictures are placed', a.authors());
+}
+
+// A picture still being read while a note is typed: the box the picture opens ends the note, and one name goes onto both, also after Undo and Redo.
+{
+  const a = app();
+  const placed = a.insertPicture(Object.assign(new Blob(['x']), { name: 'site.png' }));
+  await turn();
+  a.note('door');
+  await a.readPicture();
+  ok(a.boxes().length === 1 && a.made().length === 1 && a.made()[0].comment === 'door', 'the note typed so far is kept and one box is open', [a.boxes().length, a.made().length]);
+  await a.answer('save', 'Ann'); await placed;
+  ok(a.boxes().length === 0 && a.authors().join('|') === 'Ann|Ann', 'the name goes onto the note and the picture', [a.boxes().length, a.authors()]);
+  a.undo(); a.undo();
+  ok(a.made().length === 0, 'two undos take both back', a.made().length);
+  a.redo(); a.redo();
+  ok(a.authors().join('|') === 'Ann|Ann', 'two redos bring both back with the name', a.authors());
 }
 
 console.log(pass + ' passed, ' + fail + ' failed');

@@ -372,7 +372,7 @@ export class Store {
    * no extra undo step.
    */
   amend(ids, patch) {
-    const step = this.undoStack[this.undoStack.length - 1];
+    const step = [...this.undoStack].reverse().find((s) => s.ops.some((o) => o.op === 'add' && ids.includes(o.id)));   // not always the last one: a picture placed by the same answer comes after the note
     const ops = [];
     for (const id of ids) {
       const old = this.markups.get(id);
