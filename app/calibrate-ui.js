@@ -7,7 +7,7 @@
 import { el } from './ui-util.js';
 import { t } from './i18n.js';
 import { choices as unitChoices } from './unit-prefs.js';
-import { UNITS, SCALE_PRESETS, parseLengthCalc, calibrationFrom, presetCalibration } from './units.js';
+import { UNITS, SCALE_PRESETS, parseLengthCalc, calibrationFrom, presetCalibration, showsAsZero, formatLength } from './units.js';
 
 export function mountCalibrate(ctx) {
   const { ST, store, settings, curSheet, status, dialog, renderNav, setTool, refreshAll } = ctx;
@@ -49,6 +49,7 @@ export function mountCalibrate(ctx) {
           if (pl.error) return t(pl.error, { pos: pl.pos + 1, text: pl.text });
           const mm = pl.value;
           if (!mm) return t('cal.bad_length');
+          if (showsAsZero(mm, unit.value)) return t('cal.too_short', { zero: formatLength(0, unit.value) });   // the scale and the lengths would read as zero
           result = calibrationFrom(ptLen, mm, unit.value);
           return '';
         }
