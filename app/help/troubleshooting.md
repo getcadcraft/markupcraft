@@ -37,9 +37,9 @@ The same file was opened twice. Choose {{ui:Close}} (save first if needed) and o
 ## Drawing and selecting
 
 **Nothing happens when I click on the sheet**
-Check which tool is pressed in the toolbar, and read the status bar. With {{ui:Rectangle}}, {{ui:Ellipse}} and {{ui:Cloud}}, a click without dragging draws nothing: drag. With {{ui:Polyline}}, {{ui:Polygon}}, {{ui:Free cloud}} and {{ui:Area}}, points are being added: finish with a double-click or {{key:Enter}}.
+Check which tool is pressed in the toolbar, and read the status bar. With {{ui:Rectangle}}, {{ui:Ellipse}}, {{ui:Cloud}} and {{ui:Highlight}}, a click without dragging draws nothing: drag. With {{ui:Polyline}}, {{ui:Polygon}}, {{ui:Free cloud}} and {{ui:Area}}, points are being added: finish with a double-click or {{key:Enter}}.
 
-**"A polygon needs at least 3 points." (or 2 for a polyline)**
+**"The polygon needs at least 3 points." (or 2 for a polyline)**
 Click more points before finishing.
 
 **"Nothing typed, so no text was added."**
