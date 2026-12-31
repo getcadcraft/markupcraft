@@ -189,7 +189,7 @@ export function fromPrivate(json, a, sheet) {
     bcfGuid: d.bcfGuid,
     style: clean, text: String(d.text ?? ''), label: String(d.label ?? ''), subject: rawSubject(String(d.subject ?? '')), comment: String(d.comment ?? ''),
     author: String(d.author ?? ''), created: String(d.created || ''), modified: String(d.modified || ''),
-    status: d.status, punch: d.punch && typeof d.punch === 'object' ? d.punch : null, layer: typeof d.layer === 'string' ? d.layer : '', img: d.type === 'image' ? cleanImage(d.img) : '', link: typeof d.link === 'string' ? d.link : '', linkView: d.linkView, legend: d.legend, fields: d.fields, holes: d.type === 'area' ? cleanHoles(d.holes) : undefined, xd: d.xd, task: d.task, voice: d.voice, decision: d.decision, flat: d.flat === true, dim: d.dim, fileValue: d.fileValue,
+    status: d.status, punch: d.punch && typeof d.punch === 'object' ? d.punch : null, layer: typeof d.layer === 'string' ? d.layer : '', img: d.type === 'image' ? cleanImage(d.img) : '', link: typeof d.link === 'string' ? d.link : '', linkView: d.linkView, legend: d.legend, fields: d.fields, holes: d.type === 'area' ? cleanHoles(d.holes) : undefined, xd: d.xd, task: d.task, voice: d.voice, decision: d.decision, flat: d.flat === true, dim: d.dim, fileValue: d.fileValue, turned: d.turned,
   });
   return geometryOk(mk) ? mk : null;
 }

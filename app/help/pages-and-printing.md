@@ -24,6 +24,8 @@ If your browser cannot print from inside the page, the sheets open as a PDF in a
 
 Choose {{ui:Pages}}, then {{ui:Rotate page clockwise}} or {{ui:Rotate page counterclockwise}}. The open sheet turns a quarter turn. Its markups stay where they were on the drawing, and text you typed turns with the page so it still reads upright.
 
+Text boxes, callouts, stamps and pictures keep their shape when they turn, and move in if they would run over the edge of the page. Boxes that were close together can then lie over one another: drag them apart. Turn the page back and they are where you placed them, unless you moved them in between. One that has no room on the turned page, such as a text box longer than the page is now wide, stays as it was on the drawing and reads sideways.
+
 ## Move a page
 
 Choose {{ui:Pages}}, then {{ui:Move page earlier}} or {{ui:Move page later}}. The open sheet swaps places with its neighbor in its own PDF. Its markups, its scale and its sheet number go with it.

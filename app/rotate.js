@@ -10,8 +10,12 @@
  *               angle makes it its outline (rectangle → polygon, ellipse → 48-sided polygon, cloud box → cloud), same style
  *       'orbit' text, stamps, pictures, legends, callouts: they read upright, so they only move round the centre
  *   rotateCenter(list)            → [cx, cy], the middle of the box round everything in the list
+ *   turnWithPage(m, rot, view)    → a patch for a markup whose page is turned to `rot` (Pages › Rotate page)
  */
 import { roughBox } from './model.js';
+import { frame, LINE_H } from './shapes.js';
+import { textWidth, wrapText } from './font.js';
+import { imageInfo } from './imagestamp.js';
 
 const PTS_TYPES = new Set(['pen', 'highlight', 'line', 'arrow', 'arc', 'angle', 'measure', 'polyline', 'polygon', 'cloud', 'area', 'count', 'space', 'note']);
 const BOX_TYPES = new Set(['rect', 'ellipse', 'cloudrect']);
@@ -72,4 +76,54 @@ export function rotatePatch(m, deg, center) {
   }
   const corners = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(turn);
   return { type: m.type === 'rect' ? 'polygon' : 'cloud', rect: null, pts: corners };
+}
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const covers = (r, p) => p[0] > r[0] && p[0] < r[2] && p[1] > r[1] && p[1] < r[3];
+
+/**
+ * A markup whose page is turned to `rot`; `view` = the page's visible box. What is drawn stays on its spot. What reads upright
+ * ('orbit') keeps the shape it reads in, so a quarter turn turns its box too: a text box about the corner its text starts at, a
+ * callout about the spot nearest its leader, the others about their middle; then it is moved in from the page's edge.
+ * `turned` keeps the box from before, so turning the page back puts it back exactly, unless it was moved in between.
+ * With no room (longer than the page now is that way, or over what its leader points at) it stays as it was drawn and reads sideways.
+ */
+export function turnWithPage(m, rot, view) {
+  if (!ORBIT_TYPES.has(m.type) || !m.rect || (rot - (m.rot || 0)) % 180 === 0) return { rot };
+  const { from, to } = m.turned || {};
+  if (to?.every((v, i) => Math.abs(v - m.rect[i]) < 1e-6)) return { rot, rect: from, turned: undefined };
+  if (leftBehind(m)) return { rot };
+  const [x0, y0, x1, y1] = m.rect, w = y1 - y0, h = x1 - x0;   // the turned box, as the page's own axes run
+  if (w > view[2] - view[0] || h > view[3] - view[1]) return {};
+  const [tip, knee = tip] = (m.type === 'callout' && m.pts) || [];
+  let x, y;
+  if (m.type === 'text') {
+    const start = frame(m.rot || 0, m.rect).o, corner = frame(rot, [0, 0, w, h]).o;
+    x = start[0] - corner[0]; y = start[1] - corner[1];
+  } else {
+    x = x0 + (h - w) * (knee ? clamp((knee[0] - x0) / h || 0, 0, 1) : 0.5);
+    y = y0 + (w - h) * (knee ? clamp((knee[1] - y0) / w || 0, 0, 1) : 0.5);
+  }
+  x = clamp(x, view[0], view[2] - w); y = clamp(y, view[1], view[3] - h);
+  const rect = [x, y, x + w, y + h];
+  if (tip && covers(rect, tip) && !covers(m.rect, tip)) return {};
+  return { rot, rect, turned: { from: m.rect, to: rect } };
+}
+
+/**
+ * Up to 0.17 a page turn turned the text and left its box, so a file from then can hold a one-line box that reads a few letters wide.
+ * Turning such a page puts the text back along its box, as it did then. Known by: a text box that is, read the other way, just as high
+ * as typing makes it, or one that narrow with a word cut in two that its other side has room for; a stamp twice as high as it reads
+ * wide; a legend as high as the app makes one wide; a picture whose sides are the wrong way round.
+ */
+function leftBehind(m) {
+  const { W, H } = frame(m.rot || 0, m.rect), s = m.style;
+  if (m.type === 'stamp') return H > W * 2;
+  if (m.type === 'image') { const i = imageInfo(m.img); return !!i && Math.abs((W * i.width) / (H * i.height) - 1) < 0.005; }
+  if (m.type === 'legend') return H > W && Math.abs(H - 26 * s.fontSize) < 1.5;   // markup-list-ui.js addLegend; it rounds the letter size
+  const pad = m.type === 'text' ? 3 : 4, look = [s.bold === true, s.face, s.italic === true];   // shapes.js
+  const typed = (w) => s.fontSize * (1.3 + LINE_H * (wrapText(m.text, s.fontSize, w - 2 * pad, ...look).length - 1)) + 2 * pad;   // how high typing makes a box that wide (text-edit-ui.js)
+  if (Math.abs(W - typed(H)) < 0.01 && Math.abs(H - typed(W)) > 0.01) return true;
+  const word = String(m.text || '').split(/\s+/).reduce((a, v) => Math.max(a, textWidth(v, s.fontSize, ...look)), 0);
+  return W < 5 * s.fontSize && word > W - 2 * pad && word <= H - 2 * pad;
 }
