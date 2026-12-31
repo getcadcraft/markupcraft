@@ -427,6 +427,8 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
   let lib = null, ldoc = null;
   try { lib = typeof env.pdfLib === 'function' ? await env.pdfLib() : env.pdfLib; } catch { lib = null; }
   try { if (lib) ldoc = await lib.PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false }); } catch { ldoc = null; }
+  // a damaged one where pdf-lib does not find the pages pdf.js shows still opens, and no scale or name goes to the wrong sheet
+  if (extracted) { try { if (ldoc?.getPageCount() !== pages.length) ldoc = null; } catch { ldoc = null; } }
   const ctx = ldoc?.context;
   const pageHasForeign = new Array(pages.length).fill(false);
   const pageHasEditable = new Array(pages.length).fill(false);

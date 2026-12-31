@@ -138,6 +138,15 @@ for (const kind of [null, 'Highlight', 'Square']) {
   ok(got.rec.markups.length === f.rec.markups.length && got.rec.pages[0].annotMode === f.rec.pages[1].annotMode, what + ': its annotations are read and drawn as they were', { was: f.rec.markups.length, n: got.rec.markups.length });
 }
 
+// ---- a damaged extracted file that pdf.js can still show opens, as it did before
+{
+  const d = await PDFLib.PDFDocument.load(await extract(first, [0, 1]), { updateMetadata: false });
+  d.getPage(0).node.delete(N('Type'));   // pdf-lib then finds one page, the second, where pdf.js finds both
+  const got = await open(await d.save({ useObjectStreams: false })).catch((e) => ({ error: e.message }));
+  ok(got.rec?.pages.length === 2, 'a damaged extracted file opens, with all its pages', got.error);
+  ok(!!got.rec && scale(got, 0) === null && title(got, 0) === 'set — page 1' && got.rec.notes.length === 1, 'no sheet gets the scale or the name of another, and a note says something was not read', got.rec?.calibrations);
+}
+
 // ---- pdf-lib is fetched only for a file that needs it
 {
   loads = 0;
