@@ -4,7 +4,7 @@
  * Pages > Rotate page must not rename the sheet. A name read from the title block was read again on the turned page, where the
  * block is in another corner: "A-101 — CADCRAFT" became "A-101". Runs what the page command runs (the markups written into the
  * file, the page turned, the file read back) on the app's own sample and on sheets made here, then saves and reopens.
- * Run: node bin/test-markupcraft-page-turn.mjs
+ * Run: node bin/test-markupcraft-sheet-name-turn.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -45,21 +45,22 @@ async function asSeen(rec, i) {
 const W = 1728, H = 1296;
 /**
  * One sheet with a title block along its bottom edge. `rotate` is the page's own /Rotate; `lying` (90 or 270) draws the sheet on
- * its side on the paper, so that it stands upright when the page is at that turn.
+ * its side on the paper, so that it stands upright when the page is at that turn. `number`: '' for a sheet that has none; `titleX`: where
+ * its title starts.
  */
-async function sheet({ rotate = 0, lying = 0, label = '' } = {}) {
+async function sheet({ rotate = 0, lying = 0, label = '', number = 'A-201', titleX = 1250 } = {}) {
   const doc = await PDFLib.PDFDocument.create();
   const helv = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
   const pg = doc.addPage(lying ? [H, W] : [W, H]);
   pg.setRotation(PDFLib.degrees(rotate));
   const put = (s, x, y, size) => pg.drawText(s, { ...(lying === 90 ? { x: H - y, y: x } : lying ? { x: y, y: W - x } : { x, y }), size, font: helv, rotate: PDFLib.degrees(lying) });
   for (const [s, x, y] of [['LIVING', 500, 800], ['KITCHEN', 500, 600], ['BATH', 900, 640], ['PROJECT', 40, 100], ['SHEET', 1500, 100]]) put(s, x, y, 7);
-  put('SAMPLE HOUSE', 40, 80, 14); put('ROOF PLAN', 1250, 60, 13); put('A-201', 1500, 45, 40);
+  put('SAMPLE HOUSE', 40, 80, 14); put('ROOF PLAN', titleX, 60, 13); if (number) put(number, 1500, 45, 40);
   if (label) doc.catalog.set(N('PageLabels'), doc.context.obj({ Nums: [0, doc.context.obj({ P: PDFLib.PDFString.of(label) })] }));
   return doc.save({ useObjectStreams: false });
 }
 
-// ---- the sample file: the sheets as a person opens them, turned either way and all the way round
+// ---- the sample, its sheets as a person opens them, turned either way and all the way round
 {
   const first = await open(fs.readFileSync(path.join(APP, 'samples/markupcraft-sample.pdf')));
   const was = names(first), all = first.pages.map((p) => p.index);
@@ -108,6 +109,26 @@ for (const [rotate, lying] of [[90, 0], [180, 0], [270, 0], [0, 90], [0, 270], [
     rec = await turn(rec, [0], d);
     ok(rec.pages[0].title === 'A-201 — ROOF PLAN', 'a sheet that came on its side, now at ' + rec.pages[0].rotate + '°: its name is read upright', rec.pages[0].title);
   }
+}
+
+// ---- the same for a sheet without a number: upright it keeps its title, on its side it gets it when it is turned
+{
+  const first = await open(await sheet({ number: '' }));
+  ok(first.pages[0].title === 'ROOF PLAN' && first.pages[0].sheetNo === '', 'a sheet without a number is named by its title', first.pages[0].title);
+  for (const d of [90, 180, 270]) ok((await turn(first, [0], d)).pages[0].title === 'ROOF PLAN', 'a sheet without a number, turned ' + d + '°: the name stays');
+  let rec = await open(await sheet({ number: '', lying: 270 }));
+  ok(rec.pages[0].title !== 'ROOF PLAN', 'without a number, lying on its side: read poorly (as before)', rec.pages[0].title);
+  for (const d of [-90, -90, -90, -90]) {
+    rec = await turn(rec, [0], d);
+    ok(rec.pages[0].title === 'ROOF PLAN', 'without a number, came on its side, now at ' + rec.pages[0].rotate + '°: its title is read upright', rec.pages[0].title);
+  }
+}
+
+// ---- a sheet on its side whose title is found there but is too far from the number upright: a turn does not take the title away
+{
+  const first = await open(await sheet({ lying: 90, titleX: 940 })), up = await open(await sheet({ titleX: 940 }));
+  ok(first.pages[0].title === 'A-201 — ROOF PLAN' && up.pages[0].title === 'A-201', 'the title is found on its side and not upright', [first.pages[0].title, up.pages[0].title]);
+  for (const d of [90, 180, 270]) { const rec = await turn(first, [0], d); ok(rec.pages[0].title === 'A-201 — ROOF PLAN', 'a full name read on its side stays, turned ' + d + '°', rec.pages[0].title); }
 }
 
 // ---- a typed name and a page label still come first

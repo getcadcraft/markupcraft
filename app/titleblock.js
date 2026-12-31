@@ -81,12 +81,14 @@ export function readTitleBlock(items, viewport) {
 
 /**
  * The title block of a page that was turned in this app: read at the turn it came with (`at`), so turning a page does not rename
- * its sheet. A sheet that came lying on its side is read the way up its number stands. `viewAt(degrees)` → the viewport there.
+ * its sheet. A sheet that came lying on its side is read the way up its number stands, or most of its text when it has no number,
+ * unless a number or title read before would go. `viewAt(degrees)` → the viewport there.
  */
 export function readTurnedTitleBlock(items, viewAt, at) {
   const came = readTitleBlock(items, viewAt(at));
   if (came?.upright) return came;
-  return [90, 180, 270].map((d) => readTitleBlock(items, viewAt((at + d) % 360))).find((r) => r?.number && r.upright) || came;
+  const better = (r) => r?.upright && (r.number || !came?.number) && (r.title || !came?.title);
+  return [90, 180, 270].map((d) => readTitleBlock(items, viewAt((at + d) % 360))).find(better) || came;
 }
 
 function dist(l, a) { return Math.hypot(l.x - a.x, l.y - a.y); }
