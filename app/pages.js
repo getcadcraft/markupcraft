@@ -160,9 +160,10 @@ export async function extractPages(lib, bytes, indices) {
 /**
  * "1-3, 5, 8-" as typed (1-based, n pages) → { indices } or { error }. An end left out is the file's first or last page;
  * `closed` refuses that, for pages about to be deleted: "2-" may be a range not typed to its end, "-1" may mean the last page.
+ * A dash with spaces round it joins the two numbers beside it ("2 -4", "2 - 4" = "2-4"), unless one of them already belongs to another range.
  */
 export function parsePageList(text, n, { closed = false } = {}) {
-  const s = String(text || '').trim();
+  const s = String(text || '').trim().replace(/(^|[\s,;])(\d+)\s*([-–])\s*(\d+)(?=[\s,;]|$)/g, '$1$2$3$4');
   if (!s) return { error: t('pages.err.list_empty') };
   const out = [];
   for (const part of s.split(/[,;\s]+/).filter(Boolean)) {
