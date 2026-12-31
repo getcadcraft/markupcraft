@@ -119,6 +119,8 @@ section('near the edge, no room, and beside the page');
   ok(sameLook(t90, top) && inside(t90.rect, PAGE), 'moved in from the edge', t90.rect);
   const s = paste(top, { rot: 90, delta: [30, 0] })[0];
   ok(near(s.rect, t90.rect.map((v, i) => v + [30, 0][i % 2])), 'a step beside the copy counts from there', s.rect);
+  const corner = make(['image', { rect: [890, 900, 990, 990], img: PNG }]), run = [0, 24, 48].map((d) => paste(corner, { rot: 90, delta: [d, d] })[0].rect);
+  ok(inside(run[0], PAGE) && run.every((r, i) => near(r, run[0].map((v) => v + 24 * i))), 'pasted again and again in a corner of the page: no copy hides the last', run);
   const long = make(['text', { rect: [40, 300, 740, 321.6], text: 'A long note '.repeat(9).trim() }]);
   for (const rot of [90, 270]) {
     const m = paste(long, { rot, delta: [0, 0], page: [0, 0, 1000, 612] })[0], o = frame(rot, m.rect).o;
