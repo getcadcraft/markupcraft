@@ -465,7 +465,8 @@ export class Store {
   load(markups, calibrations = {}, sheetNames = {}, layers = [], columns = []) {
     for (const c of cleanColumns(columns)) if (!this.columns.some((x) => x.key === c.key || x.name === c.name)) this.columns.push(c);
     for (const l of Array.isArray(layers) ? layers : []) { const n = cleanLayerName(l?.name); if (n && !this.layers.has(n)) { const color = cleanLayerColor(l.color); this.layers.set(n, { hidden: !!l.hidden, locked: !!l.locked, ...(color ? { color } : {}) }); } }
-    const taken = this.#takenIds(), read = new Set();
+    const taken = this.#takenIds(this.markups), read = new Set();
+    for (const id of this.sharedGone) taken.add(id);
     for (const m of markups) {
       const id = m.id;
       if (taken.has(id) || read.has(id)) {
@@ -483,10 +484,10 @@ export class Store {
     this.emit('load');
   }
 
-  /** The ids in use: of the markups here, and of those that Undo, Redo or a live session can bring back. */
-  #takenIds() {
-    const ids = new Set([...this.markups.keys(), ...this.sharedGone]);
-    for (const step of [...this.undoStack, ...this.redoStack]) for (const o of step.ops) if (o.id && o.op !== 'rec') ids.add(o.id);
+  /** The ids in use among the markups or the records: of the ones here, and of those Undo or Redo can bring back. */
+  #takenIds(map) {
+    const ids = new Set(map.keys());
+    for (const step of [...this.undoStack, ...this.redoStack]) for (const o of step.ops) if (o.id && (o.op === 'rec') === (map === this.records)) ids.add(o.id);
     return ids;
   }
 
@@ -511,10 +512,12 @@ export class Store {
     this.emit('load');
   }
 
-  /** Records (cleaned by records.js) read from a file: not undoable. */
+  /** Records (cleaned by records.js) read from a file: not undoable. Returns the ones left out, whose id is in use here (a copy of their file is open). */
   loadRecords(list) {
-    for (const r of list) if (!this.records.has(r.id)) this.records.set(r.id, r);
+    const taken = this.#takenIds(this.records), left = [];
+    for (const r of list) if (taken.has(r.id)) left.push(r); else { taken.add(r.id); this.records.set(r.id, r); }
     this.emit('load');
+    return left;
   }
   /** The records people see (not removed), as a list. */
   liveRecords() { return [...this.records.values()].filter((r) => !r.removed); }

@@ -5,7 +5,7 @@
  * Two PDFs whose markups have the same ids (a saved copy of a file, a reviewer's copy of it) open side by side, and pages of a
  * copy go into the file it was made from: every markup stays on its own sheet and in its own file, and a file keeps the ids it
  * came with. Opening and saving (files-ui.js), the Pages commands (pages-ui.js), notes and private notes (notes-ui.js), a live
- * session (live.js) and the PDF itself (pdf-read.js, pdf-write.js) are the real modules; only the screen is stood in for.
+ * session (live.js), field records (field-ui.js) and the PDF itself (pdf-read.js, pdf-write.js) are the real modules; only the screen is stood in for.
  *   node bin/test-markupcraft-same-ids.mjs [--verbose]
  */
 import fs from 'node:fs';
@@ -23,6 +23,7 @@ const i18n = await imp('i18n.js');
 i18n.init({ locale: 'en', strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
 const { Store, makeMarkup, cleanReply, clone } = await imp('model.js');
 const { mountFiles } = await imp('files-ui.js'), { mountPages } = await imp('pages-ui.js'), { installNotes } = await imp('notes-ui.js');
+const { installField } = await imp('field-ui.js'), { makeRecord } = await imp('records.js');
 const { createLive } = await imp('live.js'), { extractPages } = await imp('pages.js');
 const docOptions = { standardFontDataUrl: path.join(TOOLS, 'pdfjs-dist/standard_fonts').replaceAll('\\', '/') + '/' };   // pdf.js wants the trailing "/", on Windows too
 globalThis.requestAnimationFrame = (f) => setTimeout(f, 0);   // the page waits a frame between its busy message and the work
@@ -63,6 +64,7 @@ function app({ keys = null } = {}) {
   };
   ST.notesUi = installNotes({ root: new Node('main'), store, view: {}, status: none, files: () => files, curSheet, sheetTitle: () => '', author: () => 'Ann', tname: (x) => x, clearSelection: none, storage: keys,
     dialog: async ({ body }) => { for (const n of body) if (n.tagName === 'INPUT') n.value = PASS; return { key: 'ok' }; } });
+  ST.fieldUi = installField({ root: new Node('main'), store, view: {}, find: () => null, status: none, curSheet, curKey: () => curSheet()?.page.key });
   const { openFiles, closeSet, saveFiles, bake } = mountFiles(ctx);
   const { pagesOp } = mountPages({ ...ctx, bake });
   const file = (name) => files.find((f) => f.name === name);
@@ -70,7 +72,7 @@ function app({ keys = null } = {}) {
   const unsealed = async () => { for (let i = 0; i < 500 && ST.notesUi.keychain.state === 'open' && files.some((f) => f.sealed?.length); i++) await new Promise((r) => setTimeout(r, 10)); await new Promise((r) => setTimeout(r, 20)); };
   const shape = (m) => [m.type, m.comment || m.text, JSON.stringify(m.pts || m.rect)].join(' ');
   return {
-    ST, store, files, asked, notes: ST.notesUi, closeSet,
+    ST, store, files, asked, notes: ST.notesUi, field: ST.fieldUi, closeSet,
     open: async (...list) => { await openFiles(list.map(([name, bytes]) => new File([bytes], name, { type: 'application/pdf' }))); if (asked.length) throw new Error(asked.join()); await unsealed(); },
     /** The markups on a file's own sheets, all kinds. */
     on: (name) => store.everything().filter((m) => m.sheet.startsWith(file(name).id + ':')),
@@ -250,6 +252,31 @@ a.sheet('x.pdf', 1);
 const regular = await (async () => { const b = await alone(sealed, { keys }); b.store.change('regular', (tx) => tx.update('mc-mine', { scope: null })); return b.save('x.pdf'); })();
 await a.insert(await extractPages(PDFLib, regular, [0]));
 ok(a.store.get('mc-mine')?.scope === 'private' && a.store.onSheet('f1:2').some((m) => m.text === 'Only for me'), 'a private note stays beside a copy of it that came in as a regular markup', a.on('x.pdf').map((m) => [m.id, m.sheet, m.scope]));
+
+section('Field records');
+a = await alone(first);
+a.store.change('rfi', (tx) => { tx.setRecord(makeRecord({ id: 'mc-rfi', type: 'rfi', sheet: 'f1:0', title: 'Hood clearance' })); tx.setRecord(makeRecord({ id: 'mc-log', type: 'log', sheet: 'f1:1', title: 'Tuesday' })); });
+const logged = await a.save('x.pdf');
+const recs = (x) => [...x.store.records.values()].map((r) => [r.id, r.title, r.sheet]).sort();
+a = app();
+await a.open(['plan.pdf', logged]);
+await a.open(['copy.pdf', logged]);
+ok(same(recs(a), [['mc-log', 'Tuesday', 'f1:1'], ['mc-rfi', 'Hood clearance', 'f1:0']]), 'the list has each record once, on the file opened first', recs(a));
+for (const name of ['plan.pdf', 'copy.pdf']) {
+  back = await alone(await a.save(name));
+  ok(same(recs(back), [['mc-log', 'Tuesday', 'f1:1'], ['mc-rfi', 'Hood clearance', 'f1:0']]), name + ' saved and reopened has its records', recs(back));
+}
+const state = a.field.stateFor(a.files[1]);
+ok(state.length === 2 && state.every((r) => Number.isInteger(r.sheet)), 'the recovery copy has them too', state);
+a.field.restore(a.files[1], state.slice(0, 1));
+ok(a.field.stateFor(a.files[1]).length === 1 && a.store.records.size === 2, 'and what it had is what comes back', a.field.stateFor(a.files[1]));
+a = app();
+await a.open(['plan.pdf', logged]);
+await a.open(['copy.pdf', logged]);
+a.sheet('copy.pdf', 0);
+await a.insert(blank);   // two sheets after the first
+back = await alone(await a.save('copy.pdf'));
+ok(same(recs(back), [['mc-log', 'Tuesday', 'f1:3'], ['mc-rfi', 'Hood clearance', 'f1:0']]), 'they move with their page', recs(back));
 
 section('A live session');
 a = app();

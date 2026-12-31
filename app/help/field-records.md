@@ -49,6 +49,8 @@ To bring two copies together, open one and choose {{ui:Merge}}, then pick the ot
 
 A merge is one undo step.
 
+With two copies of the same PDF open at once, the records both have are listed once, on the sheets of the copy you opened first. The other copy keeps its own, and they are saved with it. To join the two, open only one of them and merge the other into it.
+
 ## Limits
 
 - Records are not shared by TeamWork yet; use Merge.
