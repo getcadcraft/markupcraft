@@ -4,8 +4,8 @@
 /**
  * The words of a markup run along its own box on screen, as the saved PDF writes them: also when the view is turned, or the page
  * under it was (view.js paint). Every kind that carries words is drawn with the real shapes.js and view.js onto a canvas that only
- * notes what it is told, and held against the PDF's own text matrix (pdf-write.js). Notes that come in from a BCF file or from the
- * client's review read the way their sheet does.
+ * notes what it is told, and held against the PDF's own text matrix (pdf-write.js). The notes the app makes itself, from a BCF
+ * file, from the client's review and in the Tasks and Notes tabs, read the way their sheet does.
  *   node bin/test-markupcraft-turned-text.mjs [--verbose]
  */
 import fs from 'node:fs';
@@ -92,7 +92,7 @@ for (const rot of [0, 90, 180, 270]) {
   ok(said.length > 10 && said.every(([, T]) => near(T.slice(0, 4), [2, 0, 0, 2], 0)), 'a sheet that shows at ' + rot + ' and markups made on it', said.find(([, T]) => !near(T.slice(0, 4), [2, 0, 0, 2], 0)));
 }
 
-section('notes that come in read the way their sheet does');
+section('the notes the app makes itself read the way their sheet does');
 {
   const none = () => {}, store = new Store(), said = [];
   const sheets = [0, 90, 270].map((rotate, i) => ({ page: { key: 'f:' + i, index: i, title: 'A-10' + i, sheetNo: 'A-10' + i, view: [0, 0, W, H], width: W, height: H, rotate }, file: { name: 'set.pdf' } }));
@@ -110,8 +110,30 @@ section('notes that come in read the way their sheet does');
   await review.pull({ comments: async () => ({ comments: sheets.map((s, i) => ({ id: 'c' + i, sheet: s.page.sheetNo, body: 'Client says ' + i, author: 'Client', at: 1 })) }) }, { id: 'l' });
   const pulled = st2.all();
   ok(pulled.length === 3 && sheets.every((s) => pulled.find((m) => m.sheet === s.page.key)?.rot === s.page.rotate), 'the client\'s comments', pulled.map((m) => [m.sheet, m.rot]));
-  const badge = shapes({ ...pulled[1], punch: { no: 7 } }, env), words = drawn(badge, onScreen(90), 1, 1);
-  ok(words.length > 0 && words.every(([, T]) => near(T.slice(0, 4), [1, 0, 0, 1], 0)), 'so a punch number on one stands upright', words);
+  const level = (m, rot) => { const words = drawn(shapes({ ...m, punch: { no: 7 } }, env), onScreen(rot), 1, 1); return words.length > 0 && words.every(([, T]) => near(T.slice(0, 4), [1, 0, 0, 1], 0)); };
+  ok(level(pulled[1], 90), 'so a punch number on one stands upright');
+
+  // the Tasks and Notes tabs, on a stand-in page: the permit comments, the site progress and the HAZOP nodes from their files, and a decision
+  const parts = new Map(), clicks = [], node = () => ({ dataset: {}, append: none, remove: none, replaceChildren: none, setAttribute: none, addEventListener: none, click: none });
+  const part = (q) => { if (!parts.has(q)) parts.set(q, node()); return parts.get(q); };
+  let picker = null, open = null;
+  globalThis.document = { createElement: node };
+  const root = { ...node(), append: (n) => { picker = n; }, querySelector: part, querySelectorAll: () => [], addEventListener: (k, f) => clicks.push(f) };
+  const st3 = new Store(), press = (act) => { for (const f of clicks) f({ target: { closest: (q) => (q === '[data-act]' ? { dataset: { act } } : null) } }); };
+  (await imp('tasks-ui.js')).installActions({ root, store: st3, find: part, status: none, curSheet: () => open, sheetByKey: (k) => sheets.find((s) => s.page.key === k), getAuthor: () => 'T', refresh: none });
+  part('[data-hazop-scale]').value = '1';
+  const files = {
+    'permit-import': 'kind,where,rule,clause,required,found,source,comment,what to do\r\nfail,Stair 1,Riser height,,,,,Too high,Reduce it\r\n',
+    'progress-import': JSON.stringify([{ date: '2026-10-01', label: 'Flight 1', pct: 20 }]),
+    'hazop-import': JSON.stringify({ format: 'cadcraft-hazop-markers', version: 1, nodes: [{ id: '1', name: 'Feed', box: [10, 10, 60, 40] }] }),
+  };
+  for (const s of sheets) {
+    open = s;
+    for (const [act, words] of Object.entries(files)) { press(act); picker.files = [{ text: async () => words }]; await picker.onchange(); }
+    part('[data-decision-text]').value = 'Keep the door'; press('decision-save');
+    const here = st3.onSheet(s.page.key);
+    ok(here.length === 4 && here.every((m) => m.rot === s.page.rotate && level(m, s.page.rotate)), 'permit comment, site progress, HAZOP node and decision, on a sheet that shows at ' + s.page.rotate, here.map((m) => [m.subject, m.rot]));
+  }
 }
 
 console.log('\n' + (fail ? 'FAILED' : 'PASSED') + ': ' + pass + ' checks passed' + (fail ? ', ' + fail + ' failed' : ''));
