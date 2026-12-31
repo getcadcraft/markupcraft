@@ -24,16 +24,17 @@ export function mountPages(ctx) {
   ui.insertFile?.addEventListener('cancel', () => { const r = ST.insertPick; ST.insertPick = null; r?.(null); });
   const pickPdf = () => new Promise((done) => { ST.insertPick = done; ui.insertFile.click(); });
 
-  /** Ask for pages of `f` ("1-3, 5"); default the open sheet's page. → 0-based indices or null. */
+  /** Ask for pages of `f` ("1-3, 5"); default the open sheet's page. `danger`: they are deleted, so a range needs both its ends. → 0-based indices or null. */
   async function askPages(f, title, text, okLabel, danger = false) {
     const n = f.pages.length;
     const input = el('input', { type: 'text', className: 'mc-input', id: 'mc-dlg-pages', autocomplete: 'off', value: String((curSheet()?.page.index ?? 0) + 1) });
+    input.addEventListener('focus', () => input.select(), { once: true });   // typing replaces the number filled in: "2-" typed in front of a "1" would read 2-1
     let picked = null;
     const r = await dialog({
       title, text,
       body: [el('label', { className: 'mc-k', for: 'mc-dlg-pages' }, t('pages.ask.label', { n })), input, el('p', { className: 'mc-muted' }, t('pages.ask.hint', { name: f.name, n }))],
       buttons: [['cancel', t('dlg.cancel')], ['ok', okLabel, danger ? 'btn-plot btn-danger' : 'btn-plot']], submit: 'ok',
-      check: () => { const p = parsePageList(input.value, n); picked = p.indices || null; return p.error || ''; },
+      check: () => { const p = parsePageList(input.value, n, { closed: danger }); picked = p.indices || null; return p.error || ''; },
     });
     return r.key === 'ok' ? picked : null;
   }

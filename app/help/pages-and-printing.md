@@ -58,7 +58,7 @@ The pages you choose are copied into this file. The other PDF on your computer i
 ## Delete pages
 
 1. Choose {{ui:Pages}}, then {{ui:Delete pages…}}.
-2. Type the page numbers of this PDF, such as `3` or `2-4`. The open sheet's page is filled in.
+2. Type the page numbers of this PDF, such as `3` or `2-4`. A range needs both its first and its last page. The open sheet's page is filled in; what you type replaces it.
 3. Choose {{ui:Delete pages}}. If those pages hold markups, MarkupCraft says how many and asks again.
 
 A PDF keeps at least one page. To drop a whole file, close the set and open the files you still need.
@@ -70,5 +70,6 @@ Choose {{ui:Pages}}, then {{ui:Extract pages…}}, and type the pages. They down
 ## Good to know
 
 - **Undo stops at a page change.** {{key:Mod+Z}} undoes markups drawn after it, but not the page change itself or anything before it. The exception is replacing pages, which is one undo step (see above). Close without saving to start over from your original PDF.
+- When you type pages to print, extract or replace, a range can leave out one end: `4-` is page 4 to the last page, and `-3` is the first three pages. {{ui:Delete pages…}} asks for both ends.
 - Page numbers count the pages of one PDF, not the whole set. Moving a page keeps it inside its own file.
 - The changed pages are unsaved work: {{ui:Save}} downloads the reorganized copy, and leaving asks first.
