@@ -16,11 +16,12 @@
  *   insertBlank(lib, bytes, at, {size, labels, grid})  a blank page (default: the size and turn of the page before it;
  *                                                   grid {grid, metric} = a blank set's grid drawn on it, blank.js)
  *   extractPages(lib, bytes, indices)              a new PDF of those pages, in that order
- *   replacePages(lib, bytes, srcBytes, at, {indices, labels, keepMarkups, count})  FX.848: the run of `count` pages from `at` (default 1)
+ *   replacePages(lib, bytes, srcBytes, at, {indices, labels, keepMarkups, count, byPage})  FX.848: the run of `count` pages from `at` (default 1)
  *                                                   taken out and the chosen pages of another PDF (all, or `indices`) put in their
  *                                                   place (as many in as out: page for page; else the first old page's things go to the first new page) → { bytes, count, kept, sameFrame, freed }. The old pages' label, the bookmarks, links and named
  *                                                   destinations that pointed at the first old page now point at the first new page; the sheet name
- *                                                   and (same size) the scale go with it; `keepMarkups` carries the markup annotations over.
+ *                                                   and (same size) the scale go with it; `keepMarkups` carries the markup annotations over. `byPage` = {records, notes}
+ *                                                   with the new page numbers (pdf-write.js writeByPage), in place of the ones `bytes` has.
  *   pageFrames(lib, bytes) / sameFrame(a, b)       each page's visible box, turn and unit (for "do the sizes match?")
  *   order*(n, …)                                   the same operations on page numbers only: new index → old index
  *                                                   (null = inserted), so the page can say what goes where
@@ -32,6 +33,7 @@
  * gets its page number. Without `labels` the old ranges are removed (they would name the wrong pages).
  */
 
+import { writeByPage } from './pdf-write.js';
 import { t } from './i18n.js';
 import { drawGrid } from './blank.js';
 import { PRIVATE_TURN_KEY } from './pdf-write.js';
@@ -246,7 +248,7 @@ function dropUnreachable(lib, doc) {
   return gone.length;
 }
 
-export async function replacePages(lib, bytes, srcBytes, at, { indices = null, labels = null, keepMarkups = false, count = 1 } = {}) {
+export async function replacePages(lib, bytes, srcBytes, at, { indices = null, labels = null, keepMarkups = false, count = 1, byPage = null } = {}) {
   const { PDFName, PDFDict, PDFArray, PDFRef } = lib;
   const N = (s) => PDFName.of(s);
   const doc = await load(lib, bytes);
@@ -303,6 +305,7 @@ export async function replacePages(lib, bytes, srcBytes, at, { indices = null, l
   for (const [o, w] of pairs) retarget(lib, doc, olds[o].ref, copies[w].ref);
   for (let k = run - 1; k >= 0; k--) doc.removePage(at + copies.length + k);
   relabel(lib, doc, labels, orderReplace(n, at, run, copies.length));
+  if (byPage) writeByPage(lib, doc, byPage);
   const freed = dropUnreachable(lib, doc);
   return { bytes: await save(doc), count: copies.length, kept, sameFrame: match.every(Boolean), freed };
 }

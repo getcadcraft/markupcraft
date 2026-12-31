@@ -16,7 +16,7 @@
  * saved PDF holds no private notes at all, not even sealed: only a random `uid` naming them, and the host files the sealed blobs in the project.
  * `file.storeBlobs` = what the store holds that this person cannot open; blobs that arrived inside a PDF move to the store once opened and saved.
  *
- *   installNotes(o) → { takeFiled(), adopt(file), packFor(file, remap), stateFor(file), restore(file, st), ready, keychain, toggle(on?), setScope(list, scope),
+ *   installNotes(o) → { takeFiled(), adopt(file), packFor(file, remap, opts), stateFor(file), restore(file, st), ready, keychain, toggle(on?), setScope(list, scope),
  *                       scopeControl(list), paintTags(ctx), showBoard(), placeSnapshot(clip), lock(), sync() }
  */
 import { typedValue } from './units.js';
@@ -49,13 +49,16 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
     }
     return { notes, blob: mine.length ? await keychain.sealPayload({ writer: author() || '', markups: mine }) : null };
   }
-  /** What a file saves. `persist` (a real save or page operation): with a host store, private notes go there and the PDF gets only their uid. Otherwise they stay with the file. `ids`: the ids they are written under (model.js idsInFile). */
-  async function packFor(f, remap = null, { persist = true, ids } = {}) {
+  /** What a file saves. `persist` (a real save or page operation): with a host store, private notes go there and the PDF gets only their uid. Otherwise they stay with the file. `ids`: the ids they are written under (model.js idsInFile).
+   * `hold` (a step Undo can take back): nothing goes to the host store until the file is saved, so what it keeps never differs from the PDF on
+   * disk; the blobs for it come back as `stored`, and are the `storeBlobs` of the file read back from this copy (pages-ui.js replaceFile). */
+  async function packFor(f, remap = null, { persist = true, hold = false, ids } = {}) {
     const { notes, blob } = await sealMine(f, remap, ids);
     const hs = hostStore();
     if (hs && persist) {
       const stored = [...(f.storeBlobs || []), ...(blob ? [blob] : [])];
       if (stored.length && !f.notesUid) f.notesUid = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+      if (hold) return { notes, sealed: [...(f.sealed || [])], uid: stored.length ? f.notesUid : null, stored };
       if (f.notesUid) await hs.write(f.notesUid, stored);
       if (stored.length) filed = true;
       return { notes, sealed: [...(f.sealed || [])], uid: stored.length ? f.notesUid : null };
@@ -86,6 +89,7 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
     };
     f.sealed = await openAll(f.sealed);
     if (f.storeBlobs) f.storeBlobs = await openAll(f.storeBlobs);
+    if (!files().includes(f)) return 0;   // read back once more meanwhile (Undo, then Redo at once): its page numbers are not the ones on screen any more
     // what is on the file's sheets by now (another reading may have been quicker) is not brought in twice; another file's markup with the same id is no reason to leave a note out
     const here = new Set(store.everything().filter((m) => m.sheet.startsWith(f.id + ':')).flatMap((m) => [m.id, store.fileIds.get(m.id)]));
     const fresh = [...add.values()].filter((m) => !here.has(m.id));
