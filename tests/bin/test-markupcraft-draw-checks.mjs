@@ -5,6 +5,7 @@
  * area, and a Highlight press with no stroke cannot be seen (a highlighter's ends are square), so neither is added. The
  * tools that share the code (Polygon, Polyline, Free cloud, a space, a cut-out, the Pen's dot) are as they were, what is
  * already in a file still opens, and the line that says a shape needs more points reads right for every tool.
+ * A double-click finishes an outline at its first press: the second press adds no corner of its own.
  * No browser here: the app's pointer and drawing modules run on a stand-in page that sends the events in a browser's order.
  * Run: node bin/test-markupcraft-draw-checks.mjs
  */
@@ -66,10 +67,10 @@ const SQUARE = [[100, 100], [400, 100], [400, 400], [100, 400]];
 
 /** The app with one tool chosen; z is the zoom (screen pixels to a sheet point). */
 function app(tool, z = 1) {
-  const over = element('canvas'), added = [], said = [], spaces = [], changes = [];
+  const over = element('canvas'), added = [], said = [], spaces = [], changes = [], cuts = [];
   const ST = { tool, sel: new Set(), editing: null, pending: null, drag: null };
   const view = { page: {}, z, seenRotate: 0, toUser: (x, y) => [x / z, y / z], invalidate() {} };
-  const store = { get: (id) => (id === 'A1' ? { id: 'A1', type: 'area', pts: SQUARE, holes: [] } : null), change: (label) => { changes.push(label); }, calibrations: new Map() };
+  const store = { get: (id) => (id === 'A1' ? { id: 'A1', type: 'area', pts: SQUARE, holes: [] } : null), change: (label, make) => { changes.push(label); make({ update: (id, to) => cuts.push(to.holes[to.holes.length - 1]) }); }, calibrations: new Map() };
   const none = () => {};
   const shared = {
     ST, view, store, cmp: {}, ui: {}, settings: {}, envOf: () => ({ cal: null }), pickable: () => [], tolerance: () => 4, status: (s) => said.push(s), setTool: none, updateCursor: none,
@@ -91,7 +92,7 @@ function app(tool, z = 1) {
     for (const p of pts.slice(1)) over.fire('pointermove', at(p[0], p[1], more));
     over.fire('pointerup', at(pts[pts.length - 1][0], pts[pts.length - 1][1], more));
   };
-  return { ST, over, added, said, spaces, changes, draw, click, dbl, tap, stroke, last: () => said[said.length - 1] };
+  return { ST, over, added, said, spaces, changes, cuts, draw, click, dbl, tap, stroke, last: () => said[said.length - 1] };
 }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -153,6 +154,80 @@ for (const tool of ['polygon', 'cloud', 'polyline']) {
   cut.ST.cutFor = 'A1';
   cut.click(150, 200); cut.click(250, 200); cut.dbl(350, 200);
   ok(cut.changes.length === 0 && cut.added.length === 0 && cut.last() === t('hole.err.points'), 'a cut-out with no area: refused with the cut-out\'s own words, as before', cut.last());
+}
+
+// ---- a double-click finishes an outline and adds no corner of its own: the same corners as one click and Enter ----
+{
+  const SHIFT = { shiftKey: true };
+  const OUT = [[100, 100], [300, 110, SHIFT], [290, 330, SHIFT]], LAST = [130, 290];   // with Shift the last corner lands well away from the pointer
+  /** Click the corners of OUT, then the last one at LAST with `more` held; `finish` ends it. z: the zoom. */
+  const outline = (tool, z, more, finish, setup = () => {}) => {
+    const a = app(tool, z);
+    setup(a);
+    for (const [x, y, m] of OUT) a.click(x, y, m);
+    a.over.fire('pointermove', { pointerType: 'mouse', pointerId: 1, clientX: LAST[0], clientY: LAST[1], ...more });
+    a.click(...LAST, more);
+    finish(a);
+    return a;
+  };
+  /** The rest of a double-click: the second press, dx and dy pixels from the first, and the browser's dblclick. */
+  const second = (dx, dy, more) => (a) => { a.click(LAST[0] + dx, LAST[1] + dy, more); a.over.fire('dblclick', { button: 0, clientX: LAST[0] + dx, clientY: LAST[1] + dy, ...more }); };
+  const enter = (a) => a.draw.finishPoly();
+  for (const tool of ['area', 'polygon', 'cloud', 'polyline']) for (const z of [0.25, 1, 16]) {
+    const said = (what) => tool + ' at zoom ' + z + ': ' + what;
+    const snapped = outline(tool, z, SHIFT, enter).added[0].pts, plain = outline(tool, z, {}, enter).added[0].pts;
+    ok(snapped.length === 4 && plain.length === 4, said('click and Enter give the four corners'), { snapped, plain });
+    for (const [what, more, then, want] of [
+      ['with Shift, a double-click', SHIFT, second(0, 0, SHIFT), snapped],
+      ['with Shift, a double-click that slips by three pixels', SHIFT, second(2, -2, SHIFT), snapped],
+      ['Shift let go between the two presses', SHIFT, second(0, 0, {}), snapped],
+      ['Shift pressed between the two presses', {}, second(1, 2, SHIFT), plain],
+      ['without Shift, a double-click', {}, second(0, 0, {}), plain],
+      ['without Shift, a double-click that slips by three pixels', {}, second(-2, 2, {}), plain],
+    ]) {
+      const a = outline(tool, z, more, then);
+      ok(a.added.length === 1 && a.ST.pending === null && same(a.added[0].pts, want), said(what + ' gives the same corners'), a.added[0]?.pts);
+    }
+  }
+  const sp = outline('polygon', 1, SHIFT, second(0, 0, SHIFT), (a) => { a.ST.spaceDraw = true; });
+  ok(sp.spaces.length === 1 && sp.spaces[0].length === 4 && sp.added.length === 0, 'a space: the four corners, no stray one', sp.spaces);
+  const cut = app('area');
+  cut.ST.cutFor = 'A1';
+  cut.click(150, 150); cut.click(250, 160, SHIFT); cut.dbl(240, 260, SHIFT);
+  ok(cut.changes.length === 1 && cut.cuts[0].length === 3, 'a cut-out: its three corners, no stray one', cut.cuts);
+
+  // corners a person really placed stay, however close together they are
+  const near = (finish) => { const a = app('polygon'); a.click(100, 100); a.click(300, 100); a.click(303, 100); finish(a); return a.added[0]?.pts; };
+  const NEAR = [[100, 100], [300, 100], [303, 100], [200, 300]];
+  ok(same(near((a) => a.dbl(200, 300)), NEAR), 'two corners three pixels apart, each a click of its own: both stay after a double-click elsewhere');
+  ok(same(near((a) => { a.click(200, 300); a.draw.finishPoly(); }), NEAR), 'and with Enter');
+  const right = (a) => a.over.fire('pointerdown', { pointerType: 'mouse', pointerId: 1, button: 2, detail: 0, clientX: 210, clientY: 310 });
+  ok(same(near((a) => { a.click(200, 300); right(a); }), NEAR), 'and with the right button');
+  ok(same(near(right), NEAR.slice(0, 3)) && same(near((a) => a.draw.finishPoly()), NEAR.slice(0, 3)), 'also when they are the last two');
+
+  // only the second press of the double-click itself is left out
+  const pan = app('polygon');
+  pan.click(100, 100); pan.click(300, 100); pan.click(200, 300);
+  pan.ST.spaceDown = true; pan.dbl(500, 500);
+  ok(same(pan.added[0]?.pts, [[100, 100], [300, 100], [200, 300]]), 'a double-click that moved the view (Space held) takes no corner away', pan.added);
+  const typed = app('polygon');   // a length typed between two quick presses places a corner too
+  typed.click(100, 100); typed.click(300, 100); typed.click(300, 200);
+  typed.ST.pending.pts[3] = [250, 200]; typed.ST.pending.pts.push([250, 200]);
+  typed.click(200, 200); typed.over.fire('dblclick', { button: 0, clientX: 200, clientY: 200 });
+  ok(same(typed.added[0]?.pts, [[100, 100], [300, 100], [300, 200], [250, 200], [200, 200]]), 'a corner clicked after a typed one stays', typed.added);
+  const back = app('polygon');   // Backspace takes the first press's corner back: the second press's corner is the only one
+  back.click(100, 100); back.click(300, 100); back.click(200, 300);
+  back.click(150, 300); back.ST.pending.pts.splice(back.ST.pending.pts.length - 2, 1);
+  back.click(151, 300); back.over.fire('dblclick', { button: 0, clientX: 151, clientY: 300 });
+  ok(same(back.added[0]?.pts, [[100, 100], [300, 100], [200, 300], [151, 300]]), 'and so does one clicked after Backspace', back.added);
+
+  const spot = app('polyline');   // a double-click on empty paper starts and ends an outline: one point is no line
+  spot.click(100, 100); spot.click(103, 101); spot.over.fire('dblclick', { button: 0, clientX: 103, clientY: 101 });
+  ok(spot.added.length === 0 && spot.ST.pending === null && spot.last() === t('poly.need', { type: tlow('polyline'), n: 2 }), 'Polyline, one double-click that slips: no tiny line, told that it needs two', spot.added);
+  const touch = app('area');
+  touch.tap(100, 100); touch.tap(300, 100); touch.tap(200, 300); touch.tap(212, 305);
+  touch.over.fire('dblclick', { button: 0, clientX: 212, clientY: 305 });
+  ok(touch.added.length === 1 && same(touch.added[0].pts, [[100, 100], [300, 100], [200, 300]]), 'touch: a double-tap finishes at its first tap, as before', touch.added);
 }
 
 // ---- Highlight: a press with no stroke adds nothing; the Pen's press is still a dot ----
