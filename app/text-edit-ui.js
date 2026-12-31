@@ -8,18 +8,18 @@ import { clone } from './model.js';
 import { t } from './i18n.js';
 import { SCREEN_FONT } from './font.js';
 import { CSS_FAMILY } from './font-faces.js';
-import { isBox, wordsBox, keepOnSheet, grownBox } from './text-fit.js';
+import { isBox, wordsBox, keepOnSheet, grownBox, besideBox } from './text-fit.js';
 
 export function mountTextEdit(ctx) {
   const { ST, ui, store, view, status, commitNew, tabTo, refreshAll } = ctx;
 
   // ---- text editing (a textarea over the markup) ----
-  // `placed`: where the person put a new one, when that is not the whole box (a click: the box round it is the app's)
+  // `placed`: where the person put a new one, when that is not the whole box (a click: the box round it is the app's); `rect`: the box before anything is typed
   function startEdit(m, isNew = false, placed = null) {
     commitEdit();
     const field = m.type === 'note' ? 'comment' : m.type === 'stamp' ? null : 'text';
     if (!field) { tabTo('props'); return; }
-    ST.editing = { m: clone(m), isNew, field, placed: placed || (!isNew && isBox(m) ? wordsBox(m) : m.rect) };
+    ST.editing = { m: clone(m), isNew, field, rect: m.rect, placed: placed || (!isNew && isBox(m) ? wordsBox(m) : m.rect) };
     if (!isNew) { view.hidden = new Set([m.id]); }
     const ta = ui.edit;
     ta.value = m[field] || '';
@@ -82,7 +82,14 @@ export function mountTextEdit(ctx) {
     let said = '';
     const page = view.page?.key === ed.m.sheet ? view.page.view : null;
     const note = ed.m.scope || (ed.isNew && store.defaultScope);   // drawn past the sheet's edge too: nothing of it is cut
-    if (value && page && !note && isBox(ed.m)) {   // the box grew down as it was typed in: back onto the sheet if the words went past an edge
+    const had = { ...ed.m, rect: ed.rect };
+    if (!note && store.notesShown && store.offPage?.(had)) {   // wholly on the pasteboard it is a note (with the notes hidden, its words would go out of sight as they are finished)
+      if (!store.offPage({ ...ed.m })) {   // the box grew onto the sheet as it was typed in
+        const { rect, moved } = besideBox(had, value, store.offPage);
+        ed.m.rect = rect;
+        said = moved ? t('edit.moved_beside') : '';
+      }
+    } else if (value && page && !note && isBox(ed.m)) {   // the box grew down as it was typed in: back onto the sheet if the words went past an edge
       const { rect, moved, off } = keepOnSheet({ ...ed.m, text: value }, ed.placed, page);
       ed.m.rect = rect;
       said = off ? t('edit.off_sheet') : moved ? t('edit.moved') : '';

@@ -24,7 +24,7 @@ globalThis.window = { markupcraft: {} };
 const i18n = await load('i18n.js');
 i18n.init({ locale: 'en', strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
 const { t } = i18n;
-const { makeMarkup, defaultStyle, Store, clone } = await load('model.js');
+const { makeMarkup, defaultStyle, Store, clone, roughBox } = await load('model.js');
 const { shapes, placeText } = await load('shapes.js');
 const { mountDraw } = await load('draw-ui.js');
 const { mountTextEdit } = await load('text-edit-ui.js');
@@ -46,6 +46,7 @@ function app({ page = PAGE, rot = 0 } = {}) {
   const ST = { tool: 'text', sel: new Set(), editing: null };
   const view = { page: { key: 'f:0', view: page }, z: 1, seenRotate: rot, toUser: (x, y) => [x, y], toScreen: (q) => q, invalidate() {}, color: (c) => c };
   const none = () => {};
+  store.offPage = (m) => { const b = roughBox(m); return b[2] < page[0] || b[0] > page[2] || b[3] < page[1] || b[1] > page[3]; };   // the app's own rule: wholly on the pasteboard, it counts as a note
   const shared = { ST, view, store, status: (s) => said.push(s), refreshAll: none, commitNew: (m) => store.change('add', (tx) => tx.add(m)), tlow: (s) => s };
   const text = mountTextEdit({ ...shared, ui: { edit, over }, tabTo: none });
   const draw = mountDraw({
@@ -236,6 +237,94 @@ for (const [tool, words] of [['callout', LONG], ['lengthnote', '12 ft 6 in to fa
   a.edit.value = 'a note';
   const { m } = a.finish();
   ok(m.type === 'note' && m.comment === 'a note' && near(m.pts[0][1], 14), 'a note stays where it was placed', m.pts);
+}
+
+// ---- on the pasteboard a text is a note, which never prints: typed longer it does not grow onto the sheet, where it would be a regular markup ----
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const tall = (r) => r[3] - r[1], wide = (r) => r[2] - r[0];
+// [where, its turn, the click, the edge of the box that keeps its place]: "down" is the text's own, so turned it is another edge of the sheet that is at risk
+for (const [name, rot, at, edge] of [['above the sheet', 0, [200, 640], 1], ['turned 90, left of it', 90, [-30, 200], 2], ['turned 180, below it', 180, [400, -30], 3], ['turned 270, right of it', 270, [822, 500], 0]]) {
+  const a = app({ rot });
+  a.finishBox(at, null);
+  const from = a.ST.editing.m.rect;
+  a.type(LONG);
+  const grown = a.ST.editing.m, reached = !a.store.offPage({ ...grown });
+  const { m, said } = a.finish();
+  ok(reached && !a.store.isShared(m) && m.text === LONG, 'a text typed ' + name + ' stays a note', { reached, rect: m.rect });
+  ok(m.rect[edge] === from[edge] && near(tall(m.rect), tall(grown.rect)) && near(wide(m.rect), wide(grown.rect)), name + ': its box has the room its words need, away from the sheet', [from, m.rect]);
+  ok(lines(m).every((l) => l.x < 0 || l.x > 792 || l.y < 0 || l.y > 612), name + ': no line of it is on the sheet');
+  ok(said === t('edit.moved_beside'), name + ': the status line says it was moved', said);
+  a.store.undo();
+  ok(a.store.markups.size === 0, name + ': one undo step takes it away');
+}
+for (const [name, rot, at] of [['left', 0, [-240, 500]], ['right', 0, [820, 500]], ['below', 0, [200, -40]], ['above, with room for it,', 0, [200, 900]], ['turned 90, below', 90, [100, -300]], ['turned 90, right', 90, [820, 200]]]) {
+  const a = app({ rot });
+  a.finishBox(at, null);
+  a.type(LONG);
+  const grown = a.ST.editing.m.rect, { m, said } = a.finish();
+  ok(same(m.rect, grown) && !a.store.isShared(m) && said === '', name + ' of the sheet the box grows down as before', { rect: m.rect, said });
+}
+{
+  // a text that is there, made longer
+  const a = app(), put = (geom) => a.store.change('add', (tx) => tx.add(makeMarkup({ sheet: 'f:0', type: 'text', style: defaultStyle('text'), text: 'Short', ...geom })));
+  const had = put({ rect: [200, 640, 409, 661.6] }), steps = a.store.undoStack.length;
+  a.startEdit(a.store.get(had.id));
+  a.type(LONG);
+  a.edit.fire('keydown', { key: 'Escape' });
+  ok(same(a.store.get(had.id), had) && a.store.undoStack.length === steps, 'Escape gives back the box and the words');
+  a.startEdit(a.store.get(had.id));
+  a.type(LONG);
+  let r = a.finish();
+  ok(!a.store.isShared(r.m) && r.m.rect[1] === 640 && tall(r.m.rect) > 100 && r.m.text === LONG && r.said === t('edit.moved_beside'), 'made longer later, it stays a note too', r);
+  ok(a.store.undoStack.length === steps + 1, 'one undo step', a.store.undoStack.length - steps);
+  a.store.undo();
+  ok(same(a.store.get(had.id).rect, had.rect) && a.store.get(had.id).text === 'Short', 'which gives back its place and words');
+  a.startEdit(a.store.get(had.id));
+  a.type(LONG);
+  a.type('Shorter');
+  r = a.finish();
+  ok(same(r.m.rect, had.rect) && r.m.text === 'Shorter' && r.said === '', 'a long text taken back to a short one before it is finished: the box is as it was', r);
+  a.startEdit(a.store.get(had.id));
+  a.type(LONG);
+  a.type('');
+  r = a.finish();
+  ok(same(r.m.rect, had.rect) && r.m.text === '', 'and so it is with every word taken away', r);
+  // from an older file: a long text in a box of one line
+  const old = put({ rect: [200, 640, 409, 661.6], text: LONG }), before = JSON.stringify(old);
+  a.startEdit(a.store.get(old.id));
+  a.finish();
+  ok(JSON.stringify(a.store.get(old.id)) === before, 'opened and closed, an older text keeps its box');
+}
+{
+  // a callout: up only when that does not cover what it points at; with its tip on the sheet it is not beside it
+  const a = app(), put = (geom) => a.store.change('add', (tx) => tx.add(makeMarkup({ sheet: 'f:0', type: 'callout', style: defaultStyle('callout'), rect: [205, 640, 395, 664.4], text: 'Short', ...geom })));
+  const long = (m) => { a.startEdit(a.store.get(m.id)); a.type(LONG); a.finish(); return { m: a.store.get(m.id), said: a.said.at(-1) }; };
+  const free = put({ pts: [[500, 700], [420, 652]] }), under = put({ pts: [[300, 700], [300, 680]] }), tip = put({ pts: [[300, 580], [300, 620]] });
+  let r = long(free);
+  ok(!a.store.isShared(r.m) && r.m.rect[1] === 640 && same(r.m.pts, free.pts) && r.said === t('edit.moved_beside'), 'a callout on the pasteboard stays a note', r);
+  r = long(under);
+  ok(!a.store.isShared(r.m) && same(r.m.rect, under.rect) && r.m.text === LONG, 'right under what it points at, it keeps its box and its words, and is still a note', r);
+  r = long(tip);
+  ok(a.store.isShared(r.m) && near(r.m.rect[3], 664.4) && tall(r.m.rect) > 100, 'a callout that points at the sheet grows down as before', r);
+}
+{
+  // the editor grows a shape as well, but its words are not drawn: it keeps its size rather than move
+  const a = app(), rect = a.store.change('add', (tx) => tx.add(makeMarkup({ sheet: 'f:0', type: 'rect', style: defaultStyle('rect'), rect: [200, 640, 300, 660] })));
+  a.startEdit(a.store.get(rect.id));
+  a.type(LONG);
+  const { m } = a.finish();
+  ok(same(m.rect, rect.rect) && m.text === LONG && !a.store.isShared(m), 'a shape on the pasteboard is not moved, and does not grow onto the sheet', m.rect);
+}
+{
+  // left alone: what is a note anyway, and a text typed while the notes are hidden
+  for (const [name, set] of [['a new note', (s) => { s.defaultScope = 'note'; }], ['a new private note', (s) => { s.defaultScope = 'private'; }], ['a text typed with the notes hidden', (s) => { s.notesShown = false; }]]) {
+    const a = app();
+    set(a.store);
+    a.finishBox([200, 640], null);
+    a.type(LONG);
+    const grown = a.ST.editing.m.rect, { m } = a.finish();
+    ok(same(m.rect, grown), name + ' above the sheet grows down as before', m.rect);
+  }
 }
 
 ok(!i18n.missing().length, 'every word it says is in the language file', i18n.missing());

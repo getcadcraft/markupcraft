@@ -147,7 +147,10 @@ for (const [name, geom, says] of [
 {
   // above the sheet the box would grow onto it; there the text would stop being a note, and would be printed
   const a = app(), had = a.add('text', { rect: [200, 640, 409, 661.6], text: 'Short' }), { m, said } = a.type(had, LONG);
-  ok(!a.store.isShared(had) && !a.store.isShared(m) && m.text === LONG && same(m.rect, had.rect) && said === '', 'a text on the pasteboard above the sheet stays a note, however long it gets', { rect: m.rect, said });
+  ok(!a.store.isShared(had) && !a.store.isShared(m) && m.text === LONG && m.rect[1] === 640 && m.rect[3] > 740 && said === t('edit.moved_beside'), 'a text on the pasteboard above the sheet stays a note, however long it gets: its box grows up', { rect: m.rect, said });
+  a.store.undo();
+  ok(same(a.store.get(had.id).rect, had.rect) && a.store.get(had.id).text === 'Short', 'undo gives back its place and words');
+  ok(same(a.onSheet(had, LONG).m.rect, m.rect), 'the box is where typing the same on the sheet puts it', a.store.get(had.id).rect);
   const up = a.add('text', { rect: [200, 900, 409, 921.6], text: 'Short' }), r = a.type(up, LONG);
   ok(!a.store.isShared(r.m) && near(r.m.rect[3], 921.6) && r.m.rect[1] < 850 && r.said === '', 'with room for it there, its box grows', r);
 }
