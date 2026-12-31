@@ -207,6 +207,23 @@ for (const [tool, words] of [['callout', LONG], ['lengthnote', '12 ft 6 in to fa
   ok(near(r.m.rect[3], 59) && r.m.text === LONG + ' More.' && r.said === t('edit.off_sheet'), 'changed, it keeps its place and the status line says it is off the sheet', r);
 }
 {
+  // a callout whose box was put right under what it points at
+  const a = app();
+  const had = a.store.change('add', (tx) => tx.add(makeMarkup({ sheet: 'f:0', type: 'callout', style: defaultStyle('callout'), pts: [[300, 90], [300, 70]], rect: [205, 30, 395, 54.4], text: 'Short' })));
+  a.startEdit(a.store.get(had.id));
+  a.type(LONG);
+  const { m, said } = a.finish();
+  ok(near(m.rect[3], 54.4) && m.text === LONG && said === t('edit.off_sheet'), 'a callout is not moved over what it points at; the status line says that part of it is off the sheet', { rect: m.rect, said });
+}
+{
+  // only the empty bottom of a dragged box hangs over the edge: none of the words are off the sheet
+  const a = app();
+  a.finishBox([200, 80], [420, -30]);
+  a.type('OK');
+  const { m, said } = a.finish();
+  ok(near(m.rect[1], -30) && near(m.rect[3], 80) && said === '', 'a short text in a box drawn across the edge: nothing to say', { rect: m.rect, said });
+}
+{
   // the editor also opens on a shape, which has no words on the sheet, and on a note
   const a = app();
   const rect = a.store.change('add', (tx) => tx.add(makeMarkup({ sheet: 'f:0', type: 'rect', style: defaultStyle('rect'), rect: [200, -30, 300, 50] })));

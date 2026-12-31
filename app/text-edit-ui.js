@@ -12,11 +12,11 @@ import { frame as textFrame, shapes } from './shapes.js';
 
 const isBox = (m) => m.type === 'text' || m.type === 'callout';
 
-/** What the words of a text box or callout take up on the sheet, as drawn. The empty end of a wide box is not counted: it may hang over the edge. */
-function wordsBox(m) {
+/** What the words of a text box or callout take up on the sheet, as drawn. The empty end of a wide box is not counted: it may hang over the edge. `bare`: nor is its empty bottom. */
+function wordsBox(m, bare = false) {
   const it = shapes(m).find((x) => x.k === 'text'), f = textFrame(it.rot, it.box);
   const w = Math.min(f.W, 2 * it.pad + it.lines.reduce((a, l) => Math.max(a, textWidth(l, it.size, it.bold, it.face, it.italic)), 0));
-  const h = Math.max(f.H, 2 * it.pad + it.size * (1 + (it.lines.length - 1) * it.lh));
+  const h = Math.max(bare ? 0 : f.H, 2 * it.pad + it.size * (1 + (it.lines.length - 1) * it.lh));
   const far = [0, 1].map((i) => f.o[i] + f.u[i] * w + f.v[i] * h);
   return [Math.min(f.o[0], far[0]), Math.min(f.o[1], far[1]), Math.max(f.o[0], far[0]), Math.max(f.o[1], far[1])];
 }
@@ -27,7 +27,7 @@ function wordsBox(m) {
  * nothing of it is cut), and it is not moved back from an edge it was placed across. Half a point is no crossing: a saved file rounds.
  */
 function keepOnSheet(m, placed, page) {
-  const words = wordsBox(m), down = textFrame(m.rot || 0, m.rect).v, rect = [...m.rect];
+  const words = wordsBox(m), bare = wordsBox(m, true), down = textFrame(m.rot || 0, m.rect).v, rect = [...m.rect];
   const beside = (b) => [0, 1].some((i) => b[i] > page[i + 2] || b[i + 2] < page[i]);
   if (beside(placed)) return { rect, off: !beside(roughBox(m)) };
   let off = false;
@@ -35,9 +35,10 @@ function keepOnSheet(m, placed, page) {
     const lo = page[i], hi = page[i + 2], under = lo - words[i], over = words[i + 2] - hi;
     if (under <= 0.5 && over <= 0.5) continue;
     const fits = words[i + 2] - words[i] <= hi - lo && placed[i] >= lo - 0.5 && placed[i + 2] <= hi + 0.5;
-    // a callout moves only up or down as it reads: sideways its box would cover what it points at
-    if (!fits || (m.type === 'callout' && !down[i])) { off = true; continue; }
-    const by = under > 0 ? under : -over;
+    const by = under > 0 ? under : -over, tip = m.type === 'callout' && m.pts?.[0], j = 1 - i;
+    // a callout moves only up or down as it reads, and never over what it points at (its box may be right above or below that)
+    const covers = tip && (!down[i] || (tip[j] >= rect[j] && tip[j] <= rect[j + 2] && tip[i] >= words[i] + by && tip[i] <= words[i + 2] + by));
+    if (!fits || covers) { off ||= bare[i] < lo - 0.5 || bare[i + 2] > hi + 0.5; continue; }
     rect[i] += by; rect[i + 2] += by;
   }
   return { rect, off };

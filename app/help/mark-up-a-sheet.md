@@ -46,7 +46,7 @@ After it is drawn, select it to move the box, drag the leader's tip or its bend 
 2. Click where the text starts (you get a box of a sensible width), or drag a box of the size you want.
 3. Type, then click outside or press {{key:Mod+Enter}}.
 
-The box grows downward as the lines wrap. If the text runs past the edge of the sheet, it is moved back onto the sheet when you finish; a callout is moved up or down only. If the text still does not fit, nothing you typed is lost, and the status bar says that part of it is off the sheet. Notes, and text you place beside the sheet on [the pasteboard](topic:notes-and-pasteboard), stay where you put them.
+The box grows downward as the lines wrap. If the text runs past the edge of the sheet, it is moved back onto the sheet when you finish; a callout is moved up or down only, and never over what it points at. If the text still does not fit, nothing you typed is lost, and the status bar says that part of it is off the sheet. Notes, and text you place beside the sheet on [the pasteboard](topic:notes-and-pasteboard), stay where you put them.
 
 Text has no border by default. To give it one, raise {{ui:Line width}} in {{ui:Properties}}. To give it a background, tick {{ui:Fill}}.
 
