@@ -81,7 +81,7 @@ MarkupCraft is in development. This is what the current build does **not** do, s
 
 | Not built yet | Do this today |
 |---|---|
-| Moving the status bar in the {{ui:CadCraft classic}} interface style | The side panels and the toolbar do move: their ⋯ menu has {{ui:Move to a new window}}. In an interface style such as {{ui:Duncan}} the status bar has that menu too. See [Arrange the panels](common:arrange-panels). |
+| Moving the status bar, or the tools of the {{ui:PDF review}} and {{ui:Ribbon}} menu styles, in the {{ui:CadCraft classic}} interface style | The side panels and MarkupCraft's own toolbar do move: their ⋯ menu has {{ui:Move to a new window}}. In an interface style such as {{ui:Duncan}} the tool rows and the status bar have that menu too. See [Arrange the panels](common:arrange-panels). |
 
 ## Platforms
 
