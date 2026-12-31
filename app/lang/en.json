@@ -906,6 +906,7 @@
   "pages.err.list_empty": "Type the pages, such as 1-3, 5.",
   "pages.err.list_bad": "“{part}” is not a page or a range of pages. Type them like 1-3, 5.",
   "pages.err.list_range": "“{part}” is outside the file’s pages (1 to {n}).",
+  "pages.err.list_open": "“{part}” gives only one end of a range. To delete a range, type its first and last page, such as 1-3. This file has pages 1 to {n}.",
   "tool.print": "Print",
   "tool.print.title": "Print the sheets with their markups (Ctrl+P)",
   "pages.menu": "Pages",
