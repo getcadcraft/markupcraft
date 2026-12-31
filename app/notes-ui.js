@@ -70,8 +70,6 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
     const hs = hostStore();
     if (hs && f.storeBlobs === undefined) { try { f.storeBlobs = f.notesUid ? await hs.read(f.notesUid) : []; } catch { f.storeBlobs = []; } }
     if (keychain.state !== 'open' || !(f.sealed?.length || f.storeBlobs?.length)) { sync(); return 0; }
-    // what is on the file's sheets already is not brought in twice; another file's markup with the same id is no reason to leave a note out
-    const here = new Set(store.everything().filter((m) => m.sheet.startsWith(f.id + ':')).flatMap((m) => [m.id, store.fileIds.get(m.id)]));
     const add = new Map();
     const openAll = async (list) => {
       const left = [];
@@ -81,16 +79,19 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
         for (const d of p.markups) {
           const key = (f.pages[d?.sheet] || f.pages[f.pages.length - 1])?.key;   // a sealed note stays put when pages were moved without it: at worst on the last page
           const m = key ? noteFromData(d, key, 'private') : null;
-          if (m && !here.has(m.id)) add.set(m.id, m);
+          if (m) add.set(m.id, m);
         }
       }
       return left;
     };
     f.sealed = await openAll(f.sealed);
     if (f.storeBlobs) f.storeBlobs = await openAll(f.storeBlobs);
-    if (add.size) store.load([...add.values()]);
+    // what is on the file's sheets by now (another reading may have been quicker) is not brought in twice; another file's markup with the same id is no reason to leave a note out
+    const here = new Set(store.everything().filter((m) => m.sheet.startsWith(f.id + ':')).flatMap((m) => [m.id, store.fileIds.get(m.id)]));
+    const fresh = [...add.values()].filter((m) => !here.has(m.id));
+    if (fresh.length) store.load(fresh);
     sync();
-    return add.size;
+    return fresh.length;
   }
   const stateFor = async (f) => { try { const { notes, sealed } = await packFor(f, null, { persist: false }); return { boardNotes: notes, sealed }; } catch { return { boardNotes: [], sealed: f.sealed || [] }; } };
   /** A recovered copy: its notes and sealed blobs replace what the file held. */

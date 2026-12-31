@@ -91,7 +91,8 @@ export function mountPages(ctx) {
         const idx = await askPages(f, t('pages.delete.title'), t('pages.delete.text'), t('pages.delete.ok'), true);
         if (!idx) return;
         if (idx.length >= n) { await ask(t('pages.delete.title'), t('pages.err.all'), [['cancel', t('dlg.ok'), 'btn-plot']]); return; }
-        const lost = idx.reduce((a, k) => a + store.onSheet(f.pages[k].key).length + store.onSheetRecords(f.pages[k].key).length, 0);
+        const recs = (ST.fieldUi?.stateFor(f) || []).filter((r) => !r.removed);   // the ones kept with a second copy too, which no list shows
+        const lost = idx.reduce((a, k) => a + store.onSheet(f.pages[k].key).length + recs.filter((r) => r.sheet === k).length, 0);
         if (lost && await ask(t('pages.delete.title'), t('pages.delete.markups', { n: lost, pages: idx.length }), [['cancel', t('dlg.cancel')], ['ok', t('pages.delete.ok'), 'btn-plot btn-danger']]) !== 'ok') return;
         run = (lib, b) => deletePages(lib, b, idx, { labels });
         remap = (k) => (idx.includes(k) ? -1 : k - idx.filter((d) => d < k).length);

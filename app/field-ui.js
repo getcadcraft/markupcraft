@@ -394,10 +394,14 @@ export function installField(api) {
       const got = await readCopy(file);
       if (!got.records.length) { status(t('rec.merge.none', { file: file.name })); return; }
       const incoming = got.records.map(({ page, ...r }) => ({ ...r, sheet: keyOfPage(f, page) || '' })).filter((r) => r.sheet);
-      const local = [...store.records.values()].filter((r) => f.pages.some((pg) => pg.key === r.sheet));
-      const m = mergeRecords(local, incoming);
+      const idx = new Map(f.pages.map((pg) => [pg.key, pg.index]));
+      const m = mergeRecords(recordsOf(f, idx), incoming);
       const ids = new Set([...m.added, ...m.changed]);
       const touched = m.records.filter((r) => ids.has(r.id) || m.renumbered.some((x) => x.id === r.id));
+      for (const r of touched) {   // listed on another open copy until now: that one keeps its own (loadFrom)
+        const was = store.records.get(r.id), other = was && !idx.has(was.sheet) ? api.sheetByKey(was.sheet)?.file : null;
+        if (other) other.recordsKept = [...(other.recordsKept || []).filter((x) => x.id !== r.id), was];
+      }
       if (touched.length) store.change(t('rec.undo.merge'), (tx) => { for (const r of touched) tx.setRecord(r); });
       api.refresh();
       status(t('rec.merge.done', { added: m.added.length, changed: m.changed.length, renumbered: m.renumbered.length, file: file.name }));

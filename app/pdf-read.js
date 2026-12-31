@@ -425,6 +425,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
   try { lib = typeof env.pdfLib === 'function' ? await env.pdfLib() : env.pdfLib; } catch { lib = null; }
   try { if (lib) ldoc = await lib.PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false }); } catch { ldoc = null; }
   const ctx = ldoc?.context;
+  const lastOf = new Map(ldoc ? pages.map((pg, i) => [ldoc.getPage(i)?.node, i]) : []);   // a page object the file lists twice is one page: its markups are read once, for the last sheet, or each save would write them once more
   const pageHasForeign = new Array(pages.length).fill(false);
   const pageHasEditable = new Array(pages.length).fill(false);
   const replies = [];
@@ -433,6 +434,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
     const pg = pages[i];
     if (ldoc) {
       const node = ldoc.getPage(i)?.node;
+      if (node && lastOf.get(node) !== i) raw[i] = [];
       const calRaw = node ? plain(lib, node.get(lib.PDFName.of(PRIVATE_CAL_KEY))) : null;
       let cal = null;
       if (typeof calRaw === 'string') { try { cal = JSON.parse(calRaw); } catch { cal = null; } }

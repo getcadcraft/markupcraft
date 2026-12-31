@@ -64,7 +64,7 @@ function app({ keys = null } = {}) {
   };
   ST.notesUi = installNotes({ root: new Node('main'), store, view: {}, status: none, files: () => files, curSheet, sheetTitle: () => '', author: () => 'Ann', tname: (x) => x, clearSelection: none, storage: keys,
     dialog: async ({ body }) => { for (const n of body) if (n.tagName === 'INPUT') n.value = PASS; return { key: 'ok' }; } });
-  ST.fieldUi = installField({ root: new Node('main'), store, view: {}, find: () => null, status: none, curSheet, curKey: () => curSheet()?.page.key });
+  ST.fieldUi = installField({ root: new Node('main'), store, view: {}, find: () => null, status: none, busy: none, refresh: none, curSheet, curKey: () => curSheet()?.page.key, sheetByKey: (key) => ST.sheets.find((s) => s.page.key === key), libs: async () => ({ pdfjs, docOptions }) });
   const { openFiles, closeSet, saveFiles, bake } = mountFiles(ctx);
   const { pagesOp } = mountPages({ ...ctx, bake });
   const file = (name) => files.find((f) => f.name === name);
@@ -223,6 +223,13 @@ a = await alone(twice);
 ok(a.on('x.pdf').length === 4 && a.store.get('mc-door')?.sheet === 'f1:0' && a.store.onSheet('f1:2').length === 1, 'both pages show their markup, the first keeps the id', a.on('x.pdf').map((m) => [m.id, m.sheet]));
 back = await alone(await a.save('x.pdf'));
 ok(same(back.ids('x.pdf'), a.ids('x.pdf')), 'and so in the saved file', back.ids('x.pdf'));
+let listed = await (async () => {   // one page object, listed twice
+  const d = await PDFLib.PDFDocument.load(first), N = PDFLib.PDFName.of, tree = d.catalog.lookup(N('Pages')), kids = tree.lookup(N('Kids'));
+  kids.push(kids.get(0)); tree.set(N('Count'), PDFLib.PDFNumber.of(3));
+  return d.save({ useObjectStreams: false });
+})();
+for (let i = 0; i < 2; i++) listed = await (await alone(listed)).save('x.pdf');
+ok(same((await alone(listed)).ids('x.pdf'), IDS), 'a page listed twice does not gain markups each time it is saved', (await alone(listed)).ids('x.pdf'));
 
 section('Private notes');
 let kept;
@@ -248,6 +255,10 @@ await a.notes.lock();
 a.files[0].sealed.push(clone(a.files[0].sealed[0]));
 await a.notes.ensureOpen();
 ok(a.on('x.pdf').filter((m) => m.scope === 'private').length === 1, 'one note sealed twice in one file is still one note', a.looks('x.pdf'));
+const [f0] = a.files, blobs = await (async () => { await a.notes.lock(); return [...f0.sealed]; })();
+await a.notes.keychain.unlock(PASS, { remember: true, blobs });
+await Promise.all([a.notes.adopt(f0), a.notes.restore(f0, { boardNotes: [], sealed: blobs })]);   // a recovered copy, its file still being read
+ok(a.on('x.pdf').filter((m) => m.scope === 'private').length === 1, 'and so is one read twice at the same time', a.looks('x.pdf'));
 a.sheet('x.pdf', 1);
 const regular = await (async () => { const b = await alone(sealed, { keys }); b.store.change('regular', (tx) => tx.update('mc-mine', { scope: null })); return b.save('x.pdf'); })();
 await a.insert(await extractPages(PDFLib, regular, [0]));
@@ -277,6 +288,26 @@ a.sheet('copy.pdf', 0);
 await a.insert(blank);   // two sheets after the first
 back = await alone(await a.save('copy.pdf'));
 ok(same(recs(back), [['mc-log', 'Tuesday', 'f1:3'], ['mc-rfi', 'Hood clearance', 'f1:0']]), 'they move with their page', recs(back));
+a = app();
+await a.open(['plan.pdf', logged]);
+await a.open(['copy.pdf', logged]);
+a.sheet('copy.pdf', 0);
+await a.pages('page-delete');   // the box has the open sheet's page; the question after it is answered with Cancel
+ok(a.asked.length === 1 && /\b2 markups/.test(a.asked[0]) && a.files[1].pages.length === 2, 'the question before a page is deleted counts them', a.asked);
+const answered = async (text, day) => { const b = await alone(logged), r = clone(b.store.records.get('mc-rfi')); r.replies.push({ id: 'mc-' + text, author: 'Bo', date: day + 'T10:00:00Z', text, kind: 'comment', status: '' }); b.store.change('reply', (tx) => tx.setRecord(r)); return b.save('x.pdf'); };
+const byAnn = await answered('left', '2026-12-28'), byBo = await answered('right', '2026-12-29'), byCy = await answered('ask', '2026-12-30');
+for (const [into, other, saidThere, saidHere] of [['copy.pdf', 'plan.pdf', 'left', 'right ask'], ['plan.pdf', 'copy.pdf', 'right', 'left ask']]) {
+  a = app();
+  await a.open(['plan.pdf', byAnn]);
+  await a.open(['copy.pdf', byBo]);
+  const said = async (name) => (await alone(await a.save(name))).store.records.get('mc-rfi')?.replies.map((r) => r.text).join(' ');
+  const was = [await said(into), await said(other)];
+  a.sheet(into, 0);
+  await a.field.mergeFile(new File([byCy], 'third.pdf', { type: 'application/pdf' }));
+  ok(await said(into) === saidHere && await said(other) === saidThere, 'a third copy merged into ' + into + ': it has both threads, and ' + other + ' still has its own', [await said(into), await said(other)]);
+  a.store.undo();
+  ok(same([await said(into), await said(other)], was), 'undone: both as they were', [await said(into), await said(other)]);
+}
 
 section('A live session');
 a = app();
