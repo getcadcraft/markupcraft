@@ -40,7 +40,7 @@ MarkupCraft is in development. This is what the current build does **not** do, s
 | Turning page objects to any angle | Move and resize them; turn the whole page with {{ui:Pages}}. |
 | Changing a line of text's font or size, or text that flows over several lines | Change the words one line at a time; for new wording in another font, add a text markup. |
 | Editing what is inside a scanned picture | Replace the picture, or mark it up. |
-| Editing encrypted or signed PDFs | Ask for an unsigned, unprotected copy. Markups work on a signed PDF. An encrypted PDF that opens can be marked up on screen, but the marked-up copy cannot be saved. |
+| Editing encrypted or signed PDFs | Ask for an unsigned, unprotected copy. Markups work on a signed PDF, but its signature is no longer valid in the marked-up copy. An encrypted PDF that opens can be marked up on screen, but the marked-up copy cannot be saved. |
 
 ## Measuring
 

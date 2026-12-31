@@ -32,39 +32,39 @@ function missing(md) {
   for (const line of md.replace(/^---\n[\s\S]*?\n---\n/, '').split('\n')) {
     if (!line.startsWith('|')) {
       notBuilt = false;
-      out.push(...line.split(/(?<=[.!?])\s+|(?<=\*\*)\s+/).filter((s) => DENIES.test(s)));
+      out.push(...line.split(/(?<=[.!?])\s+|(?<=\*\*)\s+/).filter((s) => s.match(DENIES)));
       continue;
     }
     const [first, ...rest] = line.slice(1, -1).split('|').map((c) => c.trim());
-    if (/^-+$/.test(first)) continue;
+    if (first.match(/^-+$/)) continue;
     if (first === 'Not built yet') { notBuilt = true; continue; }
     if (notBuilt) out.push(first);
-    else out.push(...rest.join(' ').split(/(?<=[.!?])\s+/).filter((s) => DENIES.test(s)).map((s) => first + ': ' + s));
+    else out.push(...rest.join(' ').split(/(?<=[.!?])\s+/).filter((s) => s.match(DENIES)).map((s) => first + ': ' + s));
   }
   return out;
 }
 
 // [the feature, the app has it, a statement that says it is missing, the page that links its topic, the topic]
 const FEATURES = [
-  ['a live session', /"teamwork": *true/.test(read('manifest.json')), /^(?!RFIs).*\b(shared|live)\b.*\bsessions?\b/i, 'coming-from', 'work-live'],
+  ['a live session', JSON.parse(read('manifest.json')).teamwork === true, /^(?!RFIs).*\b(shared|live)\b.*\bsessions?\b/i, 'coming-from', 'work-live'],
   ['your own columns in the list', button('list-columns'), /custom columns/i, 'coming-from', 'markups-list-and-export'],
   ['a workbook or PDF summary of the list', button('list-xlsx') && button('list-pdf'), /\b(workbook|pdf) summary/i, 'coming-from', 'markups-list-and-export'],
   ['angles', code.input.includes("C('tool.angle'"), /(?<!to any )\bangle\b/i, 'coming-from', 'calibrate-and-measure'],
   ['cut-outs', code.props.includes("t('hole.add')"), /\bcut-outs?\b(?!'s corners)/i, 'coming-from', 'calibrate-and-measure'],
   ['clouds round the changes', button('compare-cloud') && button('set-cloud'), /\bclouding\b|\bcloud(s|ed)? .*changes/i, 'coming-from', 'compare-revisions'],
   ['a list of what changed', button('changes-list'), /\blist of what changed\b/i, 'not-built-yet', 'what-changed-in-words'],
-  ['picture and signature stamps', /'stamp\.picture'/.test(code.style) && /'stamp\.signature'/.test(code.style), /\b(image|picture|signature) stamps?\b/i, 'coming-from', 'stamps-and-notes'],
+  ['picture and signature stamps', code.style.includes("'stamp.picture'") && code.style.includes("'stamp.signature'"), /\b(image|picture|signature) stamps?\b/i, 'coming-from', 'stamps-and-notes'],
   ['a flattened copy', code.input.includes("A('save-flat')"), /\bflatten/i, 'coming-from', 'flatten'],
   ['layers', button('layer-new'), /\blayers?\b/i, 'coming-from', 'layers'],
-  ['links between sheets', code.input.includes("A('batch-links')") && code.props.includes("t('props.link')"), /\b(hyper)?links? between sheets: not\b/i, 'coming-from', 'sheet-links'],
+  ['links between sheets', code.input.includes("A('batch-links')") && code.props.includes('{ link: e.target.value'), /\b(hyper)?links? between sheets: not\b/i, 'coming-from', 'sheet-links'],
   ['pages that scroll with the wheel', button('page-mode'), /\bwheel\b.*\bscrolls?\b/i, 'coming-from', 'scroll-pages'],
   ['moving the toolbar', fs.existsSync(path.join(REPO, 'public_html/assets/scripts/app-toolbar-tear.js')), /\bmoving the toolbar\b/i, 'not-built-yet', 'common:arrange-panels'],
-  ['measuring before the scale is set', /'scale\.nts\.value'/.test(code.units), /\bscale first\b/i, 'coming-from', 'calibrate-and-measure'],
+  ['measuring before the scale is set', code.units.includes("'scale.nts.value'"), /\bscale first\b/i, 'coming-from', 'calibrate-and-measure'],
 ];
 for (const [name, has, says, page, topic] of FEATURES) {
   ok(has, `the app has ${name}`);
   for (const [slug, md] of Object.entries(PAGES)) {
-    const wrong = missing(md).filter((s) => says.test(s));
+    const wrong = missing(md).filter((s) => s.match(says));
     ok(!wrong.length, `${slug}.md does not call ${name} missing`, wrong);
   }
   ok(PAGES[page].includes(`](${topic.includes(':') ? topic : 'topic:' + topic}`), `${page}.md links to ${topic} for ${name}`);
