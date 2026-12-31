@@ -36,6 +36,7 @@ const near = (a, b, e = 1e-6) => a.length === b.length && a.every((v, i) => Math
 
 const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4nGP4z8Dwn+E/w38ADf4D/RwFRPcAAAAASUVORK5CYII=';   // 2 x 1 pixels
 const SENTENCE = 'Check this beam size before ordering steel', LONG = 'This longer note sits near the bottom edge of the sheet and says that all dimensions are to be checked on site';
+const NOTE = 'Verify all dimensions on site before the work starts. The slab opening at grid line C is to be moved to clear the new beam, and the wall finish is to match the one next to it.';
 
 /** The app round one open file: its store, and the two real modules the Pages menu runs. */
 async function app(bytes) {
@@ -85,7 +86,9 @@ const TURNED = {   // what reads upright
   long: ['text', { rect: [100, 36.9, 835.1, 90.4], text: LONG }],
   hanging: ['text', { rect: [1100, 1200, 1460, 1221.6], text: 'Door 12' }],   // placed near the right edge: its box runs over it
   picture: ['image', { rect: [300, 1000, 500, 1100], img: PNG, label: 'Photo' }],
-  legend: ['legend', { rect: [40, 1500, 240, 1560] }],
+  legend: ['legend', { rect: [40, 1500, 274, 1560] }],   // 26 letter sizes wide, as the app makes one
+  lines: ['text', { rect: [600, 1300, 800, 1379.2], text: NOTE }],   // five lines, as high as typing makes it
+  said: ['callout', { rect: [500, 1100, 690, 1166.8], pts: [[420, 1060], [480, 1133.4]], text: NOTE.slice(0, 122) }],   // four lines
   above: ['callout', { rect: [600, 1000, 900, 1024.4], pts: [[560, 940], [700, 990]], text: 'Leader from below' }],
 };
 const DRAWN = {   // what is drawn on the plan
@@ -105,7 +108,7 @@ for (const dir of ['cw', 'ccw']) {
     ok(m.rot === a.page().rotate && sameLook(reads(m), reads(was)), dir + ' ' + k + ': reads upright, its box and its lines as before', [reads(m), reads(was)]);
     ok(onPage(m, a.page().view), dir + ' ' + k + ': on the page', m.rect);
   }
-  for (const k of ['callout', 'above']) {
+  for (const k of ['callout', 'said', 'above']) {
     const m = a.get(ids[k]);
     ok(JSON.stringify(m.pts) === JSON.stringify(before[k].pts) && !covers(m.rect, m.pts[0]), dir + ' ' + k + ': the leader still points at its spot, not covered', [m.pts, m.rect]);
   }
@@ -188,7 +191,7 @@ section('sheets with a turn or a crop of their own');
 section('a file the released app turned (the text turned, its box not)');
 {
   const a = await app(await blank(1296, 1728, 90));
-  const kinds = ['text', 'stamp', 'callout', 'long', 'picture'], ids = {}, shown = {};
+  const kinds = ['text', 'stamp', 'callout', 'long', 'picture', 'legend', 'lines', 'said'], ids = {}, shown = {};
   for (const k of kinds) { ids[k] = a.add(TURNED[k][0], { ...TURNED[k][1], rot: 90 }); shown[k] = JSON.stringify([a.get(ids[k]).rect, a.get(ids[k]).rot]); }
   const typed = a.add('text', { rect: [600, 200, 621.6, 560], text: SENTENCE });   // typed after that turn: a proper box
   const b = await app(await a.save());

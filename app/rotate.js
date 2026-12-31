@@ -13,8 +13,8 @@
  *   turnWithPage(m, rot, view)    → a patch for a markup whose page is turned to `rot` (Pages › Rotate page)
  */
 import { roughBox } from './model.js';
-import { frame } from './shapes.js';
-import { textWidth } from './font.js';
+import { frame, LINE_H } from './shapes.js';
+import { textWidth, wrapText } from './font.js';
 import { imageInfo } from './imagestamp.js';
 
 const PTS_TYPES = new Set(['pen', 'highlight', 'line', 'arrow', 'arc', 'angle', 'measure', 'polyline', 'polygon', 'cloud', 'area', 'count', 'space', 'note']);
@@ -112,15 +112,18 @@ export function turnWithPage(m, rot, view) {
 
 /**
  * Up to 0.17 a page turn turned the text and left its box, so a file from then can hold a one-line box that reads a few letters wide.
- * Turning such a page puts the text back along its box, as it did then. Known by: a box that narrow, with a word cut in two that its
- * other side has room for; a stamp twice as high as it reads wide; a picture whose sides are the wrong way round.
+ * Turning such a page puts the text back along its box, as it did then. Known by: a text box that is, read the other way, just as high
+ * as typing makes it, or one that narrow with a word cut in two that its other side has room for; a stamp twice as high as it reads
+ * wide; a legend as high as the app makes one wide; a picture whose sides are the wrong way round.
  */
 function leftBehind(m) {
   const { W, H } = frame(m.rot || 0, m.rect), s = m.style;
   if (m.type === 'stamp') return H > W * 2;
   if (m.type === 'image') { const i = imageInfo(m.img); return !!i && Math.abs((W * i.width) / (H * i.height) - 1) < 0.005; }
-  if (m.type === 'legend') return false;
-  const pad = m.type === 'text' ? 3 : 4;   // shapes.js
-  const word = String(m.text || '').split(/\s+/).reduce((a, v) => Math.max(a, textWidth(v, s.fontSize, s.bold === true, s.face, s.italic === true)), 0);
+  if (m.type === 'legend') return H > W && Math.abs(H - 26 * s.fontSize) < 1.5;   // markup-list-ui.js addLegend; it rounds the letter size
+  const pad = m.type === 'text' ? 3 : 4, look = [s.bold === true, s.face, s.italic === true];   // shapes.js
+  const typed = (w) => s.fontSize * (1.3 + LINE_H * (wrapText(m.text, s.fontSize, w - 2 * pad, ...look).length - 1)) + 2 * pad;   // how high typing makes a box that wide (text-edit-ui.js)
+  if (Math.abs(W - typed(H)) < 0.01 && Math.abs(H - typed(W)) > 0.01) return true;
+  const word = String(m.text || '').split(/\s+/).reduce((a, v) => Math.max(a, textWidth(v, s.fontSize, ...look)), 0);
   return W < 5 * s.fontSize && word > W - 2 * pad && word <= H - 2 * pad;
 }
