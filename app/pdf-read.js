@@ -416,7 +416,10 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
   const record = { id: fileId, name, size: bytes.length, bytes, doc, pages, markups: [], calibrations: {}, sheetNames: {}, removeRefs: new Set(), layers, columns, blank, records, shell, bookmarks: await readOutline(doc), notes: [], foreignCount: 0, cleaned: false, replyCount: 0 };
   // a fillable form (0.8): form-ui.js reads it with pdf-lib only for the files that have one
   record.hasForm = raw.some((list) => list.some((a) => a.subtype === 'Widget' && a.fieldType && a.fieldType !== 'Sig'));
-  const needLib = ours || raw.some((list) => list.some((a) => EDITABLE_SUBTYPES.has(a.subtype)));
+  const marked = ours || raw.some((list) => list.some((a) => EDITABLE_SUBTYPES.has(a.subtype)));
+  // pages.js extractPages makes a new document: no mark of ours, only its producer, yet each page brought its scale and typed name
+  const extracted = !marked && meta?.info?.Producer === 'MarkupCraft';   // i18n-ignore (program name)
+  const needLib = marked || extracted;
   if (!needLib) return record;
 
   // pdf-lib reads what pdf.js does not hand out
@@ -424,6 +427,8 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
   let lib = null, ldoc = null;
   try { lib = typeof env.pdfLib === 'function' ? await env.pdfLib() : env.pdfLib; } catch { lib = null; }
   try { if (lib) ldoc = await lib.PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false }); } catch { ldoc = null; }
+  // a damaged one where pdf-lib does not find the pages pdf.js shows still opens, and no scale or name goes to the wrong sheet
+  if (extracted) { try { if (ldoc?.getPageCount() !== pages.length) ldoc = null; } catch { ldoc = null; } }
   const ctx = ldoc?.context;
   const pageHasForeign = new Array(pages.length).fill(false);
   const pageHasEditable = new Array(pages.length).fill(false);
@@ -451,6 +456,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
         if (c) record.calibrations[pg.key] = c;
       }
     }
+    if (extracted) continue;   // none of its annotations is one we edit: pdf.js draws them
     for (const a of raw[i]) {
       const x = ldoc ? extrasOf(lib, ctx, a.id) : {};
       const r = annotToMarkup(a, x, pg.key, pg.rotate);
