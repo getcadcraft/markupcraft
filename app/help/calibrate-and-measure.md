@@ -84,7 +84,7 @@ An {{ui:Arc}} ({{key:O}}) on a calibrated sheet also shows its length along the 
 2. Click each corner of the room or region.
 3. Finish with a double-click, {{key:Enter}} or a right-click (double-tap on touch). {{key:Backspace}} removes the last corner.
 
-Result: a shaded outline with the area and "P" with the perimeter in the middle, for example "128.00 sq ft" and "P 48'-0"". Feet scales give square feet, inches square inches, meters square meters, millimeters square millimeters. An area needs at least three corners.
+Result: a shaded outline with the area and "P" with the perimeter in the middle, for example "128.00 sq ft" and "P 48'-0"". Feet scales give square feet, inches square inches, meters square meters, millimeters square millimeters. An area needs at least three corners, and they cannot all be on one line: an outline with no area is not added.
 
 ### Cut-outs
 
