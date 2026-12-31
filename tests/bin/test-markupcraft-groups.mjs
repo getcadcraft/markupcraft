@@ -169,6 +169,25 @@ const noteFile = await save(base, [rect('a', 10, { group: { id: 'gx', name: 'Mix
 back = await open(noteFile.bytes);
 ok(back.markups.length === 2 && back.markups.every((m) => m.group?.id === 'gx'), 'a note keeps its group in the notes stream', back.markups.map((m) => [m.id, m.group]));
 
+section('A copy of the same PDF open beside it');
+{
+  const from = storeWith(rect('p1', 10), rect('p2', 100), rect('p3', 200));
+  groups.makeGroup(from, ['p1', 'p2'], 'group', word);
+  const bytes = (await save(await blankPdf(), from.onSheet('f1:0'))).bytes;
+  const one = await open(bytes), copy = await reader.openPdf(env, bytes.slice(), { fileId: 'f2', name: 'copy.pdf' });
+  const both = new model.Store();
+  both.load(one.markups); both.load(copy.markups);
+  const there = both.onSheet('f2:0'), member = there.find((m) => m.group);
+  const got = [...groups.withMembers(both, [member.id])].map((id) => both.get(id).sheet);
+  ok(both.onSheet('f1:0').length === 3 && there.length === 3 && got.length === 2 && got.every((k) => k === 'f2:0'), 'picking the group in the copy takes nothing of the first file', got);
+  both.change('delete', (tx) => { for (const id of groups.withMembers(both, [member.id])) tx.remove(id); });
+  ok(both.onSheet('f1:0').length === 3 && groups.groupsOf(both.onSheet('f1:0')).size === 2 && both.onSheet('f2:0').length === 1, 'deleting it there leaves the first file and its group whole');
+  both.undo();
+  const { bytes: out } = await writer.writeMarkedUp(PDFLib, copy.bytes, { pages: [pageOf(0, both.onSheet('f2:0'))], removeRefs: copy.removeRefs, ids: both.idsInFile('f2:') });
+  const back = await raw(out), first = back.find((x) => x.nm === 'p1'), second = back.find((x) => x.nm === 'p2');
+  ok(back.length === 3 && !!first && second?.irt === first.ref && second.rt === 'Group', 'the copy is saved with its own ids and its group', back.map((x) => [x.nm, x.irt, x.rt]));
+}
+
 section('Sticky notes in a group and the released readers');
 const note = (id, x) => model.makeMarkup({ id, sheet: 'f1:0', type: 'note', pts: [[x, 400]], comment: 'words of ' + id, author: 'Ann' });
 st = storeWith(rect('a', 10), note('n', 50), note('m', 90), rect('b', 100), note('p', 300), note('q', 340), rect('r', 400));
