@@ -28,6 +28,7 @@ export function mountPages(ctx) {
   async function askPages(f, title, text, okLabel, danger = false) {
     const n = f.pages.length;
     const input = el('input', { type: 'text', className: 'mc-input', id: 'mc-dlg-pages', autocomplete: 'off', value: String((curSheet()?.page.index ?? 0) + 1) });
+    input.addEventListener('focus', () => input.select(), { once: true });   // typing replaces the number filled in: "2-" typed in front of a "1" would read 2-1
     let picked = null;
     const r = await dialog({
       title, text,

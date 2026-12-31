@@ -58,7 +58,7 @@ The pages you choose are copied into this file. The other PDF on your computer i
 ## Delete pages
 
 1. Choose {{ui:Pages}}, then {{ui:Delete pages…}}.
-2. Type the page numbers of this PDF, such as `3` or `2-4`. A range needs both its first and its last page. The open sheet's page is filled in.
+2. Type the page numbers of this PDF, such as `3` or `2-4`. A range needs both its first and its last page. The open sheet's page is filled in; what you type replaces it.
 3. Choose {{ui:Delete pages}}. If those pages hold markups, MarkupCraft says how many and asks again.
 
 A PDF keeps at least one page. To drop a whole file, close the set and open the files you still need.
