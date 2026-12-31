@@ -478,7 +478,7 @@ function init(root) {
     get tlow() { return tlow; },
   });
   const { SIG, PIC, LS_SIGS, LS_SIG, isPic, currentPicture, pictureFrom, pickPictureFile, pictureOf, insertPicture, choosePicture, showPhoto, placePicture } = mountPictures({
-    ST, $, ui, view, settings, saveSettings, curSheet, status, loadLibs, dialog, askAuthor, host, commitEdit, newMarkup, commitNew,
+    ST, $, ui, view, settings, saveSettings, curSheet, status, loadLibs, dialog, host, commitEdit, newMarkup, commitNew, commitRead,
     get cancelOps() { return cancelOps; },
     get setTool() { return setTool; },
     get renderProps() { return renderProps; },
@@ -586,7 +586,7 @@ function init(root) {
   });
 
   const { undo, redo, editable, cleanPenMarkups, deleteSelection, currentClip, hasClip, copySelection, cutSelection, pasteMode, paste, startLineUp, lineUpClick, paintLineUp, pastePictureMenu, duplicate, selectAll } = mountClipboard({
-    ST, store, view, settings, curSheet, curKey, pickable, styleFor, status, askAuthor, commitEdit, cancelOps, pictureFrom, renderNav, setTool, updateCursor, newMarkup, commitNew, refreshAll, refreshSelection, refreshToolbar, root,
+    ST, store, view, settings, curSheet, curKey, pickable, styleFor, status, commitEdit, cancelOps, pictureFrom, renderNav, setTool, updateCursor, newMarkup, commitRead, refreshAll, refreshSelection, refreshToolbar, root,
     get baseUi() { return baseUi; },
     get typing() { return typing; },
     get lowFirst() { return lowFirst; },
@@ -621,13 +621,31 @@ function init(root) {
   // onto that markup inside the step that made it (store.amend: no extra undo step). "Not now" is remembered for the session.
   let pointerIsDown = false;
   for (const [ev, v] of [['pointerdown', true], ['pointerup', false], ['pointercancel', false]]) document.addEventListener(ev, () => { pointerIsDown = v; }, true);
+  // What comes by itself (this box, a picture that took a while to read) never cuts into what the person has begun meanwhile:
+  // words being typed, on the sheet or in a field, a line half drawn, an open dialog.
+  const pause = (ms) => new Promise((res) => setTimeout(res, ms));
+  const inHand = () => !!(ST.editing || ST.pending || ST.drag || typing(document.activeElement) || document.querySelector('dialog[open]'));
   async function nameAfterFirst(id) {   // id: one markup id, or a list of them (FX.1120: the clouds of a compare)
     const ids = Array.isArray(id) ? id : [id];
-    if (pointerIsDown) await new Promise((res) => document.addEventListener('pointerup', res, { once: true }));
-    await new Promise((res) => setTimeout(res, 0));   // let the click that ended the markup finish first
     if (ST.author || ST.askedAuthor) return;
-    const who = await askAuthor();
+    if (pointerIsDown) await new Promise((res) => document.addEventListener('pointerup', res, { once: true }));
+    await pause(0);   // let the click that ended the markup finish first
+    while (!authorAsked && (pointerIsDown || inHand())) await pause(100);   // a box opened on purpose meanwhile answers for this markup too
+    const who = await askAuthor();   // a name given meanwhile goes onto the markup without asking
     if (who) { const live = ids.filter((i) => store.get(i)); if (live.length) { store.amend(live, { author: who }); refreshAll(); } }
+  }
+  /**
+   * Place a picture once it has been read. What the person has begun by then stays as it is, with its tool, its selection and the
+   * keyboard; the picture just joins the sheet. Words in a panel are waited for: a change to the sheet builds the panel anew under them.
+   * `waited`: false when there was nothing to read, so nothing can have been begun.
+   */
+  async function commitRead(make, label, waited = true) {
+    const f = () => document.activeElement;
+    while (waited && f()?.closest('[data-pane]') && f().matches('textarea, input:not([type="checkbox"], [type="radio"])')) await pause(50);
+    const sel = waited && inHand() ? ST.sel : null;
+    if (!sel && ST.tool !== 'select') setTool('select');
+    commitNew(make(), label);
+    if (sel) ST.sel = sel;
   }
 
   const clampPt = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

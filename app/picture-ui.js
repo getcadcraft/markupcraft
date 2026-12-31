@@ -10,7 +10,7 @@ import { TYPES } from './model.js';
 import { el, dateTime } from './ui-util.js';
 
 export function mountPictures(ctx) {
-  const { ST, $, ui, view, settings, saveSettings, curSheet, status, loadLibs, dialog, askAuthor, host, commitEdit, newMarkup, commitNew } = ctx;
+  const { ST, $, ui, view, settings, saveSettings, curSheet, status, loadLibs, dialog, host, commitEdit, newMarkup, commitNew, commitRead } = ctx;
 
   // ---- pictures and signatures as stamps (0.4 K5) ----
   // The stamp tool's list ends with "Picture…" (a PNG or JPEG from this computer) and "My signature…" (drawn in a dialog);
@@ -120,21 +120,20 @@ export function mountPictures(ctx) {
   /**
    * Insert › A picture from a file (0.7.1 71.7): a picture markup at `at` (screen point; else the middle of the view),
    * at most 3 in, selected. It stays a markup; "Flatten into the page when saved" burns it into the page on Save.
+   * `next`: one more of several dropped together, so what was begun while the one before was read is left alone.
    */
-  async function insertPicture(file = null, at = null) {
+  async function insertPicture(file = null, at = null, next = false) {
     const s = curSheet();
     if (!s) { status(t('need.pdf')); return false; }
-    commitEdit(); ctx.cancelOps();
+    if (!next) { commitEdit(); ctx.cancelOps(); ui.over.focus({ preventScroll: true }); }   // focus: a field the keyboard was left in does not hold the picture back (commitRead)
     const f = file || await pickPictureFile();
     if (!f) return false;
     const pic = await pictureOf(f);
     const info = pic ? imageInfo(pic.src) : null;
     if (!info) return false;
-    if (!ST.author && !ST.askedAuthor) await askAuthor();
-    if (ST.tool !== 'select') ctx.setTool('select');
     const center = at ? view.toUser(at[0], at[1]) : view.toUser(view.w / 2, view.h / 2);
     const [w, h] = fitBox(info.width, info.height, 216, 216);
-    commitNew(newMarkup('image', { rect: placeRect(center, w, h, view.seenRotate), img: pic.src, label: pic.name || TYPES.image.name, subject: TYPES.image.subject }), t('pic.insert.undo'));
+    await commitRead(() => newMarkup('image', { rect: placeRect(center, w, h, view.seenRotate), img: pic.src, label: pic.name || TYPES.image.name, subject: TYPES.image.subject }), t('pic.insert.undo'));
     status(t('pic.insert.done', { name: pic.name }));
     return true;
   }

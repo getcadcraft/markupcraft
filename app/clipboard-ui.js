@@ -14,7 +14,7 @@ import { TYPES } from './model.js';
 import { el } from './ui-util.js';
 
 export function mountClipboard(mc) {
-  const { ST, store, view, settings, curSheet, curKey, pickable, styleFor, status, askAuthor, commitEdit, cancelOps, pictureFrom, renderNav, setTool, updateCursor, newMarkup, commitNew, refreshAll, refreshSelection, refreshToolbar, root } = mc;
+  const { ST, store, view, settings, curSheet, curKey, pickable, styleFor, status, commitEdit, cancelOps, pictureFrom, renderNav, setTool, updateCursor, newMarkup, commitRead, refreshAll, refreshSelection, refreshToolbar, root } = mc;
 
   // ---- undo / redo / delete / clipboard ----
   function afterHistory(label, which) {
@@ -169,12 +169,10 @@ export function mountClipboard(mc) {
    * the area came from one too, the same size in the drawing (a 1:50 area on a 1:100 sheet comes in at half). An overlay
    * starts at its strength. how as paste(): 'place' = where it was copied, 'pointer', 'offset' = beside / the view's middle.
    */
-  async function pasteArea(ac, how = 'offset', pt = ST.pointer) {
+  async function pasteArea(ac, how = 'offset', pt = ST.pointer, waited = false) {   // waited: the clipboard was read first (pastePicture)
     const s = curSheet();
     if (!s) { status(t('need.pdf')); return false; }
-    commitEdit(); cancelOps();
-    if (!ST.author && !ST.askedAuthor) await askAuthor();
-    if (ST.tool !== 'select') setTool('select');
+    if (!waited) { commitEdit(); cancelOps(); }
     const cal = store.calibrations.get(s.page.key);
     const k = ac.real && cal ? ac.real.mmPerPx / cal.mmPerPt : ac.ptPerPx;   // points on this sheet per pixel
     const [w, h] = [ac.px[0] * k, ac.px[1] * k];
@@ -188,7 +186,7 @@ export function mountClipboard(mc) {
       center = [m[0] + d[0], m[1] + d[1]];
     }
     const extra = ac.overlay ? { style: { ...styleFor('image'), opacity: ac.overlay.opacity } } : {};
-    commitNew(newMarkup('image', { rect: placeRect(center, w, h, view.seenRotate), img: ac.src, label: ac.label || t('area.label'), subject: TYPES.image.subject }, extra), t(ac.overlay ? 'area.paste.undo.overlay' : 'area.paste.undo'));
+    await commitRead(() => newMarkup('image', { rect: placeRect(center, w, h, view.seenRotate), img: ac.src, label: ac.label || t('area.label'), subject: TYPES.image.subject }, extra), t(ac.overlay ? 'area.paste.undo.overlay' : 'area.paste.undo'), waited);
     status(t(ac.overlay ? 'area.paste.done.overlay' : 'area.paste.done') + ' ' + t(ac.real && cal ? 'area.paste.real' : 'area.paste.paper') + ' ' + t('area.paste.lineup'));
     return true;
   }
@@ -286,35 +284,33 @@ export function mountClipboard(mc) {
     clearTimeout(ST.pasteWait); ST.pasteWait = 0;
     const item = [...(e.clipboardData?.items || [])].find((it) => it.kind === 'file' && /^image\/(png|jpeg)$/.test(it.type));
     const file = item?.getAsFile();
-    if (file) { e.preventDefault(); pastePicture(file); return; }
+    if (file) { e.preventDefault(); commitEdit(); cancelOps(); pastePicture(file); return; }
     if (waiting) paste(ST.pasteHow);
   }, true);
   async function pastePicture(file) {
     const s = curSheet();
     if (!s) { status(t('need.pdf')); return false; }
-    commitEdit(); cancelOps();
-    if (!ST.author && !ST.askedAuthor) await askAuthor();
     // a picture the Copy area tool put on the clipboard (same size, copied lately): pasted at its size, as an overlay if it was one
     const ac = currentAreaClip();
     if (ac) {
       let wh = null;
       try { const bm = await createImageBitmap(file); wh = [bm.width, bm.height]; bm.close?.(); } catch { /* not a picture the browser reads */ }
-      if (wh && sameImage(ac, wh[0], wh[1])) { pasteArea(ac, pasteMode(), ST.pointer); return true; }
+      if (wh && sameImage(ac, wh[0], wh[1])) { pasteArea(ac, pasteMode(), ST.pointer, true); return true; }
     }
     status(t('image.loading'));
     const src = await pictureFrom(file);
     const info = src ? imageInfo(src) : null;
     if (!info) { status(t('pic.paste.bad')); return false; }
-    if (ST.tool !== 'select') setTool('select');
     const center = ST.pointer ? view.toUser(ST.pointer[0], ST.pointer[1]) : view.toUser(view.w / 2, view.h / 2);
     const [w, h] = fitBox(info.width, info.height, 216, 216);   // at most 3 in either way; resize it like any picture
-    commitNew(newMarkup('image', { rect: placeRect(center, w, h, view.seenRotate), img: src, label: t('pic.paste.label'), subject: TYPES.image.subject }), t('pic.paste.undo'));
+    await commitRead(() => newMarkup('image', { rect: placeRect(center, w, h, view.seenRotate), img: src, label: t('pic.paste.label'), subject: TYPES.image.subject }), t('pic.paste.undo'));
     status(t('pic.paste.done'));
     return true;
   }
   /** Edit › More › Paste a picture: the browser may ask first. */
   async function pastePictureMenu() {
     if (!navigator.clipboard?.read) { status(t('pic.paste.no_api')); return; }
+    commitEdit(); cancelOps();
     let items;
     try { items = await navigator.clipboard.read(); } catch { status(t('pic.paste.denied')); return; }
     for (const it of items) {
