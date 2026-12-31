@@ -259,6 +259,24 @@ for (const [what, at, count, pages, added, keep] of [CASES[0], CASES[3]]) {
   ok(same(back.whole('set.pdf'), AS_SAVED), 'undone and saved: the notes of the old pages', diff(AS_SAVED, back.whole('set.pdf')));
   kept2.set(uid, JSON.parse(stored0));
 }
+// a crash before the save: the recovery copy (its PDF and its notes) has the new pages, the store still the old ones
+a = await opened(filed);
+await a.replace('set.pdf', 0, 1, revised, '1-2', true);
+const { sealed } = await a.notes.stateFor(a.files[0]), found = app({ keys: { get: async () => undefined, set: async () => {} } });   // its passphrase is typed again
+await found.open(['set.pdf', a.files[0].bytes]);
+await found.notes.restore(found.files[0], { sealed });
+await found.notes.ensureOpen();
+await found.settled();
+ok(same(found.whole('set.pdf').marks, after.marks), 'recovered after a crash: the private notes are on the new pages', diff(after, found.whole('set.pdf')));
+// all of them go with their pages: gone from the store as well, at the save and not before; Undo has them all the same
+a = await opened(filed);
+await a.replace('set.pdf', 0, 5, revised, '1', false);
+ok(stored() === stored0, 'not saved yet: the store is as it was', JSON.parse(stored()).length);
+await a.save('set.pdf');
+ok(stored() === '[]', 'saved without its private notes: the store has none of them either', JSON.parse(stored()).length);
+await a.undo();
+const again = (await opened(await a.save('set.pdf'))).whole('set.pdf');
+ok(same(again, AS_SAVED), 'undone and saved: they are all back', diff(AS_SAVED, again));
 delete window.ccPrivateNotesStore;
 
 console.log(`\n${pass} checks passed, ${fail} failed`);

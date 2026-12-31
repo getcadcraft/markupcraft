@@ -58,7 +58,7 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
     if (hs && persist) {
       const stored = [...(f.storeBlobs || []), ...(blob ? [blob] : [])];
       if (stored.length && !f.notesUid) f.notesUid = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
-      if (hold) return { notes, sealed: [...(f.sealed || [])], uid: stored.length ? f.notesUid : null, stored };
+      if (hold) return { notes, sealed: [...(f.sealed || [])], uid: f.notesUid || null, stored };   // named with none left too: the save takes them out of the store
       if (f.notesUid) await hs.write(f.notesUid, stored);
       if (stored.length) filed = true;
       return { notes, sealed: [...(f.sealed || [])], uid: stored.length ? f.notesUid : null };
@@ -87,8 +87,8 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
       }
       return left;
     };
-    f.sealed = await openAll(f.sealed);
     if (f.storeBlobs) f.storeBlobs = await openAll(f.storeBlobs);
+    f.sealed = await openAll(f.sealed);   // the later one counts: a recovered copy's (restore) are newer than what the store got at the last save
     if (!files().includes(f)) return 0;   // read back once more meanwhile (Undo, then Redo at once): its page numbers are not the ones on screen any more
     // what is on the file's sheets by now (another reading may have been quicker) is not brought in twice; another file's markup with the same id is no reason to leave a note out
     const here = new Set(store.everything().filter((m) => m.sheet.startsWith(f.id + ':')).flatMap((m) => [m.id, store.fileIds.get(m.id)]));
