@@ -36,6 +36,7 @@ import { t } from './i18n.js';
 export const PRIVATE_KEY = 'MarkupCraft';
 export const PRIVATE_CAL_KEY = 'MarkupCraftCal';
 export const PRIVATE_SHEET_KEY = 'MarkupCraftSheet';
+export const PRIVATE_TURN_KEY = 'MarkupCraftTurn';     // the /Rotate a page came with, once it was turned here (pages.js rotatePages): its title block is read at that turn
 export const PRIVATE_PHOTO_KEY = 'MarkupCraftPhoto';   // a reply's photo (0.4 K20): on the reply, and on its file attachment
 export const PRIVATE_COLUMNS_KEY = 'MarkupCraftColumns';   // Info: the set's custom columns (0.4 K19)
 export const PRIVATE_LINK_KEY = 'MarkupCraftLink';     // our Link annotations for sheet links (0.4 K9)

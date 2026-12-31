@@ -27,8 +27,8 @@ import { makeMarkup, geometryOk, cleanReply, statusText, STATUSES, TYPES } from 
 import { t } from './i18n.js';
 import { validCalibration } from './units.js';
 import { unpackRecords } from './records.js';
-import { NOTES_KEY, PRIVATE_KEY, PRIVATE_CAL_KEY, PRIVATE_SHEET_KEY, PRIVATE_LAYERS_KEY, PRIVATE_RECORDS_KEY, PRIVATE_SHELL_KEY, PRIVATE_COLUMNS_KEY, PRIVATE_PHOTO_KEY, refKey } from './pdf-write.js';
-import { readTitleBlock } from './titleblock.js';
+import { NOTES_KEY, PRIVATE_KEY, PRIVATE_CAL_KEY, PRIVATE_SHEET_KEY, PRIVATE_TURN_KEY, PRIVATE_LAYERS_KEY, PRIVATE_RECORDS_KEY, PRIVATE_SHELL_KEY, PRIVATE_COLUMNS_KEY, PRIVATE_PHOTO_KEY, refKey } from './pdf-write.js';
+import { readTitleBlock, readTurnedTitleBlock } from './titleblock.js';
 import { cleanImage } from './imagestamp.js';
 import { cleanHoles } from './holes.js';
 import { cleanHatch, cleanHatchGap } from './hatch.js';
@@ -441,6 +441,15 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
       const calRaw = node ? plain(lib, node.get(lib.PDFName.of(PRIVATE_CAL_KEY))) : null;
       let cal = null;
       if (typeof calRaw === 'string') { try { cal = JSON.parse(calRaw); } catch { cal = null; } }
+      // a page turned here (pages.js rotatePages): its title block is read at the turn it came with, so the sheet keeps its name
+      const came = node && readText ? plain(lib, node.get(lib.PDFName.of(PRIVATE_TURN_KEY))) : null;
+      if ([0, 90, 180, 270].includes(came)) {
+        try {
+          const page = await doc.getPage(i + 1);
+          pg.tb = readTurnedTitleBlock((await page.getTextContent()).items, (rotation) => page.getViewport({ scale: 1, rotation }), came);
+          Object.assign(pg, sheetInfo(labels?.[i], name, i, pg.tb));
+        } catch { /* as it was read above */ }
+      }
       const nameRaw = node ? plain(lib, node.get(lib.PDFName.of(PRIVATE_SHEET_KEY))) : null;
       if (typeof nameRaw === 'string') {
         try {
