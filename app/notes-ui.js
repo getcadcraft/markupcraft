@@ -47,7 +47,7 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
         if (m.scope === 'private') mine.push(d); else notes.push({ ...d, scope: 'note' });
       }
     }
-    return { notes, blob: mine.length ? await keychain.sealPayload({ writer: author() || '', markups: mine }) : null };
+    return { notes, blob: mine.length ? await keychain.sealPayload({ writer: author() || '', at: Date.now(), markups: mine }) : null };
   }
   /** What a file saves. `persist` (a real save or page operation): with a host store, private notes go there and the PDF gets only their uid. Otherwise they stay with the file. `ids`: the ids they are written under (model.js idsInFile).
    * `hold` (a step Undo can take back): nothing goes to the host store until the file is saved, so what it keeps never differs from the PDF on
@@ -73,26 +73,27 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
     const hs = hostStore();
     if (hs && f.storeBlobs === undefined) { try { f.storeBlobs = f.notesUid ? await hs.read(f.notesUid) : []; } catch { f.storeBlobs = []; } }
     if (keychain.state !== 'open' || !(f.sealed?.length || f.storeBlobs?.length)) { sync(); return 0; }
-    const add = new Map();
+    const add = new Map();   // id → its newest: the PDF and the host store can both have it (a recovered copy is newer than the store, an older copy of the PDF is not)
     const openAll = async (list) => {
       const left = [];
       for (const blob of list || []) {
         const p = await keychain.openPayload(blob);
         if (!p || !Array.isArray(p.markups)) { left.push(blob); continue; }
+        const at = Number(p.at) || 0;   // none: sealed by a build before 0.18; then the store's counts, as it did there
         for (const d of p.markups) {
           const key = (f.pages[d?.sheet] || f.pages[f.pages.length - 1])?.key;   // a sealed note stays put when pages were moved without it: at worst on the last page
           const m = key ? noteFromData(d, key, 'private') : null;
-          if (m) add.set(m.id, m);
+          if (m && !(add.get(m.id)?.at > at)) add.set(m.id, { m, at });
         }
       }
       return left;
     };
+    f.sealed = await openAll(f.sealed);
     if (f.storeBlobs) f.storeBlobs = await openAll(f.storeBlobs);
-    f.sealed = await openAll(f.sealed);   // the later one counts: a recovered copy's (restore) are newer than what the store got at the last save
     if (!files().includes(f)) return 0;   // read back once more meanwhile (Undo, then Redo at once): its page numbers are not the ones on screen any more
     // what is on the file's sheets by now (another reading may have been quicker) is not brought in twice; another file's markup with the same id is no reason to leave a note out
     const here = new Set(store.everything().filter((m) => m.sheet.startsWith(f.id + ':')).flatMap((m) => [m.id, store.fileIds.get(m.id)]));
-    const fresh = [...add.values()].filter((m) => !here.has(m.id));
+    const fresh = [...add.values()].map((x) => x.m).filter((m) => !here.has(m.id));
     if (fresh.length) store.load(fresh);
     sync();
     return fresh.length;

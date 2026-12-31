@@ -268,6 +268,15 @@ await found.notes.restore(found.files[0], { sealed });
 await found.notes.ensureOpen();
 await found.settled();
 ok(same(found.whole('set.pdf').marks, after.marks), 'recovered after a crash: the private notes are on the new pages', diff(after, found.whole('set.pdf')));
+// an older copy of the PDF: saved by somebody else, it still has the private notes inside, and the store got newer ones since
+const byBo = app(bo);   // unlocked above, and remembered
+await byBo.open(['set.pdf', set]);
+byBo.store.change('add', (tx) => tx.add(mk({ id: 'mc-bo', sheet: 'f1:4', type: 'text', text: 'only for Bo', scope: 'private' })));
+const older = await byBo.save('set.pdf');
+a = await opened(older);
+a.store.change('edit', (tx) => tx.update('mc-p4', { text: 'changed since' }));
+await a.save('set.pdf');
+ok((await opened(older)).store.get('mc-p4').text === 'changed since', 'an older copy of the PDF opened again: the newer private note of the store counts');
 // all of them go with their pages: gone from the store as well, at the save and not before; Undo has them all the same
 a = await opened(filed);
 await a.replace('set.pdf', 0, 5, revised, '1', false);
