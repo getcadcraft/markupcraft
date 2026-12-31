@@ -51,7 +51,7 @@ export function mountCalibrate(ctx) {
           if (!mm) return t('cal.bad_length');
           if (showsAsZero(mm, unit.value)) return t('cal.too_short', { zero: formatLength(0, unit.value) });   // the scale and the lengths would read as zero
           result = calibrationFrom(ptLen, mm, unit.value);
-          return '';
+          return result ? '' : t('cal.too_long');   // more per point than a saved scale may have (units.js validCalibration)
         }
         if (preset.value) { const [l, ratio, u] = preset.value.split('|'); result = presetCalibration(l, +ratio, u); return ''; }
         return ptLen ? t('cal.need.two') : t('cal.need.preset');

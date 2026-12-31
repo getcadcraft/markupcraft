@@ -4,7 +4,9 @@
  * The "Sheet scale" box must not take a real distance too short to show in the chosen unit. It refused only exactly zero:
  * 0.0000000001 set a scale named "Calibrated: 0'-0" over 23.20 in", and every length and area on the sheet then read as
  * zero. A typed distance that would read as zero is refused, with words that say what to type instead. A scale that is
- * already kept in a file is still read as it is. No browser here: the box's own code runs on a stand-in page.
+ * already kept in a file is still read as it is. Nor may it take one so long that the scale is past what the reader accepts:
+ * the sheet measured with it, was saved, and had no scale when the file was opened again.
+ * No browser here: the box's own code runs on a stand-in page.
  * Run: node bin/test-markupcraft-scale-distance.mjs
  */
 import fs from 'node:fs';
@@ -54,8 +56,8 @@ const { mountCalibrate } = await load('calibrate-ui.js');
 
 const SHEET = 'f1:0', PT = 1670.4;   // two points 23.20 in apart on the paper
 
-/** Open the box after two points were picked; → what the person can do in it. */
-function box(unit = 'ft-in') {
+/** Open the box after two points were picked, `pt` apart on the paper; → what the person can do in it. */
+function box(unit = 'ft-in', pt = PT) {
   made.length = 0;
   const store = new model.Store(), said = [], tools = [];
   let open = null;
@@ -63,14 +65,14 @@ function box(unit = 'ft-in') {
     ST: { tool: 'calibrate', afterCalibrate: 'measure' }, store, settings: { unit }, curSheet: () => ({ page: { key: SHEET } }),
     status: (s) => said.push(s), dialog: (o) => new Promise((res) => { open = { o, res }; }), renderNav() {}, setTool: (n) => tools.push(n), refreshAll() {},
   });
-  const done = calibrateDialog(PT, [[0, 0], [PT, 0]]);
+  const done = calibrateDialog(pt, [[0, 0], [pt, 0]]);
   const byId = (id) => made.find((n) => n.getAttribute('id') === id);
   const dist = byId('mc-dlg-dist'), sel = byId('mc-dlg-unit');
   return {
     store, said, tools, sel,
     /** Type a real distance and choose "Set scale" → the box's complaint, '' when it takes it. */
     type(text, u = unit) { dist.value = text; sel.value = u; return open.o.check('set'); },
-    async close() { open.res({ key: 'set' }); await done; return store.calibrations.get(SHEET) || null; },
+    async close(key = 'set') { open.res({ key }); await done; return store.calibrations.get(SHEET) || null; },
   };
 }
 
@@ -123,6 +125,33 @@ for (const [unit, shorter, shown, label] of EDGE) {
   units.setMeasureDecimals(null);
 }
 
+// Too long: the scale would be past what the reader accepts, so the saved file would open with none. Refused in every unit.
+for (const unit of Object.keys(ZERO)) {
+  const b = box(unit), msg = b.type('99999999999999');
+  ok(msg === t('cal.too_long') && msg !== 'cal.too_long', unit + ': a distance the saved file could not keep the scale of is refused, and the box says so', msg);
+  ok(units.calibrationFrom(PT, units.parseLength('99999999999999', unit), unit) === null, unit + ': and the units module makes no scale from it for any other caller');
+  ok(await b.close('cancel') === null && !b.said.length, unit + ': cancelled there, the sheet has no scale and nothing is said', b.said);
+}
+{
+  const b = box('ft-in');
+  ok(b.type('99999999999') === t('cal.too_long') && b.type('99999999999*1ft') === t('cal.too_long') && b.type('99999999 km') === t('cal.too_long'), 'a calculation and another unit typed with the number are refused the same way');
+  ok(b.type(`24'-0"`) === '' && (await b.close())?.label === `Calibrated: 24'-0" over 23.20 in`, 'and with the number put right the same box sets the scale');
+}
+// Two points almost on top of each other make the same scale from a usual distance; farther apart it is taken.
+{
+  const b = box('ft-in', 0.035);
+  ok(b.type("2000'") === t('cal.too_long') && await b.close('cancel') === null, 'two points a hair apart, 2000 feet: refused', b.type("2000'"));
+  const c = box('ft-in', 35);
+  ok(c.type("2000'") === '' && units.measure(35, await c.close()) === `2000'-0"`, 'two points half an inch apart, 2000 feet: taken, and it measures 2000 feet');
+}
+// No site plan comes near the limit: 1:100,000 and 1:1,000,000 are set as they were.
+for (const [km, ratio] of [['5.08 km', 1e5], ['50.8 km', 1e6]]) {
+  const b = box('m', 144);   // two inches on the paper
+  ok(b.type(km) === '', '1:' + ratio + ' is taken', b.type(km));
+  const cal = await b.close();
+  ok(cal && Math.abs(cal.mmPerPt / units.MM_PER_PT / ratio - 1) < 1e-9, '1:' + ratio + ' is the scale set', cal);
+}
+
 // What the box did before, it still does.
 {
   const b = box('ft-in');
@@ -145,6 +174,29 @@ for (const [unit, shorter, shown, label] of EDGE) {
   const store = new model.Store();
   store.load([], { [SHEET]: kept });
   ok(store.calibrations.get(SHEET)?.label === kept.label && units.measure(PT, store.calibrations.get(SHEET)) === `0'-0"`, 'and it measures as it did', store.calibrations.get(SHEET));
+}
+
+// Whatever the box takes comes back from the saved file: 1 mm, 10 mm, 100 mm … between the same two points, each on a sheet of its own.
+{
+  delete globalThis.document;   // the box's stand-in page: pdf.js would take it for a browser's
+  const TOOLS = path.join(REPO, 'tools/markupcraft-test/node_modules');
+  if (!fs.existsSync(path.join(TOOLS, 'pdfjs-dist'))) { console.error('Run (cd tools/markupcraft-test && npm install) first.'); process.exit(2); }
+  const pdfjs = await import(pathToFileURL(path.join(TOOLS, 'pdfjs-dist/legacy/build/pdf.mjs')).href);
+  const PDFLib = await import(pathToFileURL(path.join(REPO, 'public_html/assets/vendor/pdf-lib/current/pdf-lib.esm.js')).href);
+  const reader = await load('pdf-read.js'), writer = await load('pdf-write.js');
+  for (const unit of ['mm', 'ft-in']) {
+    globalThis.document = { createElement: element, getElementById: () => null };
+    const set = [];
+    for (let k = 0; k <= 14; k++) { const b = box(unit), text = '1' + '0'.repeat(k) + ' mm'; if (b.type(text) === '') set.push([text, await b.close()]); else await b.close('cancel'); }
+    delete globalThis.document;
+    const doc = await PDFLib.PDFDocument.create();
+    for (const s of set) { doc.addPage([1728, 1296]); void s; }
+    const { bytes } = await writer.writeMarkedUp(PDFLib, await doc.save(), { pages: set.map(([, cal], index) => ({ index, markups: [], cal })) });
+    const back = await reader.openPdf({ pdfjs, pdfLib: PDFLib, docOptions: { standardFontDataUrl: path.join(TOOLS, 'pdfjs-dist/standard_fonts/') } }, new Uint8Array(bytes), { fileId: 'f1', name: 'set.pdf' });
+    const lost = set.filter(([, cal], i) => JSON.stringify(back.calibrations['f1:' + i]) !== JSON.stringify(cal)).map(([text]) => text);
+    ok(!lost.length, unit + ': every scale the box takes is on its sheet again when the saved file is opened', lost);
+    ok(set.at(-1)[0] === '10000000000 mm', unit + ': the longest of them is ten thousand kilometers over 23.20 in', set.at(-1)[0]);
+  }
 }
 
 console.log(pass + ' passed, ' + fail + ' failed');
