@@ -123,10 +123,14 @@ export function mountPointer(ctx) {
 
   // The browser says "double-click" only after the second press, which has placed a corner by then: beside the one the first
   // press placed, or well away from it when Shift turns it. So a corner remembers its press, and dblclick takes it out again
-  // when the press just before placed the corner just before it. Corners clicked one by one are left alone.
+  // when the press just before placed the corner just before it, on the same spot of the sheet: two quick taps side by side,
+  // or a sheet scrolled between the two presses, make two corners. Corners clicked one by one are left alone.
   let press = 0;                 // presses of the main button so far
-  let corner = null;             // the last corner a press placed: { at, press, second }
-  const placed = (at, before) => { corner = { at, press, second: corner?.press === press - 1 && corner.at === before }; };
+  let corner = null;             // the last corner a press placed: { at, p: where it was pressed, press, second }
+  const placed = (at, before, p) => {
+    const second = corner?.press === press - 1 && corner.at === before && Math.hypot(p[0] - corner.p[0], p[1] - corner.p[1]) * view.z < 24;   // 24 px: as for a double tap
+    corner = { at, p, press, second };
+  };
   const dropSecond = (pts) => { if (corner?.second && corner.press === press && corner.at === pts[pts.length - 2]) pts.splice(pts.length - 2, 1); };
 
   over.addEventListener('pointerdown', onDown);
@@ -172,8 +176,8 @@ export function mountPointer(ctx) {
           if (e.detail >= 2) { finishPoly(); break; }
           ST.pending.pts[ST.pending.pts.length - 1] = q;
           ST.pending.pts.push(q);
-          placed(q, last);
-        } else { ST.pending = { kind: 'poly', pts: [p, p] }; placed(p, null); }
+          placed(q, last, p);
+        } else { ST.pending = { kind: 'poly', pts: [p, p] }; placed(p, null, p); }
         break;
       case 'three':
         if (ST.pending?.kind === 'three') {

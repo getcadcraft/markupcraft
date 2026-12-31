@@ -92,7 +92,7 @@ function app(tool, z = 1) {
     for (const p of pts.slice(1)) over.fire('pointermove', at(p[0], p[1], more));
     over.fire('pointerup', at(pts[pts.length - 1][0], pts[pts.length - 1][1], more));
   };
-  return { ST, over, added, said, spaces, changes, cuts, draw, click, dbl, tap, stroke, last: () => said[said.length - 1] };
+  return { ST, view, over, added, said, spaces, changes, cuts, draw, click, dbl, tap, stroke, last: () => said[said.length - 1] };
 }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -220,6 +220,11 @@ for (const tool of ['polygon', 'cloud', 'polyline']) {
   back.click(150, 300); back.ST.pending.pts.splice(back.ST.pending.pts.length - 2, 1);
   back.click(151, 300); back.over.fire('dblclick', { button: 0, clientX: 151, clientY: 300 });
   ok(same(back.added[0]?.pts, [[100, 100], [300, 100], [200, 300], [151, 300]]), 'and so does one clicked after Backspace', back.added);
+  const moved = app('polygon');   // the wheel scrolls the sheet between two quick clicks: the pointer has not moved, the corner is elsewhere
+  moved.click(100, 100); moved.click(300, 100); moved.click(200, 300);
+  moved.view.toUser = (x, y) => [x, y + 80];
+  moved.click(200, 300); moved.over.fire('dblclick', { button: 0, clientX: 200, clientY: 300 });
+  ok(same(moved.added[0]?.pts, [[100, 100], [300, 100], [200, 300], [200, 380]]), 'a corner clicked after the sheet was scrolled stays', moved.added);
 
   const spot = app('polyline');   // a double-click on empty paper starts and ends an outline: one point is no line
   spot.click(100, 100); spot.click(103, 101); spot.over.fire('dblclick', { button: 0, clientX: 103, clientY: 101 });
@@ -228,6 +233,10 @@ for (const tool of ['polygon', 'cloud', 'polyline']) {
   touch.tap(100, 100); touch.tap(300, 100); touch.tap(200, 300); touch.tap(212, 305);
   touch.over.fire('dblclick', { button: 0, clientX: 212, clientY: 305 });
   ok(touch.added.length === 1 && same(touch.added[0].pts, [[100, 100], [300, 100], [200, 300]]), 'touch: a double-tap finishes at its first tap, as before', touch.added);
+  const taps = app('area');   // too far apart for a double-tap, even if the browser calls it one
+  taps.tap(100, 100); taps.tap(300, 100); taps.tap(300, 300); taps.tap(260, 300);
+  taps.over.fire('dblclick', { button: 0, clientX: 260, clientY: 300 });
+  ok(same(taps.added[0]?.pts, [[100, 100], [300, 100], [300, 300], [260, 300]]), 'touch: two quick taps side by side are two corners, as before', taps.added);
 }
 
 // ---- Highlight: a press with no stroke adds nothing; the Pen's press is still a dot ----
