@@ -15,7 +15,7 @@
  *   status      the status bar (position, messages, scale, author) moves into the layout's status bar
  *
  *   createMarkupcraftWorkspace({ root, app }) → { adapter, attach(engine), refresh() } | null (no input registry)
- *   app = { sheets(), cur(), goTo(i), files(), dirty(), busy(), sel(), tool(), status(text), pageMode() } — read live from markupcraft.js
+ *   app = { sheets(), cur(), goTo(i), files(), dirty(), busy(), sel(), tool(), status(text), pageMode(), renderList() } — read live from markupcraft.js
  */
 import { fromInput } from '/assets/js/app-workspace-input.js';   // the shell's (import map), loaded with the engine
 import { t } from './i18n.js';
@@ -167,6 +167,7 @@ export async function createMarkupcraftWorkspace({ root, app }) {
         keepShown.observe(propsPane, { attributes: true, attributeFilter: ['hidden'] });
         keepShown.observe(listPane, { attributes: true, attributeFilter: ['hidden'] });
         stepAside(true);
+        app.renderList?.();   // the list is on screen from here: draw what an open file already holds
       }
       seenKey = null;
     },

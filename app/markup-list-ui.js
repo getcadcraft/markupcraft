@@ -17,6 +17,8 @@ export function mountMarkupList(ctx) {
   const { ST, findAll, find, ui, store, view, filters, curSheet, curKey, sheetByKey, envOf, status, dialog, askAuthor, dl, goTo, editable, newMarkup, legendOf, styleFor, markupSpace, activeTab, punchFields, valueOf, refreshAll, refreshSelection, root } = ctx;
 
   // ---- markups list ----
+  // the list's pane, held from the start: a layout may move it into a palette, and that palette into a window of its own
+  const pane = find('[data-pane="list"]'), inPane = (s) => pane.querySelector(s);
   for (const s of root.querySelectorAll('[data-filter]')) s.addEventListener('change', () => { filters[s.dataset.filter] = s.value; renderList(); });
 
   function fillFilter(select, values, keepFirst) {
@@ -43,20 +45,21 @@ export function mountMarkupList(ctx) {
   function sheetOrder(m) { return ST.sheets.findIndex((s) => s.page.key === m.sheet); }
 
   function renderList() {
-    if (activeTab() !== 'list') return;
+    // on screen: its tab is picked, or a layout holds the pane as a palette (workspace-markupcraft.js), where the tab steps aside
+    if (activeTab() !== 'list' && !pane.closest('.mc-ws-list')) return;
     const all = store.all();
-    fillFilter(find('[data-filter="sheet"]'), ST.sheets.filter((s) => all.some((m) => m.sheet === s.page.key)).map((s) => [s.page.key, s.page.title]), 2);
-    fillFilter(find('[data-filter="author"]'), [...new Set(all.map((m) => m.author).filter(Boolean))].sort().map((a) => [a, a]), 1);
-    fillFilter(find('[data-filter="status"]'), STATUSES.map((s) => [s, ctx.stname(s)]), 1);
-    fillFilter(find('[data-filter="type"]'), [...new Set(all.map((m) => m.type))].map((x) => [x, ctx.tname(x)]), 1);
-    fillFilter(find('[data-filter="space"]'), [['\u0001none', t('space.none')], ...[...new Set(all.filter((m) => m.type === 'space' && m.label).map((m) => m.label))].sort().map((n) => [n, n])], 1);
+    fillFilter(inPane('[data-filter="sheet"]'), ST.sheets.filter((s) => all.some((m) => m.sheet === s.page.key)).map((s) => [s.page.key, s.page.title]), 2);
+    fillFilter(inPane('[data-filter="author"]'), [...new Set(all.map((m) => m.author).filter(Boolean))].sort().map((a) => [a, a]), 1);
+    fillFilter(inPane('[data-filter="status"]'), STATUSES.map((s) => [s, ctx.stname(s)]), 1);
+    fillFilter(inPane('[data-filter="type"]'), [...new Set(all.map((m) => m.type))].map((x) => [x, ctx.tname(x)]), 1);
+    fillFilter(inPane('[data-filter="space"]'), [['\u0001none', t('space.none')], ...[...new Set(all.filter((m) => m.type === 'space' && m.label).map((m) => m.label))].sort().map((n) => [n, n])], 1);
     const pairs = [];
     for (const c of store.columns) for (const v of [...new Set(all.map((m) => m.fields?.[c.key]).filter(Boolean))].sort().slice(0, 100)) pairs.push([c.key + '\u0001' + v, c.name + ': ' + v]);
     for (const c of store.columns) pairs.push([c.key + '\u0001', t('filter.field.empty', { col: c.name })]);
-    fillFilter(find('[data-filter="field"]'), pairs, 1);
-    fillFilter(find('[data-filter="layer"]'), [['\u0001none', t('layer.none')], ...store.layerNames().map((n) => [n, n])], 1);
-    for (const s of findAll('[data-filter]')) filters[s.dataset.filter] = s.value;
-    const sortSel = find('[data-sort]');
+    fillFilter(inPane('[data-filter="field"]'), pairs, 1);
+    fillFilter(inPane('[data-filter="layer"]'), [['\u0001none', t('layer.none')], ...store.layerNames().map((n) => [n, n])], 1);
+    for (const s of pane.querySelectorAll('[data-filter]')) filters[s.dataset.filter] = s.value;
+    const sortSel = inPane('[data-sort]');
     if (sortSel) {
       const want = sortSel.value;
       while (sortSel.options.length > 6) sortSel.remove(6);
