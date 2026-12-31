@@ -11,6 +11,7 @@
  *       'orbit' text, stamps, pictures, legends, callouts: they read upright, so they only move round the centre
  *   rotateCenter(list)            → [cx, cy], the middle of the box round everything in the list
  *   turnWithPage(m, rot, view)    → a patch for a markup whose page is turned to `rot` (Pages › Rotate page)
+ *   turnPasted(items, rot, view)  → copied markups, their boxes turned for a page that reads at `rot` (clip.js placeClip)
  */
 import { roughBox } from './model.js';
 import { frame, LINE_H } from './shapes.js';
@@ -108,6 +109,41 @@ export function turnWithPage(m, rot, view) {
   const rect = [x, y, x + w, y + h];
   if (tip && covers(rect, tip) && !covers(m.rect, tip)) return {};
   return { rot, rect, turned: { from: m.rect, to: rect } };
+}
+
+/**
+ * Copied markups for a page that reads at `rot`. What reads upright keeps the shape it was copied in: where the page reads the other
+ * way, its box is turned. `view` = the page's visible box: each box turns on its own spot, as with its page, and what is drawn stays as
+ * it is. No `view`: the paste puts the copy anywhere (at the pointer), so it turns as one, drawn markups along with the text among them.
+ */
+export function turnPasted(items, rot, view = null) {
+  const upright = (m) => ORBIT_TYPES.has(m.type) && m.rect, boxes = items.filter(upright), from = boxes[0]?.rot || 0;
+  if (!view && boxes.length && (rot - from) % 180 !== 0 && boxes.every((m) => (m.rot || 0) === from && !leftBehind(m))) {
+    const turn = (m) => rotatePatch(m, rot - from, [0, 0]);
+    return items.map((m) => ({ ...m, ...(upright(m) ? { ...turn({ type: 'rect', rect: m.rect }), ...turn({ type: 'line', pts: m.pts }) } : turn(m)) }));
+  }
+  return items.map((m) => (upright(m) ? { ...m, rect: pastedBox(m, rot, view || [-1e9, -1e9, 1e9, 1e9]) } : m));
+}
+
+/**
+ * The box of one copy, turned on its spot by turnWithPage, with what a new markup needs otherwise. It always reads upright: longer than
+ * the page has room for, it starts on the page and runs over the edge; a callout that would hide what it points at goes beside that.
+ * One that lies beside the page (the pasteboard, never printed) stays on that side of it.
+ */
+function pastedBox(m, rot, view) {
+  const b = roughBox(m), before = [0, 1].map((i) => b[i + 2] < view[i]), after = [0, 1].map((i) => b[i] > view[i + 2]);
+  if ([...before, ...after].some(Boolean)) view = [...after.map((v, i) => (v ? b[i] : -1e9)), ...before.map((v, i) => (v ? b[i + 2] : 1e9))];
+  // the page, longer past the end of the lines when they need it
+  const f = frame(m.rot || 0, m.rect), p = frame(rot, view), W = Math.max(p.W, f.W + 0.001), H = Math.max(p.H, f.H + 0.001);
+  const end = [0, 1].map((i) => p.o[i] + p.u[i] * W + p.v[i] * H), lo = p.o.map((v, i) => Math.min(v, end[i])), hi = p.o.map((v, i) => Math.max(v, end[i]));
+  const patch = turnWithPage(m, rot, [...lo, ...hi]);
+  if (patch.rot !== undefined) return patch.rect || m.rect;
+  // a callout over its own tip: aside of it, the way the box is narrow
+  const rect = turnWithPage({ ...m, pts: null }, rot, [...lo, ...hi]).rect, i = rect[2] - rect[0] < rect[3] - rect[1] ? 0 : 1;
+  const size = rect[i + 2] - rect[i], tip = m.pts[0][i], low = tip - m.style.fontSize - size, high = tip + m.style.fontSize;
+  rect[i] = high + size > hi[i] || (rect[i] + size / 2 < tip && low >= lo[i]) ? low : high;
+  rect[i + 2] = rect[i] + size;
+  return rect;
 }
 
 /**

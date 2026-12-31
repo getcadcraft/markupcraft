@@ -12,10 +12,11 @@
  *   makeClip(markups, {source, sheet})     → clip (read-only and foreign markups are left out) | null
  *   cleanClip(jsonOrObject)                → clip with only usable items | null
  *   clipBounds(items)                      → [x0, y0, x1, y1] | null
- *   placeClip(clip, {sheet, author, rot, delta: [dx, dy]} | {…, center: [x, y]}) → new markups (makeMarkup)
+ *   placeClip(clip, {sheet, author, rot, page, delta: [dx, dy]} | {…, center: [x, y]}) → new markups (makeMarkup)
  */
 
 import { cleanImage } from './imagestamp.js';
+import { turnPasted } from './rotate.js';
 import { cleanHoles } from './holes.js';
 import { cleanHatch, cleanHatchGap } from './hatch.js';
 import { makeMarkup, geometryOk, TYPES } from './model.js';
@@ -103,11 +104,14 @@ export function clipBounds(items) {
 
 /**
  * New markups for a paste. `delta` moves every item by [dx, dy] (paste in place = [0, 0]); `center` puts the middle
- * of the items' box there instead. `rot` (the target sheet's rotation) keeps text reading upright on that sheet.
+ * of the items' box there instead. `rot` (the target sheet's rotation) keeps text reading upright on that sheet, in the shape it was
+ * copied in (rotate.js turnPasted); `page` (that sheet's visible box) keeps a box turned on its spot from running over the edge;
+ * `delta` moves it from there, so one paste after another never lands on the last.
  */
-export function placeClip(clip, { sheet, author = '', rot = null, delta = null, center = null } = {}) {
+export function placeClip(clip, { sheet, author = '', rot = null, delta = null, center = null, page = [-1e9, -1e9, 1e9, 1e9] } = {}) {
   if (!clip?.items?.length) return [];
   let [dx, dy] = delta || [0, 0];
+  if (rot !== null) clip = { ...clip, items: turnPasted(clip.items, rot, center ? null : page) };
   if (center) { const b = clipBounds(clip.items); if (b) { dx = center[0] - (b[0] + b[2]) / 2; dy = center[1] - (b[1] + b[3]) / 2; } }
   return clip.items.map((it) => makeMarkup({
     ...it,

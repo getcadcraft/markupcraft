@@ -122,7 +122,7 @@ export function mountMarkupList(ctx) {
     let n = 0;
     store.change(t('undo.batch', { n: chosen.length }), (tx) => { for (const key of chosen) {
       const sh = sheetByKey(key);
-      for (const m of placeClip(clipped, { sheet: key, author: who, rot: sh?.page.rotate ?? null })) { tx.add(m); n++; }
+      for (const m of placeClip(clipped, { sheet: key, author: who, rot: sh?.page.rotate ?? null, page: sh?.page.view })) { tx.add(m); n++; }
     } });
     status(t('batch.done', { n, sheets: t('find.sheets', { n: chosen.length }) }));
     refreshAll();

@@ -59,6 +59,8 @@ The toolbar's {{ui:Edit}} group has {{ui:Copy}} and {{ui:Paste}}; its {{ui:More}
 - The {{ui:Paste}} button (the pointer is on the toolbar then), or {{key:Mod+V}} with the pointer off the sheet, puts it a little down and to the right of the original. Each paste of the same copy steps a little further, so copies never hide one another. On another sheet the first paste lands where the original was on its sheet. If that spot is out of view, the copy lands in the middle of the view.
 - To make {{key:Mod+V}} always paste beside the original, choose {{ui:Beside the copy}} under {{ui:Paste}} in [MarkupCraft settings](topic:settings).
 
+**On a sheet turned a quarter from the one you copied from**, or in a view you turned, text boxes, callouts, stamps and pictures keep their shape and read upright. Put where the pointer is, the whole copy looks as it did when you copied it: lines and shapes copied with them turn along. Pasted in place or beside the original, lines and shapes stay as they are on the paper, and each text box, callout, stamp or picture turns on its own spot and moves in if it would run over the edge of the page. Boxes that were close together can then lie over one another: drag them apart. One that is longer than the page has room for starts on the page and runs over the edge.
+
 The pasted markups are selected, so you can drag them straight away. Each cut, paste or duplicate is one undo step: {{key:Mod+Z}} takes the whole paste away.
 
 Pasted copies are new markups: they get your name, today's date, the status Open, no punch number and an empty thread. Their kind, shape, style, text and comment come along. Read-only comments that came with the file cannot be copied or cut.
