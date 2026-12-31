@@ -21,7 +21,7 @@ When you calibrate from two points, you type the real distance. MarkupCraft read
 | `3.5 m`, `90 cm`, `900 mm` | metric (also meter, meter, millimeter, centimeter…) |
 | `24` | a bare number, in the unit chosen under {{ui:Show lengths in}} |
 
-Curly quotes (’ ”) and two apostrophes ('') for inches work too. Zero and negative lengths are refused, and so is a distance too short to show in the chosen unit (one that would read as zero, such as `0'-0"` or `0 mm`).
+Curly quotes (’ ”) and two apostrophes ('') for inches work too. Zero and negative lengths are refused, and so is a distance too short to show in the chosen unit (one that would read as zero, such as `0'-0"` or `0 mm`). A distance too long for the two points, one that makes a scale past about 1:28,000,000, is refused as well: the saved PDF could not keep that scale.
 
 :::warning
 A comma is read as a decimal point: `1,5 m` is 1.5 meters. Do not type thousands separators: `1,200 mm` is read as 1.2 millimeters. Type `1200 mm`.

@@ -48,7 +48,8 @@ export function presetCalibration(label, ratio, unit) {
 export function calibrationFrom(ptLength, realMm, unit) {
   if (!(ptLength > 0) || !(realMm > 0) || !UNIT_MM[unit] || showsAsZero(realMm, unit)) return null;
   const mmPerPt = realMm / ptLength;
-  return { mmPerPt, unit, label: 'Calibrated: ' + formatLength(realMm, unit) + ' over ' + (ptLength / 72).toFixed(2) + ' in' };
+  const cal = { mmPerPt, unit, label: 'Calibrated: ' + formatLength(realMm, unit) + ' over ' + (ptLength / 72).toFixed(2) + ' in' };
+  return validCalibration(cal) ? cal : null;   // a scale the reader refuses would be gone when the saved file is opened again
 }
 /** Is a typed real distance too short to show in `unit`: would it read as zero (0'-0", 0.00', 0 mm)? No scale is set from one.
  *  "Decimals on measurements" can only let a shorter one in: with 0 decimals 0.4 m is still a distance, though it reads "0 m".
