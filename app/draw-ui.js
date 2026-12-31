@@ -175,7 +175,7 @@ export function mountDraw(ctx) {
     if (ST.tool === 'text') {
       const st = styleFor('text');
       const rect = b ? [a[0], a[1], b[0], b[1]] : textBoxAt(a, ctx.clampPt(200 / view.z, 120, 360), st.fontSize * 1.2 + 6);
-      startEdit(newMarkup('text', { rect }), true);
+      startEdit(newMarkup('text', { rect }), true, b ? null : [...a, ...a]);
       return;
     }
     if (!b) { status(t('box.drag', { type: ctx.tlow(ST.tool) })); return; }
@@ -203,7 +203,7 @@ export function mountDraw(ctx) {
     const start = along >= 0 ? [knee[0] + f.u[0] * gap, knee[1] + f.u[1] * gap] : [knee[0] - f.u[0] * (gap + w), knee[1] - f.u[1] * (gap + w)];
     const topLeft = [start[0] - f.v[0] * h / 2, start[1] - f.v[1] * h / 2];
     const rect = textBoxAt(topLeft, w, h);
-    startEdit(newMarkup('callout', { rect, pts: [tip, knee], ...(dim ? { dim, style: st, subject: t('subject.' + ST.tool) } : {}) }), true);
+    startEdit(newMarkup('callout', { rect, pts: [tip, knee], ...(dim ? { dim, style: st, subject: t('subject.' + ST.tool) } : {}) }), true, [...(at || tip), ...(at || tip)]);
   }
 
   function finishPoly() {

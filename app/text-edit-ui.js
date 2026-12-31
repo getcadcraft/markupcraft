@@ -4,21 +4,55 @@
  * mountTextEdit(ctx) is called once by init(); ctx carries what the closure shared with this code: values by name, and
  * accessors for the variables init() assigns (read and written as ctx.<name>, exactly as the closure's own variable was).
  */
-import { clone } from './model.js';
+import { clone, roughBox } from './model.js';
 import { t } from './i18n.js';
-import { SCREEN_FONT, wrapText } from './font.js';
+import { SCREEN_FONT, wrapText, textWidth } from './font.js';
 import { CSS_FAMILY } from './font-faces.js';
-import { frame as textFrame } from './shapes.js';
+import { frame as textFrame, shapes } from './shapes.js';
+
+const isBox = (m) => m.type === 'text' || m.type === 'callout';
+
+/** What the words of a text box or callout take up on the sheet, as drawn. The empty end of a wide box is not counted: it may hang over the edge. */
+function wordsBox(m) {
+  const it = shapes(m).find((x) => x.k === 'text'), f = textFrame(it.rot, it.box);
+  const w = Math.min(f.W, 2 * it.pad + it.lines.reduce((a, l) => Math.max(a, textWidth(l, it.size, it.bold, it.face, it.italic)), 0));
+  const h = Math.max(f.H, 2 * it.pad + it.size * (1 + (it.lines.length - 1) * it.lh));
+  const far = [0, 1].map((i) => f.o[i] + f.u[i] * w + f.v[i] * h);
+  return [Math.min(f.o[0], far[0]), Math.min(f.o[1], far[1]), Math.max(f.o[0], far[0]), Math.max(f.o[1], far[1])];
+}
+
+/**
+ * Where a finished text box or callout goes so that its words stay on the sheet: { rect, off: is part of them still off it }.
+ * `placed` is where the person put it ([x0, y0, x1, y1]; a click is a point). Beside the sheet it stays there (wholly on the pasteboard
+ * nothing of it is cut), and it is not moved back from an edge it was placed across. Half a point is no crossing: a saved file rounds.
+ */
+function keepOnSheet(m, placed, page) {
+  const words = wordsBox(m), down = textFrame(m.rot || 0, m.rect).v, rect = [...m.rect];
+  const beside = (b) => [0, 1].some((i) => b[i] > page[i + 2] || b[i + 2] < page[i]);
+  if (beside(placed)) return { rect, off: !beside(roughBox(m)) };
+  let off = false;
+  for (const i of [0, 1]) {
+    const lo = page[i], hi = page[i + 2], under = lo - words[i], over = words[i + 2] - hi;
+    if (under <= 0.5 && over <= 0.5) continue;
+    const fits = words[i + 2] - words[i] <= hi - lo && placed[i] >= lo - 0.5 && placed[i + 2] <= hi + 0.5;
+    // a callout moves only up or down as it reads: sideways its box would cover what it points at
+    if (!fits || (m.type === 'callout' && !down[i])) { off = true; continue; }
+    const by = under > 0 ? under : -over;
+    rect[i] += by; rect[i + 2] += by;
+  }
+  return { rect, off };
+}
 
 export function mountTextEdit(ctx) {
   const { ST, ui, store, view, status, commitNew, tabTo, refreshAll } = ctx;
 
   // ---- text editing (a textarea over the markup) ----
-  function startEdit(m, isNew = false) {
+  // `placed`: where the person put a new one, when that is not the whole box (a click: the box round it is the app's)
+  function startEdit(m, isNew = false, placed = null) {
     commitEdit();
     const field = m.type === 'note' ? 'comment' : m.type === 'stamp' ? null : 'text';
     if (!field) { tabTo('props'); return; }
-    ST.editing = { m: clone(m), isNew, field };
+    ST.editing = { m: clone(m), isNew, field, placed: placed || (!isNew && isBox(m) ? wordsBox(m) : m.rect) };
     if (!isNew) { view.hidden = new Set([m.id]); }
     const ta = ui.edit;
     ta.value = m[field] || '';
@@ -92,14 +126,22 @@ export function mountTextEdit(ctx) {
     ui.edit.hidden = true;
     view.hidden = null;
     const value = ui.edit.value.replace(/\s+$/, '');
+    let said = '';
+    const page = view.page?.key === ed.m.sheet ? view.page.view : null;
+    const note = ed.m.scope || (ed.isNew && store.defaultScope);   // drawn past the sheet's edge too: nothing of it is cut
+    if (value && page && !note && isBox(ed.m)) {   // the box grew down as it was typed in: back onto the sheet if the words went past an edge
+      const was = ed.m.rect, { rect, off } = keepOnSheet({ ...ed.m, text: value }, ed.placed, page);
+      ed.m.rect = rect;
+      said = off ? t('edit.off_sheet') : rect.some((v, i) => v !== was[i]) ? t('edit.moved') : '';
+    }
     if (ed.isNew) {
       if (!value && ed.m.type !== 'note') { status(t('edit.empty', { type: ctx.tlow(ed.m.type) })); view.invalidate(true); return; }
       commitNew({ ...ed.m, [ed.field]: value });
     } else if (value !== (store.get(ed.m.id)?.[ed.field] || '') || JSON.stringify(ed.m.rect) !== JSON.stringify(store.get(ed.m.id)?.rect)) {
       store.change(t('undo.edit_text'), (tx) => tx.update(ed.m.id, { [ed.field]: value, ...(ed.m.rect ? { rect: ed.m.rect } : {}) }));
       refreshAll();
-    }
-    status('');
+    } else said = '';
+    status(said);
     view.invalidate(true);
     ui.over.focus({ preventScroll: true });
   }
