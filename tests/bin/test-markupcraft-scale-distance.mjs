@@ -109,6 +109,19 @@ for (const [unit, shorter, shown, label] of EDGE) {
   ok(c.type('0.0004') === t('cal.too_short', { zero: '0.000 mm' }), 'three decimals: 0.0004 mm still reads as zero and is refused', c.type('0.0004'));
   units.setMeasureDecimals(null);
 }
+// Fewer decimals only round what is shown: a real dimension is still taken, and measures right.
+{
+  units.setMeasureDecimals(0);
+  for (const [unit, text, mm] of [['m', '0.4', 400], ['ft', '4"', 101.6], ['in', '0.25', 6.35]]) {
+    const b = box(unit);
+    ok(b.type(text) === '', 'no decimals, ' + unit + ': ' + text + ' is taken', b.type(text));
+    const cal = await b.close();
+    ok(cal && Math.abs(cal.mmPerPt * PT - mm) < 1e-9, 'no decimals, ' + unit + ': and the scale is what was typed', cal);
+  }
+  const b = box('m');
+  ok(b.type('0.0004') === t('cal.too_short', { zero: '0 m' }) && units.measureDecimals() === 0, 'no decimals: 0.0004 m is still refused, and the setting is left as it was', [b.type('0.0004'), units.measureDecimals()]);
+  units.setMeasureDecimals(null);
+}
 
 // What the box did before, it still does.
 {
