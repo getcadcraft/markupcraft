@@ -34,6 +34,7 @@
 
 import { t } from './i18n.js';
 import { drawGrid } from './blank.js';
+import { PRIVATE_TURN_KEY } from './pdf-write.js';
 
 export const ROTATIONS = [90, 180, 270];
 
@@ -86,8 +87,10 @@ export async function rotatePages(lib, bytes, indices, delta) {
   const idx = uniqSorted(indices, n);
   if (!idx.length) throw new Error(t('pages.err.none'));
   for (const i of idx) {
-    const pg = doc.getPage(i);
-    pg.setRotation(lib.degrees(norm((pg.getRotation().angle || 0) + delta)));
+    const pg = doc.getPage(i), was = norm(pg.getRotation().angle || 0), key = lib.PDFName.of(PRIVATE_TURN_KEY);
+    // the turn the page came with stays on it: its title block is read there (pdf-read.js), so the sheet keeps its name
+    if (pg.node.get(key) === undefined) pg.node.set(key, lib.PDFNumber.of(was));
+    pg.setRotation(lib.degrees(norm(was + delta)));
   }
   return save(doc);
 }
