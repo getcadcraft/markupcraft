@@ -9,9 +9,9 @@ import { frame as textFrame, shapes } from './shapes.js';
 
 export const isBox = (m) => m.type === 'text' || m.type === 'callout';
 
-/** What the words of a text box or callout take up on the sheet, as drawn. The empty end of a wide box is not counted: it may hang over the edge. `bare`: nor is its empty bottom. */
+/** What the words of a text box or callout take up on the sheet, as drawn. The empty end of a wide box is not counted: it may hang over the edge. Nor are empty lines after the last word. `bare`: nor is its empty bottom. */
 export function wordsBox(m, bare = false) {
-  const it = shapes(m).find((x) => x.k === 'text'), f = textFrame(it.rot, it.box);
+  const it = shapes({ ...m, text: (m.text || '').replace(/\s+$/, '') }).find((x) => x.k === 'text'), f = textFrame(it.rot, it.box);
   const w = Math.min(f.W, 2 * it.pad + it.lines.reduce((a, l) => Math.max(a, textWidth(l, it.size, it.bold, it.face, it.italic)), 0));
   const h = Math.max(bare ? 0 : f.H, 2 * it.pad + it.size * (1 + (it.lines.length - 1) * it.lh));
   const far = [0, 1].map((i) => f.o[i] + f.u[i] * w + f.v[i] * h);

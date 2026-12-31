@@ -37,7 +37,7 @@ globalThis.window = { markupcraft: {} };
 const i18n = await load('i18n.js');
 i18n.init({ locale: 'en', strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
 const { t } = i18n;
-const { makeMarkup, defaultStyle, Store } = await load('model.js');
+const { makeMarkup, defaultStyle, roughBox, Store } = await load('model.js');
 const { shapes, placeText } = await load('shapes.js');
 const { mountProps } = await load('props-ui.js');
 const { mountTextEdit } = await load('text-edit-ui.js');
@@ -57,6 +57,7 @@ function app({ page = PAGE, shown = 'f:0' } = {}) {
   const sheets = [{ page: { key: 'f:0', view: page, title: 'A-101' } }, { page: { key: 'f:1', view: [0, 0, 300, 300], title: 'A-102' } }];
   const at = (key) => sheets.find((s) => s.page.key === key) || null;
   const status = (s) => said.push(s), refreshAll = none, words = (s) => s;
+  store.offPage = (m) => { const v = at(m.sheet).page.view, b = roughBox(m); return b[2] < v[0] || b[0] > v[2] || b[3] < v[1] || b[1] > v[3]; };   // the app's own rule: wholly on the pasteboard, it counts as a note
   let n = 0;
   const { renderProps } = mountProps({
     ST, ui, store, status, refreshAll, settings: {}, curSheet: () => at(shown), curKey: () => shown, sheetByKey: at, envOf: () => ({ cal: null }), sheetList: () => [],
@@ -118,6 +119,14 @@ for (const [name, kind, geom, page] of NEAR) {
   ok(same(r.m.rect, small.rect) && r.m.text === 'OK\n\n\n\n\n', 'nor for empty lines at the end, which are kept', r);
 }
 
+// ---- Enter after the last word: the empty line is kept, and is not taken for words that hang over the edge ----
+{
+  const a = app(), had = a.add('text', { rect: [200, 20, 409, 41.6], text: 'Short' }), first = a.type(had, LONG + '\n');
+  ok(first.m.text === LONG + '\n' && inside(first.m.rect) && first.said === t('edit.moved'), 'a long text that ends with Enter is moved back onto the sheet', first);
+  const { m, said } = a.type(had, LONG + '\nAnd check the slope of the ramp.');
+  ok(inside(m.rect) && onPage(m) && said === t('edit.moved'), 'and so it is when one more line is typed after that', { rect: m.rect, said });
+}
+
 // ---- longer than the sheet: kept whole, left in place, and said ----
 {
   const a = app(), had = a.add('text', { rect: [200, 280, 409, 301.6], text: 'Short' }), text = 'word '.repeat(2000).trim();
@@ -134,6 +143,13 @@ for (const [name, geom, says] of [
 ]) {
   const a = app(), had = a.add('text', { ...geom, text: 'Short' }), { m, said } = a.type(had, LONG);
   ok(near(m.rect[3], had.rect[3]) && near(m.rect[0], had.rect[0]) && m.text === LONG && said === says, name + ': it stays there', { rect: m.rect, said });
+}
+{
+  // above the sheet the box would grow onto it; there the text would stop being a note, and would be printed
+  const a = app(), had = a.add('text', { rect: [200, 640, 409, 661.6], text: 'Short' }), { m, said } = a.type(had, LONG);
+  ok(!a.store.isShared(had) && !a.store.isShared(m) && m.text === LONG && same(m.rect, had.rect) && said === '', 'a text on the pasteboard above the sheet stays a note, however long it gets', { rect: m.rect, said });
+  const up = a.add('text', { rect: [200, 900, 409, 921.6], text: 'Short' }), r = a.type(up, LONG);
+  ok(!a.store.isShared(r.m) && near(r.m.rect[3], 921.6) && r.m.rect[1] < 850 && r.said === '', 'with room for it there, its box grows', r);
 }
 {
   const a = app(), had = a.add('callout', { pts: [[300, 90], [300, 70]], rect: [205, 30, 395, 54.4], text: 'Short' });
@@ -190,6 +206,7 @@ for (const [name, args, page] of [
 for (const [name, args, opts, says] of [
   ['a short text near the edge', { rect: [200, 20, 409, 41.6], text: 'OK' }, {}, null],
   ['a long text in the middle of the sheet', { rect: [200, 380, 409, 401.6] }, {}, null],
+  ['a short text near the edge with empty lines after it', { rect: [200, 5, 409, 30], text: 'OK\n\n\n' }, {}, null],
   ['a rect beside the sheet, on the pasteboard', { rect: [820, 20, 1029, 41.6] }, {}, null],
   ['a rect across the edge', { rect: [200, -30, 420, 40] }, {}, /off the sheet/],
   ['a text longer than the sheet', { rect: [200, 280, 409, 301.6], text: 'word '.repeat(800).trim() }, {}, /off the sheet/],

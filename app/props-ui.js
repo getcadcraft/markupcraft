@@ -254,8 +254,10 @@ export function mountProps(ctx) {
     const m = store.get(id), words = text.replace(/\s+$/, ''), patch = { text };
     let said = '';
     if (m && words) {
-      const page = sheetByKey(m.sheet)?.page.view, grown = grownBox(m, words);
-      const fit = page && !m.scope ? keepOnSheet({ ...m, text: words, rect: grown }, wordsBox(m), page) : { rect: grown };   // a note is drawn past the sheet's edge too
+      const page = sheetByKey(m.sheet)?.page.view, beside = !m.scope && store.offPage?.(m);
+      let rect = grownBox(m, words);
+      if (beside && !store.offPage({ ...m, rect })) rect = m.rect;   // on the pasteboard it is a note, which never prints: a box that grew onto the sheet would make it a regular markup
+      const fit = page && !m.scope && !beside ? keepOnSheet({ ...m, text: words, rect }, wordsBox(m), page) : { rect };   // a note is drawn past the sheet's edge too
       if (fit.rect.some((v, i) => v !== m.rect[i])) patch.rect = fit.rect;
       said = fit.off ? t('edit.off_sheet') : fit.moved ? t('edit.moved') : '';
     }
