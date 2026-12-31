@@ -89,7 +89,7 @@ async function typed(kind, text, { emptied = true } = {}) {
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 section('Delete pages: a range with an end left open is refused, and nothing is deleted');
-for (const [text, part] of [['2-', '2-'], ['-1', '-1'], ['-3', '-3'], ['2–', '2–'], ['1, 5-', '5-'], ['2-, 4', '2-'], ['2, -4', '-4'], ['2 -4 6-', '6-'], ['7-', '7-']]) {
+for (const [text, part] of [['2-', '2-'], ['-1', '-1'], ['-3', '-3'], ['2–', '2–'], ['1, 5-', '5-'], ['2-, 4', '2-'], ['2, -4', '-4'], ['2 -4 6-', '6-'], ['7-', '7-'], ['5 -1', '-1'], ['5- 1', '5-'], ['5 -3', '-3'], ['1 -1', '-1']]) {
   const r = await typed('page-delete', text);
   ok(r.pages === null && r.said === t('pages.err.list_open', { part, n: N }) && r.said.includes('“' + part + '”'), `“${text}” deletes nothing and the box says why`, r);
 }
@@ -125,7 +125,7 @@ for (const [kind, name] of BOXES) {
 
 section('Print, Extract and Replace: everything else reads as it did');
 for (const [kind, name] of BOXES.slice(0, 3)) {
-  for (const [text, pages] of [['1 3 5', [1, 3, 5]], ['4-', [4, 5, 6, 7]], ['-3', [1, 2, 3]], ['1, 5-', [1, 5, 6, 7]], ['5 , -3', [1, 2, 3, 5]], ['6-, 2', [2, 6, 7]], ['1 6-', [1, 6, 7]], ['-2 5', [1, 2, 5]], ['-2 -4', [1, 2, 3, 4]], ['1-2 -4', [1, 2, 3, 4]], ['5- 6-', [5, 6, 7]], ['4-2', [2, 3, 4]], ['3, 3, 2-4', [2, 3, 4]], ['2-4, 6,', [2, 3, 4, 6]]]) {
+  for (const [text, pages] of [['1 3 5', [1, 3, 5]], ['4-', [4, 5, 6, 7]], ['-3', [1, 2, 3]], ['1, 5-', [1, 5, 6, 7]], ['5 , -3', [1, 2, 3, 5]], ['6-, 2', [2, 6, 7]], ['1 6-', [1, 6, 7]], ['-2 5', [1, 2, 5]], ['-2 -4', [1, 2, 3, 4]], ['1-2 -4', [1, 2, 3, 4]], ['5- 6-', [5, 6, 7]], ['5 -3', [1, 2, 3, 5]], ['5- 3', [3, 5, 6, 7]], ['3 -3', [1, 2, 3]], ['4-2', [2, 3, 4]], ['3, 3, 2-4', [2, 3, 4]], ['2-4, 6,', [2, 3, 4, 6]]]) {
     const r = await typed(kind, text);
     ok(r.said === '' && same(r.pages, pages), `${name}: “${text}” is ${pages.join(', ')}`, r);
   }
