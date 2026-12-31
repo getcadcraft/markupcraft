@@ -496,7 +496,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
     for (const d of nb.notes) {
       const key = pages[d?.sheet]?.key;
       const m = key ? noteFromData(d, key, 'note') : null;
-      if (m && !record.markups.some((x) => x.id === m.id)) record.markups.push(m);
+      if (m) record.markups.push(m);   // one with the id of a markup here is still one of its own (pages of an older copy put in): Store.load tells them apart
     }
     record.sealed = nb.sealed;
     record.notesUid = nb.uid;   // the host's file of sealed notes for this PDF (notes-ui.js)
