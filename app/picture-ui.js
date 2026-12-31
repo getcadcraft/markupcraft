@@ -10,7 +10,7 @@ import { TYPES } from './model.js';
 import { el, dateTime } from './ui-util.js';
 
 export function mountPictures(ctx) {
-  const { ST, $, ui, view, settings, saveSettings, curSheet, status, loadLibs, dialog, host, commitEdit, newMarkup, commitNew, commitRead } = ctx;
+  const { ST, $, ui, view, settings, saveSettings, curSheet, status, loadLibs, dialog, host, commitEdit, newMarkup, commitNew, pictureReady, commitRead } = ctx;
 
   // ---- pictures and signatures as stamps (0.4 K5) ----
   // The stamp tool's list ends with "Picture…" (a PNG or JPEG from this computer) and "My signature…" (drawn in a dialog);
@@ -125,15 +125,16 @@ export function mountPictures(ctx) {
   async function insertPicture(file = null, at = null, next = false) {
     const s = curSheet();
     if (!s) { status(t('need.pdf')); return false; }
-    if (!next) { commitEdit(); ctx.cancelOps(); ui.over.focus({ preventScroll: true }); }   // focus: a field the keyboard was left in does not hold the picture back (commitRead)
+    if (!next) { commitEdit(); ctx.cancelOps(); ui.over.focus({ preventScroll: true }); }   // focus: a field the keyboard was left in does not hold the picture back (pictureReady)
     const f = file || await pickPictureFile();
     if (!f) return false;
     const pic = await pictureOf(f);
     const info = pic ? imageInfo(pic.src) : null;
     if (!info) return false;
+    const keep = await pictureReady();
     const center = at ? view.toUser(at[0], at[1]) : view.toUser(view.w / 2, view.h / 2);
     const [w, h] = fitBox(info.width, info.height, 216, 216);
-    await commitRead(() => newMarkup('image', { rect: placeRect(center, w, h, view.seenRotate), img: pic.src, label: pic.name || TYPES.image.name, subject: TYPES.image.subject }), t('pic.insert.undo'));
+    commitRead(() => newMarkup('image', { rect: placeRect(center, w, h, view.seenRotate), img: pic.src, label: pic.name || TYPES.image.name, subject: TYPES.image.subject }), t('pic.insert.undo'), keep);
     status(t('pic.insert.done', { name: pic.name }));
     return true;
   }

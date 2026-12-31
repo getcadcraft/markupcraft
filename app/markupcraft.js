@@ -478,7 +478,7 @@ function init(root) {
     get tlow() { return tlow; },
   });
   const { SIG, PIC, LS_SIGS, LS_SIG, isPic, currentPicture, pictureFrom, pickPictureFile, pictureOf, insertPicture, choosePicture, showPhoto, placePicture } = mountPictures({
-    ST, $, ui, view, settings, saveSettings, curSheet, status, loadLibs, dialog, host, commitEdit, newMarkup, commitNew, commitRead,
+    ST, $, ui, view, settings, saveSettings, curSheet, status, loadLibs, dialog, host, commitEdit, newMarkup, commitNew, pictureReady, commitRead,
     get cancelOps() { return cancelOps; },
     get setTool() { return setTool; },
     get renderProps() { return renderProps; },
@@ -586,7 +586,7 @@ function init(root) {
   });
 
   const { undo, redo, editable, cleanPenMarkups, deleteSelection, currentClip, hasClip, copySelection, cutSelection, pasteMode, paste, startLineUp, lineUpClick, paintLineUp, pastePictureMenu, duplicate, selectAll } = mountClipboard({
-    ST, store, view, settings, curSheet, curKey, pickable, styleFor, status, commitEdit, cancelOps, pictureFrom, renderNav, setTool, updateCursor, newMarkup, commitRead, refreshAll, refreshSelection, refreshToolbar, root,
+    ST, store, view, settings, curSheet, curKey, pickable, styleFor, status, commitEdit, cancelOps, pictureFrom, renderNav, setTool, updateCursor, newMarkup, pictureReady, commitRead, refreshAll, refreshSelection, refreshToolbar, root,
     get baseUi() { return baseUi; },
     get typing() { return typing; },
     get lowFirst() { return lowFirst; },
@@ -635,17 +635,21 @@ function init(root) {
     if (who) { const live = ids.filter((i) => store.get(i)); if (live.length) { store.amend(live, { author: who }); refreshAll(); } }
   }
   /**
-   * Place a picture once it has been read. What the person has begun by then stays as it is, with its tool, its selection and the
-   * keyboard; the picture just joins the sheet. Words in a panel are waited for: a change to the sheet builds the panel anew under them.
-   * `waited`: false when there was nothing to read, so nothing can have been begun.
+   * A picture has been read. What the person has begun by then stays as it is, with its tool, its selection and the keyboard: true when
+   * there is such a thing, and the picture then only joins the sheet (commitRead). Words in a panel are waited for: a change to the sheet
+   * builds the panel anew under them. The wait ends as soon as the field is left, so a press on Save has the picture in the file.
    */
-  async function commitRead(make, label, waited = true) {
-    const f = () => document.activeElement;
-    while (waited && f()?.closest('[data-pane]') && f().matches('textarea, input:not([type="checkbox"], [type="radio"])')) await pause(50);
-    const sel = waited && inHand() ? ST.sel : null;
-    if (!sel && ST.tool !== 'select') setTool('select');
+  async function pictureReady() {
+    const inPane = () => { const f = document.activeElement; return !!f?.closest('[data-pane]') && f.matches('textarea, input:not([type="checkbox"], [type="radio"])'); };
+    const waits = inPane();
+    while (inPane()) await pause(10);
+    return waits || inHand();
+  }
+  function commitRead(make, label, keep) {
+    const sel = ST.sel;
+    if (!keep && ST.tool !== 'select') setTool('select');
     commitNew(make(), label);
-    if (sel) ST.sel = sel;
+    if (keep) ST.sel = sel;
   }
 
   const clampPt = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

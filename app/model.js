@@ -378,8 +378,8 @@ export class Store {
 
   /**
    * Give markups that were just made a field they could not have when they were made (the author, asked for after the first markup:
-   * FX.879). It changes them inside the step that made them (that step's "add" is brought up to date, so Undo and Redo keep the name):
-   * no extra undo step.
+   * FX.879). It changes them inside the step that made them, and in every step since (the box can come after a move): Undo and Redo keep
+   * the name, and there is no extra undo step.
    */
   amend(ids, patch) {
     const step = [...this.undoStack].reverse().find((s) => s.ops.some((o) => o.op === 'add' && ids.includes(o.id)));   // not always the last one: a picture placed by the same answer comes after the note
@@ -390,8 +390,7 @@ export class Store {
       const m = { ...clone(old), ...clone(patch) };
       this.markups.set(id, m);
       ops.push({ op: 'update', id, before: clone(old), after: clone(m), sheet: m.sheet });
-      const add = step && step.ops.find((o) => o.op === 'add' && o.id === id);
-      if (add) add.after = clone(m);
+      for (const o of [...this.undoStack, ...this.redoStack].flatMap((s) => s.ops)) if (o.id === id && o.op !== 'rec') for (const k of ['before', 'after']) if (o[k]) o[k] = { ...o[k], ...clone(patch) };
       if (m.sheet) this.dirtySheets.add(m.sheet);
     }
     if (ops.length) this.emit('change', { label: step ? step.label : '', ops });

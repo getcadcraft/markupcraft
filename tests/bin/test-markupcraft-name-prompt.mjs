@@ -60,7 +60,7 @@ const part = (from, to) => { const a = source.indexOf(from), b = source.indexOf(
 const typing = /const typing = .*;/.exec(fs.readFileSync(path.join(APP, 'keys-ui.js'), 'utf8'))[0];
 const { mountName } = await import('data:text/javascript,' + encodeURIComponent(
   'export function mountName({ ST, ui, root, el, t, tlow, store, LS, lsSet, setTool, renderAuthor, syncSettingsForm, refreshAll }) {\n' + typing + '\n'
-  + part('function dialog({', 'function renderAuthor(') + part('function commitNew(', 'const clampPt =') + '\nreturn { dialog, askAuthor, commitNew, commitRead };\n}'));
+  + part('function dialog({', 'function renderAuthor(') + part('function commitNew(', 'const clampPt =') + '\nreturn { dialog, askAuthor, commitNew, pictureReady, commitRead };\n}'));
 const { Store, makeMarkup } = await imp('model.js');
 const { el } = await imp('ui-util.js');
 const { mountTextEdit } = await imp('text-edit-ui.js');
@@ -71,20 +71,20 @@ function app() {
   const root = new Node('main'), over = new Node('canvas'), edit = new Node('textarea'), kept = {};
   edit.hidden = true; doc.activeElement = null; doc.kids = [root]; reading = []; storage.clear();
   const none = () => {};
-  const ST = { author: '', typedAuthor: '', accountName: '', askedAuthor: false, sel: new Set(), tool: 'note', editing: null, pasteRun: { key: '', n: 0 } };
+  const ST = { at: 'G:0', author: '', typedAuthor: '', accountName: '', askedAuthor: false, sel: new Set(), tool: 'note', editing: null, pasteRun: { key: '', n: 0 } };
   const store = new Store(), ui = { over, edit };
   const view = { page: {}, z: 1, w: 800, h: 600, seenRotate: 0, toUser: (x, y) => [x, y], toScreen: (q) => q, invalidate: none, color: (c) => c };
   const name = mountName({ ST, ui, root, el, store, t: (k) => k, tlow: (k) => k, LS: { author: 'author' }, lsSet: (k, v) => { kept[k] = v; }, renderAuthor: none, syncSettingsForm: none, refreshAll: none,
     setTool: (tool) => { text.commitEdit(); ST.pending = null; ST.tool = tool; if (tool !== 'select') ST.sel = new Set(); } });   // what a tool change does to the work in hand, as in tools-ui.js
-  const shared = { ST, ui, view, store, status: none, refreshAll: none, commitNew: name.commitNew, settings: {}, curSheet: () => ({ page: { key: 'G:0' } }) };
+  const shared = { ST, ui, view, store, status: none, refreshAll: none, commitNew: name.commitNew, settings: {}, curSheet: () => ({ page: { key: ST.at } }) };
   const text = mountTextEdit({ ...shared, tabTo: none, tlow: (k) => k });
-  const newMarkup = (type, geom) => makeMarkup({ sheet: 'G:0', type, author: ST.author, ...geom });
+  const newMarkup = (type, geom) => makeMarkup({ sheet: ST.at, type, author: ST.author, ...geom });
   const cancelOps = () => { ST.pending = null; };
   const pictures = mountPictures({ ...shared, ...text, ...name, $: () => null, newMarkup, cancelOps });
   const clip = mountClipboard({ ...shared, ...text, ...name, ...pictures, newMarkup, cancelOps, root, styleFor: () => ({}), curKey: () => 'G:0', PASTE_STEP: 16, typing: () => false });
   const boxes = () => root.kids.filter((d) => d.open);
   return {
-    kept, boxes, ST, edit, root, ...name, ...pictures, paste: clip.paste, pastePicture: window.markupcraft.pastePicture, name: () => ST.author, made: () => store.all(), undo: () => store.undo(), redo: () => store.redo(),
+    kept, boxes, ST, edit, root, view, store, ...name, ...pictures, paste: clip.paste, pastePictureMenu: clip.pastePictureMenu, pastePicture: window.markupcraft.pastePicture, name: () => ST.author, made: () => store.all(), undo: () => store.undo(), redo: () => store.redo(),
     /** A note placed and typed; it is finished by finish(), or by the next press elsewhere. */
     note(words) { text.startEdit(newMarkup('note', { pts: [[10, 10]] }), true); edit.value = words; },
     again(m) { text.startEdit(m); },
@@ -144,7 +144,7 @@ for (const typed of [null, 'Ann']) {
   ok(a.made().length === 1 && a.authors()[0] === (typed || ''), 'one undo takes one note back', a.authors());
 }
 
-// Pictures that take a moment to read: each asks when it has been read, and both are placed after the one answer.
+// Pictures that take a moment to read: each is placed when it has been read, and the one answer goes onto both.
 for (const typed of [null, 'Ann']) {
   const a = app();
   const file = (n) => Object.assign(new Blob(['x']), { name: n });
@@ -154,7 +154,7 @@ for (const typed of [null, 'Ann']) {
   ok(a.boxes().length === 1 && a.made().length === 2 && a.ST.tool === 'select' && a.ST.sel.has(a.made()[0].id), 'two pictures, one box, and both are on the sheet already', [a.boxes().length, a.made().length]);
   if (typed) await a.answer('save', typed); else await a.answer('cancel');
   ok(a.boxes().length === 0, 'one answer is enough', a.boxes().length);
-  ok((await Promise.race([Promise.all(placed), turn(50)]))?.join() === 'true,true' && a.authors().join('|') === (typed ? 'Ann|Ann' : '|'), 'and both pictures are placed', a.authors());
+  ok((await Promise.race([Promise.all(placed), turn(50)]))?.join() === 'true,true' && a.authors().join('|') === (typed ? 'Ann|Ann' : '|'), 'and both pictures have it', a.authors());
 }
 
 const file = (n = 'site.png') => Object.assign(new Blob(['x']), { name: n });
@@ -269,8 +269,41 @@ for (const [how, start] of [['inserted', (a) => a.insertPicture(file())], ['past
   ok(a.made().length === 1 && doc.activeElement === comment, 'a comment being typed in Properties is left alone', a.made().length);
   new Node('button').focus(); await wait();
   ok(a.made().length === 2, 'the picture comes when the field is left', a.made().length);
+  // Meanwhile another sheet was turned to and a markup of it is picked: the picture lands in the middle of what is on screen now, and Delete still means that markup.
+  a.insertPicture(file()); await turn(); comment.focus(); await a.readPicture(); await wait();
+  const door = a.made()[0].id;
+  a.ST.at = 'G:1'; a.view.toUser = (x, y) => [x + 1000, y]; a.ST.sel = new Set([door]); a.ST.tool = 'select';
+  new Node('button').focus(); await wait();
+  const [x0, y0, x1, y1] = a.made()[2].rect;
+  ok(a.made()[2].sheet === 'G:1' && (x0 + x1) / 2 === 1400 && (y0 + y1) / 2 === 300, 'the picture goes to the middle of the sheet on screen', a.made()[2].rect);
+  ok([...a.ST.sel].join() === door, 'and what was picked stays picked', [...a.ST.sel]);
+  a.ST.at = 'G:0';
   a.insertPicture(file()); await turn(); tick.focus(); await a.readPicture();
-  ok(a.made().length === 3, 'a checkbox holds no words: nothing waits for it', a.made().length);
+  ok(a.made().length === 4, 'a checkbox holds no words: nothing waits for it', a.made().length);
+}
+
+// The picture is moved before the box comes (a search was being typed, the next press drags the picture): undoing the move keeps the name.
+{
+  const a = app();
+  const find = a.field(null);
+  a.insertPicture(file()); await turn(); find.focus(); await a.readPicture();
+  const { id, rect } = a.made()[0], moved = rect.map((v) => v + 50);
+  a.store.change('move', (tx) => tx.update(id, { rect: moved }));
+  new Node('button').focus(); await wait(); await a.answer('save', 'Ann');
+  const is = (at) => a.made()[0]?.author === 'Ann' && a.made()[0].rect.join() === at.join();
+  ok(is(moved), 'the moved picture gets the name', a.made()[0]);
+  a.undo(); ok(is(rect), 'undoing the move keeps it', a.made()[0]);
+  a.undo(); a.redo(); ok(is(rect), 'the picture comes back where it was placed, with the name', a.made()[0]);
+  a.redo(); ok(is(moved), 'and the move comes back with it', a.made()[0]);
+}
+
+// Edit > More > Paste a picture with no picture to paste: a line half drawn is still there.
+{
+  const a = app();
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { clipboard: { read: async () => [] } } });
+  a.ST.tool = 'polyline'; a.ST.pending = { kind: 'poly' };
+  await a.pastePictureMenu();
+  ok(a.ST.pending && a.made().length === 0, 'nothing to paste leaves the line alone', a.ST.pending);
 }
 
 console.log(pass + ' passed, ' + fail + ' failed');
