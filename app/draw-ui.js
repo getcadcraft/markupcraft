@@ -143,6 +143,8 @@ export function mountDraw(ctx) {
 
   function finishFree(pts) {
     if (!curSheet()) return;
+    // a highlighter's stroke has square ends, so a press with no stroke would be a markup nobody can see: none is added (a pen's press stays a dot)
+    if (ST.tool === 'highlight' && pts.every((q) => Math.hypot(q[0] - pts[0][0], q[1] - pts[0][1]) < 2 / view.z)) { status(t('box.drag', { type: ctx.tlow(ST.tool) })); return; }
     const clean = pts.length > 2 ? simplify(pts, 0.6 / view.z) : pts;
     if (clean.length === 1) clean.push([clean[0][0] + 0.01, clean[0][1]]);
     commitNew(newMarkup(ST.tool, { pts: clean }));
@@ -216,7 +218,14 @@ export function mountDraw(ctx) {
     if (ST.cutFor) { finishCutout(clean); return; }
     if (ST.spaceDraw) { ctx.finishSpace(clean); return; }
     if (clean.length < need) { status(t('poly.need', { type: ctx.tlow(ST.tool), n: need })); view.invalidate(); return; }
+    if (ST.tool === 'area' && onOneLine(clean, 0.01)) { status(t('poly.flat')); view.invalidate(); return; }   // nothing to measure; the other outlines are kept as drawn
     commitNew(newMarkup(ST.tool, { pts: clean }));
+  }
+  /** Are the points all on one line, to within tol (sheet points)? An outline through them holds no area. */
+  function onOneLine(pts, tol) {
+    const a = pts[0], far = (p) => Math.hypot(p[0] - a[0], p[1] - a[1]);
+    const b = pts.reduce((best, p) => (far(p) > far(best) ? p : best), a);   // the line: from the first point to the one farthest from it
+    return pts.every((p) => Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) <= tol * far(b));
   }
 
   /** Sketch to scale (0.4 K18): while a line or outline is being drawn on a calibrated sheet, typing a number opens a box

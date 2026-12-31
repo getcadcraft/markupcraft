@@ -34,6 +34,7 @@
 
 import { t } from './i18n.js';
 import { drawGrid } from './blank.js';
+import { PRIVATE_TURN_KEY } from './pdf-write.js';
 
 export const ROTATIONS = [90, 180, 270];
 
@@ -86,8 +87,10 @@ export async function rotatePages(lib, bytes, indices, delta) {
   const idx = uniqSorted(indices, n);
   if (!idx.length) throw new Error(t('pages.err.none'));
   for (const i of idx) {
-    const pg = doc.getPage(i);
-    pg.setRotation(lib.degrees(norm((pg.getRotation().angle || 0) + delta)));
+    const pg = doc.getPage(i), was = norm(pg.getRotation().angle || 0), key = lib.PDFName.of(PRIVATE_TURN_KEY);
+    // the turn the page came with stays on it: its title block is read there (pdf-read.js), so the sheet keeps its name
+    if (pg.node.get(key) === undefined) pg.node.set(key, lib.PDFNumber.of(was));
+    pg.setRotation(lib.degrees(norm(was + delta)));
   }
   return save(doc);
 }
@@ -154,14 +157,18 @@ export async function extractPages(lib, bytes, indices) {
   return save(doc);
 }
 
-/** "1-3, 5, 8-" as typed (1-based, n pages) → { indices } or { error }. */
-export function parsePageList(text, n) {
+/**
+ * "1-3, 5, 8-" as typed (1-based, n pages) → { indices } or { error }. An end left out is the file's first or last page;
+ * `closed` refuses that, for pages about to be deleted: "2-" may be a range not typed to its end, "-1" may mean the last page.
+ */
+export function parsePageList(text, n, { closed = false } = {}) {
   const s = String(text || '').trim();
   if (!s) return { error: t('pages.err.list_empty') };
   const out = [];
   for (const part of s.split(/[,;\s]+/).filter(Boolean)) {
     const m = /^(\d+)?\s*(?:(-|–)\s*(\d+)?)?$/.exec(part);
     if (!m || (!m[1] && !m[3])) return { error: t('pages.err.list_bad', { part }) };
+    if (closed && m[2] && (!m[1] || !m[3])) return { error: t('pages.err.list_open', { part, n }) };
     const a = m[1] ? +m[1] : 1;
     const b = m[2] ? (m[3] ? +m[3] : n) : a;
     if (a < 1 || b < 1 || a > n || b > n) return { error: t('pages.err.list_range', { part, n }) };

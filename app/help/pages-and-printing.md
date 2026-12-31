@@ -24,6 +24,8 @@ If your browser cannot print from inside the page, the sheets open as a PDF in a
 
 Choose {{ui:Pages}}, then {{ui:Rotate page clockwise}} or {{ui:Rotate page counterclockwise}}. The open sheet turns a quarter turn. Its markups stay where they were on the drawing, and text you typed turns with the page so it still reads upright.
 
+Text boxes, callouts, stamps and pictures keep their shape when they turn, and move in if they would run over the edge of the page. Boxes that were close together can then lie over one another: drag them apart. Turn the page back and they are where you placed them, unless you moved them in between. One that has no room on the turned page, such as a text box longer than the page is now wide, stays as it was on the drawing and reads sideways.
+
 ## Move a page
 
 Choose {{ui:Pages}}, then {{ui:Move page earlier}} or {{ui:Move page later}}. The open sheet swaps places with its neighbor in its own PDF. Its markups, its scale and its sheet number go with it.
@@ -58,7 +60,7 @@ The pages you choose are copied into this file. The other PDF on your computer i
 ## Delete pages
 
 1. Choose {{ui:Pages}}, then {{ui:Delete pages…}}.
-2. Type the page numbers of this PDF, such as `3` or `2-4`. The open sheet's page is filled in.
+2. Type the page numbers of this PDF, such as `3` or `2-4`. A range needs both its first and its last page. The open sheet's page is filled in; what you type replaces it.
 3. Choose {{ui:Delete pages}}. If those pages hold markups, MarkupCraft says how many and asks again.
 
 A PDF keeps at least one page. To drop a whole file, close the set and open the files you still need.
@@ -70,5 +72,6 @@ Choose {{ui:Pages}}, then {{ui:Extract pages…}}, and type the pages. They down
 ## Good to know
 
 - **Undo stops at a page change.** {{key:Mod+Z}} undoes markups drawn after it, but not the page change itself or anything before it. The exception is replacing pages, which is one undo step (see above). Close without saving to start over from your original PDF.
+- When you type pages to print, extract or replace, a range can leave out one end: `4-` is page 4 to the last page, and `-3` is the first three pages. {{ui:Delete pages…}} asks for both ends.
 - Page numbers count the pages of one PDF, not the whole set. Moving a page keeps it inside its own file.
 - The changed pages are unsaved work: {{ui:Save}} downloads the reorganized copy, and leaving asks first.

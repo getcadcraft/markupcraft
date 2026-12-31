@@ -138,7 +138,7 @@ export function installActions(api) {
         if (!comments.length) { ui.pmStatus.textContent = t('permit.none'); return; }
         const words = { fail: t('permit.word.fail'), 'heads-up': t('permit.word.headsup'), question: t('permit.word.question'), problem: t('permit.word.problem'), needs: t('permit.word.needs'), found: t('permit.word.found'), subject: t('permit.subject') };
         const fields = permitNotes(comments, { sheet: s.page.key, view: s.page.view, author: api.getAuthor() || '', words });
-        store.change(t('permit.undo', { n: fields.length }), (tx) => { for (const f of fields) tx.add(f); });
+        store.change(t('permit.undo', { n: fields.length }), (tx) => { for (const f of fields) tx.add({ ...f, rot: s.page.rotate }); });
         ui.pmStatus.textContent = t('permit.done', { n: fields.length, sheet: s.page.title }) + (bad ? ' ' + t('permit.bad', { n: bad }) : '');
       } catch (e) { ui.pmStatus.textContent = t('permit.fail', { error: e.message || e }); }
       inp.remove();
@@ -157,7 +157,7 @@ export function installActions(api) {
         if (!rows.length) { ui.pgStatus.textContent = t('progress.none'); return; }
         const words = { subject: t('progress.subject'), done: t('progress.w.done'), cut: t('progress.w.cut'), fill: t('progress.w.fill'), overCut: t('progress.w.overcut'), overFill: t('progress.w.overfill'), stockpile: t('progress.w.stockpile'), dig: t('progress.w.dig'), within: t('progress.w.within') };
         const fields = progressNotes(rows, { sheet: s.page.key, view: s.page.view, author: api.getAuthor() || '', words });
-        store.change(t('progress.undo', { n: fields.length }), (tx) => { for (const f of fields) tx.add(f); });
+        store.change(t('progress.undo', { n: fields.length }), (tx) => { for (const f of fields) tx.add({ ...f, rot: s.page.rotate }); });
         ui.pgStatus.textContent = t('progress.done', { n: fields.length, sheet: s.page.title }) + (bad ? ' ' + t('permit.bad', { n: bad }) : '');
       } catch (e) { ui.pgStatus.textContent = t('permit.fail', { error: e.message || e }); }
       inp.remove();
@@ -179,7 +179,7 @@ export function installActions(api) {
         const words = { node: t('hazop.w.node'), equipment: t('hazop.w.equipment'), lines: t('hazop.w.lines'), subject: t('hazop.subject') };
         const { fields, outside } = hazopMarkers(nodes, { sheet: s.page.key, view: s.page.view, scale, author: api.getAuthor() || '', words });
         if (!fields.length) { ui.hzStatus.textContent = t('hazop.outside', { n: outside }); return; }
-        store.change(t('hazop.undo', { n: fields.length }), (tx) => { for (const f of fields) tx.add(f); });
+        store.change(t('hazop.undo', { n: fields.length }), (tx) => { for (const f of fields) tx.add({ ...f, rot: s.page.rotate }); });
         ui.hzStatus.textContent = t('hazop.done', { n: fields.length, sheet: s.page.title }) + (outside ? ' ' + t('hazop.outside', { n: outside }) : '') + (bad ? ' ' + t('permit.bad', { n: bad }) : '');
       } catch (e) { ui.hzStatus.textContent = t('permit.fail', { error: e.message || e }); }
       inp.remove();
@@ -189,7 +189,7 @@ export function installActions(api) {
 
   // ---- Notes: voice and decisions ----
   let rec = null;
-  const centre = () => { const s = api.curSheet(); if (!s) return null; const v = s.page.view; return { key: s.page.key, at: [(v[0] + v[2]) / 2, (v[1] + v[3]) / 2] }; };
+  const centre = () => { const s = api.curSheet(); if (!s) return null; const v = s.page.view; return { key: s.page.key, rot: s.page.rotate, at: [(v[0] + v[2]) / 2, (v[1] + v[3]) / 2] }; };
   async function toggleRecord() {
     if (rec) { rec.stop(); return; }
     const c = centre();
@@ -211,7 +211,7 @@ export function installActions(api) {
         const bytes = new Uint8Array(await blob.arrayBuffer());
         const by = api.getAuthor() || '';
         const v = voiceFromBytes(bytes, baseMime(mr.mimeType) || 'audio/webm', (Date.now() - t0) / 1000, by);
-        store.change(t('notes.undo.voice'), (tx) => tx.add({ sheet: c.key, type: 'note', pts: [c.at], text: t('notes.voice.caption'), subject: t('notes.voice.subject'), author: by, voice: v }));
+        store.change(t('notes.undo.voice'), (tx) => tx.add({ sheet: c.key, type: 'note', rot: c.rot, pts: [c.at], text: t('notes.voice.caption'), subject: t('notes.voice.subject'), author: by, voice: v }));
         ui.nStatus.textContent = t('notes.saved', { s: v.dur }); api.refresh();
       } catch (e) { ui.nStatus.textContent = e.message || String(e); }
     };
@@ -247,7 +247,7 @@ export function installActions(api) {
     const c = centre();
     if (!c) { ui.nStatus.textContent = t('need.pdf'); return; }
     try {
-      addDecision(store, { sheet: c.key, at: c.at, text: ui.decText.value, by: api.getAuthor() || '', supersedes: ui.decSup.value });
+      addDecision(store, { sheet: c.key, rot: c.rot, at: c.at, text: ui.decText.value, by: api.getAuthor() || '', supersedes: ui.decSup.value });
       showDecisionForm(false); ui.nStatus.textContent = t('notes.pinned'); api.refresh();
     } catch (e) { ui.nStatus.textContent = e.message; }
   }

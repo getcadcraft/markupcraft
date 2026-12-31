@@ -94,8 +94,8 @@ export function createLive(store, opts = {}) {
   function applyOp(op) {
     const cur = op.id !== undefined ? store.markups.get(op.id) : null;
     switch (op.o) {
-      case 'add': if (Number.isInteger(op.at) && !cur) insertAt(clone(op.m), op.at); else store.markups.set(op.id, clone(op.m)); if (op.m && op.m.sheet) store.dirtySheets.add(op.m.sheet); return;
-      case 'del': if (cur) { store.markups.delete(op.id); store.dirtySheets.add(cur.sheet); } return;
+      case 'add': store.sharedGone.delete(op.id); if (Number.isInteger(op.at) && !cur) insertAt(clone(op.m), op.at); else store.markups.set(op.id, clone(op.m)); if (op.m && op.m.sheet) store.dirtySheets.add(op.m.sheet); return;
+      case 'del': store.sharedGone.add(op.id); if (cur) { store.markups.delete(op.id); store.dirtySheets.add(cur.sheet); } return;
       case 'set': case 'text': case 'reply': case 'unreply': {
         if (!cur) return;
         const m = clone(cur);
@@ -250,7 +250,7 @@ export function createLive(store, opts = {}) {
     hash() { const s = state(); delete s.files; return JSON.stringify(s); },
     bind(c) {
       client = c;
-      store.undoStack = []; store.redoStack = [];
+      store.undoStack = []; store.redoStack = []; store.sharedGone.clear();
       orig.undo = store.undo; orig.redo = store.redo;
       // while live, undo / redo are per person (live-client.js): your own last step, never someone else's
       const top = (st) => (st.length ? st[st.length - 1].label || '' : '');
@@ -263,6 +263,7 @@ export function createLive(store, opts = {}) {
         if (own || kind !== 'change' || !info || info.remote || !client) return;
         const ops = opsOf(info.ops);
         if (!ops.length) return;
+        for (const o of ops) { if (o.o === 'del') store.sharedGone.add(o.id); else if (o.o === 'add') store.sharedGone.delete(o.id); }
         const mark = { o: 'g', g: 's' + (++g) };
         client.localChange({ label: info.label || '', ops: [mark, ...ops], inverse: [mark, ...opsOf(info.ops, true)] });
       });
@@ -272,7 +273,7 @@ export function createLive(store, opts = {}) {
       if (live.off) live.off();
       if (orig.undo) { store.undo = orig.undo; store.redo = orig.redo; }
       delete store.canUndo; delete store.canRedo;
-      store.undoStack = []; store.redoStack = [];
+      store.undoStack = []; store.redoStack = []; store.sharedGone.clear();
       client = null;
     },
   };

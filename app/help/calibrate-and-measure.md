@@ -39,7 +39,7 @@ Result: the status bar shows "Calibrated: 24'-0" over 1.00 in" (the real length 
 
 The real distance can also be a small calculation: `12'6"+3/4"`, `(24'-0")/3` or `2*450mm`. Use `+ - * /` and brackets; a number with no unit counts in the unit under {{ui:Show lengths in}} (feet for {{ui:Feet and inches}}). {{ui:Set scale}} uses the result.
 
-If MarkupCraft cannot read what you typed, the box says so: 'That is not a length MarkupCraft understands. Try 24'-0", 12' 6 1/2", 7.2 m or 900 mm.' A calculation it cannot work out says why and where, for example "A bracket is not closed (character 5)."
+If MarkupCraft cannot read what you typed, the box says so: 'That is not a length MarkupCraft understands. Try 24'-0", 12' 6 1/2", 7.2 m or 900 mm.' A calculation it cannot work out says why and where, for example "A bracket is not closed (character 5)." A distance too short to show in the chosen unit is refused as well, because the scale and the lengths would read as zero: `1/64"` in {{ui:Feet and inches}} reads `0'-0"`. Type a longer distance, or choose a smaller unit under {{ui:Show lengths in}}. A distance too long for the two points is refused too, because the saved PDF could not keep the scale (the limit is about 1:28,000,000, far past any site plan). Check the number and its unit, or pick two points farther apart on the sheet.
 
 ## Measure a length
 
@@ -84,7 +84,7 @@ An {{ui:Arc}} ({{key:O}}) on a calibrated sheet also shows its length along the 
 2. Click each corner of the room or region.
 3. Finish with a double-click, {{key:Enter}} or a right-click (double-tap on touch). {{key:Backspace}} removes the last corner.
 
-Result: a shaded outline with the area and "P" with the perimeter in the middle, for example "128.00 sq ft" and "P 48'-0"". Feet scales give square feet, inches square inches, meters square meters, millimeters square millimeters. An area needs at least three corners.
+Result: a shaded outline with the area and "P" with the perimeter in the middle, for example "128.00 sq ft" and "P 48'-0"". Feet scales give square feet, inches square inches, meters square meters, millimeters square millimeters. An area needs at least three corners, and they cannot all be on one line: an outline with no area is not added.
 
 ### Cut-outs
 

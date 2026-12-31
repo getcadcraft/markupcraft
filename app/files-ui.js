@@ -10,6 +10,7 @@ import { openPdf, closePdf } from './pdf-read.js';
 import { linkTarget } from './link.js';
 import { writeMarkedUp } from './pdf-write.js';
 import { fillForm } from './forms.js';
+import { turnWithPage } from './rotate.js';
 
 export function mountFiles(ctx) {
   const { ST, ui, store, view, files, viewStates, curSheet, badgeFor, legendOf, fileDirty, anyDirty, status, busy, loadLibs, pdfLib, ask, host, PDF_TYPES, sheetList, refreshAll, refreshToolbar, checkAllTasks, syncAutosave } = ctx;
@@ -161,19 +162,22 @@ export function mountFiles(ctx) {
 
   /**
    * A file's markups written into its bytes — the marked-up copy Save downloads. `flatten` ('all' | Set of ids) draws those
-   * markups into the pages instead; `rot` (page index → degrees) turns the text of that page's markups to read upright.
+   * markups into the pages instead; `rot` (page index → degrees) turns that page's text, stamps and pictures, box and all, to read upright.
    * `burn` (Save, extract): markups marked "Flatten into the page when saved" (0.7.1 71.7) are drawn in too; page
    * operations leave it off, so they stay markups while the file is open. `keepNotes`: only this person's own working copy (Save, page
    * operations) keeps notes and sealed private notes (0.9 NOTES.1); print, flattened copies, extracts and clean copies have none.
+   * `back` (page operations): the copy is read back in place of the file, so its markups keep the ids they have here; every other copy
+   * has the ids the file came with (model.js idsInFile).
    */
-  async function bake(f, lib, { flatten = null, rot = null, remap = null, burn = false, keepNotes = false } = {}) {
+  async function bake(f, lib, { flatten = null, rot = null, remap = null, burn = false, keepNotes = false, back = false } = {}) {
     if (burn && flatten !== 'all') {
       const marked = f.pages.flatMap((pg) => store.onSheet(pg.key)).filter((m) => m.flat && !m.locked && m.type !== 'foreign').map((m) => m.id);
       if (marked.length) flatten = new Set([...(flatten || []), ...marked]);
     }
+    const ids = back ? new Map() : store.idsInFile(f.id + ':');
     const src = await ctx.baseUi.bytesFor(f);   // the working copy when the page's own content was edited (0.6 DF.14)
     const pages = f.pages.map((pg) => ({ index: pg.index,
-      markups: store.onSheet(pg.key).map((m) => (rot?.has(pg.index) && !m.locked ? { ...m, rot: rot.get(pg.index) } : m)),
+      markups: store.onSheet(pg.key).map((m) => (rot?.has(pg.index) && !m.locked ? { ...m, ...turnWithPage(m, rot.get(pg.index), pg.view) } : m)),
       cal: store.calibrations.get(pg.key) || null, calCleared: !store.calibrations.get(pg.key), badge: badgeFor(pg.key), sheetName: store.sheetNames.get(pg.key) || null, legendOf }));
     // sheet numbers typed by hand become the file's page labels (other pages keep theirs)
     const renamed = f.pages.some((pg) => store.sheetNames.get(pg.key)?.number);
@@ -181,7 +185,7 @@ export function mountFiles(ctx) {
     const linkPage = (link, m) => { const s = linkTarget(link, sheetList()); if (!s || s.file !== f) return null; return m?.linkView?.box ? { index: s.page.index, box: m.linkView.box } : s.page.index; };
     const out = await writeMarkedUp(lib, src, { pages, removeRefs: f.removeRefs, labels, flatten, layers: ctx.layerList(), linkPage, columns: store.columns, bookmarks: f.bookmarksEdited ? f.bookmarks : null, records: ST.fieldUi?.packFor(f, remap) ?? null, shell: ctx.shellPack(),
       ocr: [...(f.ocr || [])].filter(([, o]) => o.pdf).map(([index, o]) => ({ index, pdf: o.pdf, matrix: o.matrix })),
-      notes: keepNotes && ST.notesUi ? await ST.notesUi.packFor(f, remap) : null });
+      notes: keepNotes && ST.notesUi ? await ST.notesUi.packFor(f, remap, { ids }) : null, ids });
     return fillFormInto(lib, f, out, flatten === 'all');
   }
   /** The values typed into the file's form (form-ui.js) written into its fields; `flat` (print, the flattened copy) draws the form into the pages. */
