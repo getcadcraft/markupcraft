@@ -46,10 +46,13 @@ export function presetCalibration(label, ratio, unit) {
 
 /** Two points picked on the sheet + the real distance typed → calibration (null if unusable). */
 export function calibrationFrom(ptLength, realMm, unit) {
-  if (!(ptLength > 0) || !(realMm > 0) || !UNIT_MM[unit]) return null;
+  if (!(ptLength > 0) || !(realMm > 0) || !UNIT_MM[unit] || showsAsZero(realMm, unit)) return null;
   const mmPerPt = realMm / ptLength;
   return { mmPerPt, unit, label: 'Calibrated: ' + formatLength(realMm, unit) + ' over ' + (ptLength / 72).toFixed(2) + ' in' };
 }
+/** Is a typed real distance too short to show in `unit`: would it read as zero (0'-0", 0.00', 0 mm)? No scale is set from
+ *  one, so a scale's own label never reads as zero. Only for what a person types: a scale kept in a file is not asked. */
+export const showsAsZero = (mm, unit) => formatLength(mm, unit) === formatLength(0, unit);
 
 const FRACTION = /^(\d+)\s*\/\s*(\d+)$/;
 function num(s) {
