@@ -13,7 +13,7 @@ MarkupCraft is in development. This is what the current build does **not** do, s
 | Not built yet | Do this today |
 |---|---|
 | Cloud saving and sync between computers | Keep the PDFs with your project files. Cloud saving is not available yet. |
-| Merging two people's copies of the markups | Divide the sheets between reviewers, or copy a few markups across with {{key:Mod+C}} and {{key:Mod+V}}. RFIs, submittals and daily logs do merge: see [Track RFIs, submittals and daily logs](topic:field-records). |
+| Merging two people's copies of the markups inside the app | Mark up one set together in a TeamWork session: see [Review one plan set together with TeamWork](topic:work-live). Or divide the sheets between reviewers, or copy a few markups across with {{key:Mod+C}} and {{key:Mod+V}}. Outside the app, a version control program can merge two copies: see [Merge two people's edits of one PDF](topic:merge-markups). RFIs, submittals and daily logs do merge: see [Track RFIs, submittals and daily logs](topic:field-records). |
 | Teams, notifications and cloud projects for RFIs and submittals | Pass the PDF on and use Merge to bring copies together. |
 | RFIs, submittals and daily logs in a live session | Each person works on their own copy; bring the copies together with {{ui:Merge}}. |
 | Merging two people's changes to different fields of one record | The copy changed last wins that record as a whole (its thread and attachment names are joined). Agree who edits which record. |
@@ -40,7 +40,7 @@ MarkupCraft is in development. This is what the current build does **not** do, s
 | Turning page objects to any angle | Move and resize them; turn the whole page with {{ui:Pages}}. |
 | Changing a line of text's font or size, or text that flows over several lines | Change the words one line at a time; for new wording in another font, add a text markup. |
 | Editing what is inside a scanned picture | Replace the picture, or mark it up. |
-| Editing encrypted or signed PDFs | Ask for an unsigned copy; markups work on any PDF. |
+| Editing encrypted or signed PDFs | Ask for an unsigned, unprotected copy. Markups work on a signed PDF, but its signature is no longer valid in the marked-up copy. An encrypted PDF that opens can be marked up on screen, but the marked-up copy cannot be saved. |
 
 ## Measuring
 
@@ -73,7 +73,7 @@ MarkupCraft is in development. This is what the current build does **not** do, s
 
 | Not built yet | Do this today |
 |---|---|
-| Comparing text set in a font, or a list of what changed | Use the overlay and the slider, or {{ui:Changed lines}} for drawn lines. |
+| Showing changed text set in a font with {{ui:Changed lines}} | Use the overlay and the slider. {{ui:List the changes}} names the words that appeared or disappeared on each sheet: see [List what changed between revisions](topic:what-changed-in-words). |
 | Comparing scanned sheets by their lines | Use the picture overlay. |
 | Lining up every pair automatically when comparing a whole set | Compare a shifted pair on its own and use {{ui:Align by two points}}. |
 
@@ -81,7 +81,7 @@ MarkupCraft is in development. This is what the current build does **not** do, s
 
 | Not built yet | Do this today |
 |---|---|
-| Moving the toolbar or the status bar | Only the two side panels move. |
+| Moving the status bar, or the tools of the {{ui:PDF review}} and {{ui:Ribbon}} menu styles, in the {{ui:CadCraft classic}} interface style | The side panels and MarkupCraft's own toolbar do move: their ⋯ menu has {{ui:Move to a new window}}. In an interface style such as {{ui:Duncan}} the tool rows and the status bar have that menu too. See [Arrange the panels](common:arrange-panels). |
 
 ## Platforms
 
