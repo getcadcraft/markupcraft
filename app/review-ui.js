@@ -63,12 +63,12 @@ export function mountClientReview({ el, t, dialog, status, busy, files, curSheet
   /** Bring the client's comments in as notes on the sheets (one note per comment, never twice). */
   async function pull(c, link) {
     const { comments = [] } = await c.comments(link.id);
-    const all = files().flatMap((f) => f.pages.map((pg) => ({ key: pg.key, name: (pg.sheetNo || pg.title).replace(/[\\/:*?"<>|]+/g, '-'), width: pg.width, height: pg.height })));
+    const all = files().flatMap((f) => f.pages.map((pg) => ({ key: pg.key, name: (pg.sheetNo || pg.title).replace(/[\\/:*?"<>|]+/g, '-'), width: pg.width, height: pg.height, rotate: pg.rotate })));
     const have = new Set(store.all().map((m) => m.id));
     const stacked = new Map();
     for (const m of store.all()) if (m.type === 'note') stacked.set(m.sheet, (stacked.get(m.sheet) || 0) + 1);
     const notes = commentNotes(comments, { sheets: all, have, subject: t('review.subject'), stacked });
-    if (notes.length) store.change(t('review.undo'), (tx) => { for (const n of notes) tx.add(makeMarkup(n)); });
+    if (notes.length) store.change(t('review.undo'), (tx) => { for (const n of notes) tx.add(makeMarkup({ ...n, rot: all.find((s) => s.key === n.sheet)?.rotate })); });
     status(notes.length ? t('review.pulled', { n: notes.length, total: comments.length }) : t('review.pulled.none', { total: comments.length }));
     return { added: notes.length, total: comments.length };
   }

@@ -348,8 +348,13 @@ function init(root) {
   }
   const ask = async (title, text, buttons) => (await dialog({ title, text, buttons })).key;
 
+  let authorAsked = null;   // the name box while it is open: whoever asks meanwhile waits for the same answer, so a second box never opens over it
   async function askAuthor(force = false) {
     if ((ST.author || ST.askedAuthor) && !force) return ST.author;   // "Not now" is not asked again in the same session (FX.879); the status bar's "Set your name" still opens it
+    authorAsked ||= authorBox().finally(() => { authorAsked = null; });
+    return authorAsked;
+  }
+  async function authorBox() {
     const input = el('input', { type: 'text', className: 'mc-input', id: 'mc-dlg-author', maxlength: '80', autocomplete: 'name', value: ST.author });
     const r = await dialog({
       title: t('dlg.author.title'),
@@ -655,7 +660,7 @@ function init(root) {
   });
 
   const { longPress } = mountPointer({
-    ST, view, cmp, envOf, pickable, tolerance, status, startEdit, commitEdit, finishPoly, selectDown, finishTwo, constrain, placeNote, countClick, showCoords, hover, liveMove, liveGrip, finishFree, finishBox, finishCallout, endMove, endGrip, endWindow, lassoMove, endLasso, setTool, updateCursor, lineUpClick, over, localXY, openCtxMenu, root,
+    ST, view, cmp, envOf, pickable, tolerance, status, startEdit, commitEdit, finishPoly, selectDown, finishTwo, constrain, placeNote, countClick, showCoords, hover, liveMove, liveGrip, finishFree, finishBox, finishCallout, endMove, endGrip, endWindow, lassoMove, endLasso, setTool, updateCursor, lineUpClick, over, localXY, openCtxMenu, closeMenus, root,
     get alignClick() { return alignClick; },
     get baseUi() { return baseUi; },
     get finishThree() { return finishThree; },
@@ -914,7 +919,7 @@ function init(root) {
       const [{ mountWorkspaces }, { createMarkupcraftWorkspace }] = await Promise.all([import('cc-workspace'), import('./workspace-markupcraft.js')]);
       const ws = await createMarkupcraftWorkspace({ root, app: {
         sheets: () => ST.sheets, cur: () => ST.cur, goTo: (i) => goTo(i), files: () => files, dirty: anyDirty, busy: () => !ui.busy.hidden,
-        sel: () => ST.sel, tool: () => ST.tool, setTool: (n) => setTool(n), status, pageMode: () => settings.pageMode, setViews: (l) => viewports.set(l),
+        sel: () => ST.sel, tool: () => ST.tool, setTool: (n) => setTool(n), status, renderList, pageMode: () => settings.pageMode, setViews: (l) => viewports.set(l),
         // 0.11 UI.25 (ccState): what a selected markup is, and the reverse channel (select on its sheet; jump = the markups list's own show)
         kindOf: (id) => store.get(id)?.type || '', jump: jumpTo, sheetIndex: (key) => ST.sheets.findIndex((s) => s.page.key === key),
         selectIds: async (ids) => {
@@ -1122,9 +1127,9 @@ function init(root) {
   window.markupcraft.autosave = autosave;
   function fileState(f) {
     const idx = new Map(f.pages.map((pg) => [pg.key, pg.index]));
-    const markups = [], calibrations = {}, sheetNames = {};
+    const markups = [], calibrations = {}, sheetNames = {}, ids = store.idsInFile(f.id + ':');
     for (const pg of f.pages) {
-      for (const m of store.onSheet(pg.key)) markups.push({ ...clone(m), sheet: pg.index });
+      for (const m of store.onSheet(pg.key)) markups.push({ ...clone(m), id: ids.get(m.id) || m.id, sheet: pg.index });
       const cal = store.calibrations.get(pg.key); if (cal) calibrations[pg.index] = cal;
       const nm = store.sheetNames.get(pg.key); if (nm) sheetNames[pg.index] = nm;
     }

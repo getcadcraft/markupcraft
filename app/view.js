@@ -685,9 +685,10 @@ export class View {
           // too small to read: a hint of gray where the text is
           continue;
         }
-        const pl = placeText(it);
+        // the lines run along their own box, as in the saved PDF: that is sideways on screen when the view, or the page under it, was turned
+        const pl = placeText(it), [ux, uy] = frame(it.rot || 0, it.box).u;
+        const dx = S[0] * ux + S[2] * uy, dy = S[1] * ux + S[3] * uy, len = Math.hypot(dx, dy) || 1, c = (dx / len) * dpr, s = (dy / len) * dpr;
         ctx.save();
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.globalAlpha = (it.alpha ?? 1) * alpha;
         ctx.fillStyle = this.color(it.color, opts);
         ctx.font = (it.italic ? 'italic ' : '') + (it.bold ? '700 ' : '400 ') + px.toFixed(2) + 'px ' + (CSS_FAMILY[it.face] || SCREEN_FONT);   // the markup's own face (FX.960)
@@ -695,7 +696,8 @@ export class View {
         for (const ln of pl.lines) {
           if (!ln.s) continue;
           const [sx, sy] = apply(S, [ln.x, ln.y]);
-          ctx.fillText(ln.s, sx, sy);
+          ctx.setTransform(c, s, -s, c, sx * dpr, sy * dpr);
+          ctx.fillText(ln.s, 0, 0);
         }
         ctx.restore();
       }

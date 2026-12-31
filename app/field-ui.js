@@ -298,20 +298,29 @@ export function installField(api) {
 
   // ---- file: opening, saving, recovering ----
   const keyOfPage = (f, i) => f.pages[i]?.key;
-  /** On open: this file's records into the store, mapped to sheet keys. */
+  /**
+   * On open: this file's records into the store, mapped to sheet keys. Copies of a file are joined by the ids of their records, so an id
+   * is never changed: when a copy of the file is open, the records they share are listed once, from the file opened first, and the ones
+   * of this file stay with it (`recordsKept`), to be saved with it again.
+   */
   function loadFrom(rec) {
     if (!rec.records?.length) return;
-    store.loadRecords(rec.records.map(({ page, ...r }) => ({ ...r, sheet: keyOfPage(rec, page) || '' })).filter((r) => r.sheet));
+    rec.recordsKept = store.loadRecords(rec.records.map(({ page, ...r }) => ({ ...r, sheet: keyOfPage(rec, page) || '' })).filter((r) => r.sheet));
+  }
+  /** Every record of a file: the listed ones on its sheets, and the ones kept with it (loadFrom). */
+  function recordsOf(f, idx) {
+    const list = [...store.records.values()].filter((r) => idx.has(r.sheet)), ids = new Set(list.map((r) => r.id));
+    return [...list, ...(f.recordsKept || []).filter((r) => !ids.has(r.id))];
   }
   /** On save: the file's records as JSON text for the Info entry (null = none). */
   function packFor(f, remap = null) {
     const idx = new Map(f.pages.map((pg) => [pg.key, pg.index]));
-    return packRecords([...store.records.values()].filter((r) => idx.has(r.sheet)), (k) => { const i = idx.get(k) ?? -1; return i >= 0 && remap ? remap(i) : i; });
+    return packRecords(recordsOf(f, idx), (k) => { const i = idx.get(k) ?? -1; return i >= 0 && remap ? remap(i) : i; });
   }
   /** Autosave state: by page index. */
   function stateFor(f) {
     const idx = new Map(f.pages.map((pg) => [pg.key, pg.index]));
-    return [...store.records.values()].filter((r) => idx.has(r.sheet)).map((r) => ({ ...clone(r), sheet: idx.get(r.sheet) }));
+    return recordsOf(f, idx).map((r) => ({ ...clone(r), sheet: idx.get(r.sheet) }));
   }
   function restore(f, list) {
     if (!Array.isArray(list)) return;
@@ -321,7 +330,7 @@ export function installField(api) {
       const k = Number.isInteger(raw?.sheet) ? keyOfPage(f, raw.sheet) : '';
       if (r && k) out.push({ ...r, sheet: k });
     }
-    store.loadRecords(out);
+    f.recordsKept = store.loadRecords(out);
   }
 
   // ---- exports ----
@@ -385,10 +394,14 @@ export function installField(api) {
       const got = await readCopy(file);
       if (!got.records.length) { status(t('rec.merge.none', { file: file.name })); return; }
       const incoming = got.records.map(({ page, ...r }) => ({ ...r, sheet: keyOfPage(f, page) || '' })).filter((r) => r.sheet);
-      const local = [...store.records.values()].filter((r) => f.pages.some((pg) => pg.key === r.sheet));
-      const m = mergeRecords(local, incoming);
+      const idx = new Map(f.pages.map((pg) => [pg.key, pg.index]));
+      const m = mergeRecords(recordsOf(f, idx), incoming);
       const ids = new Set([...m.added, ...m.changed]);
       const touched = m.records.filter((r) => ids.has(r.id) || m.renumbered.some((x) => x.id === r.id));
+      for (const r of touched) {   // listed on another open copy until now: that one keeps its own (loadFrom)
+        const was = store.records.get(r.id), other = was && !idx.has(was.sheet) ? api.sheetByKey(was.sheet)?.file : null;
+        if (other) other.recordsKept = [...(other.recordsKept || []).filter((x) => x.id !== r.id), was];
+      }
       if (touched.length) store.change(t('rec.undo.merge'), (tx) => { for (const r of touched) tx.setRecord(r); });
       api.refresh();
       status(t('rec.merge.done', { added: m.added.length, changed: m.changed.length, renumbered: m.renumbered.length, file: file.name }));

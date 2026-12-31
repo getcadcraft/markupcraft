@@ -19,7 +19,10 @@ const VECTOR_GROUP = /^(?:[ydz]n?){2}(?:1[01]|[0-9])$/i;
 const LABELLED = /^(?:dwg|drg|drawing|document)\s*(?:no\.?|number|#)\s*[:.]?\s*([A-Z0-9]+(?:[-._][A-Z0-9]+){1,6})$/i;
 const BOILER = /^(sheet(\s*(no\.?|number|#|title))?|scale|date|drawn(\s*by)?|checked(\s*by)?|designed(\s*by)?|project(\s*(no\.?|number|name))?|job(\s*no\.?)?|title|revisions?|rev\.?|issued?(\s*for)?|no\.?|by|description|approved(\s*by)?|seal|client|owner|architect|engineer|consultant|key\s*plan|north|not\s+for\s+construction|for\s+construction)\b/i;
 
-/** pdf.js text items + viewport → { number, title } (either may be ''), or null when the page has no text. */
+/**
+ * pdf.js text items + viewport → { number, title, upright } (number and title may be ''), or null when the page has no text.
+ * upright: the sheet number, or most of the page's text, reads left to right in this view.
+ */
 export function readTitleBlock(items, viewport) {
   const T = viewport.transform;
   const W = viewport.width, H = viewport.height;
@@ -72,7 +75,20 @@ export function readTitleBlock(items, viewport) {
     title = parts.map((l) => l.text.trim()).join(' ').replace(/\s+/g, ' ').slice(0, 120);
   }
   if (!best && !title) return null;
-  return { number: best ? best.number : '', title };
+  const upright = !!best?.line.horizontal || pieces.filter((p) => p.horizontal).length * 2 > pieces.length;
+  return { number: best ? best.number : '', title, upright };
+}
+
+/**
+ * The title block of a page that was turned in this app: read at the turn it came with (`at`), so turning a page does not rename
+ * its sheet. A sheet that came lying on its side is read the way up its number stands, or most of its text when it has no number,
+ * unless a number or title read before would go. `viewAt(degrees)` → the viewport there.
+ */
+export function readTurnedTitleBlock(items, viewAt, at) {
+  const came = readTitleBlock(items, viewAt(at));
+  if (came?.upright) return came;
+  const better = (r) => r?.upright && (r.number || !came?.number) && (r.title || !came?.title);
+  return [90, 180, 270].map((d) => readTitleBlock(items, viewAt((at + d) % 360))).find(better) || came;
 }
 
 function dist(l, a) { return Math.hypot(l.x - a.x, l.y - a.y); }

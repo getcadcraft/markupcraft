@@ -41,6 +41,7 @@ import { t } from './i18n.js';
 export const PRIVATE_KEY = 'MarkupCraft';
 export const PRIVATE_CAL_KEY = 'MarkupCraftCal';
 export const PRIVATE_SHEET_KEY = 'MarkupCraftSheet';
+export const PRIVATE_TURN_KEY = 'MarkupCraftTurn';     // the /Rotate a page came with, once it was turned here (pages.js rotatePages): its title block is read at that turn
 export const PRIVATE_PHOTO_KEY = 'MarkupCraftPhoto';   // a reply's photo (0.4 K20): on the reply, and on its file attachment
 export const PRIVATE_COLUMNS_KEY = 'MarkupCraftColumns';   // Info: the set's custom columns (0.4 K19)
 export const PRIVATE_LINK_KEY = 'MarkupCraftLink';     // our Link annotations for sheet links (0.4 K9)
@@ -154,7 +155,7 @@ export function privateData(m, rect, line1) {
     v: 1, id: m.id, type: m.type, pts: m.pts, rect: m.rect, rot: m.rot, style: m.style, text: m.text, label: m.label,
     bcfGuid: m.bcfGuid || undefined,   // the BCF topic it was imported as
     subject: m.subject, comment: m.comment, author: m.author, created: m.created, modified: m.modified, status: m.status,
-    punch: m.punch, layer: m.layer || undefined, img: m.type === 'image' ? m.img : undefined, link: m.link || undefined, linkView: m.link && m.linkView ? m.linkView : undefined, legend: m.legend || undefined, fields: Object.keys(m.fields || {}).length ? m.fields : undefined, holes: m.holes?.length ? m.holes : undefined, xd: m.xd || undefined, task: m.task || undefined, voice: m.voice || undefined, decision: m.decision || undefined, flat: m.flat === true ? true : undefined, dim: m.dim || undefined, fileValue: m.fileValue, group: m.group || undefined, ar: rect.map((v) => Math.round(v * 1000) / 1000), line1,
+    punch: m.punch, layer: m.layer || undefined, img: m.type === 'image' ? m.img : undefined, link: m.link || undefined, linkView: m.link && m.linkView ? m.linkView : undefined, legend: m.legend || undefined, fields: Object.keys(m.fields || {}).length ? m.fields : undefined, holes: m.holes?.length ? m.holes : undefined, xd: m.xd || undefined, task: m.task || undefined, voice: m.voice || undefined, decision: m.decision || undefined, flat: m.flat === true ? true : undefined, dim: m.dim || undefined, fileValue: m.fileValue, turned: m.turned, ar: rect.map((v) => Math.round(v * 1000) / 1000), line1, group: m.group || undefined,
   });
 }
 
@@ -174,9 +175,10 @@ export function privateData(m, rect, line1) {
  *     printer shows them. Read-only annotations from the file stay as they are.
  *   ocr: [{ index, pdf, matrix }] — text read from scanned pages (0.7.1 71.10, ocr.js): Tesseract's text-only page drawn into
  *     page `index` with `matrix` (an invisible text layer; report.ocr counts the pages)
+ *   ids: Map(markup id → the id it is written under), for the ones that differ (model.js idsInFile)
  * Returns { bytes, report: { written, flattened, missing, pages, replies, ocr } }.
  */
-export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new Set(), labels = null, producerNote = 'MarkupCraft', flatten = null, layers = [], linkPage = null, columns = [], bookmarks = null, records = null, shell = null, ocr = [], notes = null } = {}) {
+export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new Set(), labels = null, producerNote = 'MarkupCraft', flatten = null, layers = [], linkPage = null, columns = [], bookmarks = null, records = null, shell = null, ocr = [], notes = null, ids = new Map() } = {}) {
   const { PDFDocument, PDFName, PDFString, PDFHexString, PDFDict, PDFArray, PDFRef } = lib;
   let doc;
   try {
@@ -206,6 +208,7 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
   });
   const report = { written: 0, flattened: 0, missing: 0, pages: 0, replies: 0, photos: 0 };
   const dropped = [];   // annotations taken off the pages: their objects must not stay in the file (0.9 NOTES.1)
+  const idOf = (m) => ids.get(m.id) || m.id;
   const flat = (m) => flatten === 'all' || (flatten instanceof Set && flatten.has(m.id));
   // replies carry an empty appearance, so no viewer paints a note icon for them on the sheet
   const emptyAp = ctx.register(ctx.flateStream('', { Type: 'XObject', Subtype: 'Form', FormType: 1, BBox: [0, 0, 1, 1] }));
@@ -290,7 +293,7 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
       if (!parentRef) return;
       let replies = m.replies || [];
       if (m.status && m.status !== 'Open' && !replies.some((r) => r.kind === 'status')) {
-        replies = [...replies, { id: m.id + '-state', kind: 'status', status: m.status, author: m.author, date: m.modified, text: statusText(m.status, m.author) }];
+        replies = [...replies, { id: idOf(m) + '-state', kind: 'status', status: m.status, author: m.author, date: m.modified, text: statusText(m.status, m.author) }];
       }
       const r0 = rect || [0, 0, 16, 16];
       const at = [r0[0], r0[3] - 16, r0[0] + 16, r0[3]];
@@ -361,7 +364,7 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
       const color = rgb(s.color);
       const d = {
         Type: 'Annot', Rect: rect, F: 4, P: page.ref,
-        NM: PDFString.of(m.id.replace(/[^A-Za-z0-9._-]/g, '')),
+        NM: PDFString.of(idOf(m).replace(/[^A-Za-z0-9._-]/g, '')),
         T: txt(m.author), Subj: txt(m.subject || TYPES[m.type]?.subject || ''),
         M: date(m.modified), CreationDate: date(m.created),
         C: color, CA: Math.max(0, Math.min(1, s.opacity ?? 1)),
@@ -369,7 +372,7 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
         AP: { N: apRef },
       };
       const label = m.type === 'measure' || m.type === 'angle' ? list.find((i) => i.k === 'text')?.lines[0] : undefined;
-      d[PRIVATE_KEY] = txt(privateData(m, rect, m.type === 'measure' ? label : undefined));
+      d[PRIVATE_KEY] = txt(privateData({ ...m, id: idOf(m) }, rect, m.type === 'measure' ? label : undefined));
       const areaV = m.type === 'area' ? measureAreaAny(m.pts, pg.cal, m.holes) : null;
       const contents = m.type === 'text' || m.type === 'callout' ? typedValue(m) || m.text
         : m.type === 'measure' || m.type === 'angle' ? [label, m.comment].filter(Boolean).join('\n')

@@ -67,13 +67,13 @@ export function pinRow(m, sheetTitle = (k) => k) {
 }
 
 /** Pin a decision on a sheet as a note, optionally replacing an earlier one (which becomes Superseded). One undo step. → the new markup. */
-export function addDecision(store, { sheet, at, text, by, supersedes = '', style = {} }) {
+export function addDecision(store, { sheet, rot = 0, at, text, by, supersedes = '', style = {} }) {
   const d = cleanDecision({ text, by, state: 'Decided' });
   if (!d) throw new Error('A decision needs its words.');
   if (supersedes && !store.get(supersedes)?.decision) throw new Error('There is no decision ' + supersedes + ' to replace (decisions_list shows them).');
   let made = null;
   store.change('Decision: add', (tx) => {
-    made = tx.add({ sheet, type: 'note', pts: [at], text: d.text, subject: 'Decision', author: by || '', decision: d, style: { color: '#1e8c3a', ...style } });
+    made = tx.add({ sheet, type: 'note', rot, pts: [at], text: d.text, subject: 'Decision', author: by || '', decision: d, style: { color: '#1e8c3a', ...style } });
     if (supersedes) { const o = store.get(supersedes); tx.update(supersedes, { decision: { ...o.decision, state: 'Superseded', supersededBy: made.id } }); }
   });
   return made;

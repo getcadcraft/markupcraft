@@ -29,8 +29,8 @@ import { joinPdfGroups } from './groups.js';
 import { t } from './i18n.js';
 import { validCalibration } from './units.js';
 import { unpackRecords } from './records.js';
-import { NOTES_KEY, PRIVATE_KEY, PRIVATE_CAL_KEY, PRIVATE_SHEET_KEY, PRIVATE_LAYERS_KEY, PRIVATE_RECORDS_KEY, PRIVATE_SHELL_KEY, PRIVATE_COLUMNS_KEY, PRIVATE_PHOTO_KEY, refKey } from './pdf-write.js';
-import { readTitleBlock } from './titleblock.js';
+import { NOTES_KEY, PRIVATE_KEY, PRIVATE_CAL_KEY, PRIVATE_SHEET_KEY, PRIVATE_TURN_KEY, PRIVATE_LAYERS_KEY, PRIVATE_RECORDS_KEY, PRIVATE_SHELL_KEY, PRIVATE_COLUMNS_KEY, PRIVATE_PHOTO_KEY, refKey } from './pdf-write.js';
+import { readTitleBlock, readTurnedTitleBlock } from './titleblock.js';
 import { cleanImage } from './imagestamp.js';
 import { cleanHoles } from './holes.js';
 import { cleanHatch, cleanHatchGap } from './hatch.js';
@@ -193,7 +193,7 @@ export function fromPrivate(json, a, sheet) {
     bcfGuid: d.bcfGuid,
     style: clean, text: String(d.text ?? ''), label: String(d.label ?? ''), subject: rawSubject(String(d.subject ?? '')), comment: String(d.comment ?? ''),
     author: String(d.author ?? ''), created: String(d.created || ''), modified: String(d.modified || ''),
-    group: d.group, status: d.status, punch: d.punch && typeof d.punch === 'object' ? d.punch : null, layer: typeof d.layer === 'string' ? d.layer : '', img: d.type === 'image' ? cleanImage(d.img) : '', link: typeof d.link === 'string' ? d.link : '', linkView: d.linkView, legend: d.legend, fields: d.fields, holes: d.type === 'area' ? cleanHoles(d.holes) : undefined, xd: d.xd, task: d.task, voice: d.voice, decision: d.decision, flat: d.flat === true, dim: d.dim, fileValue: d.fileValue,
+    group: d.group, status: d.status, punch: d.punch && typeof d.punch === 'object' ? d.punch : null, layer: typeof d.layer === 'string' ? d.layer : '', img: d.type === 'image' ? cleanImage(d.img) : '', link: typeof d.link === 'string' ? d.link : '', linkView: d.linkView, legend: d.legend, fields: d.fields, holes: d.type === 'area' ? cleanHoles(d.holes) : undefined, xd: d.xd, task: d.task, voice: d.voice, decision: d.decision, flat: d.flat === true, dim: d.dim, fileValue: d.fileValue, turned: d.turned,
   });
   return geometryOk(mk) ? mk : null;
 }
@@ -426,7 +426,10 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
   const record = { id: fileId, name, size: bytes.length, bytes, doc, pages, markups: [], calibrations: {}, sheetNames: {}, removeRefs: new Set(), layers, columns, blank, records, shell, bookmarks: await readOutline(doc), notes: [], foreignCount: 0, cleaned: false, replyCount: 0 };
   // a fillable form (0.8): form-ui.js reads it with pdf-lib only for the files that have one
   record.hasForm = raw.some((list) => list.some((a) => a.subtype === 'Widget' && a.fieldType && a.fieldType !== 'Sig'));
-  const needLib = ours || raw.some((list) => list.some((a) => EDITABLE_SUBTYPES.has(a.subtype)));
+  const marked = ours || raw.some((list) => list.some((a) => EDITABLE_SUBTYPES.has(a.subtype)));
+  // pages.js extractPages makes a new document: no mark of ours, only its producer, yet each page brought its scale and typed name
+  const extracted = !marked && meta?.info?.Producer === 'MarkupCraft';   // i18n-ignore (program name)
+  const needLib = marked || extracted;
   if (!needLib) return record;
 
   // pdf-lib reads what pdf.js does not hand out
@@ -434,7 +437,10 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
   let lib = null, ldoc = null;
   try { lib = typeof env.pdfLib === 'function' ? await env.pdfLib() : env.pdfLib; } catch { lib = null; }
   try { if (lib) ldoc = await lib.PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false }); } catch { ldoc = null; }
+  // a damaged one where pdf-lib does not find the pages pdf.js shows still opens, and no scale or name goes to the wrong sheet
+  if (extracted) { try { if (ldoc?.getPageCount() !== pages.length) ldoc = null; } catch { ldoc = null; } }
   const ctx = ldoc?.context;
+  const lastOf = new Map(ldoc ? pages.map((pg, i) => [ldoc.getPage(i)?.node, i]) : []);   // a page object the file lists twice is one page: its markups are read once, for the last sheet, or each save would write them once more
   const pageHasForeign = new Array(pages.length).fill(false);
   const pageHasEditable = new Array(pages.length).fill(false);
   const replies = [];
@@ -444,9 +450,19 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
     const pg = pages[i];
     if (ldoc) {
       const node = ldoc.getPage(i)?.node;
+      if (node && lastOf.get(node) !== i) raw[i] = [];
       const calRaw = node ? plain(lib, node.get(lib.PDFName.of(PRIVATE_CAL_KEY))) : null;
       let cal = null;
       if (typeof calRaw === 'string') { try { cal = JSON.parse(calRaw); } catch { cal = null; } }
+      // a page turned here (pages.js rotatePages): its title block is read at the turn it came with, so the sheet keeps its name
+      const came = node && readText ? plain(lib, node.get(lib.PDFName.of(PRIVATE_TURN_KEY))) : null;
+      if ([0, 90, 180, 270].includes(came)) {
+        try {
+          const page = await doc.getPage(i + 1);
+          pg.tb = readTurnedTitleBlock((await page.getTextContent()).items, (rotation) => page.getViewport({ scale: 1, rotation }), came);
+          Object.assign(pg, sheetInfo(labels?.[i], name, i, pg.tb));
+        } catch { /* as it was read above */ }
+      }
       const nameRaw = node ? plain(lib, node.get(lib.PDFName.of(PRIVATE_SHEET_KEY))) : null;
       if (typeof nameRaw === 'string') {
         try {
@@ -462,6 +478,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
         if (c) record.calibrations[pg.key] = c;
       }
     }
+    if (extracted) continue;   // none of its annotations is one we edit: pdf.js draws them
     for (const a of raw[i]) {
       const x = ldoc ? extrasOf(lib, ctx, a.id) : {};
       const r = annotToMarkup(a, x, pg.key, pg.rotate);
@@ -510,7 +527,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
     for (const d of nb.notes) {
       const key = pages[d?.sheet]?.key;
       const m = key ? noteFromData(d, key, 'note') : null;
-      if (m && !record.markups.some((x) => x.id === m.id)) record.markups.push(m);
+      if (m) record.markups.push(m);   // one with the id of a markup here is still one of its own (pages of an older copy put in): Store.load tells them apart
     }
     record.sealed = nb.sealed;
     record.notesUid = nb.uid;   // the host's file of sealed notes for this PDF (notes-ui.js)

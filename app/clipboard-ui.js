@@ -142,6 +142,7 @@ export function mountClipboard(mc) {
     commitEdit();
     cancelOps();
     if (ST.tool !== 'select') setTool('select');
+    const place = (o) => placeClip(c, { sheet: s.page.key, author: ST.author, rot: view.seenRotate, page: s.page.view, ...o });
     let opts;
     if (how === 'place') opts = { delta: [0, 0] };
     else if (how === 'pointer' && pt) opts = { center: view.toUser(pt[0], pt[1]) };
@@ -151,13 +152,13 @@ export function mountClipboard(mc) {
       const steps = c.source === mc.TAB && c.sheet === s.page.key ? ST.pasteRun.n : ST.pasteRun.n - 1;
       const d = screenStep(mc.PASTE_STEP * steps);
       opts = { delta: d };
-      const b = clipBounds(c.items);
+      const b = clipBounds(place(opts));
       if (b) {
-        const [x, y] = view.toScreen([(b[0] + b[2]) / 2 + d[0], (b[1] + b[3]) / 2 + d[1]]);
+        const [x, y] = view.toScreen([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]);
         if (!(x >= 0 && y >= 0 && x <= view.w && y <= view.h)) opts = { center: view.toUser(view.w / 2, view.h / 2) };
       }
     }
-    const made = placeClip(c, { sheet: s.page.key, author: ST.author, rot: view.seenRotate, ...opts });
+    const made = place(opts);
     const ids = [];
     store.change(t(how === 'place' ? 'undo.paste_in_place' : 'undo.paste', { n: made.length }), (tx) => { for (const m of made) ids.push(tx.add(m).id); });
     ST.sel = new Set(ids);
@@ -336,7 +337,7 @@ export function mountClipboard(mc) {
     if (!s || !list.length) { status(ST.sel.size ? t('dup.locked') : t('dup.need')); return; }
     commitEdit();
     cancelOps();
-    const made = placeClip(makeClip(list, { source: mc.TAB, sheet: s.page.key }), { sheet: s.page.key, author: ST.author, rot: view.seenRotate, delta: screenStep(mc.PASTE_STEP) });
+    const made = placeClip(makeClip(list, { source: mc.TAB, sheet: s.page.key }), { sheet: s.page.key, author: ST.author, rot: view.seenRotate, page: s.page.view, delta: screenStep(mc.PASTE_STEP) });
     const ids = [];
     store.change(t('undo.duplicate', { n: made.length }), (tx) => { for (const m of made) ids.push(tx.add(m).id); });
     ST.sel = new Set(ids);

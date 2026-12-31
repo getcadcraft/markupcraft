@@ -81,7 +81,7 @@ You can zoom out well past the whole sheet and in up to 6400%. The sheet is redr
 
 ## Turn the view
 
-The two turn buttons at the right of the bar under the sheet turn the view a quarter turn either way, for a sheet drawn sideways. Only the view turns: the PDF and its markups stay as they are, and the next sheet opens the way its PDF is (each sheet remembers its own turn while the set is open). Text you add on a turned view reads upright as you see it. To turn the page itself in the saved PDF, use {{ui:Pages}}, then {{ui:Rotate page clockwise}}; see [Print, and change the pages](topic:pages-and-printing).
+The two turn buttons at the right of the bar under the sheet turn the view a quarter turn either way, for a sheet drawn sideways. Only the view turns: the PDF and its markups stay as they are, and the next sheet opens the way its PDF is (each sheet remembers its own turn while the set is open). Text that is already on the sheet turns with it, as the plan does. Text you add on a turned view reads upright as you see it. To turn the page itself in the saved PDF, use {{ui:Pages}}, then {{ui:Rotate page clockwise}}; see [Print, and change the pages](topic:pages-and-printing).
 
 ## Rename a sheet
 

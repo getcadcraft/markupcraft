@@ -37,22 +37,22 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
   const hostStore = () => window.ccPrivateNotesStore || null;
   let filed = false;
   /** A file's notes in clear, and its private notes as one new sealed blob (null: none). Sealing failing fails the save. */
-  async function sealMine(f, remap) {
+  async function sealMine(f, remap, ids = store.idsInFile(f.id + ':')) {
     const notes = [], mine = [];
     for (const pg of f.pages) {
       const i = remap ? remap(pg.index) : pg.index;
       if (i < 0) continue;
       for (const m of store.everyOn(pg.key)) {
         if (m.type === 'foreign' || store.isShared(m)) continue;
-        if (m.scope === 'private') mine.push({ ...clone(m), sheet: i, v: 1 });
-        else notes.push({ ...clone(m), scope: 'note', sheet: i, v: 1 });
+        const d = { ...clone(m), id: ids.get(m.id) || m.id, sheet: i, v: 1 };
+        if (m.scope === 'private') mine.push(d); else notes.push({ ...d, scope: 'note' });
       }
     }
     return { notes, blob: mine.length ? await keychain.sealPayload({ writer: author() || '', markups: mine }) : null };
   }
-  /** What a file saves. `persist` (a real save or page operation): with a host store, private notes go there and the PDF gets only their uid. Otherwise they stay with the file. */
-  async function packFor(f, remap = null, { persist = true } = {}) {
-    const { notes, blob } = await sealMine(f, remap);
+  /** What a file saves. `persist` (a real save or page operation): with a host store, private notes go there and the PDF gets only their uid. Otherwise they stay with the file. `ids`: the ids they are written under (model.js idsInFile). */
+  async function packFor(f, remap = null, { persist = true, ids } = {}) {
+    const { notes, blob } = await sealMine(f, remap, ids);
     const hs = hostStore();
     if (hs && persist) {
       const stored = [...(f.storeBlobs || []), ...(blob ? [blob] : [])];
@@ -71,8 +71,7 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
     const hs = hostStore();
     if (hs && f.storeBlobs === undefined) { try { f.storeBlobs = f.notesUid ? await hs.read(f.notesUid) : []; } catch { f.storeBlobs = []; } }
     if (keychain.state !== 'open' || !(f.sealed?.length || f.storeBlobs?.length)) { sync(); return 0; }
-    let n = 0;
-    const add = [];
+    const add = new Map();
     const openAll = async (list) => {
       const left = [];
       for (const blob of list || []) {
@@ -81,16 +80,19 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
         for (const d of p.markups) {
           const key = (f.pages[d?.sheet] || f.pages[f.pages.length - 1])?.key;   // a sealed note stays put when pages were moved without it: at worst on the last page
           const m = key ? noteFromData(d, key, 'private') : null;
-          if (m && !store.markups.has(m.id)) { add.push(m); n++; }
+          if (m) add.set(m.id, m);
         }
       }
       return left;
     };
     f.sealed = await openAll(f.sealed);
     if (f.storeBlobs) f.storeBlobs = await openAll(f.storeBlobs);
-    if (add.length) store.load(add);
+    // what is on the file's sheets by now (another reading may have been quicker) is not brought in twice; another file's markup with the same id is no reason to leave a note out
+    const here = new Set(store.everything().filter((m) => m.sheet.startsWith(f.id + ':')).flatMap((m) => [m.id, store.fileIds.get(m.id)]));
+    const fresh = [...add.values()].filter((m) => !here.has(m.id));
+    if (fresh.length) store.load(fresh);
     sync();
-    return n;
+    return fresh.length;
   }
   const stateFor = async (f) => { try { const { notes, sealed } = await packFor(f, null, { persist: false }); return { boardNotes: notes, sealed }; } catch { return { boardNotes: [], sealed: f.sealed || [] }; } };
   /** A recovered copy: its notes and sealed blobs replace what the file held. */
