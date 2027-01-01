@@ -74,7 +74,7 @@ function app() {
     fileDirty, anyDirty, badgeFor: () => 8, legendOf: () => [], sheetList: () => [], layerList: () => [], shellPack: () => null,
     baseUi: { bytesFor: async (f) => { await reach('read'); return f.bytes; }, forget: none },
   };
-  ST.notesUi = installNotes({ root: new Node('main'), store, view: {}, status: none, files: () => files, curSheet, sheetTitle: () => '', author: () => 'Ann', tname: (x) => x, clearSelection: none, dialog: async () => ({ key: 'cancel' }) });
+  ST.notesUi = installNotes({ root: new Node('main'), store, view: {}, status: none, files: () => files, curSheet, sheetTitle: () => '', author: () => 'Ann', tname: (x) => x, clearSelection: none, dialog: async () => ({ key: 'cancel' }), storage: { get: async () => undefined, set: async () => {} } });
   ST.fieldUi = installField({ root: new Node('main'), store, view: {}, find: () => null, status: none, busy: none, refresh: none, curSheet, curKey: () => curSheet()?.page.key, sheetByKey: (key) => ST.sheets.find((s) => s.page.key === key), libs: async () => ({ pdfjs, docOptions }) });
   // the values typed in a form: in the file's formEdits at once, its sheets marked a moment later or when flush() is called (form-ui.js)
   let typed = [];
@@ -101,7 +101,7 @@ async function inside(bytes) {
   await a.openFiles([new File([bytes], 'again.pdf', { type: 'application/pdf' })]);
   const f = a.files[0], of = (key) => +key.split(':')[1];
   const r = { marks: a.store.everything().map((m) => [of(m.sheet), m.comment, m.author, Math.round(m.rect[0]), m.scope || ''].join(' ')).sort(), scales: f.pages.map((pg) => a.store.calibrations.get(pg.key)?.label || ''), names: f.pages.map((pg) => a.store.sheetNames.get(pg.key)?.number || ''),
-    records: [...a.store.records.values()].map((x) => x.title), bookmarks: f.bookmarks.map((b) => b.title), form: (await PDFLib.PDFDocument.load(bytes)).getForm().getTextField('Inspector').getText() || '' };
+    records: [...a.store.records.values()].map((x) => x.title), bookmarks: f.bookmarks.map((b) => b.title), form: (await PDFLib.PDFDocument.load(bytes)).getForm().getTextField('Inspector').getText() || '', sealed: f.sealed?.length || 0 };
   await a.closeSet();
   return r;
 }
@@ -327,6 +327,100 @@ section('Pages replaced, and Undo and Redo of it, with something changed meanwhi
   await step('undo');
   ok(a.files[0] === g && g.bookmarks.length === 1 && a.told === i18n.t('pages.err.changed') && a.store.undoStack.length === 1 && !a.store.canRedo, 'Undo, a bookmark and Redo right after each other: the bookmark is kept and the page stays replaced', [a.told, g.bookmarks.length, a.store.undoStack.length]);
 }
+
+section('A host that keeps the private notes itself: it is written after the PDF, and can refuse');
+for (const refuses of [false, true]) {
+  const kept = new Map(), a = app(), what = refuses ? 'the store refuses' : 'the store takes them';
+  let during = null;   // runs once, while the store is written
+  window.ccPrivateNotesStore = { read: async (uid) => kept.get(uid) || [], write: async (uid, blobs) => { const fn = during; during = null; fn?.(); if (refuses) throw new Error('read-only'); kept.set(uid, blobs); } };
+  await a.open('set.pdf');
+  const f = a.files[0], draw = (comment, more) => a.store.change('draw', (tx) => tx.add(box(f, 1, comment, more)));
+  await a.ST.notesUi.keychain.unlock('a passphrase for this test', { remember: false, blobs: [] });
+  draw('for me only', { scope: 'private' });
+  during = () => draw('meanwhile');
+  await a.saveFiles('ask');
+  const has = async (i, word) => (await inside(a.saved[i])).marks.some((x) => x.includes(word));
+  if (!refuses) {
+    ok(a.saved.length === 1 && kept.size === 1 && !(await has(0, 'meanwhile')) && a.fileDirty(f) && a.copies['set.pdf'] === 'kept', what + ': a markup drawn while it is written is not in the PDF, and is unsaved', { saved: a.saved.length, kept: kept.size, unsaved: [...a.store.dirtySheets] });
+    await a.saveFiles('ask');
+    ok(await has(1, 'meanwhile') && !a.fileDirty(f) && a.copies['set.pdf'] === 'removed', what + ': the next Save has it', [...a.store.dirtySheets]);
+  } else {
+    ok(a.saved.length === 2 && await has(1, 'meanwhile') && (await inside(a.saved[0])).sealed === 0 && (await inside(a.saved[1])).sealed === 1 && !a.fileDirty(f), what + ': the PDF is written again with the notes, and with a markup drawn meanwhile', { saved: a.saved.length, unsaved: [...a.store.dirtySheets] });
+    during = () => a.at('save', () => draw('later still'));
+    await a.saveFiles('ask');
+    ok(a.saved.length === 4 && !(await has(3, 'later still')) && a.fileDirty(f) && a.copies['set.pdf'] === 'kept', what + ': a markup drawn during that second writing is unsaved', { saved: a.saved.length, unsaved: [...a.store.dirtySheets] });
+    a.answer = null;
+    during = () => { a.answer = { ok: false, cancelled: true }; };
+    await a.saveFiles('ask');
+    ok(a.saved.length === 5 && a.fileDirty(f) && a.copies['set.pdf'] === 'kept', what + ', and the second writing does not come to a file: everything is as unsaved as it was', [...a.store.dirtySheets]);
+  }
+}
+delete window.ccPrivateNotesStore;
+
+section('A file with nothing unsaved: its private note, sealed in the PDF by a browser, goes to the host\u2019s store when it is saved');
+{
+  const PASS = 'a passphrase for this test', kept = new Map(), web = app();
+  await web.open('set.pdf');
+  await web.ST.notesUi.keychain.unlock(PASS, { remember: false, blobs: [] });
+  web.store.change('draw', (tx) => tx.add(box(web.files[0], 0, 'for me only', { scope: 'private' })));
+  await web.saveFiles('ask');
+  let refuses = true, during = null;
+  window.ccPrivateNotesStore = { read: async (uid) => kept.get(uid) || [], write: async (uid, blobs) => { const fn = during; during = null; await fn?.(); if (refuses) throw new Error('read-only'); kept.set(uid, blobs); } };
+  const again = async () => {
+    const a = app();
+    await a.openFiles([new File([web.saved[0]], 'set.pdf', { type: 'application/pdf' })]);
+    await a.ST.notesUi.keychain.unlock(PASS, { remember: false, blobs: a.files[0].sealed });
+    return await a.ST.notesUi.adopt(a.files[0]) === 1 && !a.anyDirty() && a;
+  };
+  for (const [answer, what] of [[{ ok: false, cancelled: true }, 'is cancelled'], [{ ok: false, error: new Error('The disk is full') }, 'fails'], [new Error('No such folder'), 'throws']]) {
+    const a = await again();
+    during = () => { a.answer = answer; };
+    await a.saveFiles('ask');
+    ok(a.saved.length === 1 && !(await inside(a.saved[0])).sealed && !kept.size && a.anyDirty() && a.copies['set.pdf'] === 'kept', 'the store refuses, and the second writing ' + what + ': the note is in no file, so the file is unsaved', [...a.store.dirtySheets]);
+    a.answer = null;
+    await a.saveFiles('ask');
+    ok(a.saved.length === 3 && (await inside(a.saved[2])).sealed === 1 && !a.anyDirty(), 'and the next Save has it', [...a.store.dirtySheets]);
+  }
+  {
+    const a = await again();
+    during = () => a.closeSet();
+    await a.saveFiles('ask');
+    ok(a.asked[0] === i18n.t('unsaved.title') && a.files.length === 1 && a.saved.length === 2 && (await inside(a.saved[1])).sealed === 1 && !a.anyDirty(), 'Close while the store is written: it asks, as the store can still refuse', a.asked);
+  }
+  refuses = false;
+  {
+    const a = await again();
+    during = () => a.store.change('draw', (tx) => tx.add(box(a.files[0], 0, 'meanwhile')));
+    await a.saveFiles('ask');
+    ok(kept.size === 1 && a.anyDirty(), 'a markup drawn on the same sheet while the store is written is unsaved', [...a.store.dirtySheets]);
+    await a.saveFiles('ask');
+    const before = JSON.stringify([...kept]);
+    a.at('read', () => a.closeSet());
+    await a.saveFiles('ask');
+    ok(a.saved.length === 2 && !a.files.length && !a.asked.length && JSON.stringify([...kept]) === before, 'closed while the file is read: it is not written without its markups, and the store keeps its notes', { saved: a.saved.length, asked: a.asked });
+  }
+  {
+    const a = await again();
+    let go;
+    a.at('save', () => new Promise((r) => { go = r; }));
+    const first = a.saveFiles('ask');
+    await until(() => go);
+    a.store.change('draw', (tx) => tx.add(box(a.files[0], 1, 'meanwhile')));
+    await a.saveFiles('ask');
+    const clean = !a.anyDirty();
+    go();
+    await first;
+    ok(clean && a.saved.length === 2 && !(await inside(a.saved[1])).marks.some((x) => x.includes('meanwhile')) && a.anyDirty(), 'Save pressed twice, and the first one is written last, over the second: what only the second had is unsaved', [...a.store.dirtySheets]);
+  }
+  {
+    const a = await again();
+    a.at('read', () => a.pagesOp('page-move-down'));
+    await a.saveFiles('ask');
+    const form = (await PDFLib.PDFDocument.load(a.saved[0])).getPages().findIndex((p) => p.node.Annots()?.asArray().some((x) => String(p.doc.context.lookup(x).get(PDFLib.PDFName.of('Subtype'))) === '/Widget'));
+    ok(a.saved.length === 1 && form === 1 && (await inside(a.saved[0])).marks[0].startsWith('1 first'), 'a page moved while the file is read: its markups are on it in the file', { form, marks: (await inside(a.saved[0])).marks });
+  }
+}
+delete window.ccPrivateNotesStore;
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

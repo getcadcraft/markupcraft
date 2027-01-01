@@ -414,7 +414,7 @@ function init(root) {
     window.ccAboutFile = {
       name: () => shown()?.name || '',
       size: () => null,
-      bytes: async () => { commitEdit(); return new Blob([(await bake(shown(), await pdfLib(), { burn: true, keepNotes: true })).bytes], { type: 'application/pdf' }); },
+      bytes: async () => { commitEdit(); return new Blob([(await bake(shown(), await pdfLib(), { burn: true, keepNotes: true, hold: true })).bytes], { type: 'application/pdf' }); },
     };
   }
 
@@ -1151,7 +1151,7 @@ function init(root) {
     if (!pdf || !st || st.v !== 1) throw new Error(t('recover.bad'));
     const name = rec.meta?.name || 'recovered.pdf';   // i18n-ignore (fallback file name)
     const id = 'f' + (++ST.fileSeq);   // its own: another file, or a second recovered one, can be opening at the same time
-    await openFiles([new File([pdf], name, { type: 'application/pdf' })], { ids: [id] });
+    await openFiles([new File([pdf], name, { type: 'application/pdf' })], { ids: [id], recovering: true });
     const f = files.find((x) => x.id === id);
     if (!f) throw new Error(t('recover.bad'));
     const key = (i) => f.pages[i]?.key;

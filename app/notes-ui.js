@@ -15,13 +15,17 @@
  * A host that keeps a project (SuperCad Studio) sets window.ccPrivateNotesStore = { read(uid) → [blob], write(uid, [blob]) } before files open. Then a
  * saved PDF holds no private notes at all, not even sealed: only a random `uid` naming them, and the host files the sealed blobs in the project.
  * `file.storeBlobs` = what the store holds that this person cannot open; blobs that arrived inside a PDF move to the store once opened and saved.
+ * Saved without a host (the same PDF in a browser) the PDF keeps the name, marked `copy`: what the host has under it belongs to the PDF this one was
+ * made from. The host reads it for the copy and leaves it alone: at its first save there the copy gets a name of its own, and the older one goes in
+ * `from`. A name the host has nothing under (another project, or this one was not saved) is not the end: the names in `from` are asked next.
  *
- *   installNotes(o) → { takeFiled(), adopt(file), packFor(file, remap, opts), stateFor(file), restore(file, st), ready, keychain, toggle(on?), setScope(list, scope),
+ *   installNotes(o) → { takeFiled(), adopt(file), packFor(file, remap, opts), fileNotes(file, pack), stateFor(file), restore(file, st), ready, keychain, toggle(on?), setScope(list, scope),
  *                       scopeControl(list), paintTags(ctx), showBoard(), placeSnapshot(clip), lock(), sync() }
  */
 import { typedValue } from './units.js';
 import { el } from './ui-util.js';
 import { t } from './i18n.js';
+import { cleanNotesName } from './pdf-write.js';
 import { clone, roughBox } from './model.js';
 import { noteFromData } from './pdf-read.js';
 import { createKeychain, MIN_PASS } from './private-notes.js';
@@ -34,13 +38,27 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
 
   // ---- files ---------------------------------------------------------------------------------------------------------------
   const hostStore = () => window.ccPrivateNotesStore || null;
+  const nameOf = (f) => ({ uid: f.notesUid || null, copy: !!f.notesCopy, from: f.notesFrom || [] });
+  const newName = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
   let filed = false, newest = 0;   // newest: the latest time in a private note sealed or opened here
   /** What the host's store holds of a file, read once: a save or a page operation may come before its notes have. False: it could not be
    * read. Then it is not written either, and what is new stays sealed in the PDF, next to the uid; the next one to ask reads it again. */
   function readStore(f) {
     if (f.storeBlobs) return true;
-    const read = async () => { f.storeBlobs = (f.notesUid && await hostStore().read(f.notesUid)) || []; return true; };
+    const read = async () => {
+      let held = [];
+      for (const name of f.notesUid ? [f.notesUid, ...(f.notesFrom || [])] : []) { held = (await hostStore().read(name)) || []; if (held.length) break; }
+      f.storeKnown = new Set(held.map((b) => b?.iv));   // the blobs of the store this file has had in hand: what else is there at a save is another PDF's
+      f.storeBlobs = held.filter((b) => !f.storeOpened?.has(b?.iv));
+      return true;
+    };
     return f.storeRead ||= read().catch(() => false).finally(() => { f.storeRead = null; });
+  }
+  /** Those of the names the host's store has nothing under, or cannot tell: they stay with the PDF, as another project may have notes there. */
+  async function notHere(names) {
+    const left = [];
+    for (const name of names) { try { if ((await hostStore().read(name))?.length) continue; } catch { /* it stays */ } left.push(name); }
+    return left;
   }
   /** A file's notes in clear, and its private notes as one new sealed blob (null: none). Sealing failing fails the save. */
   async function sealMine(f, remap, ids = store.idsInFile(f.id + ':')) {
@@ -58,21 +76,40 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
     return { notes, blob: mine.length ? await keychain.sealPayload({ writer: author() || '', at: newest, markups: mine }) : null };
   }
   /** What a file saves. `persist` (a real save or page operation): with a host store, private notes go there and the PDF gets only their uid. Otherwise they stay with the file. `ids`: the ids they are written under (model.js idsInFile).
-   * `hold` (a step Undo can take back): nothing goes to the host store until the file is saved, so what it keeps never differs from the PDF on
-   * disk; the blobs for it come back as `stored`, and are the `storeBlobs` of the file read back from this copy (pages-ui.js replaceFile). */
-  async function packFor(f, remap = null, { persist = true, hold = false, ids } = {}) {
-    const hs = persist && hostStore(), can = hs && await readStore(f);
+   * Nothing goes to the host store here: what it keeps must never differ from the PDF on disk, and that one may not be written at all (Cancel, a full
+   * disk). The blobs for it come back as `stored`; fileNotes puts them there once the file is saved.
+   * `hold` (the copy is read back in place of the file, or only looked at): it names what the store has now, and its `stored` are the `storeBlobs` of
+   * the file read back from it (pages-ui.js replaceFile). `inPdf`: the store did not take them; they stay sealed in the PDF, next to the uid. */
+  async function packFor(f, remap = null, { persist = true, hold = false, inPdf = false, ids } = {}) {
+    const hs = persist && hostStore(), can = hs && await readStore(f) && !inPdf;
     const inStore = [...(f.storeBlobs || [])], sealed = [...(f.sealed || [])];   // now, with the notes on the sheets: one that is opened while those are sealed is not left out
     const { notes, blob } = await sealMine(f, remap, ids);
+    const mine = blob ? [blob] : [];
     if (can) {
-      const stored = [...inStore, ...(blob ? [blob] : [])];
-      if (stored.length && !f.notesUid) f.notesUid = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
-      if (hold) return { notes, sealed, uid: f.notesUid || null, stored };   // named with none left too: the save takes them out of the store
-      if (f.notesUid) await hs.write(f.notesUid, stored);
-      if (stored.length) filed = true;
-      return { notes, sealed, uid: stored.length ? f.notesUid : null };
+      const stored = [...inStore, ...mine];
+      if (stored.length && !f.notesUid) f.notesUid = newName();
+      const pack = { notes, sealed, stored, ...nameOf(f) };   // named with none left too: the save takes them out of the store
+      if (hold || !(stored.length || f.storeKnown.size)) return pack;
+      if (f.notesCopy) Object.assign(pack, { uid: newName(), copy: false, from: [f.notesUid, ...pack.from] });
+      if (!stored.length) pack.from = await notHere(pack.from);   // all deleted: older ones do not come back in their place
+      return pack;
     }
-    return { notes, sealed: [...sealed, ...(blob ? [blob] : [])], uid: hs ? f.notesUid : null };
+    const late = inStore.filter((b) => !f.storeKnown?.has(b?.iv));   // sealed by Lock since the last save: the store does not have them
+    const name = { ...nameOf(f), ...(persist ? {} : { uid: null }), ...(hs ? {} : { copy: true }) };
+    return { notes, sealed: [...sealed, ...late, ...mine], ...name, unfiled: !!hs && late.length + mine.length > 0 };
+  }
+  /** The PDF with this `pack` in it is saved: its private notes go to the host's store. What another PDF with the same name has put there since this
+   * one read it stays there too. False: the store did not take them, and they must go in the PDF (packFor `inPdf`). */
+  async function fileNotes(f, { stored, uid, copy, from }) {
+    if (!stored) return true;
+    try {
+      const now = (uid && await hostStore().read(uid)) || [];
+      if (now.length || stored.length) await hostStore().write(uid, [...now.filter((b) => !f.storeKnown.has(b?.iv)), ...stored]);
+    } catch { return false; }
+    for (const b of stored) f.storeKnown.add(b?.iv);
+    Object.assign(f, { notesUid: uid, notesCopy: copy, notesFrom: from });
+    if (stored.length) filed = true;
+    return true;
   }
   /** Were private notes just filed with the host? Once. */
   const takeFiled = () => { const v = filed; filed = false; return v; };
@@ -97,8 +134,9 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
       }
       return left;
     };
-    f.sealed = await openAll(f.sealed);
-    if (f.storeBlobs) f.storeBlobs = await openAll(f.storeBlobs);
+    const was = f.sealed, held = f.storeBlobs, sealed = await openAll(was), inStore = held && await openAll(held);
+    if (f.sealed !== was || f.storeBlobs !== held) return adopt(f);   // others took their place meanwhile (a recovered copy, another reading): these may be older
+    f.sealed = sealed; f.storeBlobs = inStore;   // only now, with the notes going on the sheets: a save while they were opened has them sealed
     if (!files().includes(f)) return 0;   // read back once more meanwhile (Undo, then Redo at once): its page numbers are not the ones on screen any more
     // what is on the file's sheets by now (another reading may have been quicker) is not brought in twice; another file's markup with the same id is no reason to leave a note out
     const here = new Set(store.everything().filter((m) => m.sheet.startsWith(f.id + ':')).flatMap((m) => [m.id, store.fileIds.get(m.id)]));
@@ -107,13 +145,19 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
     sync();
     return fresh.length;
   }
-  const stateFor = async (f) => { try { const { notes, sealed } = await packFor(f, null, { persist: false }); return { boardNotes: notes, sealed }; } catch { return { boardNotes: [], sealed: f.sealed || [] }; } };
+  const stateFor = async (f) => {
+    const notesName = nameOf(f);   // a save may have given it one that the PDF kept with this copy does not have
+    const left = new Set((f.storeBlobs || []).map((b) => b?.iv)), notesOpened = [...(f.storeKnown || [])].filter((iv) => !left.has(iv));   // the blobs of the store that were opened here: what is left of them is in `sealed`
+    try { const { notes, sealed } = await packFor(f, null, { persist: false }); return { boardNotes: notes, sealed, notesName, notesOpened }; } catch { return { boardNotes: [], sealed: f.sealed || [], notesName }; }
+  };
   /** A recovered copy: its notes and sealed blobs replace what the file held. */
   async function restore(f, st) {
     const add = [];
     for (const d of Array.isArray(st?.boardNotes) ? st.boardNotes : []) { const pg = f.pages[d?.sheet]; const m = pg ? noteFromData(d, pg.key, 'note') : null; if (m) add.push(m); }
     if (add.length) store.load(add);
     if (Array.isArray(st?.sealed)) f.sealed = st.sealed;
+    const { uid, copy, from } = cleanNotesName(st?.notesName);
+    if (uid) Object.assign(f, { notesUid: uid, notesCopy: copy, notesFrom: from, storeBlobs: null, storeOpened: new Set(Array.isArray(st.notesOpened) ? st.notesOpened : []) });   // read again, under the name of the last save; a note deleted since does not come back
     await adopt(f);
   }
   const allBlobs = () => files().flatMap((f) => [...(f.sealed || []), ...(f.storeBlobs || [])]);
@@ -329,5 +373,5 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
   let queued = false;
   store.on(() => { if (!queued) { queued = true; queueMicrotask(() => { queued = false; sync(); }); } });
   const ready = keychain.load().catch(() => 'off').then(() => { sync(); });
-  return { takeFiled, adopt, packFor, stateFor, restore, ready, keychain, toggle, setScope, scopeControl, paintTags, showBoard, placeSnapshot, lock, ensureOpen, sync };
+  return { takeFiled, adopt, packFor, fileNotes, stateFor, restore, ready, keychain, toggle, setScope, scopeControl, paintTags, showBoard, placeSnapshot, lock, ensureOpen, sync };
 }

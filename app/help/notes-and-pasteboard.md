@@ -35,7 +35,7 @@ A private note is encrypted with a passphrase only you know. Nobody else can rea
 1. In {{ui:Notes}}, choose {{ui:Set a passphrase}}.
 2. Set {{ui:New markups are}} to {{ui:A private note}}, or change a markup in {{ui:Properties}}.
 
-On your other devices, open the file and unlock with the same passphrase. Colleagues can open and save the file without losing your notes, and nothing tells them a private note is there.
+On your other devices, open the file and unlock with the same passphrase. Colleagues can open and save the file without losing your notes, and nothing tells them a private note is there. If pages are added, moved or deleted while your notes are still sealed, the notes keep the page numbers they had, so look where each one is when you unlock them.
 
 **There is no way to recover a forgotten passphrase.** Nobody, including us, can open your private notes without it.
 
