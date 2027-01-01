@@ -28,8 +28,8 @@ MarkupCraft is in development. The help describes the build you are running. Thi
    The first time, the status bar at the bottom says "Loading the PDF reader…". Then every page becomes a sheet in the {{ui:Sheets}} list on the left, and the first sheet fills the middle.
 3. Click a sheet in the list to show it. Turn the mouse wheel over the sheet to zoom in where the pointer is.
 4. Choose {{ui:Cloud}} in the {{ui:Revise}} group of the toolbar (or press {{key:C}}).
-   The first time you pick a drawing tool, MarkupCraft asks for your name. Type it and choose {{ui:Save}}. Every markup records it. (More in [Set your author name](topic:set-your-name).)
 5. Drag a box around the area you want to flag. A red revision cloud appears and is selected.
+   After your first markup, MarkupCraft asks for your name. Type it and choose {{ui:Save}}. Every markup records it. (More in [Set your author name](topic:set-your-name).)
 6. Choose {{ui:Callout}} in the {{ui:Annotate}} group (or press {{key:K}}). Press on the thing you are pointing at, drag to where the text should go, and let go.
 7. Type your comment in the box that appears. Click anywhere outside the box (or press {{key:Mod+Enter}}) to finish.
 8. Press {{key:Esc}} twice: once to clear the selection, once to go back to the {{ui:Select}} tool. Click the cloud. The {{ui:Properties}} tab on the right shows who made it, when, and its {{ui:Status}}.
@@ -55,7 +55,7 @@ You are offline. If the bar at the top says "Offline ready", MarkupCraft was sav
 
 - **Your markups live in the PDF you save.** Nothing is kept on a server. The app does not save the PDF on its own, but keeps a recovery copy in this browser until you do. Save before you close the tab; the browser asks first if you try to leave with unsaved markups (except on an iPad, see [Review on an iPad or touch screen](topic:review-on-a-tablet)).
 - **Your name, your tool styles and your tool chest** stay in this browser on this computer. Another browser or computer starts fresh, and clearing the browser's site data removes them. See [What stays in this browser](topic:browser-storage).
-- Cloud saving and review sessions shared between people are not available yet.
+- Cloud saving is not available yet. To review one set together, share it live from CadCraft Studio: see [Review one plan set together with TeamWork](topic:work-live).
 
 In the lab build, {{ui:Tour of the screen}} goes over the tools, the page, the pages and lists, Properties, command search and Help, one at a time, on the layout you have. Open it from {{ui:Help}} or from the start card; a part your layout does not show is skipped.
 

@@ -19,12 +19,12 @@ Only the name is used, never your email address. If you change your name on the 
 
 ## The first time (signed out)
 
-When you are not signed in, the first time you pick a drawing tool, a box called "Your name on markups" opens.
+When you are not signed in, a box called "Your name on markups" opens after you finish your first markup.
 
 1. Type your name the way you want reviewers to see it (up to 80 characters).
 2. Choose {{ui:Save}}.
 
-Result: your name appears at the right end of the status bar, and every new markup carries it.
+Result: your name appears at the right end of the status bar, and that markup and every new one carry it.
 
 If you choose {{ui:Not now}}, markups are made with no author ("Not recorded" in {{ui:Properties}}) and stamps show only the date. MarkupCraft asks again the next time you open it.
 

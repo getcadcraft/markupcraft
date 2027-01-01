@@ -11,7 +11,7 @@ Most problems are explained in the status bar at the bottom of the screen. Read 
 ## Opening files
 
 **"MarkupCraft opens PDF files. "x" is not a PDF."**
-You picked or dropped something else. Only PDFs open. Export drawings from your CAD program as PDF first.
+You picked or dropped something MarkupCraft does not open. Export drawings from your CAD program as PDF first. A picture needs an open sheet to land on. Everything it takes is listed in [Files MarkupCraft opens and saves](topic:files).
 
 **'"name" needs a password to open. Open an unprotected copy.'**
 The PDF is password-protected. Ask the sender for an unprotected copy, or open it in a PDF program where you know the password and save a copy without the password.
@@ -62,8 +62,8 @@ A drag tool (pen, cloud, rectangle) started before the second finger arrived and
 
 ## Measuring
 
-**"Calibrate this sheet first: pick two points a known distance apart, or choose its scale. Then measure."**
-Each sheet needs its own scale before {{ui:Length}} or {{ui:Area}}. MarkupCraft has switched to {{ui:Calibrate}}: click the two ends of a known dimension and type its length, or click the scale button in the status bar and pick a scale. See [Calibrate a sheet and measure](topic:calibrate-and-measure).
+**"Not to scale until you set the scale. Values are in sheet points."**
+Each sheet needs its own scale before {{ui:Length}} and {{ui:Area}} show real sizes. Choose {{ui:Calibrate}}, click the two ends of a known dimension and type its length, or click the scale button in the status bar and pick a scale. What you already measured changes with it. See [Calibrate a sheet and measure](topic:calibrate-and-measure).
 
 **'That is not a length MarkupCraft understands.'**
 Type it like `24'-0"`, `12' 6 1/2"`, `7.2 m` or `900 mm`. See [Units, lengths and scales](topic:units-and-scales).

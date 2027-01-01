@@ -57,13 +57,15 @@ When the new issue arrives as its own PDF, open both PDFs and open {{ui:Compare 
 
 {{ui:Cloud all changes}} clouds every group of changed lines on every changed sheet, in one step you can undo. The set comparison does not line sheets up first, so a sheet that was shifted on the page shows as changed: compare that pair on its own and use {{ui:Align by two points}}.
 
+{{ui:List the changes}} writes down what changed on each sheet, and which words appeared or disappeared. See [List what changed between revisions](topic:what-changed-in-words).
+
 ## Stop comparing
 
 Choose {{ui:Stop comparing}}, or go to another sheet. The alignment is remembered for the same pair of sheets until you close the set.
 
 ## Good to know
 
-- Compare works on what is drawn, pixel by pixel. It does not know that a line moved; it shows the old position in one color and the new position in the other.
+- The picture overlay works on what is drawn, pixel by pixel. It does not know that a line moved; it shows the old position in one color and the new position in the other.
 - Text that reflowed, a changed title block date or a different plot style shows up as changes too.
 - A scanned sheet compared with a plotted one is noisy: scanning blurs and shifts lines.
-- Comparing text written in a font, and a list of what changed, are not built yet.
+- {{ui:Changed lines}} does not compare text written in a font. {{ui:List the changes}} does.

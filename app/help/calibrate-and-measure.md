@@ -6,7 +6,7 @@ order: 60
 keywords: calibrate, scale, set scale, measure, length, distance, dimension, area, square feet, perimeter, count, takeoff, quantity, ruler, arithmetic, calculation, plus, fraction
 ---
 
-Lengths and areas need to know the sheet's scale. MarkupCraft keeps a scale **per sheet**: calibrate each sheet you measure on. Counts need no scale.
+Lengths and areas need the sheet's scale to show real sizes. MarkupCraft keeps a scale **per sheet**: calibrate each sheet you measure on. Counts need no scale.
 
 The status bar shows the current sheet's scale, or "Not calibrated".
 
@@ -35,7 +35,7 @@ Use this for half-size sets, scanned sheets, details at odd scales, or to check 
 5. Pick how lengths are shown under {{ui:Show lengths in}}: {{ui:Feet and inches}}, {{ui:Decimal feet}}, {{ui:Inches}}, {{ui:Meters}} or {{ui:Millimeters}}.
 6. Choose {{ui:Set scale}}.
 
-Result: the status bar shows "Calibrated: 24'-0" over 1.00 in" (the real length and the paper length), and the tool you were going to measure with comes back on. Every way of typing a length is in [Units and lengths](topic:units-and-scales).
+Result: the status bar shows "Calibrated: 24'-0" over 1.00 in" (the real length and the paper length), and {{ui:Length}} is on, ready to measure. Every way of typing a length is in [Units and lengths](topic:units-and-scales).
 
 The real distance can also be a small calculation: `12'6"+3/4"`, `(24'-0")/3` or `2*450mm`. Use `+ - * /` and brackets; a number with no unit counts in the unit under {{ui:Show lengths in}} (feet for {{ui:Feet and inches}}). {{ui:Set scale}} uses the result.
 
@@ -48,7 +48,7 @@ If MarkupCraft cannot read what you typed, the box says so: 'That is not a lengt
 
 Result: a dimension line with ticks and the length written on it. The status bar repeats it ("Length: 12'-6 1/2" (1/4" = 1'-0")."), and {{ui:Properties}} shows it under {{ui:Length}}. Feet and inches are rounded to the nearest 1/16".
 
-If the sheet has no scale yet, choosing {{ui:Length}} switches to {{ui:Calibrate}} and the status bar explains: "Calibrate this sheet first: pick two points a known distance apart, or choose its scale. Then measure." After you set the scale, {{ui:Length}} comes back.
+If the sheet has no scale yet, {{ui:Length}} and {{ui:Area}} still measure, in sheet points marked "(not to scale)", and the status bar says "Not to scale until you set the scale. Values are in sheet points." Set the scale at any time, and they change to real sizes.
 
 ## Show the value with no background
 

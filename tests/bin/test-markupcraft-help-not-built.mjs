@@ -4,7 +4,9 @@
  * The two Help pages that say what MarkupCraft does not do ("What is not built yet" and "Coming from other markup software")
  * are written by hand, so a feature that arrives later can stay listed as missing. For each feature below: the app has it, no
  * statement of the two pages says it is missing, and the page where a reader looks for it links to the Help page about it.
- * Also: every link of the two pages leads to a page and a heading that exist, and every label they name is one the app shows.
+ * The other Help pages that said the app cannot do something it does, or told how it once worked, are listed after them: the
+ * statement is gone, and the page links to the one about the feature.
+ * Also: every link of these pages leads to a page and a heading that exist, and every label they name is one the app shows.
  * A feature that leaves the app again fails here too: take its line out and put it back on the pages.
  *
  *   node bin/test-markupcraft-help-not-built.mjs
@@ -70,9 +72,46 @@ for (const [name, has, says, page, topic] of FEATURES) {
   ok(PAGES[page].includes(`](${topic.includes(':') ? topic : 'topic:' + topic}`), `${page}.md links to ${topic} for ${name}`);
 }
 
+// [the page, what the app does, that it does, the statement the page had, the topic it links to now]
+const live = /"teamwork": *true/.test(read('manifest.json'));
+const nameAfter = /!ST\.askedAuthor\) nameAfterFirst\(/.test(read('markupcraft.js')) && !/askAuthor/.test(read('tools-ui.js'));
+const noScale = /'scale\.nts\.value'/.test(code.units) && /'scale\.nts\.status'/.test(read('tools-ui.js')) && !/calibrate_first/.test(read('tools-ui.js'));
+const pointerPaste = /pasteAt: 'pointer'/.test(read('markupcraft.js'));
+const CORRECTED = [
+  ['save-the-marked-up-pdf', 'prints', code.input.includes("A('print-pages')"), /\bno print\b/i, 'pages-and-printing'],
+  ['save-the-marked-up-pdf', 'saves a flattened copy', code.input.includes("A('save-flat')"), /\bno flatten/i, 'flatten'],
+  ['getting-started', 'asks for the name after the first markup', nameAfter, /first time you pick/i, 'set-your-name'],
+  ['set-your-name', 'asks for the name after the first markup', nameAfter, /first time you pick/i],
+  ['getting-started', 'shares a live session', live, /review sessions.*not available/i, 'work-live'],
+  ['statuses-and-replies', 'shares a live session', live, /no shared online session/i, 'work-live'],
+  ['statuses-and-replies', 'pastes at the pointer', pointerPaste, /slightly offset|there is no merge/i, 'merge-markups'],
+  ['several-files', 'pastes at the pointer', pointerPaste, /slightly offset/i],
+  ['compare-revisions', 'lists what changed, words included', button('changes-list') && /newText: await words\(/.test(read('compare-ui.js')), /list of what changed.*not built/i, 'what-changed-in-words'],
+  ['calibrate-and-measure', 'measures before the scale is set', noScale, /switches to \{\{ui:Calibrate|Calibrate this sheet first/i],
+  ['troubleshooting', 'measures before the scale is set', noScale, /switched to \{\{ui:Calibrate|Calibrate this sheet first/i, 'calibrate-and-measure'],
+  ['markup-types', 'measures before the scale is set', noScale, /\(needs a scale\)/i],
+  ['open-a-plan-set', 'measures before the scale is set', noScale, /To measure, calibrate/i, 'calibrate-and-measure'],
+  ['files', 'runs on the desktop and saves in place there', /host\.kind === 'desktop'/.test(read('files-ui.js')), /no desktop builds|^Saving is always/im],
+  ['files', 'opens the sheets of a project bundle', read('files-ui.js').includes('list = await unbundle(list)') && code.ui.includes('.ccbundle'), /^Anything else is refused/im],
+  ['troubleshooting', 'takes more than PDFs', /insertPicture\(f, /.test(read('keys-ui.js')) && code.ui.includes('.ccbundle'), /only PDFs open/i, 'files'],
+  ['files', 'takes a picture dropped on a sheet', /insertPicture\(f, /.test(read('keys-ui.js')), /^Anything else is refused/im, 'stamps-and-notes'],
+  ['files', 'reads BCF', code.ui.includes('data-bcf-file'), /^Anything else is refused/im, 'markups-list-and-export'],
+  ['files', 'shares a live session', live, /no upload anywhere/i, 'work-live'],
+  ['punch-list', 'puts a photo on a markup', read('props-thread-ui.js').includes("t('photo.add')"), /photos attached to items.*not built/i, 'statuses-and-replies'],
+  ['punch-list', 'writes the punch list into the workbook', button('list-xlsx') && /punchRows\(/.test(read('summary.js')), /spreadsheet report.*not built/i],
+  ['open-a-plan-set', 'reads the text on a scan', code.input.includes("A('ocr')"), /cannot read text/i, 'find-text'],
+];
+const ALL = { ...PAGES, 'what-changed-in-words': read('help/what-changed-in-words.md') };
+for (const [page, does, has, said, topic] of CORRECTED) {
+  const md = (ALL[page] ||= read(`help/${page}.md`));
+  ok(has, `the app ${does}`);
+  ok(!said.test(md), `${page}.md does not deny that the app ${does}`, md.match(said)?.[0]);
+  if (topic) ok(md.includes('](topic:' + topic), `${page}.md links to ${topic}`);
+}
+
 // links: the page is there, and so is the heading (the anchor is made as the Help compiler makes it)
 const anchor = (h) => h.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').slice(0, 120).replace(/^-+|-+$/g, '');
-for (const [slug, md] of Object.entries(PAGES)) {
+for (const [slug, md] of Object.entries(ALL)) {
   for (const [, kind, topic, hash] of md.matchAll(/\]\((topic|common):([a-z0-9-]+)(?:#([a-z0-9-]+))?\)/g)) {
     const file = topicFile(kind, topic), there = fs.existsSync(file);
     ok(there, `${slug}.md links to a page that exists`, topic);
@@ -80,12 +119,12 @@ for (const [slug, md] of Object.entries(PAGES)) {
   }
 }
 
-// labels: the words the app or the window around it shows
+// labels: the words the app or the window around it shows ("Choose your layout" is on the lab build's first-start card, which this repository does not have)
 const words = new Set();
 for (const f of [path.join(APP, 'lang/en.json'), path.join(REPO, 'public_html/assets/lang/shell/en.json')]) {
   for (const v of Object.values(JSON.parse(fs.readFileSync(f, 'utf8')))) for (const w of typeof v === 'string' ? [v] : Object.values(v)) words.add(w);
 }
-for (const [slug, md] of Object.entries(PAGES)) for (const [, label] of md.matchAll(/\{\{ui:([^}]+)\}\}/g)) ok(words.has(label), `${slug}.md names a label the app shows`, label);
+for (const [slug, md] of Object.entries(ALL)) for (const [, label] of md.matchAll(/\{\{ui:([^}]+)\}\}/g)) if (label !== 'Choose your layout') ok(words.has(label), `${slug}.md names a label the app shows`, label);
 
 console.log(`${fail ? 'FAILED' : 'ok'}: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

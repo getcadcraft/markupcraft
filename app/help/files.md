@@ -11,9 +11,12 @@ keywords: pdf, open, save, export, download, csv, bcf, bcfzip, json, tool chest,
 | File | How | What happens |
 |---|---|---|
 | PDF (`.pdf`) | {{ui:Open}}, {{key:Mod+O}}, or drop on the sheet area. Several at once is fine. | Every page becomes a sheet. Markups already in the file are read back (below). |
+| Project bundle (`.ccbundle`) | Drop on the sheet area, or {{ui:Open}} in the browser | The PDF sheets in it open. |
+| Picture (`.png`, `.jpg`, `.svg`) | Drop on an open sheet | It lands on the sheet as a markup. See [Stamps and sticky notes](topic:stamps-and-notes#insert-a-picture-from-a-file). |
+| BCF (`.bcfzip`, `.bcf`) | {{ui:Markups}} tab, then {{ui:Import BCF}} | Issues come in as replies, statuses and notes. See [The markups list](topic:markups-list-and-export#import-bcf). |
 | Tool chest (`.json`) | {{ui:Tools}} tab, then {{ui:Import}} | Tools are added to your chest. See [The tool chest](topic:tool-chest). |
 
-Anything else is refused with "MarkupCraft opens PDF files." in the status bar. If you drop a mix, the PDFs open and the status bar says how many files were not PDF.
+Anything else you open or drop is refused with "MarkupCraft opens PDF files." in the status bar. If you drop a mix, the PDFs open and the status bar says how many files were not PDF.
 
 ### Markups already in a PDF
 
@@ -33,7 +36,7 @@ When several files are opened at once, the ones that work open and a box called 
 
 ## What MarkupCraft saves
 
-Saving is always a **download** of a new file. A web page cannot overwrite a file on your computer, and MarkupCraft never changes your original.
+In the browser, saving is always a **download** of a new file: a web page cannot overwrite a file on your computer. In CadCraft Studio, the first save of a file asks where the copy goes, and later saves update that copy. MarkupCraft never changes your original.
 
 | You choose | You get | Notes |
 |---|---|---|
@@ -61,7 +64,7 @@ On an iPad, Safari asks before each download and puts the file in the Files app,
 
 ## Online and offline
 
-- **Your PDFs never leave this computer**, online or offline. There is no upload anywhere.
+- **Your PDFs never leave this computer**, online or offline, unless you share them yourself, for example in a [TeamWork session](topic:work-live).
 - The PDF reader is loaded the first time you open a PDF ("Loading the PDF reader…"), and the PDF writer the first time you save ("Loading the PDF writer…") or open a file that already has comments in it.
 - With a connection, both load from the website.
 - **To work with no connection,** choose {{ui:Save for offline}} in the bar at the top while you are online. The button counts "Saving N of M" and then says "Offline ready". That copy includes the PDF reader and the PDF writer (about 6 MB in all) and this help, so afterwards opening, marking up and saving PDFs all work offline in this browser.
@@ -77,4 +80,5 @@ You are offline. If the bar at the top says "Offline ready", everything works, s
 - Large plan sets take a while to open: MarkupCraft reads every page's text to find sheet numbers. The status bar counts the sheets as it goes.
 - Opening the same PDF twice adds its sheets twice. Close the set and open it again if that happens.
 - {{ui:Close}} closes every open file at once. If any have unsaved markups it asks: {{ui:Cancel}}, {{ui:Close without saving}} or {{ui:Save copies first}}.
-- Cloud saving is not available yet, and there are no desktop builds yet. Keep your PDFs with your other project files and back them up as usual. See [Where your files go](common:your-files).
+- On the desktop, MarkupCraft is part of CadCraft Studio.
+- Cloud saving is not available yet. Keep your PDFs with your other project files and back them up as usual. See [Where your files go](common:your-files).

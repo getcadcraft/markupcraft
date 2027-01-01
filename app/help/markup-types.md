@@ -25,9 +25,9 @@ keywords: markup types, tools list, annotation types, cloud, callout, text, note
 | {{ui:Text}} | {{key:T}} | Click or drag a box, type | Red 12 pt text, no border | Text box |
 | {{ui:Note}} | {{key:N}} | Click, type | Yellow note icon | Sticky note |
 | {{ui:Stamp}} | {{key:S}} | Pick a stamp, click or drag | Framed capitals plus "By <name>, <date>"; colored by meaning | Stamp |
-| {{ui:Length}} | {{key:M}} | Click start and end (needs a scale) | Blue dimension line with ticks and the length | Line marked as a dimension, with a measurement |
+| {{ui:Length}} | {{key:M}} | Click start and end (real size needs a scale) | Blue dimension line with ticks and the length | Line marked as a dimension, with a measurement |
 | {{ui:Angle}} | {{key:X}} | Click one arm's end, the corner, then the other arm's end | Blue arms, a small arc at the corner and the angle in degrees | Polyline with the angle as its text |
-| {{ui:Area}} | {{key:Q}} | Click corners, double-click to finish (needs a scale) | Blue outline, light blue fill, area and perimeter | Polygon marked as an area, with a measurement |
+| {{ui:Area}} | {{key:Q}} | Click corners, double-click to finish (real size needs a scale) | Blue outline, light blue fill, area and perimeter | Polygon marked as an area, with a measurement |
 | {{ui:Count}} | {{key:U}} | Click each item | Orange numbered dots and a "group: n" tag | One ink comment per group, a ring per item |
 
 On touch, "double-click to finish" is a double-tap, and "click" is a tap that acts when you lift (for points, notes and counts).
