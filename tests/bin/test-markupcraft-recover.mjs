@@ -231,8 +231,7 @@ for (const answer of ['save', 'discard']) {
   await gone.autosave.flush();
 
   const a = app(pc);
-  let seen = 0;
-  const notes = a.slow((blob) => blob.ct === theirs.ct && ++seen > 1);   // the first time is when the PDF is opened
+  const notes = a.slow((blob) => blob.ct === theirs.ct && a.fileDirty(a.files[0]));   // not when the PDF is opened: once its work is being put back
   const list = await a.offered(), pressed = list.press('plan.pdf');
   await until(() => notes.reached);
   await a.saveFiles('ask');
