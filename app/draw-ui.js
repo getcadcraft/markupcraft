@@ -215,6 +215,7 @@ export function mountDraw(ctx) {
     const clean = pts.filter((q, i) => i === 0 || Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) > 1 / view.z);
     ST.pending = null;
     const need = ST.tool === 'polyline' ? 2 : 3;
+    if (ST.cutFor && store.get(ST.cutFor)?.sheet !== curKey()) ST.cutFor = null;   // its area was deleted, or is on another sheet than this outline: an area of its own
     if (ST.cutFor) { finishCutout(clean); return; }
     if (ST.spaceDraw) { ctx.finishSpace(clean); return; }
     if (clean.length < need) { status(t('poly.need', { type: ctx.tlow(ST.tool), n: need })); view.invalidate(); return; }
@@ -270,10 +271,9 @@ export function mountDraw(ctx) {
   }
   function finishCutout(pts) {
     const m = store.get(ST.cutFor);
-    ST.cutFor = null;
-    if (!m) return;
     const err = holeProblem(m.pts, m.holes || [], pts);
-    if (err) { status(t(err)); view.invalidate(); return; }
+    if (err) { status(t(err)); view.invalidate(); return; }   // refused: the next outline is a cut-out of this area again, until cancelOps() (Esc, another tool or sheet, Undo)
+    ST.cutFor = null;
     store.change(t('undo.hole.add'), (tx) => tx.update(m.id, { holes: [...(m.holes || []), pts] }));
     ST.sel = new Set([m.id]);
     const v = measureAreaAny(m.pts, envOf(m).cal, [...(m.holes || []), pts]);
