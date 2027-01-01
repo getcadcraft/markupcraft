@@ -261,6 +261,31 @@ for (const [what, [change, has]] of Object.entries(CHANGES)) for (const [moment,
 {
   const a = app();
   await a.open('set.pdf');
+  const f = a.files[0];
+  a.at('open', () => a.type(f, 'Ann Lee'));
+  await a.pagesOp('page-move-down');
+  ok(a.files[0] === f && f.formEdits.get('Inspector') === 'Ann Lee' && a.told === i18n.t('pages.err.changed'), 'a value typed just before the file is read back, its sheet not marked yet: it is kept, and the pages stay', a.told);
+  await a.pagesOp('page-move-down');
+  await a.saveFiles('ask');
+  ok(a.files[0] !== f && (await inside(a.saved[0])).form === 'Ann Lee', 'done again, the pages are moved and the value is in the file', a.told);
+}
+for (const late of [false, true]) {
+  const a = app();
+  await a.open('set.pdf');
+  const f = a.files[0];
+  let two;
+  a.at('write', () => { if (late) a.store.change('draw', (tx) => tx.add(box(f, 1, 'meanwhile'))); two = a.pagesOp('page-move-down'); });
+  await a.pagesOp('page-move-down');
+  await two;
+  const marks = a.store.all().map((m) => m.comment + m.sheet.slice(2)).sort().join();
+  if (late) ok(a.files[0] === f && marks === 'first:0,meanwhile:1' && same(a.asked, [i18n.t('pages.failed')]), 'something changed, and a second page command before the first is done: the change is kept, and the pages stay', { marks, asked: a.asked });
+  else ok(a.files.length === 1 && a.files[0] !== f && marks === 'first:1' && !a.asked.length, 'a second page command before the first is done: the pages are changed once', { marks, asked: a.asked });
+  await a.pagesOp('page-move-up');
+  ok(a.asked.length === (late ? 1 : 0), 'and they can be changed again afterwards', a.told);
+}
+{
+  const a = app();
+  await a.open('set.pdf');
   a.at('save', () => a.pagesOp('page-move-down'));
   await a.saveFiles('ask');
   ok(!a.asked.length && a.store.all()[0].sheet === 'f1:1' && a.fileDirty(a.files[0]), 'pages moved while the file is saved are unsaved', [...a.store.dirtySheets]);
@@ -294,6 +319,13 @@ section('Pages replaced, and Undo and Redo of it, with something changed meanwhi
   ok(marks() === 'first,one,three' && a.told === i18n.t('pages.err.changed') && a.store.undoStack.length === 1 && !a.store.canRedo, 'Redo: the change is kept and the old page stays', [marks(), a.told, a.store.undoStack.map((s) => s.label)]);
   await a.saveFiles('ask');
   ok(!a.anyDirty() && (await inside(a.saved[0])).marks.length === 3, 'and all of it is saved', [...a.store.dirtySheets]);
+
+  // what is not a step on the history (a bookmark, another person's markup) leaves Redo where it is: pressed before the Undo is done, there is nothing to redo
+  await replace();
+  const g = a.files[0];
+  a.at('open', () => { CHANGES['a bookmark'][0](a, g); a.store.redo(); });
+  await step('undo');
+  ok(a.files[0] === g && g.bookmarks.length === 1 && a.told === i18n.t('pages.err.changed') && a.store.undoStack.length === 1 && !a.store.canRedo, 'Undo, a bookmark and Redo right after each other: the bookmark is kept and the page stays replaced', [a.told, g.bookmarks.length, a.store.undoStack.length]);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

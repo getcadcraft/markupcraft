@@ -40,6 +40,12 @@ export function mountPages(ctx) {
     return r.key === 'ok' ? picked : null;
   }
 
+  /** One change of a file's pages at a time (false: one is under way): a second one would read the file later, and replaceFile would then not see what was changed after the first had read it (f.readAt). */
+  function begin(f) {
+    if (f.changing) { status(t('pages.working')); return false; }
+    return f.changing = true;
+  }
+
   async function pagesOp(kind) {
     const s = curSheet();
     if (!s) { status(t('need.pdf')); return; }
@@ -106,6 +112,7 @@ export function mountPages(ctx) {
       case 'page-replace': return replaceOp(s);
       default: return;
     }
+    if (!begin(f)) return;
     busy(t('pages.working'));
     await frame();
     try {
@@ -115,6 +122,7 @@ export function mountPages(ctx) {
       await replaceFile(f, out, show, kind === 'page-insert-pdf' ? remap : null);
       status((typeof done === 'function' ? done() : done) + ' ' + t('pages.no_undo'));
     } catch (e) {
+      f.changing = false;
       busy('');
       await ask(t('pages.failed'), e.message || String(e), [['cancel', t('dlg.ok'), 'btn-plot']]);
     }
@@ -156,6 +164,7 @@ export function mountPages(ctx) {
     const a = run[0].page.index, R = run.length, N = ans.indices.length, pair = N === R;
     const remap = (k) => (k < a ? k : k >= a + R ? k - R + N : !ans.keep ? -1 : pair ? k : k === a ? a : -1);
     const id = f.id, labels = labelsOf(f);
+    if (!begin(f)) return;
     busy(t('pages.working'));
     await frame();
     try {
@@ -164,24 +173,30 @@ export function mountPages(ctx) {
       const r = await replacePages(lib, before, src, a, { indices: ans.indices, count: R, labels, keepMarkups: ans.keep });
       await replaceFile(f, r.bytes, a, remap);
       let step = null;
+      let replaced = true;   // the file has the new pages
       const swap = async (bytes, which) => {
-        for (const x of files) if (x.id === id) x.readAt = store.dirtySheets.now;   // it goes back to a copy made before: what is changed from here on is not in that (replaceFile)
+        const cur = files.find((x) => x.id === id);
+        if (!cur || replaced !== (which === 'undo')) return;   // Redo pressed before an Undo that was then left out (or the other way round): the file is that way already
+        const free = begin(cur);
+        if (free) cur.readAt = store.dirtySheets.now;   // it goes back to a copy made before: what is changed from here on is not in that (replaceFile)
         busy(t('pages.working'));
         await frame();
         try {
-          const cur = files.find((x) => x.id === id);
-          if (!cur) return;
+          if (!free) throw new Error(t('pages.err.changed'));
           ctx.commitEdit(); ctx.cancelOps();
           await replaceFile(cur, bytes, a, which === 'undo' ? null : remap);
           // reading the file back clears the history; the one step goes back where it now belongs
           if (which === 'undo') { store.undoStack = []; store.redoStack = [step]; } else { store.undoStack = [step]; store.redoStack = []; }
           status(t(which === 'undo' ? 'replace.undone' : 'replace.redone'));
+          replaced = which !== 'undo';
         } catch (e) {
-          // the file is as it was, and so is its history: the step is back in its place, before what was changed meanwhile
-          const since = store.undoStack.filter((x) => x !== step);
-          store.undoStack = which === 'undo' ? [step, ...since] : since;
-          store.redoStack = which === 'undo' || since.length ? [] : [step];
-          refreshAll();
+          if (free) cur.changing = false;
+          if (files.includes(cur)) {   // the file is as it was, and so is its history: the step is back in its place, before what was changed meanwhile
+            const since = store.undoStack.filter((x) => x !== step);
+            store.undoStack = which === 'undo' ? [step, ...since] : since;
+            store.redoStack = which === 'undo' || since.length ? [] : [step];
+            refreshAll();
+          }
           await ask(t('pages.failed'), e.message || String(e), [['cancel', t('dlg.ok'), 'btn-plot']]);
         }
         busy('');
@@ -190,6 +205,7 @@ export function mountPages(ctx) {
       step = store.undoStack.at(-1);
       status(t(r.kept ? 'replace.done_kept' : 'replace.done', { n: N, what, file: pick.name }) + ' ' + t('replace.undo_hint'));
     } catch (e) {
+      f.changing = false;
       busy('');
       await ask(t('pages.failed'), e.message || String(e), [['cancel', t('dlg.ok'), 'btn-plot']]);
     }
@@ -220,6 +236,7 @@ export function mountPages(ctx) {
     ctx.stopCompare();
     const rec = await openPdf(pageEnv(), bytes, { fileId: f.id, name: f.name });
     // changed since the copy was made (f.readAt): that would be gone with the file the copy takes the place of
+    ST.formUi?.flush();
     if (store.dirtySheets.since(f.id + ':', f.readAt)) { await closePdf(rec.doc); throw new Error(t('pages.err.changed')); }
     if (remap) freshIds(f, rec, remap);
     const at = files.indexOf(f);
