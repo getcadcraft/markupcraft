@@ -228,6 +228,18 @@ for (const turn of [90, 180, 270]) {
   ok(label(rep, 0) === '1:50', 'a sheet replaced by one of the same size keeps the scale it had', label(rep, 0));
 }
 
+// ---- Studio Live: the scales come with the session, the files as the host opened them
+{
+  const { createLive } = await imp('live.js'), { pack } = await imp('live-client.js');
+  const host = await open(await pdf([[{}]])), live = createLive(host.store, { files: () => [{ id: 'f', name: 'set.pdf', bytes: host.rec.bytes }] });
+  const store = new Store(), joiner = createLive(store), told = [];
+  joiner.onFiles = (list, pageScales) => told.push(list.length + ' ' + pageScales);
+  joiner.load(live.snapshot());
+  ok(store.calibrations.get('f:0')?.label === '1:50' && joiner.hash() === live.hash(), 'who joins has the stored scale', [...store.calibrations]);
+  joiner.load(pack(live.state()));   // as version 0.17 sends it
+  ok(told.join() === '1 true,1 false', 'and knows whether the host reads such scales: one it does not is not one it removed', told);
+}
+
 // ---- files we cannot read well
 {
   const d = await PDFDocument.load(await pdf([[{}], [DETAIL], [{ R: '1:20' }]]), { updateMetadata: false });

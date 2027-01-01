@@ -196,7 +196,7 @@ export function createLive(store, opts = {}) {
     store.punchNext = s.punchNext || 1;
     store.undoStack = []; store.redoStack = [];
     own = true; try { store.emit('load'); } finally { own = false; }
-    live.onFiles?.(s.files || []);   // the page opens the PDFs under the host's file ids (markups already in place)
+    live.onFiles?.(s.files || [], !!s.pageScales);   // the page opens the PDFs under the host's file ids (markups already in place)
   }
 
   let g = 0;
@@ -244,7 +244,7 @@ export function createLive(store, opts = {}) {
     sheetLabel(key) { const s = (opts.sheets ? opts.sheets() : []).find((x) => x.page.key === key); return s ? s.page.title : String(key || ''); },
     /** The keys this app's presence uses (assistant-scope.js presenceFor): the sheet is `sh`, the pointer `cur`. */
     presenceKeys: { sheet: 'sh', cur: 'cur', box: 'box', cmd: 'cmd' },
-    snapshot() { return pack(state()); },
+    snapshot() { return pack({ ...state(), pageScales: 1 }); },   // pageScales: this version reads the scales other programs stored (page-scale.js)
     load(bytes) { loadState(unpack(bytes)); },
     state, opsOf,
     hash() { const s = state(); delete s.files; return JSON.stringify(s); },
@@ -287,10 +287,10 @@ export function createLiveAdapter({ host } = {}) {
   const a = createLive(app.store, { files: () => app.files, sheets: () => app.sheets || [], bounds: (m) => app.boundsOfMarkup?.(m) ?? null });
   // The edit log (0.6 DC.23): Studio's Live panel asks who changed the selected markups last.
   a.selectionKeys = () => [...(app.sel || [])].slice(0, 500).map((id) => 'e:' + id);
-  a.onFiles = (list) => {
+  a.onFiles = (list, pageScales) => {
     if (!list.length || !app.openFiles) return;
     const fs = list.map((f) => new File([f.bytes], f.name, { type: 'application/pdf' }));
-    app.openFiles(fs, { ids: list.map((f) => f.id), keepMarkups: true });
+    app.openFiles(fs, { ids: list.map((f) => f.id), keepMarkups: true, pageScales });
   };
   const lv = host && host.live;
   if (lv && lv.on) {

@@ -27,7 +27,7 @@ export function mountFiles(ctx) {
     return r.files;
   }
 
-  /** opts (Studio Live, live.js): ids = the host's file ids, in order; keepMarkups = the markups came with the session. */
+  /** opts (Studio Live, live.js): ids = the host's file ids, in order; keepMarkups = the markups came with the session; pageScales = the host reads other programs' scales. */
   async function openFiles(list, opts = {}) {
     list = await unbundle(list);   // 0.8 BIM-BUNDLE-OPEN: a project bundle opens as its layout sheets
     const pdfs = list.filter((f) => /\.pdf$/i.test(f.name) || f.type === 'application/pdf');
@@ -52,6 +52,7 @@ export function mountFiles(ctx) {
           onProgress: (i, nPages) => { if (nPages > 4 && i % 5 === 0) ui.busyText.textContent = t('open.opening.progress', { file: f.name, i, n: nPages }); },
         });
         files.push(rec);
+        if (opts.keepMarkups && !opts.pageScales) rec.calibrations = {};   // the host's version did not read other programs' scales (page-scale.js): nobody removed one
         if (opts.keepMarkups) store.load([], {}, {}, rec.layers, rec.columns);
         else store.load(rec.markups, rec.calibrations, rec.sheetNames, rec.layers, rec.columns);
         ST.notesUi?.adopt(rec);   // 0.9 NOTES.1: this person's sealed notes, when unlocked
