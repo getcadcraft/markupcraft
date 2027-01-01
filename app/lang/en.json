@@ -647,6 +647,7 @@
   "edit.text": "Type the text. Ctrl+Enter or a click outside finishes; Esc cancels.",
   "edit.empty": "Nothing typed, so no {type} was added.",
   "edit.moved": "The text was moved so that it stays on the sheet.",
+  "edit.moved_beside": "The text was moved so that it stays beside the sheet, where nothing prints.",
   "edit.off_sheet": "Part of this text is off the sheet. Move the box, change its width or shorten the text.",
   "undo.edit_text": "Edit text",
   "canceled": "Canceled.",

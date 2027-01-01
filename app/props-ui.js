@@ -15,7 +15,7 @@ import { measure, measureAny, measureAreaAny, typedValue } from './units.js';
 import { legendKinds, cleanLegendFilter } from './legend.js';
 import { rotatePatch, rotateCenter, turnable } from './rotate.js';
 import { formatAngle, angleAt, arcThrough, arcLength } from './arcs.js';
-import { wordsBox, keepOnSheet, grownBox } from './text-fit.js';
+import { wordsBox, keepOnSheet, grownBox, besideBox } from './text-fit.js';
 
 export function mountProps(ctx) {
   const { ST, ui, store, settings, saveSettings, curSheet, curKey, sheetByKey, envOf, styleFor, status, sheetList, followLink, layerSelect, askLayerName, PIC, SIG, LS_SIG, isPic, currentPicture, choosePicture, drawSignature, signatures, useSignature, dropSignature, uploadSignature, sizeOf, sizeNameOrient, deleteSelection, hasSpaces, markupSpace, startCutout, setArcMethod, startEdit, field, fid, baseUi, stampChooser, styleControls, patchSel, refreshAll } = ctx;
@@ -249,17 +249,15 @@ export function mountProps(ctx) {
     return wrap;
   }
 
-  /** The words of a text box or callout, typed in the Text field: as when they are typed on the sheet, its box grows down and is moved back onto the sheet (one undo step). */
+  /** The words of a text box or callout, typed in the Text field: as when they are typed on the sheet, its box grows down and is moved back onto the sheet, or off it when it is on the pasteboard (one undo step). */
   function setText(id, text) {
     const m = store.get(id), words = text.replace(/\s+$/, ''), patch = { text };
     let said = '';
     if (m && words) {
-      const page = sheetByKey(m.sheet)?.page.view, beside = !m.scope && store.offPage?.(m);
-      let rect = grownBox(m, words);
-      if (beside && !store.offPage({ ...m, rect })) rect = m.rect;   // on the pasteboard it is a note, which never prints: a box that grew onto the sheet would make it a regular markup
-      const fit = page && !m.scope && !beside ? keepOnSheet({ ...m, text: words, rect }, wordsBox(m), page) : { rect };   // a note is drawn past the sheet's edge too
+      const page = sheetByKey(m.sheet)?.page.view, beside = !m.scope && store.offPage?.(m), rect = grownBox(m, words);
+      const fit = beside ? besideBox(m, words, store.offPage) : page && !m.scope ? keepOnSheet({ ...m, text: words, rect }, wordsBox(m), page) : { rect };   // a note is drawn past the sheet's edge too
       if (fit.rect.some((v, i) => v !== m.rect[i])) patch.rect = fit.rect;
-      said = fit.off ? t('edit.off_sheet') : fit.moved ? t('edit.moved') : '';
+      said = fit.off ? t('edit.off_sheet') : fit.moved ? t(beside ? 'edit.moved_beside' : 'edit.moved') : '';
     }
     store.change(t('undo.edit_text'), (tx) => tx.update(id, patch));
     refreshAll();

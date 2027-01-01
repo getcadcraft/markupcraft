@@ -51,6 +51,19 @@ export function grownBox(m, text) {
   return need > f.H ? growDown(m, need) : m.rect;
 }
 
+/**
+ * The box for new words in a markup that is wholly on the pasteboard: { rect, moved }. There it is a note, which never prints (`offPage`:
+ * store.offPage); a box that grew down onto the sheet would make it a regular markup, so that one grows up as much instead, away from the
+ * sheet. What cannot go up keeps the box it had: a callout that would cover what it points at, and a shape, which does not show its words.
+ */
+export function besideBox(m, text, offPage) {
+  const rect = grownBox(m, text), tip = m.type === 'callout' && m.pts?.[0];
+  if (offPage({ ...m, rect })) return { rect, moved: false };
+  const up = m.rect.map((v, i) => v + (m.rect[(i + 2) % 4] - rect[(i + 2) % 4]));
+  const covers = tip && [0, 1].every((i) => tip[i] >= up[i] && tip[i] <= up[i + 2]);
+  return isBox(m) && !covers ? { rect: up, moved: true } : { rect: m.rect, moved: false };
+}
+
 function growDown(m, H) {
   const f = textFrame(m.rot || 0, m.rect);
   const [x0, y0, x1, y1] = m.rect;
