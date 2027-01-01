@@ -90,13 +90,21 @@ const pairs = (flat) => {
 };
 const str = (o) => (o && typeof o === 'object' && 'str' in o ? o.str : typeof o === 'string' ? o : '') || '';
 
+/**
+ * A text too long for pdf-lib's decodeText, which hands all of it to one call and throws (past some 125 000 characters, in some
+ * browsers fewer). What we keep in a markup gets that long with many cut-outs or corners. Read when it is UTF-16, as we write it; else ''.
+ */
+function longText(obj) {
+  try { const b = obj.asBytes(); return b[0] === 0xfe && b[1] === 0xff ? new TextDecoder('utf-16be').decode(b) : ''; } catch { return ''; }
+}
+
 /** Values of a pdf-lib object as plain JS (numbers, strings, arrays, {dicts}); names become strings. */
 export function plain(lib, obj, depth = 0) {
   const { PDFNumber, PDFName, PDFString, PDFHexString, PDFArray, PDFDict, PDFBool, PDFRef } = lib;
   if (obj === undefined || obj === null || depth > 4) return null;
   if (obj instanceof PDFNumber) return obj.asNumber();
   if (obj instanceof PDFName) return obj.decodeText ? obj.decodeText() : obj.asString().replace(/^\//, '');
-  if (obj instanceof PDFString || obj instanceof PDFHexString) { try { return obj.decodeText(); } catch { return ''; } }
+  if (obj instanceof PDFString || obj instanceof PDFHexString) { try { return obj.decodeText(); } catch { return longText(obj); } }
   if (obj instanceof PDFBool) return obj.asBoolean();
   if (obj instanceof PDFArray) return obj.asArray().map((v) => plain(lib, v, depth + 1));
   if (obj instanceof PDFRef) return { ref: refKey(obj.objectNumber, obj.generationNumber) };
