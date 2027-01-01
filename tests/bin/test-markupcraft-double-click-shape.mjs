@@ -94,11 +94,13 @@ for (const [type, pts] of Object.entries(POINTS)) {
 }
 
 // ---- shapes: the words are kept, the size is not touched ----
+const PICTURE = 'data:image/png;base64,iVBORw0KGgo=';
 const LONG = 'Check the slab edge against the revised structural drawing before the pour. '.repeat(4).trim();
-for (const type of ['rect', 'ellipse', 'cloudrect', 'legend']) {
+for (const type of ['rect', 'ellipse', 'cloudrect', 'legend', 'image']) {
+  const more = type === 'image' ? { img: PICTURE } : {};
   const box = [100, 100, 200, 130], on = type === 'ellipse' ? [150, 130] : [100, 115];
   for (const rot of [0, 90, 180, 270]) {
-    const a = app({ type, rect: box, rot, style: { ...defaultStyle(type), fill: '#ffffff' } }), steps = a.steps();
+    const a = app({ type, rect: box, rot, ...more, style: { ...defaultStyle(type), fill: '#ffffff' } }), steps = a.steps();
     a.double(...on);
     a.type(LONG);
     ok(a.ST.editing?.m.id === a.m.id && a.ST.editing.m.rect.some((v, i) => v !== box[i]), type + ' turned ' + rot + ': the field being typed in still grows, so the words stay in sight', a.ST.editing?.m.rect);
@@ -110,7 +112,7 @@ for (const type of ['rect', 'ellipse', 'cloudrect', 'legend']) {
     a.finish();
     ok(a.steps() === steps + 1, type + ' turned ' + rot + ': looked at only, nothing is changed');
   }
-  const a = app({ type, rect: box, style: { ...defaultStyle(type), fill: '#ffffff' } }), was = JSON.stringify(a.m), steps = a.steps();
+  const a = app({ type, rect: box, ...more, style: { ...defaultStyle(type), fill: '#ffffff' } }), was = JSON.stringify(a.m), steps = a.steps();
   a.double(...on); a.type(LONG); a.type(''); a.finish();
   ok(JSON.stringify(a.m) === was && a.steps() === steps, type + ': typed and taken out again, nothing is changed', a.m.rect);
   a.double(...on); a.type(LONG); a.esc();
@@ -141,8 +143,8 @@ for (const [type, more] of [['text', {}], ['callout', { pts: [[400, 300], [300, 
 }
 
 // a new kind of markup has to be thought about here as well
-const tried = [...Object.keys(POINTS), 'stamp', 'rect', 'ellipse', 'cloudrect', 'legend', 'text', 'callout', 'note'];
-ok(same(Object.keys(TYPES).filter((k) => !tried.includes(k)), ['image', 'foreign']), 'every kind is tried, but a picture (a box, as a legend) and a read-only comment', Object.keys(TYPES).filter((k) => !tried.includes(k)));
+const tried = [...Object.keys(POINTS), 'stamp', 'rect', 'ellipse', 'cloudrect', 'legend', 'image', 'text', 'callout', 'note'];
+ok(same(Object.keys(TYPES).filter((k) => !tried.includes(k)), ['foreign']), 'every kind is tried, but a read-only comment', Object.keys(TYPES).filter((k) => !tried.includes(k)));
 
 ok(!i18n.missing().length, 'every word it says is in the language file', i18n.missing());
 console.log(pass + ' passed, ' + fail + ' failed');
