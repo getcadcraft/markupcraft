@@ -160,9 +160,11 @@ export function mountPages(ctx) {
     await frame();
     try {
       const lib = await pdfLib();
-      const { bytes: before } = await bake(f, lib, { remap, keepNotes: true, back: true });
-      const r = await replacePages(lib, before, src, a, { indices: ans.indices, count: R, labels, keepMarkups: ans.keep });
-      await replaceFile(f, r.bytes, a, remap);
+      // the copy Undo puts back has the page numbers of now; the records and notes get their new ones in the copy that is made from it
+      const { bytes: before, stored } = await bake(f, lib, { keepNotes: true, hold: true, back: true });
+      const byPage = { records: ST.fieldUi?.packFor(f, remap) ?? null, notes: await ST.notesUi?.packFor(f, remap, { hold: true, ids: new Map() }) ?? null };
+      const r = await replacePages(lib, before, src, a, { indices: ans.indices, count: R, labels, keepMarkups: ans.keep, byPage });
+      await replaceFile(f, r.bytes, a, remap, byPage.notes?.stored);
       let step = null;
       const swap = async (bytes, which) => {
         busy(t('pages.working'));
@@ -171,7 +173,7 @@ export function mountPages(ctx) {
           const cur = files.find((x) => x.id === id);
           if (!cur) return;
           ctx.commitEdit(); ctx.cancelOps();
-          await replaceFile(cur, bytes, a, which === 'undo' ? null : remap);
+          await replaceFile(cur, bytes, a, which === 'undo' ? null : remap, which === 'undo' ? stored : byPage.notes?.stored);
           // reading the file back clears the history; the one step goes back where it now belongs
           if (which === 'undo') { store.undoStack = []; store.redoStack = [step]; } else { store.undoStack = [step]; store.redoStack = []; }
           status(t(which === 'undo' ? 'replace.undone' : 'replace.redone'));
@@ -180,7 +182,9 @@ export function mountPages(ctx) {
         }
         busy('');
       };
-      store.pushExternal(t('replace.undo', { n: N }), { undo: () => swap(before, 'undo'), redo: () => swap(r.bytes, 'redo') });
+      let turn = Promise.resolve();   // Undo and Redo pressed right after each other: each waits until the file of the one before is in
+      const queue = (bytes, which) => { turn = turn.then(() => swap(bytes, which)); };
+      store.pushExternal(t('replace.undo', { n: N }), { undo: () => queue(before, 'undo'), redo: () => queue(r.bytes, 'redo') });
       step = store.undoStack.at(-1);
       status(t(r.kept ? 'replace.done_kept' : 'replace.done', { n: N, what, file: pick.name }) + ' ' + t('replace.undo_hint'));
     } catch (e) {
@@ -209,11 +213,12 @@ export function mountPages(ctx) {
     }
   }
 
-  /** Put a changed copy of a file in place of the file: read it back, its sheets marked unsaved, and show page `show`. `remap`: where its pages went, when pages of another PDF came in. */
-  async function replaceFile(f, bytes, show = 0, remap = null) {
+  /** Put a changed copy of a file in place of the file: read it back, its sheets marked unsaved, and show page `show`. `remap`: where its pages went, when pages of another PDF came in. `stored`: its private notes for the host's store, when that was not written (notes-ui.js packFor, `hold`). */
+  async function replaceFile(f, bytes, show = 0, remap = null, stored = null) {
     ctx.stopCompare();
     const rec = await openPdf(pageEnv(), bytes, { fileId: f.id, name: f.name });
     if (remap) freshIds(f, rec, remap);
+    if (stored) rec.storeBlobs = [...stored];
     const at = files.indexOf(f);
     for (const k of [...store.dirtySheets]) if (k.startsWith(f.id + ':')) store.dirtySheets.delete(k);
     for (const k of [...viewStates.keys()]) if (k.startsWith(f.id + ':')) viewStates.delete(k);

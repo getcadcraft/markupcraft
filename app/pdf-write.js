@@ -444,25 +444,33 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
     if (ef) gone(ef.get(N('F')));
     gone(d.get(N('FS')));
   }
-  // notes and sealed private notes: never kept from the bytes this was made from, so a copy made without them has none
-  const oldNotes = doc.catalog.get(N(NOTES_KEY));
-  if (oldNotes !== undefined) { doc.catalog.delete(N(NOTES_KEY)); gone(oldNotes); }
-  if (notes?.notes?.length || notes?.sealed?.length || notes?.uid) {
-    doc.catalog.set(N(NOTES_KEY), ctx.register(ctx.flateStream(new TextEncoder().encode(JSON.stringify({ v: 1, notes: notes.notes || [], sealed: notes.sealed || [], ...(notes.uid ? { uid: notes.uid } : {}) })))));
-    report.notes = notes.notes?.length || 0;
-    report.sealed = notes.sealed?.length || 0;
-  }
+  writeByPage(lib, doc, { records, notes });
+  if (notes?.notes?.length || notes?.sealed?.length || notes?.uid) { report.notes = notes.notes?.length || 0; report.sealed = notes.sealed?.length || 0; }
 
   // mark the copy so reopening it knows to read the private data
   const info = doc.getInfoDict();
   info.set(N(PRIVATE_KEY), PDFString.of('1'));
   if (columns?.length) info.set(N(PRIVATE_COLUMNS_KEY), PDFHexString.fromText(JSON.stringify(columns))); else info.delete(N(PRIVATE_COLUMNS_KEY));
   if (layerList.length) info.set(N(PRIVATE_LAYERS_KEY), PDFHexString.fromText(JSON.stringify(layerList))); else info.delete(N(PRIVATE_LAYERS_KEY));
-  if (records) info.set(N(PRIVATE_RECORDS_KEY), PDFHexString.fromText(records)); else info.delete(N(PRIVATE_RECORDS_KEY));
   if (shell) info.set(N(PRIVATE_SHELL_KEY), PDFHexString.fromText(JSON.stringify(shell))); else info.delete(N(PRIVATE_SHELL_KEY));
   if (producerNote) info.set(N('ModDate'), PDFString.fromDate(new Date()));
   const out = await doc.save({ useObjectStreams: false, addDefaultPage: false, updateFieldAppearances: false });
   return { bytes: out, report };
+}
+
+/**
+ * What a file holds by page number instead of on its pages: the field records (`records`, the text of records.js packRecords) and the
+ * notes and sealed private notes (`notes`, notes-ui.js packFor). Never kept from the bytes `doc` was made from, so a copy made without
+ * them has none, and one whose pages have other numbers (pages.js replacePages) does not name the old ones.
+ */
+export function writeByPage(lib, doc, { records = null, notes = null } = {}) {
+  const ctx = doc.context, info = doc.getInfoDict(), N = (s) => lib.PDFName.of(s);
+  const old = doc.catalog.get(N(NOTES_KEY));
+  if (old !== undefined) { doc.catalog.delete(N(NOTES_KEY)); if (old instanceof lib.PDFRef) ctx.delete(old); }
+  if (notes?.notes?.length || notes?.sealed?.length || notes?.uid) {
+    doc.catalog.set(N(NOTES_KEY), ctx.register(ctx.flateStream(new TextEncoder().encode(JSON.stringify({ v: 1, notes: notes.notes || [], sealed: notes.sealed || [], ...(notes.uid ? { uid: notes.uid } : {}) })))));
+  }
+  if (records) info.set(N(PRIVATE_RECORDS_KEY), lib.PDFHexString.fromText(records)); else info.delete(N(PRIVATE_RECORDS_KEY));
 }
 
 /*
