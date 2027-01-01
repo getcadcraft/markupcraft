@@ -35,6 +35,8 @@ import { cleanHatch, cleanHatchGap } from './hatch.js';
 import { readOutline } from './bookmarks.js';
 import { BLANK_KEY, blankInfo } from './blank.js';
 import { freeTextLook, apTextLook } from './freetext.js';
+import { pageScale, mayHaveViewports } from './page-scale.js';
+export { calFromMeasure } from './page-scale.js';
 
 /** A /Subj that is a language key ("subject.note": a file made while that key was missing from the catalog) reads as its words (FX.1178). */
 const rawSubject = (v) => {
@@ -419,7 +421,9 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
   const marked = ours || raw.some((list) => list.some((a) => EDITABLE_SUBTYPES.has(a.subtype)));
   // pages.js extractPages makes a new document: no mark of ours, only its producer, yet each page brought its scale and typed name
   const extracted = !marked && meta?.info?.Producer === 'MarkupCraft';   // i18n-ignore (program name)
-  const needLib = marked || extracted;
+  // a file nobody marked up: only the scale another program stored on its pages is read, and the library only fetched when there may be one
+  const scaled = !marked && !extracted && await mayHaveViewports(bytes);
+  const needLib = marked || extracted || scaled;
   if (!needLib) return record;
 
   // pdf-lib reads what pdf.js does not hand out
@@ -428,7 +432,9 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
   try { lib = typeof env.pdfLib === 'function' ? await env.pdfLib() : env.pdfLib; } catch { lib = null; }
   try { if (lib) ldoc = await lib.PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false }); } catch { ldoc = null; }
   // a damaged one where pdf-lib does not find the pages pdf.js shows still opens, and no scale or name goes to the wrong sheet
-  if (extracted) { try { if (ldoc?.getPageCount() !== pages.length) ldoc = null; } catch { ldoc = null; } }
+  let samePages = false;
+  try { samePages = ldoc?.getPageCount() === pages.length; } catch { /* not the same */ }
+  if ((extracted || scaled) && !samePages) ldoc = null;
   const ctx = ldoc?.context;
   const lastOf = new Map(ldoc ? pages.map((pg, i) => [ldoc.getPage(i)?.node, i]) : []);   // a page object the file lists twice is one page: its markups are read once, for the last sheet, or each save would write them once more
   const pageHasForeign = new Array(pages.length).fill(false);
@@ -461,13 +467,13 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
         } catch { /* not ours */ }
       }
       if (validCalibration(cal)) record.calibrations[pg.key] = { mmPerPt: cal.mmPerPt, unit: cal.unit, label: String(cal.label || '').slice(0, 120) };
-      else if (node) {
-        const vp = plain(lib, node.lookup(lib.PDFName.of('VP')));
-        const c = Array.isArray(vp) ? calFromMeasure(vp.find((v) => v && v.Measure)?.Measure) : null;
-        if (c) record.calibrations[pg.key] = c;
+      else if (node && samePages) {
+        const s = pageScale(lib, ldoc.getPage(i));
+        if (s.cal) record.calibrations[pg.key] = s.cal;
+        else if (s.partly) record.partScales = (record.partScales || 0) + 1;   // sheets whose stored scale is not for all of them: none is used, files-ui.js says so
       }
     }
-    if (extracted) continue;   // none of its annotations is one we edit: pdf.js draws them
+    if (extracted || scaled) continue;   // none of its annotations is one we edit: pdf.js draws them
     for (const a of raw[i]) {
       const x = ldoc ? extrasOf(lib, ctx, a.id) : {};
       const r = annotToMarkup(a, x, pg.key, pg.rotate);
@@ -534,7 +540,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
   } else {
     for (let i = 0; i < pages.length; i++) if (pageHasEditable[i]) pages[i].annotMode = 'disable';
   }
-  if (!ldoc && needLib) record.notes.push(t('open.note.extras'));
+  if (!ldoc && (marked || extracted)) record.notes.push(t('open.note.extras'));
   return record;
 }
 
@@ -563,16 +569,4 @@ export function dropTakenAnnots(lib, ldoc, removeRefs, pageIndexes) {
 /** Let go of a pdf.js document (and its worker side). */
 export async function closePdf(doc) {
   try { await (doc?.loadingTask?.destroy ? doc.loadingTask.destroy() : doc?.destroy?.()); } catch { /* already gone */ }
-}
-
-/** A /Measure dictionary another program wrote (plain JS) → calibration, when its unit is one we know. */
-export function calFromMeasure(meas) {
-  if (!meas || meas.Subtype !== 'RL' || !Array.isArray(meas.X) || !meas.X[0]) return null;
-  const x = meas.X[0];
-  const C = Number(x.C);
-  const U = String(x.U || '').trim().toLowerCase().replace(/[.\s]/g, '');
-  const mm = { ft: 304.8, "'": 304.8, feet: 304.8, in: 25.4, '"': 25.4, inch: 25.4, m: 1000, cm: 10, mm: 1 }[U];
-  if (!(C > 0) || !mm) return null;
-  const unit = U === 'ft' || U === "'" || U === 'feet' ? 'ft-in' : U === 'in' || U === '"' || U === 'inch' ? 'in' : U === 'cm' ? 'mm' : U;
-  return { mmPerPt: C * mm, unit, label: String(meas.R || t('cal.from_file')).slice(0, 120) };
 }

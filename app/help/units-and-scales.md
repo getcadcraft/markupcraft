@@ -56,6 +56,10 @@ To use a preset scale but see lengths in another unit, calibrate from two points
 
 When a PDF already carries a scale for a page from another program (a measurement scale stored on the page), MarkupCraft uses it if it is in feet, inches, meters, centimeters or millimeters. Its label is shown as the file states it.
 
+The scale has to be for the whole sheet. When it is for only a part of it, or the page holds more than one scale (a detail drawn larger), MarkupCraft uses none of them and the status bar says so: set the scale with {{ui:Calibrate}}.
+
+If you leave the scale as it is, the PDF you save keeps what the other program stored. A scale you set takes its place, and {{ui:Remove scale}} takes it out of the PDF you save.
+
 ## Paper positions
 
 The status bar shows where the pointer is on the paper, in inches from the sheet's top-left corner, whatever the sheet's scale. Compare's nudge steps are in points (72 points to an inch).

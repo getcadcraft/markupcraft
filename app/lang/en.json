@@ -468,6 +468,10 @@
     "one": "{n} markup read from the files.",
     "other": "{n} markups read from the files."
   },
+  "open.part_scale": {
+    "one": "{n} sheet has a stored scale for only a part of it, or more than one. None is used: set its scale with Calibrate.",
+    "other": "{n} sheets have a stored scale for only a part of the sheet, or more than one. None is used: set their scale with Calibrate."
+  },
   "open.skipped": {
     "one": "{n} file was not PDF.",
     "other": "{n} files were not PDF."

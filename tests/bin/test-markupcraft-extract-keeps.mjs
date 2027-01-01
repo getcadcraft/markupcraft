@@ -116,11 +116,11 @@ for (const [what, set] of [['a scale alone', (tx) => tx.setCalibration('f:0', ha
 
 // ---- files of other programs
 /** A page scale another program wrote (/VP with a /Measure), and an annotation of the given kind. */
-async function foreign(subtype) {
+async function foreign(subtype, scaled = true) {
   const d = await PDFLib.PDFDocument.load(plain, { updateMetadata: false }), c = d.context, s = PDFLib.PDFString;
   const pg = d.getPage(1);
   const fmt = (U, C) => c.obj([c.obj({ Type: 'NumberFormat', U: s.of(U), C, D: 100, F: 'D' })]);
-  pg.node.set(N('VP'), c.obj([c.obj({ Type: 'Viewport', BBox: [0, 0, 1224, 792], Measure: c.obj({ Type: 'Measure', Subtype: 'RL', R: s.of('1:50'), X: fmt('mm', 17.6389), D: fmt('mm', 1), A: fmt('sq mm', 1) }) })]));
+  if (scaled) pg.node.set(N('VP'), c.obj([c.obj({ Type: 'Viewport', BBox: [0, 0, 1224, 792], Measure: c.obj({ Type: 'Measure', Subtype: 'RL', R: s.of('1:50'), X: fmt('mm', 17.6389), D: fmt('mm', 1), A: fmt('sq mm', 1) }) })]));
   if (subtype) pg.node.set(N('Annots'), c.obj([c.register(c.obj({ Type: 'Annot', Subtype: subtype, Rect: [100, 100, 300, 120], F: 4, C: [1, 1, 0], ...(subtype === 'Highlight' ? { QuadPoints: [100, 120, 300, 120, 100, 100, 300, 100] } : {}) }))]));
   return d.save({ useObjectStreams: false });
 }
@@ -133,7 +133,7 @@ for (const kind of [null, 'Highlight', 'Square']) {
   const f = await open(await foreign(kind)), what = 'another program\'s sheet with ' + (kind ? 'a ' + kind : 'no annotation');
   f.store.change('name', (tx) => tx.setSheetName('f:1', NAME));
   const bytes = await extract(f, [1]), got = await open(bytes);
-  ok(await viewport(bytes, 0) === '1:50' && scale(got, 0) === scale(f, 1), what + ': its own scale stays on the page, and the sheet shows the scale it showed', { was: scale(f, 1), scale: scale(got, 0) });
+  ok(await viewport(bytes, 0) === '1:50' && scale(f, 1) === '1:50' && scale(got, 0) === '1:50', what + ': its own scale stays on the page, and the sheet shows the scale it showed', { was: scale(f, 1), scale: scale(got, 0) });
   ok(title(got, 0) === 'A-102 — Second floor plan', what + ': the typed name comes along', title(got, 0));
   ok(got.rec.markups.length === f.rec.markups.length && got.rec.pages[0].annotMode === f.rec.pages[1].annotMode, what + ': its annotations are read and drawn as they were', { was: f.rec.markups.length, n: got.rec.markups.length });
 }
@@ -150,7 +150,7 @@ for (const kind of [null, 'Highlight', 'Square']) {
 // ---- pdf-lib is fetched only for a file that needs it
 {
   loads = 0;
-  await open(plain); await open(await foreign('Highlight'));
+  await open(plain); await open(await foreign('Highlight', false));
   ok(loads === 0, 'an ordinary PDF opens without it', loads);
   await open(taken);
   ok(loads === 1, 'an extracted one is read with it, once', loads);

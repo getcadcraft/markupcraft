@@ -1124,7 +1124,7 @@ function init(root) {
       const nm = store.sheetNames.get(pg.key); if (nm) sheetNames[pg.index] = nm;
     }
     void idx;
-    return { v: 1, markups, calibrations, sheetNames, layers: layerList(), columns: store.columns, bookmarks: f.bookmarksEdited ? f.bookmarks : null, base: baseUi.fileState(f), records: ST.fieldUi ? ST.fieldUi.stateFor(f) : [], ocr: ocrState(f.ocr), form: ST.formUi ? ST.formUi.stateFor(f) : [] };
+    return { v: 1, pageScales: 1, markups, calibrations, sheetNames, layers: layerList(), columns: store.columns, bookmarks: f.bookmarksEdited ? f.bookmarks : null, base: baseUi.fileState(f), records: ST.fieldUi ? ST.fieldUi.stateFor(f) : [], ocr: ocrState(f.ocr), form: ST.formUi ? ST.formUi.stateFor(f) : [] };
   }
   function track(f) {
     if (f.auto) return;
@@ -1155,6 +1155,7 @@ function init(root) {
     const f = files[n0];
     if (!f) throw new Error(t('recover.bad'));
     const key = (i) => f.pages[i]?.key;
+    if (!st.pageScales) f.calibrations = {};   // kept by a version that did not read other programs' scales (page-scale.js): nobody removed one
     store.dropSheets(f.id + ':');
     store.load(st.markups.filter((m) => key(m.sheet)).map((m) => ({ ...m, sheet: key(m.sheet) })),
       Object.fromEntries(Object.entries(st.calibrations || {}).filter(([i]) => key(+i)).map(([i, c]) => [key(+i), c])),
