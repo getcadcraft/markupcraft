@@ -44,7 +44,7 @@ MarkupCraft names each sheet "<sheet number> — <title>", for example "A-101 �
 To see which one was used, press {{key:Esc}} until nothing is selected and {{ui:Select}} is on, then look at {{ui:Properties}}: "Read from" says "The page label", "The title block", "The file name" or "Typed by hand".
 
 :::note
-Scanned sheets, and PDFs whose lettering was exported as lines, have no text to read. They are named by file and page until you rename them. MarkupCraft cannot read text from images yet.
+Scanned sheets, and PDFs whose lettering was exported as lines, have no text to read. They are named by file and page until you rename them. {{ui:Read text (OCR)…}} in the {{ui:Pages}} menu reads the words on a scan so you can find and copy them, but does not rename the open sheet. See [Read the text on a scan](topic:find-text#read-the-text-on-a-scan-ocr).
 :::
 
 ## Move between sheets

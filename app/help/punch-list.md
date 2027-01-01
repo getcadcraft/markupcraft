@@ -42,4 +42,6 @@ The punch numbers, assignees, due dates and item statuses are also saved inside 
 
 Open the set on an iPad, walk the job, and drop a {{ui:Note}} or draw a {{ui:Cloud}} at each issue. Add them to the punch list as you go, and save before you leave. See [Review on an iPad or touch screen](topic:review-on-a-tablet).
 
-A punch list as a formatted PDF or spreadsheet report, and photos attached to items, are not built yet.
+To attach a photo to an item, use {{ui:Add photo}} under its replies in {{ui:Properties}}. See [Add a photo](topic:statuses-and-replies#add-a-photo).
+
+For a spreadsheet report, choose {{ui:XLSX}} in the {{ui:Markups}} tab: the workbook has a sheet with the punch list. The {{ui:PDF}} summary beside it lists the markups with their punch numbers, but without assignee, due date or item status.

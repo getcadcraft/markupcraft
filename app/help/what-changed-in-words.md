@@ -9,7 +9,7 @@ keywords: what changed, changes, revision list, compare list, plain list, narrat
 The compare tools show the changes on the sheet. This one writes them down.
 
 1. Open both revisions (see [Open a plan set](topic:open-a-plan-set)).
-2. Open the {{ui:Compare}} tab, then {{ui:Compare a whole set}}.
+2. Open the {{ui:Compare}} tab, then {{ui:Compare two sets}}.
 3. Choose the earlier and the later file and choose {{ui:List the changes}}.
 
 The list starts with a count ("2 of 14 matched sheets changed; 1 new; 1 dropped") and then covers each changed sheet, biggest change first: where on the sheet (upper left, center…), how big, whether lines were added, removed or both, how many markups sit there, and which words appeared or disappeared. On a calibrated sheet the size is in real units as well as inches on the paper.

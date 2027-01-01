@@ -43,7 +43,7 @@ In the saved PDF each photo also travels as an attached file beside the markup (
 
 ## Passing the review on
 
-There is no shared online session yet: the review travels in the PDF.
+To work on one set at the same time, share a TeamWork session from CadCraft Studio: see [Review one plan set together with TeamWork](topic:work-live). Without a session, the review travels in the PDF:
 
 1. Choose {{ui:Save}}. The copy holds every markup with its status and its replies.
 2. Send that copy the way you send drawings today.
@@ -51,7 +51,7 @@ There is no shared online session yet: the review travels in the PDF.
 
 Other PDF programs see the replies as replies to the comment, and the statuses as review states (Accepted, Rejected, Completed; Open shows as no state). Their own replies and review states come back into MarkupCraft when you open the file: the newest status wins.
 
-If two people mark up separate copies at the same time, there is no merge. You can open both copies in one set and copy a few markups across with {{key:Mod+C}} and {{key:Mod+V}}, but a pasted copy is a new markup: it carries your name, a new date and the status Open, and lands slightly offset. Agree who marks up which sheets to avoid this.
+If two people mark up separate copies at the same time, MarkupCraft does not merge them. You can open both copies in one set and copy a few markups across with {{key:Mod+C}} and {{key:Mod+Shift+V}}, but a pasted copy is a new markup: it carries your name, a new date and the status Open. Outside the app, a version control program can merge the copies: see [Merge two people's edits of one PDF](topic:merge-markups). Agree who marks up which sheets to avoid this.
 
 ## Find what is still open
 

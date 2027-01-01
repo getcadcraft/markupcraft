@@ -50,4 +50,6 @@ Markup text is written with the standard Helvetica font that every PDF viewer ha
 
 ## Flattening and printing
 
-There is no flatten (burning markups into the page) and no print command yet. To print, open the saved copy in any PDF viewer and print with comments shown.
+To print the sheets with their markups, press {{key:Mod+P}}, or choose {{ui:Pages}}, then {{ui:Print…}}. See [Print, and change the pages](topic:pages-and-printing).
+
+To burn the markups into the pages of a separate copy, choose {{ui:Pages}}, then {{ui:Save a flattened copy…}}. See [Save a flattened copy](topic:flatten).

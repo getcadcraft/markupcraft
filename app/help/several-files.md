@@ -22,7 +22,7 @@ There is no saved "set" file: next time, open the same PDFs again (the "(marked 
 - **Markups list:** the {{ui:Markups}} tab lists markups from every file. Filter by {{ui:Sheet}} to narrow it. The CSV has a File column.
 - **Punch list:** one numbering for the whole set.
 - **Compare:** the old and the new sheet can come from different files.
-- **Copy and paste:** {{key:Mod+C}} on one sheet and {{key:Mod+V}} on another, in any file. The copy lands at the same place on the page, slightly offset.
+- **Copy and paste:** {{key:Mod+C}} on one sheet and {{key:Mod+V}} on another, in any file. The copy lands where the pointer is; {{key:Mod+Shift+V}} puts it at the same place on the page.
 
 ## Save
 

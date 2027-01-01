@@ -62,8 +62,8 @@ A drag tool (pen, cloud, rectangle) started before the second finger arrived and
 
 ## Measuring
 
-**"Calibrate this sheet first: pick two points a known distance apart, or choose its scale. Then measure."**
-Each sheet needs its own scale before {{ui:Length}} or {{ui:Area}}. MarkupCraft has switched to {{ui:Calibrate}}: click the two ends of a known dimension and type its length, or click the scale button in the status bar and pick a scale. See [Calibrate a sheet and measure](topic:calibrate-and-measure).
+**"Not to scale until you set the scale. Values are in sheet points."**
+Each sheet needs its own scale before {{ui:Length}} and {{ui:Area}} show real sizes. Choose {{ui:Calibrate}}, click the two ends of a known dimension and type its length, or click the scale button in the status bar and pick a scale. What you already measured changes with it. See [Calibrate a sheet and measure](topic:calibrate-and-measure).
 
 **'That is not a length MarkupCraft understands.'**
 Type it like `24'-0"`, `12' 6 1/2"`, `7.2 m` or `900 mm`. See [Units, lengths and scales](topic:units-and-scales).
