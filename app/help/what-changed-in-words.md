@@ -16,4 +16,4 @@ The list names the two files, the old set first. Then comes a count ("2 of 14 ma
 
 The list says what is on the page; it does not say what it means. A drawn line moving could be a wall or a leader. Your connected assistant can read the list with the `revisions_changes` tool and put it in words, and you can look at the sheet for the rest. {{ui:Copy the list}} puts it on the clipboard and {{ui:CSV}} writes one row per change.
 
-Sheets are paired by sheet number, as in [Slip-sheet a revised set](topic:slip-sheet-a-revised-set). Changes smaller than a few points are ignored, and text that is part of a picture (a scan) has no words to compare.
+Sheets are paired by sheet number, as in [Slip-sheet a revised set](topic:slip-sheet-a-revised-set). A sheet that finds no partner is listed too: as a new sheet when only the new set has it, as "not in the new revision" when only the old set has it. A sheet without a number may find no partner although both sets have it, and is then listed both ways. Changes smaller than a few points are ignored, and text that is part of a picture (a scan) has no words to compare.

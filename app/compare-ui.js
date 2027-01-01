@@ -8,7 +8,7 @@ import { pageSegments, diffSegments, clusters } from './vecdiff.js';
 import { t } from './i18n.js';
 import { frame, el } from './ui-util.js';
 import { alignment } from './compare.js';
-import { matchSheets } from './slip.js';
+import { matchSheets, sheetNoKey } from './slip.js';
 import { makeMarkup } from './model.js';
 import { hexRgb, mix } from './view.js';
 import { inv, apply as applyT, similarity } from './geom.js';
@@ -194,9 +194,23 @@ export function mountCompare(ctx) {
     const names = { old: setLabel(sets.fo), new: setLabel(sets.fn) };
     return { ...await changesOf(sets.fo, sets.fn), ...names };
   }
+  /**
+   * The old sheets that are not in the new set: matchSheets gives one entry per new sheet, so it never names them. Sheets that
+   * share a number are counted: two new ones are both paired with the first old one, and the second stands for the other old one.
+   */
+  function onlyInOld(olds, news, paired) {
+    const met = new Set(paired.map((p) => p.oldKey)), copies = new Map();
+    for (const n of news) { const k = sheetNoKey(n.no); if (k) copies.set(k, (copies.get(k) || 0) + 1); }
+    return olds.filter((o) => {
+      const k = sheetNoKey(o.no), left = copies.get(k) || 0;
+      copies.set(k, left - 1);
+      return left <= 0 && !met.has(o.key);
+    });
+  }
   async function changesOf(fo, fn, sheet = '') {
     const facts = (f) => ctx.sheets.filter((x) => x.file === f).map(sheetFacts);
-    const paired = matchSheets(facts(fo), facts(fn));
+    const olds = facts(fo), news = facts(fn), paired = matchSheets(olds, news);
+    for (const o of onlyInOld(olds, news, paired)) paired.push({ newKey: null, oldKey: o.key, by: null });
     const words = async (key) => { const x = sheetByKey(key); if (!x) return []; const c = await (await x.file.doc.getPage(x.page.index + 1)).getTextContent(); return c.items.filter((i) => i.str && i.str.trim()).map((i) => ({ str: i.str, x: i.transform[4], y: i.transform[5] })); };
     const pairs = [];
     for (const p of paired) {
