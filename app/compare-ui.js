@@ -47,12 +47,25 @@ export function mountCompare(ctx) {
     for (const [sel0, pick] of [[setUi.old, 0], [setUi.neu, files.length - 1]]) {
       if (!sel0) continue;
       const v = sel0.value;
-      sel0.replaceChildren(...files.map((f, i) => el('option', { value: f.id, selected: v ? f.id === v : i === pick }, f.name)));
+      sel0.replaceChildren(...files.map((f, i) => el('option', { value: f.id, selected: v ? f.id === v : i === pick }, setLabel(f))));
     }
+    // files opened one after the other: both lists still stand on the first one, so New moves on to the last
+    if (files.length > 1 && setUi.old && setUi.neu && setUi.neu.value === setUi.old.value) setUi.neu.value = files[files.length - 1].id;
+  }
+  /** A file's name in the two lists; files of the same name are numbered in the order they were opened. */
+  function setLabel(f) {
+    const same = files.filter((x) => x.name === f.name);
+    return same.length > 1 ? f.name + ' (' + (same.indexOf(f) + 1) + ')' : f.name;
+  }
+  /** The two files chosen in the lists, or null when they are not two different open files. */
+  function chosenSets() {
+    const fo = files.find((f) => f.id === setUi.old.value), fn = files.find((f) => f.id === setUi.neu.value);
+    return fo && fn && fo !== fn ? { fo, fn } : null;
   }
   async function compareSets() {
-    const fo = files.find((f) => f.id === setUi.old.value), fn = files.find((f) => f.id === setUi.neu.value);
-    if (!fo || !fn || fo === fn) { setUi.status.textContent = t('setcmp.need'); return; }
+    const sets = chosenSets();
+    if (!sets) { setUi.status.textContent = t('setcmp.need'); return; }
+    const { fo, fn } = sets;
     const facts = (f) => ctx.sheets.filter((s) => s.file === f).map(sheetFacts);
     const pairs = matchSheets(facts(fo), facts(fn)).filter((p) => p.oldKey);
     if (!pairs.length) { setUi.status.textContent = t('setcmp.none'); return; }
@@ -166,11 +179,22 @@ export function mountCompare(ctx) {
     view.invalidate();
   }
 
+  /** The list of changes for the assistant: the files by (part of) their name, else the first and the last one opened. */
   async function changesBetween({ old: oldName = '', new: newName = '', sheet = '' } = {}) {
     if (files.length < 2) throw new Error('Open two plan sets (two PDF files) to compare them.');   // i18n-ignore (read by the assistant)
     const pick = (q, dflt) => (q ? files.find((f) => f.name.toLowerCase().includes(String(q).toLowerCase())) : dflt);
     const fo = pick(oldName, files[0]), fn = pick(newName, files[files.length - 1]);
     if (!fo || !fn || fo === fn) throw new Error('Name two different open files (the earlier and the later revision).');   // i18n-ignore (read by the assistant)
+    return changesOf(fo, fn, sheet);
+  }
+  /** The list of changes for the person: the two files chosen in the lists. */
+  async function changesChosen() {
+    const sets = chosenSets();
+    if (!sets) throw new Error(t('setcmp.need'));
+    const names = { old: setLabel(sets.fo), new: setLabel(sets.fn) };
+    return { ...await changesOf(sets.fo, sets.fn), ...names };
+  }
+  async function changesOf(fo, fn, sheet = '') {
     const facts = (f) => ctx.sheets.filter((x) => x.file === f).map(sheetFacts);
     const paired = matchSheets(facts(fo), facts(fn));
     const words = async (key) => { const x = sheetByKey(key); if (!x) return []; const c = await (await x.file.doc.getPage(x.page.index + 1)).getTextContent(); return c.items.filter((i) => i.str && i.str.trim()).map((i) => ({ str: i.str, x: i.transform[4], y: i.transform[5] })); };
@@ -189,5 +213,5 @@ export function mountCompare(ctx) {
     return { old: fo.name, new: fn.name, ...res, text: changesText(res) };
   }
 
-  return { segCache, segsOf, renderSetSelects, compareSets, cloudSet, cloudChanges, applyCompare, stopCompare, startAlign, alignClick, changesBetween };
+  return { segCache, segsOf, renderSetSelects, compareSets, cloudSet, cloudChanges, applyCompare, stopCompare, startAlign, alignClick, changesBetween, changesChosen };
 }

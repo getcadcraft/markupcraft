@@ -2462,6 +2462,7 @@
   "changes.run": "List the changes",
   "changes.h": "What changed",
   "changes.busy": "Comparing…",
+  "changes.files": "Old set: {old}\nNew set: {new}",
   "changes.copy": "Copy the list",
   "changes.csv": "CSV",
   "changes.copied": "List copied.",
