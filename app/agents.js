@@ -11,7 +11,8 @@
  * The page (markupcraft.js) calls installAgents({...}) once.
  */
 import { typedValue } from './units.js';
-import { STATUSES, statusReply, cleanReply } from './model.js';
+import { STATUSES, statusReply, cleanReply, makeMarkup } from './model.js';
+import { keepOnSheet } from './text-fit.js';
 import { getHost, stackRollback, toolResult, ToolError, UNTRUSTED_NOTE } from "./host.js";
 import { PICTURE, pictureOptions, regionFractions } from './picture.js';   // MW.526
 import { TASK_STATES, cleanTask, cleanLink, setTask, clearTask, closeChanged, adoptBaselines, checkTasks, compareElement, taskRow, filterTasks } from './tasks.js';   // 0.8 EG.64
@@ -120,10 +121,16 @@ export function installAgents(app) {
       else { if (!a.from || !a.to) throw new Error(a.type + ' needs from [x, y] and to [x, y].'); f.pts = [P(a.from), P(a.to)]; }
       if (a.type === 'text' && !f.text) throw new Error('A text box needs text.');
       if (f.rect && (Math.abs(f.rect[2] - f.rect[0]) < 1 || Math.abs(f.rect[3] - f.rect[1]) < 1)) throw new Error('The rectangle is too small.');
+      let note = '';
+      if (a.type === 'text' && !app.store.defaultScope) {   // as when it is typed on the sheet: words that run past an edge are moved back (a note is drawn past the edge too, so it stays)
+        const box = makeMarkup(f), { rect, moved, off } = keepOnSheet(box, box.rect, s.view);
+        f.rect = rect;
+        note = off ? 'Part of this text is off the sheet, where it is cut off in the saved and printed file. Give it a rect that is on the sheet and wide enough, or fewer words.' : moved ? 'The words need more room than the rect has, so the text box was moved to keep them on the sheet.' : '';
+      }
       let made = null;
       app.store.change('Assistant: add ' + a.type, (tx) => { made = tx.add(f); });
       if (s.key !== app.current() && app.goTo) await app.goTo(s.key);
-      return { id: made.id, sheet: s.title, type: made.type, undo: 'Assistant: add ' + a.type };
+      return { id: made.id, sheet: s.title, type: made.type, undo: 'Assistant: add ' + a.type, ...(note ? { notes: [note] } : {}) };
     } });
   // ---- 0.7 AS.5 (session assistants): status, replies, the list's exports
   const who = (ctx) => (ctx.client || 'Assistant') + ' (assistant' + (app.author() ? ' for ' + app.author() : '') + ')';

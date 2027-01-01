@@ -15,6 +15,7 @@ import { measure, measureAny, measureAreaAny, typedValue } from './units.js';
 import { legendKinds, cleanLegendFilter } from './legend.js';
 import { rotatePatch, rotateCenter, turnable } from './rotate.js';
 import { formatAngle, angleAt, arcThrough, arcLength } from './arcs.js';
+import { wordsBox, keepOnSheet, grownBox } from './text-fit.js';
 
 export function mountProps(ctx) {
   const { ST, ui, store, settings, saveSettings, curSheet, curKey, sheetByKey, envOf, styleFor, status, sheetList, followLink, layerSelect, askLayerName, PIC, SIG, LS_SIG, isPic, currentPicture, choosePicture, drawSignature, signatures, useSignature, dropSignature, uploadSignature, sizeOf, sizeNameOrient, deleteSelection, hasSpaces, markupSpace, startCutout, setArcMethod, startEdit, field, fid, baseUi, stampChooser, styleControls, patchSel, refreshAll } = ctx;
@@ -216,7 +217,7 @@ export function mountProps(ctx) {
     if (m.type === 'stamp') grid.append(...stampChooser(m.label, (v) => upd(t('undo.stamp'), { label: v, style: { ...m.style, color: m.style.color === stampColor(m.label) ? stampColor(v) : m.style.color } })));
     if (ctx.TEXT_TYPES.has(m.type)) {
       id = fid();
-      grid.append(el('label', { for: id, className: 'mc-k span' }, t('props.text')), el('textarea', { id, className: 'mc-input span', rows: '3', value: m.text, onchange: (e) => upd(t('undo.edit_text'), { text: e.target.value }) }));
+      grid.append(el('label', { for: id, className: 'mc-k span' }, t('props.text')), el('textarea', { id, className: 'mc-input span', rows: '3', value: m.text, onchange: (e) => setText(m.id, e.target.value) }));
     }
     id = fid();
     grid.append(el('label', { for: id, className: 'mc-k span' }, m.type === 'note' ? t('props.note') : t('props.comment')), el('textarea', { id, className: 'mc-input span', rows: '3', value: m.comment, onchange: (e) => upd(t('undo.comment'), { comment: e.target.value }) }));
@@ -246,6 +247,23 @@ export function mountProps(ctx) {
       intoPageButton([m]),
       el('button', { type: 'button', className: 'btn-line btn-danger btn-sm-cc', onclick: deleteSelection }, t('menu.delete'))));
     return wrap;
+  }
+
+  /** The words of a text box or callout, typed in the Text field: as when they are typed on the sheet, its box grows down and is moved back onto the sheet (one undo step). */
+  function setText(id, text) {
+    const m = store.get(id), words = text.replace(/\s+$/, ''), patch = { text };
+    let said = '';
+    if (m && words) {
+      const page = sheetByKey(m.sheet)?.page.view, beside = !m.scope && store.offPage?.(m);
+      let rect = grownBox(m, words);
+      if (beside && !store.offPage({ ...m, rect })) rect = m.rect;   // on the pasteboard it is a note, which never prints: a box that grew onto the sheet would make it a regular markup
+      const fit = page && !m.scope && !beside ? keepOnSheet({ ...m, text: words, rect }, wordsBox(m), page) : { rect };   // a note is drawn past the sheet's edge too
+      if (fit.rect.some((v, i) => v !== m.rect[i])) patch.rect = fit.rect;
+      said = fit.off ? t('edit.off_sheet') : fit.moved ? t('edit.moved') : '';
+    }
+    store.change(t('undo.edit_text'), (tx) => tx.update(id, patch));
+    refreshAll();
+    status(said);
   }
 
   function punchFields(m) {

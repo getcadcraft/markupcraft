@@ -59,7 +59,7 @@ When your own model answers the Ask box (your key, or a model on your computer),
 | `app_info`, `sheets_list` | Read | The sets open, their sheets and how many markups each has |
 | `markups_list` | Read | The markups with type, sheet, text, comment, measurement, status, author and replies, filtered by sheet, status, type or author |
 | `markup_picture` | Read | A picture of one markup, or up to twenty: the part of the sheet around it with the markup drawn on it as on screen, or (redline off) the drawing under it. Each picture comes with the markup's sheet, its place on the sheet, text, status and thread. You can set the size (200 to 2000 pixels on the long side, 900 by default) and the margin kept round the markup, so the drawing near it is in view. It is the same picture the BCF export holds for each markup. |
-| `markup_add` | Edit | Adds a rectangle, cloud, ellipse, text box, note, line or arrow to a sheet |
+| `markup_add` | Edit | Adds a rectangle, cloud, ellipse, text box, note, line or arrow to a sheet. A text box whose words would run past the edge of the sheet is moved back onto it, and the assistant is told; one it places beside the sheet or across an edge stays there |
 | `markup_status`, `markup_reply` | Edit | Sets a markup's status (logged in its thread, signed by the assistant); adds a comment to a thread |
 | `markups_export` | Export | The {{ui:Markups}} list's own CSV or BCF of what the list shows (its filters as you set them); in Studio it can write the file to a folder you allowed |
 | `tasks_list` | Read | The markups that are tasks: assignee (person or assistant), due day, state, link, how it closed. `assignee: "assistant"` lists the work waiting for an assistant |
