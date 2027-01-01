@@ -140,9 +140,9 @@ function find(bytes, word, at = 0) {
   }
   return -1;
 }
-/** The name /VP, not the start of a longer one. */
+/** The name /VP with a list, or the number of an object, after it: in a large file the letters alone turn up in its pictures. */
 function hasVP(bytes) {
-  for (let i = find(bytes, '/VP'); i >= 0; i = find(bytes, '/VP', i + 1)) if (!/[\w.+-]/.test(String.fromCharCode(bytes[i + 3] ?? 32))) return true;
+  for (let i = find(bytes, '/VP'); i >= 0; i = find(bytes, '/VP', i + 1)) if (/^(\[|[\0\t\n\f\r ]+[[\d])/.test(String.fromCharCode(...bytes.subarray(i + 3, i + 67)))) return true;
   return false;
 }
 
