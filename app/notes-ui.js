@@ -134,8 +134,9 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
       }
       return left;
     };
-    f.sealed = await openAll(f.sealed);
-    if (f.storeBlobs) f.storeBlobs = await openAll(f.storeBlobs);
+    const was = f.sealed, held = f.storeBlobs, sealed = await openAll(was), inStore = held && await openAll(held);
+    if (f.sealed !== was || f.storeBlobs !== held) return adopt(f);   // others took their place meanwhile (a recovered copy, another reading): these may be older
+    f.sealed = sealed; f.storeBlobs = inStore;   // only now, with the notes going on the sheets: a save while they were opened has them sealed
     if (!files().includes(f)) return 0;   // read back once more meanwhile (Undo, then Redo at once): its page numbers are not the ones on screen any more
     // what is on the file's sheets by now (another reading may have been quicker) is not brought in twice; another file's markup with the same id is no reason to leave a note out
     const here = new Set(store.everything().filter((m) => m.sheet.startsWith(f.id + ':')).flatMap((m) => [m.id, store.fileIds.get(m.id)]));

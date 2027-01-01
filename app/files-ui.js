@@ -138,6 +138,7 @@ export function mountFiles(ctx) {
           ST.formUi?.flush();   // values typed a moment ago mark their sheets now, before the file is read, not after it
           at = store.dirtySheets.now;   // what is changed from here on may not be in the file, however long the writing and the save dialog take
           const out = await bake(f, lib, { burn: true, keepNotes: true, ...how });
+          if (!files.includes(f)) return write(how);   // closed, or its pages changed, while it was read: this copy can have lost its markups, or have them on other pages
           const name = f.name.replace(/\.pdf$/i, '').replace(/ \(marked up\)$/i, '') + ' (marked up).pdf';   // i18n-ignore: the copy's file name suffix, matched when reopened
           shown = name;
           if (host.kind === 'desktop') {
@@ -149,6 +150,11 @@ export function mountFiles(ctx) {
           return out;
         };
         let out = await write();
+        if (out?.pack?.stored?.length && !fileDirty(f)) {   // until the host's store has its private notes they may be in no file: it counts as unsaved, so closing asks
+          const all = !store.dirtySheets.since(f.id + ':', at);   // all there is, is in this PDF (not so when Save was pressed twice and a newer one was there before it)
+          store.dirtySheets.add(f.pages[0].key);
+          if (all) at = store.dirtySheets.now;
+        }
         if (out?.pack && !await ST.notesUi.fileNotes(f, out.pack)) out = await write({ inPdf: true });   // the host's store did not take the private notes: this PDF keeps them itself, sealed
         if (!out) continue;
         if (out.pack?.unfiled) unfiled.push(shown);

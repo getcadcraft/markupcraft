@@ -235,14 +235,36 @@ for (const answer of ['save', 'discard']) {
   const list = await a.offered(), pressed = list.press('plan.pdf');
   await until(() => notes.reached);
   await a.saveFiles('ask');
-  const missed = !(await inside(a.saved[0], pc)).marks.includes('private');
+  const sealed = (await inside(a.saved[0], pc)).marks.includes('private');
   notes.go();
   await pressed;
-  ok(missed && a.fileDirty(a.files[0]) && await a.kept() === 'this tab', 'Save when the private notes are neither sealed nor open: the file is unsaved again once they are in', { missed, unsaved: [...a.store.dirtySheets], kept: await a.kept() });
+  ok(sealed && a.fileDirty(a.files[0]) && await a.kept() === 'this tab', 'Save when the PDF\u2019s private notes are read and the other ones are not: they are in the file, and it is unsaved again once all are in', { sealed, unsaved: [...a.store.dirtySheets], kept: await a.kept() });
   await a.saveFiles('ask');
   const r = await inside(a.saved[1], pc);
   ok(same(r, { ...ALL(), marks: ['earlier', 'markup', 'note', 'private'] }) && [...filed.values()][0].some((b) => b.ct === theirs.ct), 'and the next Save has them, and leaves the other person\u2019s alone', r);
   delete window.ccPrivateNotesStore;
+}
+{
+  // the PDF has an older copy of a private note; the passphrase is given while it is being opened, so that copy is read too
+  const pc = machine(), first = app(pc);
+  await first.open('plan.pdf', PLAIN);
+  await work(first, first.files[0]);
+  await first.saveFiles('ask');
+  const gone = app(pc), own = (x) => x.store.everything().filter((m) => m.scope === 'private');
+  await gone.open('plan.pdf', first.saved[0]);
+  await gone.ST.notesUi.ensureOpen();
+  await until(() => own(gone).length === 1);
+  gone.store.change('edit', (tx) => tx.update(own(gone)[0].id, { comment: 'changed since' }));
+  await gone.autosave.flush();
+
+  const a = app(pc), notes = a.slow(), { prepare } = a.ST.formUi, list = await a.offered();
+  let early;
+  a.ST.formUi.prepare = async (f) => { early = a.ST.notesUi.adopt(f); await until(() => notes.reached); return prepare(f); };
+  const pressed = list.press('plan.pdf');
+  await until(a.anyDirty);
+  notes.go();
+  await Promise.all([early, pressed]);
+  ok(same(own(a).map((m) => m.comment), ['changed since']), 'Private notes unlocked just then: the recovered ones are kept, not the older ones of the PDF', own(a).map((m) => m.comment));
 }
 
 section('A part that cannot be put back');
