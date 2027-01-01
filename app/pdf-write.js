@@ -43,6 +43,11 @@ export const PRIVATE_LINK_KEY = 'MarkupCraftLink';     // our Link annotations f
 export const PRIVATE_RECORDS_KEY = 'MarkupCraftRecords';   // Info: the set's field records as JSON (0.7 LC.7, records.js packRecords)
 export const PRIVATE_SHELL_KEY = 'MarkupCraftShell';   // Info: the shell's calc sheets and design reasons as JSON {calcs, reasons} (0.8 round 3, shell-mount.js)
 export const NOTES_KEY = 'MarkupCraftNotes';   // Catalog: a stream of JSON { v, notes, sealed } that no page refers to, so no reader shows or prints it (0.9 NOTES.1)
+/** What that stream calls the private notes a host keeps in its own store (untrusted; notes-ui.js) → { uid: the name or null, copy, from: [older names] }. */
+export function cleanNotesName(v) {
+  const ok = (x) => typeof x === 'string' && /^[0-9a-f]{32}$/.test(x);
+  return { uid: ok(v?.uid) ? v.uid : null, copy: v?.copy === true, from: Array.isArray(v?.from) ? v.from.filter(ok).slice(0, 100) : [] };
+}
 export const PRIVATE_LAYERS_KEY = 'MarkupCraftLayers';   // Info: the set's layers [{name, hidden, locked, color?}] (0.4 K3; color: 0.15 VX.9, additive)
 
 const n = (v) => {

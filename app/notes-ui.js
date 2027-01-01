@@ -25,8 +25,9 @@
 import { typedValue } from './units.js';
 import { el } from './ui-util.js';
 import { t } from './i18n.js';
+import { cleanNotesName } from './pdf-write.js';
 import { clone, roughBox } from './model.js';
-import { noteFromData, cleanNotesName } from './pdf-read.js';
+import { noteFromData } from './pdf-read.js';
 import { createKeychain, MIN_PASS } from './private-notes.js';
 
 const LS = 'markupcraft.notesShown';

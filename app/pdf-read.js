@@ -27,7 +27,7 @@ import { makeMarkup, geometryOk, cleanReply, statusText, STATUSES, TYPES } from 
 import { t } from './i18n.js';
 import { validCalibration } from './units.js';
 import { unpackRecords } from './records.js';
-import { NOTES_KEY, PRIVATE_KEY, PRIVATE_CAL_KEY, PRIVATE_SHEET_KEY, PRIVATE_TURN_KEY, PRIVATE_LAYERS_KEY, PRIVATE_RECORDS_KEY, PRIVATE_SHELL_KEY, PRIVATE_COLUMNS_KEY, PRIVATE_PHOTO_KEY, refKey } from './pdf-write.js';
+import { NOTES_KEY, cleanNotesName, PRIVATE_KEY, PRIVATE_CAL_KEY, PRIVATE_SHEET_KEY, PRIVATE_TURN_KEY, PRIVATE_LAYERS_KEY, PRIVATE_RECORDS_KEY, PRIVATE_SHELL_KEY, PRIVATE_COLUMNS_KEY, PRIVATE_PHOTO_KEY, refKey } from './pdf-write.js';
 import { readTitleBlock, readTurnedTitleBlock } from './titleblock.js';
 import { cleanImage } from './imagestamp.js';
 import { cleanHoles } from './holes.js';
@@ -232,11 +232,6 @@ export function noteFromData(d, sheet, scope) {
   m.scope = scope;
   m.replies = Array.isArray(d.replies) ? d.replies.map(cleanReply).filter(Boolean) : [];
   return m;
-}
-/** What a file calls its private notes in a host's store (untrusted; notes-ui.js) → { uid: the name or null, copy, from: [older names] }. */
-export function cleanNotesName(v) {
-  const ok = (x) => typeof x === 'string' && /^[0-9a-f]{32}$/.test(x);
-  return { uid: ok(v?.uid) ? v.uid : null, copy: v?.copy === true, from: Array.isArray(v?.from) ? v.from.filter(ok).slice(0, 100) : [] };
 }
 /** The file's notes stream (pdf-write.js NOTES_KEY) → { notes: [data], sealed: [blob], uid, copy, from }. Anything unreadable reads as none. */
 function readNotesStream(lib, ldoc) {
