@@ -184,7 +184,7 @@ export function geometryOk(m) {
   const fin = (v) => Number.isFinite(v) && Math.abs(v) < 1e7;
   if (RECT_TYPES.has(m.type) && !(Array.isArray(m.rect) && m.rect.length === 4 && m.rect.every(fin))) return false;
   if (m.type === 'image' && !/^data:image\/(png|jpeg);base64,/.test(m.img || '')) return false;
-  if (m.holes && !(Array.isArray(m.holes) && m.holes.length <= 200 && m.holes.every((h) => Array.isArray(h) && h.length >= 3 && h.every((p) => Array.isArray(p) && fin(p[0]) && fin(p[1]))))) return false;
+  if (m.holes && !(Array.isArray(m.holes) && m.holes.every((h) => Array.isArray(h) && h.length >= 3 && h.every((p) => Array.isArray(p) && fin(p[0]) && fin(p[1]))))) return false;
   const need = MIN_PTS[m.type];
   if (need) {
     if (!Array.isArray(m.pts) || m.pts.length < need || m.pts.length > 100000) return false;
