@@ -1137,6 +1137,7 @@
     "one": "Recovered {file} with {n} markup. Save it to keep it.",
     "other": "Recovered {file} with {n} markups. Save it to keep it."
   },
+  "recover.part": "{file} is open, but a part of its unsaved work could not be put back ({reason}). The recovery copy stays.",
   "handoff.expired": "The file another app handed over is no longer waiting. Open it with Open instead.",
   "handoff.pdf.button": "Open in {app}",
   "handoff.pdf.title": "Open this PDF in {app}, in a new tab (as it was opened here, without the markups)",
