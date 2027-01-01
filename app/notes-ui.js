@@ -49,7 +49,7 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
       let held = [];
       for (const name of f.notesUid ? [f.notesUid, ...(f.notesFrom || [])] : []) { held = (await hostStore().read(name)) || []; if (held.length) break; }
       f.storeKnown = new Set(held.map((b) => b?.iv));   // the blobs of the store this file has had in hand: what else is there at a save is another PDF's
-      f.storeBlobs = [...held];
+      f.storeBlobs = held.filter((b) => !f.storeOpened?.has(b?.iv));
       return true;
     };
     return f.storeRead ||= read().catch(() => false).finally(() => { f.storeRead = null; });
@@ -146,7 +146,8 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
   }
   const stateFor = async (f) => {
     const notesName = nameOf(f);   // a save may have given it one that the PDF kept with this copy does not have
-    try { const { notes, sealed } = await packFor(f, null, { persist: false }); return { boardNotes: notes, sealed, notesName }; } catch { return { boardNotes: [], sealed: f.sealed || [], notesName }; }
+    const left = new Set((f.storeBlobs || []).map((b) => b?.iv)), notesOpened = [...(f.storeKnown || [])].filter((iv) => !left.has(iv));   // the blobs of the store that were opened here: what is left of them is in `sealed`
+    try { const { notes, sealed } = await packFor(f, null, { persist: false }); return { boardNotes: notes, sealed, notesName, notesOpened }; } catch { return { boardNotes: [], sealed: f.sealed || [], notesName }; }
   };
   /** A recovered copy: its notes and sealed blobs replace what the file held. */
   async function restore(f, st) {
@@ -155,7 +156,7 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
     if (add.length) store.load(add);
     if (Array.isArray(st?.sealed)) f.sealed = st.sealed;
     const { uid, copy, from } = cleanNotesName(st?.notesName);
-    if (uid) Object.assign(f, { notesUid: uid, notesCopy: copy, notesFrom: from, storeBlobs: null });   // read again, under the name of the last save
+    if (uid) Object.assign(f, { notesUid: uid, notesCopy: copy, notesFrom: from, storeBlobs: null, storeOpened: new Set(Array.isArray(st.notesOpened) ? st.notesOpened : []) });   // read again, under the name of the last save; a note deleted since does not come back
     await adopt(f);
   }
   const allBlobs = () => files().flatMap((f) => [...(f.sealed || []), ...(f.storeBlobs || [])]);

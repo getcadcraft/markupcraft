@@ -467,7 +467,8 @@ const both = mine((await opened(filed)).whole('set.pdf'));
 ok(same(both, ['0 one more', '0 private 0', '1 in the other', ...ALL.slice(1)].sort()) && JSON.parse(stored()).length === 2, 'each saved: neither takes out what the other put in', [both, JSON.parse(stored()).length]);
 
 section('Recovered after a crash');
-for (const [what, before] of [['never saved', null], ['saved before', async () => { await a.save('set.pdf'); }], ['locked before', async () => { await a.save('set.pdf'); a.store.change('draw', (tx) => tx.add(mk({ id: 'mc-two', sheet: 'f1:2', type: 'text', text: 'two more', scope: 'private' }))); await a.notes.lock(); }]]) {
+for (const [what, before] of [['never saved', null], ['saved before', async () => { await a.save('set.pdf'); }], ['locked before', async () => { await a.save('set.pdf'); a.store.change('draw', (tx) => tx.add(mk({ id: 'mc-two', sheet: 'f1:2', type: 'text', text: 'two more', scope: 'private' }))); await a.notes.lock(); }],
+  ['one deleted since the save', async () => { a.store.change('draw', (tx) => tx.add(mk({ id: 'mc-two', sheet: 'f1:2', type: 'text', text: 'two more', scope: 'private' }))); await a.save('set.pdf'); a.store.change('delete', (tx) => tx.remove('mc-extra')); }]]) {
   kept2.clear();
   a = app({ keys });
   await a.open(['set.pdf', plain]);
@@ -479,8 +480,8 @@ for (const [what, before] of [['never saved', null], ['saved before', async () =
   await found.openFiles([new File([a.files[0].bytes], 'set.pdf', { type: 'application/pdf' })], { recovering: true });
   await found.notes.restore(found.files[0], st);
   await found.settled();
-  const want = what === 'locked before' ? ['0 one more', '2 two more'] : ['0 one more'];
-  ok(same(mine(found.whole('set.pdf')), want), what + ': all of them', mine(found.whole('set.pdf')));
+  const want = { 'locked before': ['0 one more', '2 two more'], 'one deleted since the save': ['2 two more'] }[what] || ['0 one more'];
+  ok(same(mine(found.whole('set.pdf')), want), what + ': all of them, as they were', mine(found.whole('set.pdf')));
   const size = kept2.size;
   ok(same(mine((await opened(await found.save('set.pdf'))).whole('set.pdf')), want) && kept2.size === Math.max(1, size), what + ', and saved: under the name they had', kept2.size);
 }
