@@ -3,8 +3,8 @@
 /**
  * Compare tab, Compare two sets: "List the changes" is about the two files chosen in the lists (Old set, New set). It used to
  * take the first and the last open file whatever the lists said, so a newer file opened first had added and removed the wrong
- * way round. No browser here: the real compare-ui.js and tasks-ui.js, joined the way markupcraft.js joins them, on a stand-in
- * page; the button is pressed and its list read.
+ * way round. And it names the sheets only the old set has: those were left out. No browser here: the real compare-ui.js and
+ * tasks-ui.js, joined the way markupcraft.js joins them, on a stand-in page; the button is pressed and its list read.
  *
  *   node bin/test-markupcraft-chosen-files.mjs [--verbose]
  */
@@ -57,7 +57,7 @@ const { installActions } = await imp('tasks-ui.js');
 const files = [], sheets = [], store = new Store(), saved = [];
 const sheetByKey = (k) => sheets.find((s) => s.page.key === k) || null;
 const compare = mountCompare({
-  $: (s) => root.querySelector(s), files, sheets, store, sheetByKey, sheetLabel: (s) => s.page.sheetNo,
+  $: (s) => root.querySelector(s), files, sheets, store, sheetByKey, sheetLabel: (s) => s.page.sheetNo || s.page.title,
   sheetFacts: (s) => ({ key: s.page.key, no: s.page.sheetNo, file: files.indexOf(s.file), page: s.page.index }),
 });
 // which function markupcraft.js gives to the button, and which to the assistant
@@ -76,6 +76,13 @@ function open(name, lines, words, ready = null) {
   files.push(f);
   sheets.push({ file: f, page: { key, index: 0, sheetNo: 'A-101', title: 'Floor plan', view: [0, 0, 792, 612] } });
   compare.segCache.set(key, lines);
+  return f;
+}
+/** One file of several sheets, each [number, title, lines]. */
+function openSet(name, rows) {
+  const f = open(name, [WALL], ['PLAN']);
+  sheets.pop();
+  rows.forEach(([sheetNo, title, lines = [WALL]], index) => { const key = f.id + ':' + index; sheets.push({ file: f, page: { key, index, sheetNo, title, view: [0, 0, 792, 612] } }); compare.segCache.set(key, lines); });
   return f;
 }
 const shown = compare.renderSetSelects;   // what markupcraft.js does once the files of one Open are in
@@ -162,6 +169,49 @@ ok(names().join() === 'Plan.pdf (1),Plan.pdf (2)', 'the lists number them', name
 choose(second, first);
 text = await list();
 ok(text.startsWith('Old set: Plan.pdf (2)\nNew set: Plan.pdf (1)\n') && /Words removed .*NEWDOOR/.test(text), 'the file chosen is taken, not its name', text);
+
+/** The list for these two files, without its first two lines (the names of the files). */
+const listOf = async (olds, news) => {
+  closeSet();
+  const fo = openSet('Old.pdf', olds), fn = openSet('New.pdf', news);
+  shown(); choose(fo, fn);
+  return (await list()).split('\n').slice(2);
+};
+const GONE = ': This sheet is not in the new revision.', NEW = ': New sheet in this revision.';
+
+section('a sheet only the old set has');
+let rows = await listOf([['A-101', 'Floor plan'], ['A-102', 'Sections'], ['A-103', 'Details'], ['S-201', 'Framing']], [['a101', 'Floor plan', [WALL, DOOR]], ['A-103', 'Details'], ['A-104', 'Schedules']]);
+ok(rows[0] === '1 of 2 matched sheets changed; 1 new; 2 dropped.', 'the count says how many were dropped', rows);
+ok(rows[1] === 'A-104 Schedules' + NEW && rows[2] === 'A-102 Sections' + GONE && rows[3] === 'S-201 Framing' + GONE && /^a101 Floor plan: 1 area/.test(rows[4]), 'each is named, in the order of the old set: after the new sheets, before the changed ones', rows);
+press('changes-csv');
+const csv = saved.at(-1).data;
+ok(/A-102,sheet removed,/.test(csv) && /S-201,sheet removed,/.test(csv) && !/A-103/.test(csv), 'the CSV has a row for each', csv);
+r = await assistant({ old: 'old', new: 'new' });
+ok(r.totals.removedSheets === 2 && r.text === rows.join('\n'), 'the assistant gets the same list', r.text);
+r = await assistant({ old: 'old', new: 'new', sheet: 's-201' });
+ok(r.text === '0 of 0 matched sheets changed; 1 dropped.\nS-201 Framing' + GONE, 'asked about one sheet, it hears that this one was dropped', r.text);
+r = await assistant({ old: 'old', new: 'new', sheet: 'A-103' });
+ok(r.text === '0 of 1 matched sheets changed.', 'and nothing of the dropped ones when it asked about another', r.text);
+rows = await listOf([['A-101', 'Floor plan'], ['A-102', 'Sections']], [['A-102', 'Sections'], ['A-101', 'Floor plan']]);
+ok(rows.join() === '0 of 2 matched sheets changed.', 'the same sheets in another order: none dropped', rows);
+
+section('two sheets of one number');
+const TWICE = [['A-101', 'Floor plan'], ['A-101', 'Floor plan, part 2']];
+rows = await listOf(TWICE, TWICE);
+ok(!/dropped/.test(rows[0]) && !rows.join().includes(GONE), 'both sets have two: none dropped', rows);
+rows = await listOf(TWICE, TWICE.slice(0, 1));
+ok(rows.join('\n') === '0 of 1 matched sheets changed; 1 dropped.\nA-101 Floor plan, part 2' + GONE, 'the new set has one: the other was dropped', rows);
+rows = await listOf(TWICE, [['A-102', 'Sections']]);
+ok(rows[0] === '0 of 0 matched sheets changed; 1 new; 2 dropped.', 'the new set has none: both were dropped', rows);
+
+section('sheets without a number');
+const scan = (name, n) => Array.from({ length: n }, (_, i) => ['', name + ' — page ' + (i + 1)]);
+rows = await listOf(scan('Old', 3), scan('New', 3));
+ok(rows.join() === '0 of 3 matched sheets changed.', 'scans of the same length are paired by page order: none dropped', rows);
+rows = await listOf([['A-101', 'Floor plan'], ['A-102', 'Sections']], scan('New', 2));
+ok(rows.join() === '0 of 2 matched sheets changed.', 'nor when only the new one is a scan', rows);
+rows = await listOf(scan('Old', 3), scan('New', 2));
+ok(rows[0] === '0 of 0 matched sheets changed; 2 new; 3 dropped.' && rows[3] === 'Old — page 1' + GONE, 'of another length nothing can be paired: every sheet is listed, by its title', rows);
 
 console.log(`\n${pass} checks passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
