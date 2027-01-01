@@ -227,6 +227,19 @@ export function normRect(r) {
   return [Math.min(r[0], r[2]), Math.min(r[1], r[3]), Math.max(r[0], r[2]), Math.max(r[1], r[3])];
 }
 
+/**
+ * The sheets with changes that are in no saved file yet. Saving a file reads its markups at the start and can take a minute to write
+ * them, so each change has a number: a save notes `now` before it reads anything, and only what was changed up to then counts as saved.
+ */
+class UnsavedSheets extends Set {
+  #n = 0;
+  #last = new Map();   // sheet key → the number of its last change
+  get now() { return this.#n; }
+  add(key) { this.#last.set(key, ++this.#n); return super.add(key); }
+  /** The file whose sheet keys start with `prefix` was written as it was at `at`. An older copy can be written over a newer one (Save pressed twice): then what only the newer one had is unsaved again. */
+  saved(prefix, at) { for (const [key, n] of this.#last) if (key.startsWith(prefix)) { if (n > at) super.add(key); else this.delete(key); } }
+}
+
 export class Store {
   constructor() {
     this.markups = new Map();         // id → markup (insertion order = drawing order)
@@ -237,7 +250,7 @@ export class Store {
     this.redoStack = [];
     this.listeners = new Set();
     this.version = 0;
-    this.dirtySheets = new Set();     // sheets changed since the last save of their file
+    this.dirtySheets = new UnsavedSheets();   // sheets changed since the last save of their file
     this.layers = new Map();          // layer name → { hidden, locked, color? } (color: 0.15 VX.9, only when set by hand) (0.4 K3; a view state, not undoable)
     this.columns = [];                // custom columns (0.4 K19): [{ key, name, type, choices }] — the set's, not undoable
     this.base = new Map();            // sheet key → edits to the page's own content (0.6 DF.14, base-edit.js), undoable
