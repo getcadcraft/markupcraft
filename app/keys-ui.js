@@ -56,7 +56,7 @@ export function mountKeys(ctx) {
     }
     if (k === 'Escape') {
       if (root.querySelector('details.mc-menu[open]')) { closeMenus(); return; }
-      if (ST.drag || ST.pending || cmp.aligning) { cancelOps(); status(t('canceled')); }
+      if (ST.drag || ST.pending || cmp.aligning || store.get(ST.cutFor)) { cancelOps(); status(t('canceled')); }   // cutFor: a cut-out to draw, with no corner placed yet
       else if (ST.sel.size) { ST.sel = new Set(); refreshSelection(); }
       else if (ST.tool !== 'select') setTool('select');
       return;

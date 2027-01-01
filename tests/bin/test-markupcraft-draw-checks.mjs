@@ -73,7 +73,7 @@ function app(tool, z = 1) {
   const none = () => {};
   const shared = {
     ST, view, store, cmp: {}, ui: {}, settings: {}, envOf: () => ({ cal: null }), pickable: () => [], tolerance: () => 4, status: (s) => said.push(s), setTool: none, updateCursor: none,
-    refreshAll: none, refreshSelection: none, saveSettings: none, curSheet: () => ({}), curKey: () => 'k', styleFor: () => ({ fontSize: 12 }), KIND, TEXT_TYPES: new Set(['text', 'callout']), tlow,
+    refreshAll: none, refreshSelection: none, saveSettings: none, curSheet: () => ({}), curKey: () => store.get('A1').sheet, styleFor: () => ({ fontSize: 12 }), KIND, TEXT_TYPES: new Set(['text', 'callout']), tlow,
     newMarkup: (type, geom) => ({ type, ...geom }), commitNew: (m) => { added.push(m); return m; }, finishSpace: (pts) => spaces.push(pts),
   };
   const draw = mountDraw(shared);
