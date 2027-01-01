@@ -12,7 +12,7 @@ keywords: save, download, export pdf, marked up, annotations, comments, share, s
 2. If several files are open, choose {{ui:This file}} (the file of the sheet you are on) or {{ui:Every changed file}}. Each copy downloads separately.
 3. Wait for "Saving <file>…" to finish. The first save in a session also loads the PDF writer.
 
-Result: your browser downloads "<name> (marked up).pdf", and the status bar reports it: 'Saved A-Plans (marked up).pdf (24 markups, 18.2 MB). The original file is unchanged.' The dot after {{ui:Save}} goes away.
+Result: your browser downloads "<name> (marked up).pdf", and the status bar reports it: 'Saved A-Plans (marked up).pdf (24 markups, 18.2 MB). The original file is unchanged.' The dot after {{ui:Save}} goes away. What you change while the file is still being saved is not in that copy: then the dot stays, and the next {{ui:Save}} has it.
 
 **Your original PDF is never changed.** MarkupCraft writes a new file. Where it lands depends on your browser's download settings (see [Files MarkupCraft opens and saves](topic:files#where-downloads-go)).
 
