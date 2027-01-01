@@ -127,10 +127,14 @@ export function mountFiles(ctx) {
     await frame();
     try { lib = await pdfLib(); } catch (e) { busy(''); status(t('save.load_failed', { error: e.message })); return; }
     const done = [];
-    for (const f of targets) {
-      busy(t('save.saving', { file: f.name }));
+    for (const chosen of targets) {
+      busy(t('save.saving', { file: chosen.name }));
       await frame();
+      const f = files.find((x) => x.id === chosen.id);   // by now its pages can have been changed (then another record stands for the file), or the set closed
+      if (!f) continue;
       try {
+        ST.formUi?.flush();   // values typed a moment ago mark their sheets now, before the file is read, not after it
+        const at = store.dirtySheets.now;   // what is changed from here on may not be in the file, however long the writing and the save dialog take
         const { bytes, report } = await bake(f, lib, { burn: true, keepNotes: true });
         const name = f.name.replace(/\.pdf$/i, '').replace(/ \(marked up\)$/i, '') + ' (marked up).pdf';   // i18n-ignore: the copy's file name suffix, matched when reopened
         let shown = name;
@@ -140,7 +144,7 @@ export function mountFiles(ctx) {
           if (!r.ok) { if (!r.cancelled) await ask(t('save.failed', { file: f.name }), String(r.error?.message || r.error || ''), [['cancel', t('dlg.ok'), 'btn-plot']]); continue; }
           f.saveTarget = r.target; shown = r.name || name;
         } else download(bytes, name, 'application/pdf');
-        for (const k of [...store.dirtySheets]) if (k.startsWith(f.id + ':')) store.dirtySheets.delete(k);
+        store.dirtySheets.saved(f.id + ':', at);
         done.push(t('save.file', { file: shown, markups: t('save.markups', { n: report.written }), size: fmtBytes(bytes.length) }) + (report.missing ? t('save.missing', { n: report.missing }) : '') + (report.flattened ? t('save.flattened', { n: report.flattened }) : '') + (report.ocr ? t('save.ocr', { n: report.ocr }) : '') + (report.formFilled ? t('save.form', { n: report.formFilled }) : '') + (report.formFailed?.length ? t('save.form_failed', { list: report.formFailed.slice(0, 5).join(', ') }) : ''));
       } catch (e) {
         busy('');
@@ -174,6 +178,7 @@ export function mountFiles(ctx) {
       const marked = f.pages.flatMap((pg) => store.onSheet(pg.key)).filter((m) => m.flat && !m.locked && m.type !== 'foreign').map((m) => m.id);
       if (marked.length) flatten = new Set([...(flatten || []), ...marked]);
     }
+    if (back) { ST.formUi?.flush(); f.readAt = store.dirtySheets.now; }   // what is changed from here on may not be in the copy (pages-ui.js replaceFile)
     const ids = back ? new Map() : store.idsInFile(f.id + ':');
     const src = await ctx.baseUi.bytesFor(f);   // the working copy when the page's own content was edited (0.6 DF.14)
     const pages = f.pages.map((pg) => ({ index: pg.index,

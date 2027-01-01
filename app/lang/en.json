@@ -911,6 +911,7 @@
   "type.foreign.lower": "other",
   "pages.err.none": "Choose at least one page.",
   "pages.err.all": "A PDF needs at least one page: delete fewer pages, or close the file.",
+  "pages.err.changed": "Something in this file was changed while its pages were being changed. The pages were left as they were, so that nothing is lost. Do it again.",
   "pages.err.list_empty": "Type the pages, such as 1-3, 5.",
   "pages.err.list_bad": "“{part}” is not a page or a range of pages. Type them like 1-3, 5.",
   "pages.err.list_range": "“{part}” is outside the file’s pages (1 to {n}).",
