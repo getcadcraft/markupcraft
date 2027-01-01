@@ -6,7 +6,8 @@
  * its pages. Undo puts each of them back on the page it was on, whatever number of pages came in for how many; Redo puts them where the
  * replacement had put them. Opening and saving (files-ui.js), the Pages commands (pages-ui.js), notes (notes-ui.js), field records
  * (field-ui.js) and the PDF itself (pages.js, pdf-read.js, pdf-write.js) are the real modules; only the screen, and the store a host
- * keeps private notes in, are stood in for.
+ * keeps private notes in, are stood in for. That store is only written when a file was saved, and a PDF keeps the name its notes have there
+ * when it is saved without one, as in a browser: the last sections.
  *   node bin/test-markupcraft-replace-undo.mjs [--verbose]
  */
 import fs from 'node:fs';
@@ -50,7 +51,8 @@ const byId = (list, id) => { for (const n of list) { const hit = n.id === id ? n
 const PASS = 'a passphrase for this test';
 /** The app round its open files: its store, and the real modules that open, save and change them. `keys`: where the passphrase's keys are remembered. */
 function app({ keys = null, author = 'Ann' } = {}) {
-  const none = () => {}, store = new Store(), files = [], saved = [], asked = [], picked = [];
+  const none = () => {}, store = new Store(), files = [], saved = [], asked = [], told = [], picked = [], me = { disk: null };   // disk: what a save answers in place of writing
+  const put = async ({ data }) => { const r = me.disk?.(); if (r) return r; saved.push(data); return { ok: true, target: 'f' }; };
   const ST = { libs: { pdfjs, docOptions }, sheets: [], cur: -1, sel: new Set(), fileSeq: 0 };
   const curSheet = () => ST.sheets[ST.cur] || null;
   let box = null, working = false;
@@ -59,9 +61,9 @@ function app({ keys = null, author = 'Ann' } = {}) {
     refreshAll: none, refreshToolbar: none, commitEdit: none, cancelOps: none, stopCompare: none, forgetText: none, syncAutosave: none, rebuildSheets: () => { ST.sheets = files.flatMap((file) => file.pages.map((page) => ({ page, file }))); },
     goTo: async (i) => { ST.cur = i; }, autoCloseOn: () => false, view: { clear: none },
     ui: { file: { addEventListener: none }, busyText: {} }, $: () => ({ addEventListener: none, click: none, files: [], value: '' }),
-    ask: async (title, text) => { asked.push(title + ': ' + text); return 'cancel'; }, pickedSheets: () => picked,
+    ask: async (title, text) => { (title === i18n.t('pnotes.unfiled.title') ? told : asked).push(title + ': ' + text); return 'cancel'; }, pickedSheets: () => picked,
     dialog: async ({ body, check }) => { await wait(150); byId(body, 'mc-dlg-replace-pages').value = box.pages; byId(body, 'mc-dlg-replace-keep').checked = box.keep; check(); return { key: 'ok' }; },   // the box fills itself in first
-    host: { kind: 'desktop', save: async ({ data }) => { saved.push(data); return { ok: true, target: 'f' }; }, saveAs: async ({ data }) => { saved.push(data); return { ok: true, target: 'f' }; } },
+    host: { kind: 'desktop', save: put, saveAs: put },
     fileDirty: () => true, anyDirty: () => false, badgeFor: () => 8, legendOf: () => [], sheetList: () => [], layerList: () => [], shellPack: () => null,
     labelsOf: (f) => f.pages.map((pg) => store.sheetNames.get(pg.key)?.number || pg.label || ''),
     baseUi: { bytesFor: async (f) => f.bytes, forget: none },
@@ -75,8 +77,11 @@ function app({ keys = null, author = 'Ann' } = {}) {
   /** The work is done, and the private notes have come in: they do a moment after their file. */
   const settled = async () => { for (let quiet = 0, n = 0; quiet < 6 && n < 3000; quiet = working ? 0 : quiet + 1, n++) await wait(10); if (asked.length) throw new Error(asked.join()); };
   const text = (m) => m.text || m.comment;
-  return {
-    ST, store, files, notes: ST.notesUi, closeSet, settled,
+  return Object.assign(me, {
+    ST, store, files, saved, asked, told, notes: ST.notesUi, closeSet, settled, openFiles,
+    bake: (name, how) => bake(file(name), PDFLib, how),
+    /** A command of the Pages menu, on page `at`. */
+    pages: async (name, at, kind) => { ST.cur = ST.sheets.findIndex((s) => s.file.name === name && s.page.index === at); await pagesOp(kind); await settled(); },
     open: async (...list) => { await openFiles(list.map(([name, bytes]) => new File([bytes], name, { type: 'application/pdf' }))); await settled(); },
     /** What a file holds, page by page: its markups of every kind and its records, each with its id; and the names, scales, labels and bookmarks of its pages. */
     whole: (name) => {
@@ -98,7 +103,7 @@ function app({ keys = null, author = 'Ann' } = {}) {
     },
     undo: async () => { store.undo(); await settled(); },
     redo: async () => { store.redo(); await settled(); },
-  };
+  });
 }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 /** Where a and b differ, for the message of a failed check. */
@@ -328,6 +333,154 @@ await broken(() => a.replace('set.pdf', 0, 1, revised, '1-2', true));
 await a.undo();
 late1 = (await opened(await a.save('set.pdf'))).whole('set.pdf');
 ok(same(late1, AS_SAVED), 'replaced while it cannot be read, then undone and saved: the file as it was', diff(AS_SAVED, late1));
+
+/** What a saved PDF has for its notes; `any`: null when there is nothing. */
+const entry = async (bytes, any) => {
+  const doc = await PDFLib.PDFDocument.load(bytes, { updateMetadata: false }), at = doc.catalog.get(PDFLib.PDFName.of('MarkupCraftNotes'));
+  return at ? JSON.parse(new TextDecoder().decode(PDFLib.decodePDFRawStream(doc.context.lookup(at)).decode())) : any ? null : { sealed: [] };
+};
+/** The same PDF in a browser, which has no store. */
+const inBrowser = async (work) => { delete window.ccPrivateNotesStore; try { return await work(); } finally { window.ccPrivateNotesStore = host; } };
+const reset = () => { kept2.clear(); kept2.set(uid, JSON.parse(stored0)); };
+const mine = (w) => w.marks.filter((x) => x[2] === 'private').map((x) => x[0] + ' ' + x[1]);
+const ALL = [0, 1, 2, 3, 4].map((i) => i + ' private ' + i), stillThere = async (what) => ok(stored() === stored0 && same((await opened(filed)).whole('set.pdf'), AS_SAVED), what + ': the PDF it was made from still has all of its own', mine((await opened(filed)).whole('set.pdf')));
+
+section('Saved in a browser, which has no such store, and back');
+reset();
+let web = await inBrowser(async () => { a = await opened(filed); a.store.change('private', one); return a.save('set.pdf'); });
+ok((await entry(web)).uid === uid && (await entry(web)).sealed.length === 1 && !JSON.stringify(await entry(web)).includes('one more'), 'the PDF keeps the name of its notes, the new one is sealed in it', await entry(web));
+a = await opened(web);
+ok(same(a.whole('set.pdf').marks, withOne), 'back in the desktop app: the old ones and the new one', a.whole('set.pdf').marks);
+a.store.change('edit', (tx) => { tx.remove('mc-p1'); tx.update('mc-p2', { text: 'changed' }); });
+let desk = await a.save('set.pdf');
+const now2 = mine((await opened(desk)).whole('set.pdf'));
+ok(same(now2, ['0 one more', '0 private 0', '2 changed', '3 private 3', '4 private 4']) && !(await entry(desk)).sealed.length, 'saved there: they are in the store as they are now', now2);
+await stillThere('one deleted and one changed in the copy');
+const names = kept2.size;
+await a.save('set.pdf');
+ok(kept2.size === names, 'and saved once more: under the same name', kept2.size);
+kept2.delete((await entry(desk)).uid);   // the project was closed without being saved: what it was given since is gone
+ok(same(mine((await opened(desk)).whole('set.pdf')), ALL), 'the store does not have them under that name: the older ones are found');
+reset();
+desk = await (async () => { a = await opened(web); a.store.change('delete', (tx) => { for (const m of a.store.everything()) if (m.scope === 'private') tx.remove(m.id); }); return a.save('set.pdf'); })();
+ok(!mine((await opened(desk)).whole('set.pdf')).length, 'all of them deleted in the copy: they stay deleted', mine((await opened(desk)).whole('set.pdf')));
+await stillThere('all deleted in the copy');
+// by somebody who has no private notes there, twice; then by somebody whose own store knows nothing of this PDF
+web = await inBrowser(async () => { let b = filed; for (let i = 0; i < 2; i++) { a = app(bo); await a.open(['set.pdf', b]); a.store.change('draw', (tx) => tx.add(mk({ id: 'mc-b' + i, sheet: 'f1:0', comment: 'by Bo' }))); b = await a.save('set.pdf'); } return b; });
+ok(same(mine((await opened(web)).whole('set.pdf')), ALL), 'saved by somebody else in a browser: its writer has all of them', mine((await opened(web)).whole('set.pdf')));
+const elsewhere = new Map(), bosHost = { read: async (id) => clone(elsewhere.get(id) || []), write: async (id, blobs) => { elsewhere.set(id, clone(blobs)); } };
+const bySomebody = async (bytes, work) => { window.ccPrivateNotesStore = bosHost; try { a = app(bo); await a.open(['set.pdf', bytes]); work?.(); return [await a.save('set.pdf'), mine(a.whole('set.pdf'))]; } finally { window.ccPrivateNotesStore = host; } };
+for (const [what, from] of [['a PDF of the desktop app', filed], ['a PDF saved in a browser', web]]) {
+  elsewhere.clear();
+  let [theirs] = await bySomebody(from);
+  ok(!elsewhere.size && same(mine((await opened(theirs)).whole('set.pdf')), ALL), what + ' saved with another project: its writer still has all of them', [elsewhere.size, mine((await opened(theirs)).whole('set.pdf'))]);
+  [theirs] = await bySomebody(theirs, () => a.store.change('private', (tx) => tx.add(mk({ id: 'mc-bo', sheet: 'f1:4', type: 'text', text: 'only for Bo', scope: 'private' }))));
+  const again1 = await opened(theirs);
+  ok(same(mine(again1.whole('set.pdf')), ALL), what + ', and with private notes of theirs', mine(again1.whole('set.pdf')));
+  const through = await inBrowser(async () => { a = await opened(await again1.save('set.pdf')); return a.save('set.pdf'); });
+  const [, his] = await bySomebody(await (await opened(through)).save('set.pdf'));
+  ok(same(his, ['4 only for Bo']), what + ': back with them, after its writer and a browser, theirs are there', his);
+  reset();
+}
+
+section('Pages changed in a browser');
+for (const [what, work] of [['a page put in', () => a.pages('set.pdf', 0, 'page-insert-blank')], ['a page moved', () => a.pages('set.pdf', 0, 'page-move-down')],
+  ['two pages replaced by one', () => a.replace('set.pdf', 1, 2, revised, '1', false)], ['replaced and undone', async () => { await a.replace('set.pdf', 1, 2, revised, '1', false); await a.undo(); }]]) {
+  web = await inBrowser(async () => { a = await opened(filed); await work(); return a.save('set.pdf'); });
+  a = await opened(web);
+  const last = a.whole('set.pdf').pages - 1, want = ALL.map((x, i) => Math.min(i, last) + ' private ' + i).sort();
+  ok(same(mine(a.whole('set.pdf')), want), what + ': none is lost, each is on the page with its old number, at worst the last', mine(a.whole('set.pdf')));
+  await a.save('set.pdf');
+  await stillThere(what + ', and saved in the desktop app');
+  reset();
+}
+
+section('The store is written when the PDF was');
+for (const [what, answer, said] of [['Cancel', { ok: false, cancelled: true }, 0], ['a full disk', { ok: false, error: new Error('no space') }, 1]]) for (const from of [filed, await inBrowser(async () => { a = await opened(filed); return a.save('set.pdf'); })]) {
+  reset();
+  const how = what + (from === filed ? '' : ', a PDF saved in a browser');
+  a = await opened(from);
+  a.store.change('edit', (tx) => { one(tx); tx.remove('mc-p1'); });
+  a.disk = () => answer;
+  await a.save('set.pdf').catch(() => {});
+  ok(!a.saved.length && a.asked.splice(0).length === said && kept2.size === 1 && stored() === stored0, how + ' in place of saving: the store is as it was', [...kept2.values()].map((x) => x.length));
+  a.disk = null;
+  const then = mine((await opened(await a.save('set.pdf'))).whole('set.pdf'));
+  ok(same(then, ['0 one more', ...ALL.filter((x) => !x.endsWith('1'))]), how + ', then saved: as it is on the sheets', then);
+}
+reset();
+a = app({ keys });
+await a.open(['new.pdf', plain]);
+a.store.change('private', one);
+a.disk = () => ({ ok: false, cancelled: true });
+await a.save('new.pdf');
+ok(kept2.size === 1, 'a new file, Cancel: nothing is put in the store', kept2.size);
+for (const [what, work, map] of [['a page put in', () => a.pages('set.pdf', 0, 'page-insert-blank'), (k) => (k ? k + 1 : 0)], ['a page moved', () => a.pages('set.pdf', 0, 'page-move-down'), (k) => [1, 0][k] ?? k]]) {
+  a = await opened(filed);
+  await work();
+  ok(same(mine(a.whole('set.pdf')), ALL.map((x, i) => map(i) + ' private ' + i).sort()), what + ': each is on its page', mine(a.whole('set.pdf')));
+  await stillThere(what + ' and not saved');
+  const then = mine(a.whole('set.pdf'));
+  ok(same(mine((await opened(await a.save('set.pdf'))).whole('set.pdf')), then) && kept2.size === 1, what + ' and saved: so in the store', JSON.parse(stored()).length);
+  reset();
+}
+await (await opened(filed)).bake('set.pdf', { burn: true, keepNotes: true, hold: true });
+ok(stored() === stored0, 'a copy for a report: the store is not touched');
+for (const [what, how] of [['a clean copy, pages taken out', { burn: true }], ['a print', { flatten: 'all' }], ['a flattened copy', { flatten: 'all', burn: true }], ['a client review', {}]])
+  for (const from of [filed, web]) ok(await entry((await (await opened(from)).bake('set.pdf', how)).bytes, true) === null, what + ' does not name them');
+
+section('A store that does not take them');
+const noWrite = async (work) => { const { write } = host; host.write = async () => { throw new Error('read-only'); }; try { return await work(); } finally { host.write = write; } };
+reset();
+a = await opened(filed);
+a.store.change('private', one);
+let held = await noWrite(() => a.save('set.pdf'));
+ok(a.told.length === 1 && a.saved.length === 2 && (await entry(held)).sealed.length === 1 && stored() === stored0, 'the person is told, and the PDF has them, sealed', [a.told, a.saved.length, (await entry(held)).sealed.length]);
+ok(same((await opened(held)).whole('set.pdf').marks, withOne), 'opened again: all of them', (await opened(held)).whole('set.pdf').marks);
+held = await a.save('set.pdf');
+ok(a.told.length === 1 && !(await entry(held)).sealed.length && same((await opened(held)).whole('set.pdf').marks, withOne), 'saved again when it does: in the store, not in the PDF', (await entry(held)).sealed.length);
+reset();
+a = await opened(filed);
+a.store.change('private', one);
+await a.notes.lock();   // sealed in memory only, not on a sheet any more
+held = await noWrite(() => a.save('set.pdf'));
+await a.notes.ensureOpen();
+ok(same((await opened(held)).whole('set.pdf').marks, withOne), 'locked before the save: all of them too', (await opened(held)).whole('set.pdf').marks);
+reset();
+a = await opened(filed);
+a.store.change('private', one);
+let writes = 0;
+a.disk = () => (++writes > 1 ? { ok: false, error: new Error('no space') } : null);
+await noWrite(() => a.save('set.pdf').catch(() => {}));
+ok(a.asked.splice(0).length === 1 && same(a.whole('set.pdf').marks, withOne) && stored() === stored0, 'nor can the PDF be written again: that is said, and they are still open here', a.whole('set.pdf').marks);
+
+section('Two PDFs with one name in the store, both open');
+reset();
+const two = [await opened(filed), await opened(filed)];
+two[0].store.change('private', one);
+two[1].store.change('private', (tx) => tx.add(mk({ id: 'mc-other', sheet: 'f1:1', type: 'text', text: 'in the other', scope: 'private' })));
+for (const x of [two[0], two[1], two[0]]) await x.save('set.pdf');
+const both = mine((await opened(filed)).whole('set.pdf'));
+ok(same(both, ['0 one more', '0 private 0', '1 in the other', ...ALL.slice(1)].sort()) && JSON.parse(stored()).length === 2, 'each saved: neither takes out what the other put in', [both, JSON.parse(stored()).length]);
+
+section('Recovered after a crash');
+for (const [what, before] of [['never saved', null], ['saved before', async () => { await a.save('set.pdf'); }], ['locked before', async () => { await a.save('set.pdf'); a.store.change('draw', (tx) => tx.add(mk({ id: 'mc-two', sheet: 'f1:2', type: 'text', text: 'two more', scope: 'private' }))); await a.notes.lock(); }]]) {
+  kept2.clear();
+  a = app({ keys });
+  await a.open(['set.pdf', plain]);
+  a.store.change('private', one);
+  await before?.();
+  const st = JSON.parse(JSON.stringify(await a.notes.stateFor(a.files[0])));
+  await a.notes.ensureOpen();
+  const found = app({ keys });
+  await found.openFiles([new File([a.files[0].bytes], 'set.pdf', { type: 'application/pdf' })], { recovering: true });
+  await found.notes.restore(found.files[0], st);
+  await found.settled();
+  const want = what === 'locked before' ? ['0 one more', '2 two more'] : ['0 one more'];
+  ok(same(mine(found.whole('set.pdf')), want), what + ': all of them', mine(found.whole('set.pdf')));
+  const size = kept2.size;
+  ok(same(mine((await opened(await found.save('set.pdf'))).whole('set.pdf')), want) && kept2.size === Math.max(1, size), what + ', and saved: under the name they had', kept2.size);
+}
 delete window.ccPrivateNotesStore;
 
 console.log(`\n${pass} checks passed, ${fail} failed`);

@@ -233,14 +233,19 @@ export function noteFromData(d, sheet, scope) {
   m.replies = Array.isArray(d.replies) ? d.replies.map(cleanReply).filter(Boolean) : [];
   return m;
 }
-/** The file's notes stream (pdf-write.js NOTES_KEY) → { notes: [data], sealed: [blob] }. Anything unreadable reads as none. */
+/** What a file calls its private notes in a host's store (untrusted; notes-ui.js) → { uid: the name or null, copy, from: [older names] }. */
+export function cleanNotesName(v) {
+  const ok = (x) => typeof x === 'string' && /^[0-9a-f]{32}$/.test(x);
+  return { uid: ok(v?.uid) ? v.uid : null, copy: v?.copy === true, from: Array.isArray(v?.from) ? v.from.filter(ok).slice(0, 100) : [] };
+}
+/** The file's notes stream (pdf-write.js NOTES_KEY) → { notes: [data], sealed: [blob], uid, copy, from }. Anything unreadable reads as none. */
 function readNotesStream(lib, ldoc) {
   try {
     const st = ldoc.context.lookup(ldoc.catalog.get(lib.PDFName.of(NOTES_KEY)));
-    if (!st || !lib.decodePDFRawStream) return { notes: [], sealed: [], uid: null };
+    if (!st || !lib.decodePDFRawStream) return { notes: [], sealed: [], ...cleanNotesName() };
     const v = JSON.parse(new TextDecoder().decode(lib.decodePDFRawStream(st).decode()));
-    return { notes: Array.isArray(v?.notes) ? v.notes.slice(0, 5000) : [], sealed: Array.isArray(v?.sealed) ? v.sealed.slice(0, 200) : [], uid: /^[0-9a-f]{32}$/.test(v?.uid) ? v.uid : null };
-  } catch { return { notes: [], sealed: [], uid: null }; }
+    return { notes: Array.isArray(v?.notes) ? v.notes.slice(0, 5000) : [], sealed: Array.isArray(v?.sealed) ? v.sealed.slice(0, 200) : [], ...cleanNotesName(v) };
+  } catch { return { notes: [], sealed: [], ...cleanNotesName() }; }
 }
 
 /**
@@ -517,6 +522,7 @@ export async function openPdf(env, bytes, { fileId, name, onProgress, readText =
     }
     record.sealed = nb.sealed;
     record.notesUid = nb.uid;   // the host's file of sealed notes for this PDF (notes-ui.js)
+    record.notesCopy = nb.copy; record.notesFrom = nb.from;
   }
 
   // draw: pages with only editable annotations → annotations off; pages with both → a cleaned copy

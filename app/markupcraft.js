@@ -414,7 +414,7 @@ function init(root) {
     window.ccAboutFile = {
       name: () => shown()?.name || '',
       size: () => null,
-      bytes: async () => { commitEdit(); return new Blob([(await bake(shown(), await pdfLib(), { burn: true, keepNotes: true })).bytes], { type: 'application/pdf' }); },
+      bytes: async () => { commitEdit(); return new Blob([(await bake(shown(), await pdfLib(), { burn: true, keepNotes: true, hold: true })).bytes], { type: 'application/pdf' }); },
     };
   }
 
@@ -1151,7 +1151,7 @@ function init(root) {
     if (!pdf || !st || st.v !== 1) throw new Error(t('recover.bad'));
     const name = rec.meta?.name || 'recovered.pdf';   // i18n-ignore (fallback file name)
     const n0 = files.length;
-    await openFiles([new File([pdf], name, { type: 'application/pdf' })]);
+    await openFiles([new File([pdf], name, { type: 'application/pdf' })], { recovering: true });
     const f = files[n0];
     if (!f) throw new Error(t('recover.bad'));
     const key = (i) => f.pages[i]?.key;

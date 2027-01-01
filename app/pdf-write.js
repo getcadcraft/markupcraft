@@ -468,7 +468,7 @@ export function writeByPage(lib, doc, { records = null, notes = null } = {}) {
   const old = doc.catalog.get(N(NOTES_KEY));
   if (old !== undefined) { doc.catalog.delete(N(NOTES_KEY)); if (old instanceof lib.PDFRef) ctx.delete(old); }
   if (notes?.notes?.length || notes?.sealed?.length || notes?.uid) {
-    doc.catalog.set(N(NOTES_KEY), ctx.register(ctx.flateStream(new TextEncoder().encode(JSON.stringify({ v: 1, notes: notes.notes || [], sealed: notes.sealed || [], ...(notes.uid ? { uid: notes.uid } : {}) })))));
+    doc.catalog.set(N(NOTES_KEY), ctx.register(ctx.flateStream(new TextEncoder().encode(JSON.stringify({ v: 1, notes: notes.notes || [], sealed: notes.sealed || [], ...(notes.uid ? { uid: notes.uid, ...(notes.copy ? { copy: true } : {}), ...(notes.from?.length ? { from: notes.from } : {}) } : {}) })))));
   }
   if (records) info.set(N(PRIVATE_RECORDS_KEY), lib.PDFHexString.fromText(records)); else info.delete(N(PRIVATE_RECORDS_KEY));
 }

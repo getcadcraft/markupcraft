@@ -27,7 +27,7 @@ export function mountFiles(ctx) {
     return r.files;
   }
 
-  /** opts (Studio Live, live.js): ids = the host's file ids, in order; keepMarkups = the markups came with the session. */
+  /** opts (Studio Live, live.js): ids = the host's file ids, in order; keepMarkups = the markups came with the session. recovering = its notes come with the recovery copy (markupcraft.js recover). */
   async function openFiles(list, opts = {}) {
     list = await unbundle(list);   // 0.8 BIM-BUNDLE-OPEN: a project bundle opens as its layout sheets
     const pdfs = list.filter((f) => /\.pdf$/i.test(f.name) || f.type === 'application/pdf');
@@ -54,7 +54,7 @@ export function mountFiles(ctx) {
         files.push(rec);
         if (opts.keepMarkups) store.load([], {}, {}, rec.layers, rec.columns);
         else store.load(rec.markups, rec.calibrations, rec.sheetNames, rec.layers, rec.columns);
-        ST.notesUi?.adopt(rec);   // 0.9 NOTES.1: this person's sealed notes, when unlocked
+        if (!opts.recovering) ST.notesUi?.adopt(rec);   // 0.9 NOTES.1: this person's sealed notes, when unlocked
         ST.fieldUi?.loadFrom(rec);
         if (rec.shell && !ctx.shellData.calcs && !ctx.shellData.reasons && !ctx.shellData.docinfo) { ctx.shellData.calcs = rec.shell.calcs || null; ctx.shellData.reasons = rec.shell.reasons || null; ctx.shellData.docinfo = rec.shell.docinfo || null; ctx.shellData.issues = rec.shell.issues || null; ST.shellOpened = true; }
         fields += (await ST.formUi?.prepare(rec)) || 0;
@@ -126,20 +126,28 @@ export function mountFiles(ctx) {
     busy(t('save.loading'));
     await frame();
     try { lib = await pdfLib(); } catch (e) { busy(''); status(t('save.load_failed', { error: e.message })); return; }
-    const done = [];
+    const done = [], unfiled = [];
     for (const f of targets) {
       busy(t('save.saving', { file: f.name }));
       await frame();
       try {
-        const { bytes, report } = await bake(f, lib, { burn: true, keepNotes: true });
         const name = f.name.replace(/\.pdf$/i, '').replace(/ \(marked up\)$/i, '') + ' (marked up).pdf';   // i18n-ignore: the copy's file name suffix, matched when reopened
         let shown = name;
-        if (host.kind === 'desktop') {
-          // the desktop app: the first save asks where the marked-up copy goes; later saves write that copy in place
-          const r = f.saveTarget ? await host.save({ target: f.saveTarget, data: bytes, name, types: PDF_TYPES }) : await host.saveAs({ data: bytes, name, types: PDF_TYPES });
-          if (!r.ok) { if (!r.cancelled) await ask(t('save.failed', { file: f.name }), String(r.error?.message || r.error || ''), [['cancel', t('dlg.ok'), 'btn-plot']]); continue; }
-          f.saveTarget = r.target; shown = r.name || name;
-        } else download(bytes, name, 'application/pdf');
+        const write = async (how) => {
+          const out = await bake(f, lib, { burn: true, keepNotes: true, ...how });
+          if (host.kind === 'desktop') {
+            // the desktop app: the first save asks where the marked-up copy goes; later saves write that copy in place
+            const r = f.saveTarget ? await host.save({ target: f.saveTarget, data: out.bytes, name, types: PDF_TYPES }) : await host.saveAs({ data: out.bytes, name, types: PDF_TYPES });
+            if (!r.ok) { if (!r.cancelled) await ask(t('save.failed', { file: f.name }), String(r.error?.message || r.error || ''), [['cancel', t('dlg.ok'), 'btn-plot']]); return null; }
+            f.saveTarget = r.target; shown = r.name || name;
+          } else download(out.bytes, name, 'application/pdf');
+          return out;
+        };
+        let out = await write();
+        if (out?.pack && !await ST.notesUi.fileNotes(f, out.pack)) out = await write({ inPdf: true });   // the host's store did not take the private notes: this PDF keeps them itself, sealed
+        if (!out) continue;
+        if (out.pack?.unfiled) unfiled.push(shown);
+        const { bytes, report } = out;
         for (const k of [...store.dirtySheets]) if (k.startsWith(f.id + ':')) store.dirtySheets.delete(k);
         done.push(t('save.file', { file: shown, markups: t('save.markups', { n: report.written }), size: fmtBytes(bytes.length) }) + (report.missing ? t('save.missing', { n: report.missing }) : '') + (report.flattened ? t('save.flattened', { n: report.flattened }) : '') + (report.ocr ? t('save.ocr', { n: report.ocr }) : '') + (report.formFilled ? t('save.form', { n: report.formFilled }) : '') + (report.formFailed?.length ? t('save.form_failed', { list: report.formFailed.slice(0, 5).join(', ') }) : ''));
       } catch (e) {
@@ -155,6 +163,7 @@ export function mountFiles(ctx) {
       if (hf) host.recentPicture(hf, [ui.base, ui.over]);
     }
     if (done.length) status(t('save.done', { list: done.join('; ') }) + (ST.notesUi?.takeFiled() ? ' ' + t('pnotes.filed') : ''));
+    if (unfiled.length) await ask(t('pnotes.unfiled.title'), t('pnotes.unfiled', { list: unfiled.join(', ') }), [['cancel', t('dlg.ok'), 'btn-plot']]);
     syncAutosave();
     refreshToolbar();
     ST.wsSoon?.();   // 2026-12-09: the layout's title bar redraws now, so its " *" clears when the save is done (the tab title follows by its own poll)
@@ -167,9 +176,9 @@ export function mountFiles(ctx) {
    * operations leave it off, so they stay markups while the file is open. `keepNotes`: only this person's own working copy (Save, page
    * operations) keeps notes and sealed private notes (0.9 NOTES.1); print, flattened copies, extracts and clean copies have none.
    * `back` (page operations): the copy is read back in place of the file, so its markups keep the ids they have here; every other copy
-   * has the ids the file came with (model.js idsInFile). `hold`: see notes-ui.js packFor, whose `stored` comes back too.
+   * has the ids the file came with (model.js idsInFile). `hold`, `inPdf`: see notes-ui.js packFor, whose answer comes back as `pack`, its `stored` also by itself.
    */
-  async function bake(f, lib, { flatten = null, rot = null, remap = null, burn = false, keepNotes = false, hold = false, back = false } = {}) {
+  async function bake(f, lib, { flatten = null, rot = null, remap = null, burn = false, keepNotes = false, hold = false, inPdf = false, back = false } = {}) {
     if (burn && flatten !== 'all') {
       const marked = f.pages.flatMap((pg) => store.onSheet(pg.key)).filter((m) => m.flat && !m.locked && m.type !== 'foreign').map((m) => m.id);
       if (marked.length) flatten = new Set([...(flatten || []), ...marked]);
@@ -183,11 +192,11 @@ export function mountFiles(ctx) {
     const renamed = f.pages.some((pg) => store.sheetNames.get(pg.key)?.number);
     const labels = renamed ? f.pages.map((pg) => store.sheetNames.get(pg.key)?.number || pg.label || String(pg.index + 1)) : null;
     const linkPage = (link, m) => { const s = linkTarget(link, sheetList()); if (!s || s.file !== f) return null; return m?.linkView?.box ? { index: s.page.index, box: m.linkView.box } : s.page.index; };
-    const notes = keepNotes && ST.notesUi ? await ST.notesUi.packFor(f, remap, { hold, ids }) : null;
+    const notes = keepNotes && ST.notesUi ? await ST.notesUi.packFor(f, remap, { hold, inPdf, ids }) : null;
     const out = await writeMarkedUp(lib, src, { pages, removeRefs: f.removeRefs, labels, flatten, layers: ctx.layerList(), linkPage, columns: store.columns, bookmarks: f.bookmarksEdited ? f.bookmarks : null, records: ST.fieldUi?.packFor(f, remap) ?? null, shell: ctx.shellPack(),
       ocr: [...(f.ocr || [])].filter(([, o]) => o.pdf).map(([index, o]) => ({ index, pdf: o.pdf, matrix: o.matrix })),
       notes, ids });
-    return { ...await fillFormInto(lib, f, out, flatten === 'all'), stored: notes?.stored };
+    return { ...await fillFormInto(lib, f, out, flatten === 'all'), stored: notes?.stored, pack: notes };
   }
   /** The values typed into the file's form (form-ui.js) written into its fields; `flat` (print, the flattened copy) draws the form into the pages. */
   async function fillFormInto(lib, f, out, flat) {

@@ -2731,6 +2731,8 @@
   "pnotes.list.empty": "No notes yet.",
   "pnotes.send.note.project": "Printing and flattened copies never include notes. Your saved PDF keeps plain notes, for anyone who opens it in this app. Private notes are not in the PDF at all: they are encrypted in the project's Documentation folder, under Private notes. A clean copy has no notes.",
   "pnotes.filed": "Private notes are encrypted in the project's Documentation folder. Save the project to keep them.",
+  "pnotes.unfiled.title": "Private notes were not put in the project",
+  "pnotes.unfiled": "Saved, but the project could not keep the private notes of {list}. They are encrypted in the saved PDF instead, and nothing is lost. The next save tries the project again.",
   "issues.title": "Issues and revisions",
   "issues.intro": "Record each set of sheets you give out, see what changed since, and keep site instructions, shop drawings and linked models against the issue they belong to. The history is kept in this file.",
   "issues.btn.issue": "Record an issue",

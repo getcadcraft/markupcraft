@@ -110,9 +110,9 @@ export function mountPages(ctx) {
     await frame();
     try {
       const lib = await pdfLib();
-      const { bytes: baked } = await bake(f, lib, { rot, remap, keepNotes: true, back: true });
+      const { bytes: baked, stored } = await bake(f, lib, { rot, remap, keepNotes: true, hold: true, back: true });
       const out = await run(lib, baked);
-      await replaceFile(f, out, show, kind === 'page-insert-pdf' ? remap : null);
+      await replaceFile(f, out, show, kind === 'page-insert-pdf' ? remap : null, stored);
       status((typeof done === 'function' ? done() : done) + ' ' + t('pages.no_undo'));
     } catch (e) {
       busy('');
@@ -213,12 +213,12 @@ export function mountPages(ctx) {
     }
   }
 
-  /** Put a changed copy of a file in place of the file: read it back, its sheets marked unsaved, and show page `show`. `remap`: where its pages went, when pages of another PDF came in. `stored`: its private notes for the host's store, when that was not written (notes-ui.js packFor, `hold`). */
+  /** Put a changed copy of a file in place of the file: read it back, its sheets marked unsaved, and show page `show`. `remap`: where its pages went, when pages of another PDF came in. `stored`: its private notes for the host's store, which is written when the file is saved (notes-ui.js packFor, `hold`). */
   async function replaceFile(f, bytes, show = 0, remap = null, stored = null) {
     ctx.stopCompare();
     const rec = await openPdf(pageEnv(), bytes, { fileId: f.id, name: f.name });
     if (remap) freshIds(f, rec, remap);
-    if (stored) rec.storeBlobs = [...stored];
+    if (stored) Object.assign(rec, { storeBlobs: [...stored], storeKnown: f.storeKnown });
     const at = files.indexOf(f);
     for (const k of [...store.dirtySheets]) if (k.startsWith(f.id + ':')) store.dirtySheets.delete(k);
     for (const k of [...viewStates.keys()]) if (k.startsWith(f.id + ':')) viewStates.delete(k);
