@@ -11,7 +11,7 @@
  *   selfCrosses(pts)                   does an outline cross itself?
  *   holeProblem(outer, holes, hole)    → null, or the language key of why the cut-out cannot go in:
  *                                      hole.err.points | hole.err.cross | hole.err.outside | hole.err.overlap
- *   cleanHoles(v)                      untrusted data → [[[x, y], …], …] (≤ 200 holes of 3–10 000 finite points)
+ *   cleanHoles(v)                      untrusted data → [[[x, y], …], …] (every hole of 3 or more finite points)
  */
 
 export function ringArea(pts) {
@@ -59,8 +59,10 @@ export function holeProblem(outer, holes, hole) {
   for (const h of holes) if (crosses(h, hole) || hole.some((p) => inRing(p, h)) || h.some((p) => inRing(p, hole))) return 'hole.err.overlap';
   return null;
 }
+// No limit on how many, or on their corners: one left out would make the area larger without a word. Nothing here takes more than one
+// pass over them, and the list was already read whole.
 export function cleanHoles(v) {
   if (!Array.isArray(v)) return [];
-  const ok = (h) => Array.isArray(h) && h.length >= 3 && h.length <= 10000 && h.every((p) => Array.isArray(p) && p.length >= 2 && Number.isFinite(+p[0]) && Number.isFinite(+p[1]) && Math.abs(p[0]) < 1e7 && Math.abs(p[1]) < 1e7);
-  return v.filter(ok).slice(0, 200).map((h) => h.map((p) => [+p[0], +p[1]]));
+  const ok = (h) => Array.isArray(h) && h.length >= 3 && h.every((p) => Array.isArray(p) && p.length >= 2 && Number.isFinite(+p[0]) && Number.isFinite(+p[1]) && Math.abs(p[0]) < 1e7 && Math.abs(p[1]) < 1e7);
+  return v.filter(ok).map((h) => h.map((p) => [+p[0], +p[1]]));
 }

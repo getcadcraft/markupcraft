@@ -3,7 +3,8 @@
 /**
  * A cut-out whose outline is refused (it crosses the area's edge or itself, lies outside, overlaps another cut-out, or has
  * too few corners) can be drawn again at once: the next outline is a cut-out of the same area, not a new Area. Esc, another
- * tool, another sheet, and the area's own end (Delete, Undo) end it, and no outline is dropped without a word.
+ * tool, another sheet, and the area's own end (Delete, Undo) end it, and no outline is dropped without a word. Backspace takes
+ * back corners; neither it nor the Delete key deletes the area the cut-out is for.
  * No browser here: the app's own drawing, pointer, tool, keyboard and undo modules run on a stand-in page with its real
  * markup store, which sends the events in a browser's order.
  * Run: node bin/test-markupcraft-cutout-stays.mjs
@@ -82,6 +83,8 @@ async function cutting(holes = []) {
     ST, store, said, key, clicks, press, over, setTool: mc.setTool,
     room: store.change('add', (tx) => tx.add(makeMarkup({ sheet: 'f1:0', type: 'area', author: 'T', pts: ROOM, holes }))).id,
     cut: (id) => mc.startCutout(store.get(id)),
+    /** Delete in the toolbar or in Properties. */
+    deleteButton: () => mc.deleteSelection(), selectAll: () => key('a', { ctrlKey: true }),
     /** Click the corners and press Enter. */
     outline: (pts) => { clicks(pts); key('Enter'); },
     /** Scroll mode: the page in the middle becomes the open sheet, which drops the selection (nav-ui.js, onActivate). */
@@ -184,8 +187,8 @@ for (const [what, before] of [['after a refusal', (a) => a.outline(OVER_THE_EDGE
 
   const d = await cutting();
   d.outline(OVER_THE_EDGE);
-  d.key('Delete');
-  ok(!d.store.get(d.room) && d.last() === t('delete.done', { n: 1 }), 'Delete takes the selected area away', d.last());
+  d.deleteButton();
+  ok(!d.store.get(d.room) && d.last() === t('delete.done', { n: 1 }), 'Delete in the toolbar takes the selected area away', d.last());
   plainArea(d, 'after that Delete');
 
   const g = await cutting();   // deleted by something else (an assistant's command) while the outline is being drawn
@@ -196,8 +199,39 @@ for (const [what, before] of [['after a refusal', (a) => a.outline(OVER_THE_EDGE
 
   const e = await cutting();
   e.outline(OVER_THE_EDGE);
-  e.key('Delete'); e.key('Escape');
+  e.deleteButton(); e.key('Escape');
   ok(e.ST.tool === 'select', 'Delete, then Esc: back to Select, with nothing left to cancel', e.ST.tool);
+}
+
+// ---- Backspace and the Delete key: corners can be taken back, the area stays ----
+for (const k of ['Backspace', 'Delete']) {
+  for (const [what, before] of [['before the first corner', () => {}], ['after a refusal', (a) => a.outline(OVER_THE_EDGE)], ['once every corner is taken back', (a) => { a.clicks(GOOD.slice(0, 2)); a.key('Backspace'); a.key('Backspace'); }]]) {
+    const a = await cutting([TAKEN]);
+    before(a);
+    const room = structuredClone(a.store.get(a.room)), steps = a.store.undoStack.length;
+    ok(a.ST.pending === null && a.key(k).defaultPrevented, k + ' ' + what + ': no corner is left, and the key goes no further');
+    a.key(k);
+    ok(same(a.store.get(a.room), room) && a.store.undoStack.length === steps && same([...a.ST.sel], [a.room]), k + ' ' + what + ': the area stays as it is, and selected', a.last());
+    ok(a.last() === t('hole.hint'), k + ' ' + what + ': the status line says how to go on, and how to stop', a.last());
+    a.outline(GOOD);
+    ok(same(a.holes(), [TAKEN, GOOD]) && a.others().length === 0, k + ' ' + what + ': the next outline is the cut-out', { holes: a.holes(), others: a.others().length });
+  }
+  const half = await cutting();
+  half.clicks(GOOD.slice(0, 2));
+  half.key(k);
+  ok(half.ST.pending?.pts.length === (k === 'Delete' ? 3 : 2) && !!half.store.get(half.room), k + ' with two corners placed: ' + (k === 'Delete' ? 'both stay' : 'the last one is taken back') + ', and the area stays', half.ST.pending);
+
+  // with no cut-out being drawn the keys delete the selection, as ever
+  const off = await cutting();
+  off.key('Escape'); off.key(k);
+  ok(!off.store.get(off.room) && off.last() === t('delete.done', { n: 1 }), k + ' after Esc deletes the selected area', off.last());
+  const done = await cutting();
+  done.outline(GOOD); done.key(k);
+  ok(!done.store.get(done.room) && done.last() === t('delete.done', { n: 1 }), k + ' once the cut-out is added deletes the selected area', done.last());
+  const other = await cutting();
+  other.store.change('add', (tx) => tx.add(makeMarkup({ sheet: 'f1:0', type: 'line', author: 'T', pts: AWAY.slice(0, 2) })));
+  other.selectAll(); other.key(k);
+  ok(other.store.all().length === 0 && other.last() === t('delete.done', { n: 2 }), k + ' after Select all deletes what was selected', other.last());
 }
 
 // ---- Scroll mode: another page of the column becomes the open sheet without a command ----

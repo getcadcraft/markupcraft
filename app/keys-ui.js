@@ -71,6 +71,7 @@ export function mountKeys(ctx) {
       view.invalidate();
       return;
     }
+    if ((k === 'Delete' || k === 'Backspace') && ST.sel.size === 1 && ST.sel.has(ST.cutFor) && store.get(ST.cutFor)) { e.preventDefault(); status(t('hole.hint')); return; }   // a cut-out is being drawn: the key is meant for a corner, never for the area it is for
     if (k === 'Delete' || k === 'Backspace') { if (ST.sel.size) { e.preventDefault(); deleteSelection(); } return; }
     if (k === 'PageDown') { e.preventDefault(); act('next'); return; }
     if (k === 'PageUp') { e.preventDefault(); act('prev'); return; }
