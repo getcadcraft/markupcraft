@@ -28,6 +28,7 @@ import { imageInfo } from './imagestamp.js';
 import { winAnsiHex } from './font.js';
 import { baseFont, fontKey, daName, cleanFace } from './font-faces.js';
 import { measureArea, measureAreaAny, typedValue } from './units.js';
+import { pageScale, dropPageScale } from './page-scale.js';
 import { TYPES, statusText } from './model.js';
 import { arcThrough } from './arcs.js';
 import { writeOutline } from './bookmarks.js';
@@ -128,6 +129,7 @@ export function appearanceContent(list) {
 const STANDARD_STAMP_NAMES = { approved: 'Approved', rejected: 'NotApproved', void: 'Void', reviewed: 'Reviewed' };
 const camel = (s) => String(s).replace(/[^A-Za-z0-9 ]+/g, ' ').trim().split(/\s+/).map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('') || 'Stamp';
 
+const sameCal = (a, b) => !!a && a.mmPerPt === b.mmPerPt && a.unit === b.unit && a.label === b.label;
 /** /Measure dictionary values for a calibration (plain data; the writer turns it into PDF objects). */
 export function measureSpec(cal) {
   if (!cal) return null;
@@ -156,7 +158,8 @@ export function privateData(m, rect, line1) {
 
 /**
  * Write a marked-up copy.
- *   pages: [{ index, markups: [...], cal: calibration|null, badge }]
+ *   pages: [{ index, markups: [...], cal: calibration|null, badge }]; calCleared: the sheet has no scale; calRemoved: it had one when
+ *     the file was opened
  *   removeRefs: Set of pdf.js annotation ids ("12R") read as editable markups — dropped and rewritten
  *   layers: [{ name, hidden, locked }] — markup layers (0.4 K3) become optional content groups (OCGs) that other viewers
  *     list and switch: each annotation names its layer's group (/OC), hidden layers start off; the list is also kept in
@@ -395,14 +398,17 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
     }
     page.node.set(N('Annots'), ctx.obj(keep));
 
-    // the sheet's calibration: a measure viewport other tools read, plus our exact copy
-    if (pg.cal) {
+    // the sheet's calibration: a measure viewport other tools read, plus our exact copy. One that another program stored
+    // and nobody changed stays as that program wrote it.
+    if (pg.cal && !page.node.has(N(PRIVATE_CAL_KEY)) && sameCal(pageScale(lib, page).cal, pg.cal)) { /* nothing to write */ }
+    else if (pg.cal) {
       const spec = measureSpec(pg.cal);
       const box = page.getMediaBox();
       page.node.set(N('VP'), ctx.obj([ctx.obj({ Type: 'Viewport', BBox: [box.x, box.y, box.x + box.width, box.y + box.height], Name: PDFString.of('MarkupCraft'), Measure: measureObj(spec) })]));
       page.node.set(N(PRIVATE_CAL_KEY), txt(JSON.stringify(pg.cal)));
     } else if (pg.calCleared) {
       page.node.delete(N(PRIVATE_CAL_KEY));
+      if (pg.calRemoved) dropPageScale(lib, page);   // or it would come back with the file, here and in other programs
     }
     // a sheet number and title typed by hand
     if (pg.sheetName) page.node.set(N(PRIVATE_SHEET_KEY), txt(JSON.stringify(pg.sheetName)));

@@ -38,7 +38,7 @@ export function mountFiles(ctx) {
     await frame();
     try { await loadLibs(); } catch (e) { busy(''); status(t('open.load_failed', { error: e.message })); return; }
     const errors = [];
-    let opened = 0, read = 0, fields = 0, firstNew = ST.sheets.length;
+    let opened = 0, read = 0, fields = 0, partScales = 0, firstNew = ST.sheets.length;
     for (const f of pdfs) {
       busy(t('open.opening', { file: f.name }));
       await frame();
@@ -59,6 +59,7 @@ export function mountFiles(ctx) {
         if (rec.shell && !ctx.shellData.calcs && !ctx.shellData.reasons && !ctx.shellData.docinfo) { ctx.shellData.calcs = rec.shell.calcs || null; ctx.shellData.reasons = rec.shell.reasons || null; ctx.shellData.docinfo = rec.shell.docinfo || null; ctx.shellData.issues = rec.shell.issues || null; ST.shellOpened = true; }
         fields += (await ST.formUi?.prepare(rec)) || 0;
         read += rec.markups.length;
+        if (!opts.keepMarkups) partScales += rec.partScales || 0;
         opened++;
         for (const n of rec.notes) errors.push(t('open.note', { file: f.name, note: n }));
       } catch (e) {
@@ -75,6 +76,7 @@ export function mountFiles(ctx) {
     if (opened) parts.push(t('open.done', { n: opened, sheets: t('open.done.sheets', { n: ST.sheets.length }) }));
     if (read) parts.push(t(opened === 1 ? 'open.read.one_file' : 'open.read', { n: read }));
     if (fields) parts.push(t('form.found', { n: fields }));
+    if (partScales) parts.push(t('open.part_scale', { n: partScales }));
     if (skipped) parts.push(t('open.skipped', { n: skipped }));
     status(parts.join(' '));
     if (errors.length) await ask(t('open.failed.title'), errors.join('\n'), [['cancel', t('dlg.ok'), 'btn-plot']]);
@@ -178,7 +180,7 @@ export function mountFiles(ctx) {
     const src = await ctx.baseUi.bytesFor(f);   // the working copy when the page's own content was edited (0.6 DF.14)
     const pages = f.pages.map((pg) => ({ index: pg.index,
       markups: store.onSheet(pg.key).map((m) => (rot?.has(pg.index) && !m.locked ? { ...m, ...turnWithPage(m, rot.get(pg.index), pg.view) } : m)),
-      cal: store.calibrations.get(pg.key) || null, calCleared: !store.calibrations.get(pg.key), badge: badgeFor(pg.key), sheetName: store.sheetNames.get(pg.key) || null, legendOf }));
+      cal: store.calibrations.get(pg.key) || null, calCleared: !store.calibrations.get(pg.key), calRemoved: !store.calibrations.get(pg.key) && !!f.calibrations?.[pg.key], badge: badgeFor(pg.key), sheetName: store.sheetNames.get(pg.key) || null, legendOf }));
     // sheet numbers typed by hand become the file's page labels (other pages keep theirs)
     const renamed = f.pages.some((pg) => store.sheetNames.get(pg.key)?.number);
     const labels = renamed ? f.pages.map((pg) => store.sheetNames.get(pg.key)?.number || pg.label || String(pg.index + 1)) : null;
