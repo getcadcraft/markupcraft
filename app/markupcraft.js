@@ -844,7 +844,7 @@ function init(root) {
     find('[data-act="compare-stop"]').hidden = false;
     ui.cmpStatus.textContent = t('compare.on', { old: so.page.title, new: curSheet().page.title });
   }
-  const { segCache, segsOf, renderSetSelects, compareSets, cloudSet, cloudChanges, applyCompare, stopCompare, startAlign, alignClick, changesBetween } = mountCompare({
+  const { segCache, segsOf, renderSetSelects, compareSets, cloudSet, cloudChanges, applyCompare, stopCompare, startAlign, alignClick, changesBetween, changesChosen } = mountCompare({
     $, findAll, find, ui, store, view, files, cmp, sheetByKey, styleFor, status, askAuthor, nameAfterFirst, getAuthor: () => ST.author, sheetFacts, applyStrip, updateCursor, newMarkup, cancelOps, startCompare, refreshAll,
     get libs() { return ST.libs; },
     get sheets() { return ST.sheets; },
@@ -1025,7 +1025,7 @@ function init(root) {
     refresh: refreshAll, exportCsv: exportListCsv, exportBcf, picture: markupPicture,
     regionLink, regionNow, changes: changesBetween, exportRedline });
   const actions = installActions({ root, store, find, findAll, status, sheets: () => ST.sheets, sheetByKey, curSheet, jumpTo, getAuthor: () => ST.author, askAuthor, dl, files: () => files,
-    refresh: refreshAll, regionLink, checkAll: checkAllTasks, autoClose: { get: autoCloseOn, set: setAutoClose, project: setName }, changes: changesBetween, exportRedline, exportSidecar, openSidecar, applyAnswers: applyRedlineAnswers, selection: () => [...ST.sel], boundsOf: (m) => boundsOf(m, envOf(m)), sheetOrder });
+    refresh: refreshAll, regionLink, checkAll: checkAllTasks, autoClose: { get: autoCloseOn, set: setAutoClose, project: setName }, changes: changesChosen, exportRedline, exportSidecar, openSidecar, applyAnswers: applyRedlineAnswers, selection: () => [...ST.sel], boundsOf: (m) => boundsOf(m, envOf(m)), sheetOrder });
 
   // ---- the shell's seven modules (0.8 round 3, markup_PART_3; docs/apps/shell-modules.md § Mounting) ----
   // Calc sheets and design reasons live in the PDF's Info entry /MarkupCraftShell; a change marks the open file as unsaved.

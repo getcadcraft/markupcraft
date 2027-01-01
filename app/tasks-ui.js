@@ -253,11 +253,15 @@ export function installActions(api) {
   }
 
   // ---- Changes (EG.65): the plain list ----
+  let changesRun = 0;
   async function runChanges() {
-    const box = ui.chBox;
-    box.hidden = false; ui.chText.textContent = t('changes.busy');
-    try { lastChanges = await api.changes({}); ui.chText.textContent = lastChanges.text; }
-    catch (e) { lastChanges = null; ui.chText.textContent = e.message || String(e); }
+    const box = ui.chBox, run = ++changesRun;
+    box.hidden = false; lastChanges = null; ui.chText.textContent = t('changes.busy');
+    let res = null, text;
+    try { res = await api.changes(); text = res.text = t('changes.files', { old: res.old, new: res.new }) + '\n' + res.text; }   // which two files it is about, also when copied
+    catch (e) { text = e.message || String(e); }
+    if (run !== changesRun) return;   // pressed again meanwhile, perhaps for two other files
+    lastChanges = res; ui.chText.textContent = text;
   }
 
   // ---- wiring ----
