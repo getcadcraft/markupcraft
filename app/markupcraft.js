@@ -1150,9 +1150,9 @@ function init(root) {
     const pdf = chunks ? recoverExtras(rec).get('x:pdf') : rec.data?.pdf;
     if (!pdf || !st || st.v !== 1) throw new Error(t('recover.bad'));
     const name = rec.meta?.name || 'recovered.pdf';   // i18n-ignore (fallback file name)
-    const n0 = files.length;
-    await openFiles([new File([pdf], name, { type: 'application/pdf' })]);
-    const f = files[n0];
+    const id = 'f' + (++ST.fileSeq);   // its own: another file, or a second recovered one, can be opening at the same time
+    await openFiles([new File([pdf], name, { type: 'application/pdf' })], { ids: [id] });
+    const f = files.find((x) => x.id === id);
     if (!f) throw new Error(t('recover.bad'));
     const key = (i) => f.pages[i]?.key;
     if (!st.pageScales) f.calibrations = {};   // kept by a version that did not read other programs' scales (page-scale.js): nobody removed one
@@ -1160,16 +1160,24 @@ function init(root) {
     store.load(st.markups.filter((m) => key(m.sheet)).map((m) => ({ ...m, sheet: key(m.sheet) })),
       Object.fromEntries(Object.entries(st.calibrations || {}).filter(([i]) => key(+i)).map(([i, c]) => [key(+i), c])),
       Object.fromEntries(Object.entries(st.sheetNames || {}).filter(([i]) => key(+i)).map(([i, nm]) => [key(+i), nm])), st.layers || [], st.columns || []);
-    for (const pg of f.pages) store.dirtySheets.add(pg.key);
-    await ST.notesUi.restore(f, st);   // 0.9 NOTES.1
-    baseUi.restore(f, st.base);   // page-content edits (0.6 DF.14)
-    ST.fieldUi?.restore(f, st.records);   // field records (0.7 LC.7)
-    ST.formUi?.restore(f, st.form);   // values typed into the form (0.8)
-    if (Array.isArray(st.bookmarks)) { f.bookmarks = cleanBookmarks(st.bookmarks); f.bookmarksEdited = true; }
-    if (Array.isArray(st.ocr) && st.ocr.length) f.ocr = cleanOcrState(st.ocr, f.pages.length);   // text read from scans (0.7.1 71.10): no second read
+    const unsaved = () => { for (const pg of f.pages) store.dirtySheets.add(pg.key); };
+    let failed = null;
+    const put = async (part) => { try { await part(); } catch (e) { failed ||= e; } };   // a part that cannot be put back does not keep the others out
+    unsaved();   // now: closing the file while its private notes are being opened asks
+    // All of it goes in before anything else can happen, a Save above all. Only opening the private notes takes time; until then they are in the file sealed, as they came.
+    const notes = put(() => ST.notesUi.restore(f, st));   // 0.9 NOTES.1
+    put(() => baseUi.restore(f, st.base));   // page-content edits (0.6 DF.14)
+    put(() => ST.fieldUi?.restore(f, st.records));   // field records (0.7 LC.7)
+    put(() => ST.formUi?.restore(f, st.form));   // values typed into the form (0.8)
+    put(() => { if (Array.isArray(st.bookmarks)) { f.bookmarks = cleanBookmarks(st.bookmarks); f.bookmarksEdited = true; } });
+    put(() => { if (Array.isArray(st.ocr) && st.ocr.length) f.ocr = cleanOcrState(st.ocr, f.pages.length); });   // text read from scans (0.7.1 71.10): no second read
+    await notes;
+    unsaved();   // once more: a Save made meanwhile can have missed the private notes, and has cleared the marks made before it
+    syncAutosave();
+    if (!files.includes(f)) return false;   // closed, or its pages changed, before its private notes were open: the recovery copy stays
     rebuildSheets();
     await goTo(ST.sheets.findIndex((s) => s.file === f));
-    syncAutosave();
+    if (failed) { const said = t('recover.part', { file: name, reason: failed.message || String(failed) }); status(said); throw new Error(said); }   // the list shows it and keeps the copy
     status(t('recover.done', { file: name, n: st.markups.length }));
   }
 
