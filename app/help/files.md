@@ -11,7 +11,7 @@ keywords: pdf, open, save, export, download, csv, bcf, bcfzip, json, tool chest,
 | File | How | What happens |
 |---|---|---|
 | PDF (`.pdf`) | {{ui:Open}}, {{key:Mod+O}}, or drop on the sheet area. Several at once is fine. | Every page becomes a sheet. Markups already in the file are read back (below). |
-| Project bundle (`.ccbundle`) | {{ui:Open}}, or drop on the sheet area | The PDF sheets in it open. |
+| Project bundle (`.ccbundle`) | Drop on the sheet area, or {{ui:Open}} in the browser | The PDF sheets in it open. |
 | Picture (`.png`, `.jpg`, `.svg`) | Drop on an open sheet | It lands on the sheet as a markup. See [Stamps and sticky notes](topic:stamps-and-notes#insert-a-picture-from-a-file). |
 | BCF (`.bcfzip`, `.bcf`) | {{ui:Markups}} tab, then {{ui:Import BCF}} | Issues come in as replies, statuses and notes. See [The markups list](topic:markups-list-and-export#import-bcf). |
 | Tool chest (`.json`) | {{ui:Tools}} tab, then {{ui:Import}} | Tools are added to your chest. See [The tool chest](topic:tool-chest). |

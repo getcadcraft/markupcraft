@@ -90,8 +90,10 @@ const CORRECTED = [
   ['calibrate-and-measure', 'measures before the scale is set', noScale, /switches to \{\{ui:Calibrate|Calibrate this sheet first/i],
   ['troubleshooting', 'measures before the scale is set', noScale, /switched to \{\{ui:Calibrate|Calibrate this sheet first/i, 'calibrate-and-measure'],
   ['markup-types', 'measures before the scale is set', noScale, /\(needs a scale\)/i],
+  ['open-a-plan-set', 'measures before the scale is set', noScale, /To measure, calibrate/i, 'calibrate-and-measure'],
   ['files', 'runs on the desktop and saves in place there', /host\.kind === 'desktop'/.test(read('files-ui.js')), /no desktop builds|^Saving is always/im],
   ['files', 'opens the sheets of a project bundle', read('files-ui.js').includes('list = await unbundle(list)') && code.ui.includes('.ccbundle'), /^Anything else is refused/im],
+  ['troubleshooting', 'takes more than PDFs', /insertPicture\(f, /.test(read('keys-ui.js')) && code.ui.includes('.ccbundle'), /only PDFs open/i, 'files'],
   ['files', 'takes a picture dropped on a sheet', /insertPicture\(f, /.test(read('keys-ui.js')), /^Anything else is refused/im, 'stamps-and-notes'],
   ['files', 'reads BCF', code.ui.includes('data-bcf-file'), /^Anything else is refused/im, 'markups-list-and-export'],
   ['files', 'shares a live session', live, /no upload anywhere/i, 'work-live'],
@@ -117,12 +119,12 @@ for (const [slug, md] of Object.entries(ALL)) {
   }
 }
 
-// labels: the words the app or the window around it shows (getting-started.md also names the lab build's first-start card)
+// labels: the words the app or the window around it shows ("Choose your layout" is on the lab build's first-start card, which this repository does not have)
 const words = new Set();
 for (const f of [path.join(APP, 'lang/en.json'), path.join(REPO, 'public_html/assets/lang/shell/en.json')]) {
   for (const v of Object.values(JSON.parse(fs.readFileSync(f, 'utf8')))) for (const w of typeof v === 'string' ? [v] : Object.values(v)) words.add(w);
 }
-for (const [slug, md] of Object.entries(ALL)) if (slug !== 'getting-started') for (const [, label] of md.matchAll(/\{\{ui:([^}]+)\}\}/g)) ok(words.has(label), `${slug}.md names a label the app shows`, label);
+for (const [slug, md] of Object.entries(ALL)) for (const [, label] of md.matchAll(/\{\{ui:([^}]+)\}\}/g)) if (label !== 'Choose your layout') ok(words.has(label), `${slug}.md names a label the app shows`, label);
 
 console.log(`${fail ? 'FAILED' : 'ok'}: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

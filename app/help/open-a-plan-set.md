@@ -28,7 +28,7 @@ To sketch or take notes without a drawing, make blank pages instead of opening a
 
 Result: a new PDF named "Untitled-1.pdf" (then "Untitled-2.pdf", and so on) opens like any other file, made here on this computer. Every tool works on it, and {{ui:Save}} downloads "Untitled-1 (marked up).pdf". MarkupCraft remembers your choices for next time.
 
-The pages have no scale: the status bar says "Not calibrated". The grid is not a scale. To measure, calibrate the sheet or pick a scale first; see [Calibrate and measure](topic:calibrate-and-measure).
+The pages have no scale: the status bar says "Not calibrated". The grid is not a scale. To measure real sizes, calibrate the sheet or pick a scale first; see [Calibrate and measure](topic:calibrate-and-measure).
 
 To add a page to a blank set, open one of its sheets and choose {{ui:Add a blank page}} under the {{ui:Sheets}} list. The new page has the same paper and grid and goes at the end. Like every page change, it cannot be undone; see [Print, and change the pages](topic:pages-and-printing).
 

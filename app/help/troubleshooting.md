@@ -11,7 +11,7 @@ Most problems are explained in the status bar at the bottom of the screen. Read 
 ## Opening files
 
 **"MarkupCraft opens PDF files. "x" is not a PDF."**
-You picked or dropped something else. Only PDFs open. Export drawings from your CAD program as PDF first.
+You picked or dropped something MarkupCraft does not open. Export drawings from your CAD program as PDF first. A picture needs an open sheet to land on. Everything it takes is listed in [Files MarkupCraft opens and saves](topic:files).
 
 **'"name" needs a password to open. Open an unprotected copy.'**
 The PDF is password-protected. Ask the sender for an unprotected copy, or open it in a PDF program where you know the password and save a copy without the password.
