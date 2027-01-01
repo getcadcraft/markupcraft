@@ -1,0 +1,4 @@
+# Second reader for the BCF files MarkupCraft writes: bcf_check.py validates them against the BCF 2.1 XML schemas for
+# bin/test-markupcraft.mjs and bin/test-markupcraft-bcf-identity.mjs; optional: the tests skip that check without it.
+# Test only, never shipped (lxml: BSD-3-Clause). npm test (devshell/test.mjs) builds tools/markupcraft-test/venv from this file.
+lxml==6.1.3

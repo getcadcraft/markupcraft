@@ -9,20 +9,29 @@
  *   node bin/test-markupcraft-links.mjs [--verbose]
  *
  * Fixtures: testfiles/generated/markup/link-set.pdf + link-set-addendum.pdf (node tools/markupcraft-test/make-link-set.mjs
- * makes them once); skipped with a message when testfiles/ is not there. pdf.js from tools/markupcraft-test (npm install once).
+ * makes them once); when they are not there, the same script makes them in a temporary folder that is removed at the end.
+ * pdf.js from tools/markupcraft-test (npm install once).
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const VERBOSE = process.argv.includes('--verbose');
 const APP = path.join(ROOT, 'public_html/assets/apps/markupcraft/dev');
 const TOOLS = path.join(ROOT, 'tools/markupcraft-test/node_modules');
-const GEN = path.resolve(ROOT, '../testfiles/generated/markup');
-const SET = path.join(GEN, 'link-set.pdf'), ADD = path.join(GEN, 'link-set-addendum.pdf');
+let GEN = path.resolve(ROOT, '../testfiles/generated/markup');
+const inGen = (name) => path.join(GEN, name);
 if (!fs.existsSync(path.join(TOOLS, 'pdfjs-dist'))) { console.error('Run (cd tools/markupcraft-test && npm install) first.'); process.exit(2); }
-if (!fs.existsSync(SET) || !fs.existsSync(ADD)) { console.log('Skipped: no ' + SET + ' (node tools/markupcraft-test/make-link-set.mjs makes it).'); process.exit(0); }
+if (!fs.existsSync(inGen('link-set.pdf')) || !fs.existsSync(inGen('link-set-addendum.pdf'))) {
+  GEN = fs.mkdtempSync(path.join(os.tmpdir(), 'markupcraft-links-'));
+  process.on('exit', () => fs.rmSync(GEN, { recursive: true, force: true }));
+  const made = spawnSync(process.execPath, [path.join(ROOT, 'tools/markupcraft-test/make-link-set.mjs'), '--out', GEN], { encoding: 'utf8' });
+  if (made.status !== 0) { console.error('make-link-set.mjs could not make the two PDFs:\n' + (made.stderr || made.error)); process.exit(1); }
+}
+const SET = inGen('link-set.pdf'), ADD = inGen('link-set-addendum.pdf');
 const imp = (f) => import(pathToFileURL(path.join(APP, f)).href);
 const pdfjs = await import(pathToFileURL(path.join(TOOLS, 'pdfjs-dist/legacy/build/pdf.mjs')).href);
 const PDFLib = await import(pathToFileURL(path.join(ROOT, 'public_html/assets/vendor/pdf-lib/current/pdf-lib.esm.js')).href);
