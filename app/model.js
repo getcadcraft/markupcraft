@@ -236,6 +236,8 @@ class UnsavedSheets extends Set {
   #last = new Map();   // sheet key → the number of its last change
   get now() { return this.#n; }
   add(key) { this.#last.set(key, ++this.#n); return super.add(key); }
+  /** Was a sheet whose key starts with `prefix` changed after `at`? */
+  since(prefix, at) { return [...this.#last].some(([key, n]) => key.startsWith(prefix) && n > at); }
   /** The file whose sheet keys start with `prefix` was written as it was at `at`. An older copy can be written over a newer one (Save pressed twice): then what only the newer one had is unsaved again. */
   saved(prefix, at) { for (const [key, n] of this.#last) if (key.startsWith(prefix)) { if (n > at) super.add(key); else this.delete(key); } }
 }

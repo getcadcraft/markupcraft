@@ -165,6 +165,7 @@ export function mountPages(ctx) {
       await replaceFile(f, r.bytes, a, remap);
       let step = null;
       const swap = async (bytes, which) => {
+        for (const x of files) if (x.id === id) x.readAt = store.dirtySheets.now;   // it goes back to a copy made before: what is changed from here on is not in that (replaceFile)
         busy(t('pages.working'));
         await frame();
         try {
@@ -176,6 +177,11 @@ export function mountPages(ctx) {
           if (which === 'undo') { store.undoStack = []; store.redoStack = [step]; } else { store.undoStack = [step]; store.redoStack = []; }
           status(t(which === 'undo' ? 'replace.undone' : 'replace.redone'));
         } catch (e) {
+          // the file is as it was, and so is its history: the step is back in its place, before what was changed meanwhile
+          const since = store.undoStack.filter((x) => x !== step);
+          store.undoStack = which === 'undo' ? [step, ...since] : since;
+          store.redoStack = which === 'undo' || since.length ? [] : [step];
+          refreshAll();
           await ask(t('pages.failed'), e.message || String(e), [['cancel', t('dlg.ok'), 'btn-plot']]);
         }
         busy('');
@@ -213,6 +219,8 @@ export function mountPages(ctx) {
   async function replaceFile(f, bytes, show = 0, remap = null) {
     ctx.stopCompare();
     const rec = await openPdf(pageEnv(), bytes, { fileId: f.id, name: f.name });
+    // changed since the copy was made (f.readAt): that would be gone with the file the copy takes the place of
+    if (store.dirtySheets.since(f.id + ':', f.readAt)) { await closePdf(rec.doc); throw new Error(t('pages.err.changed')); }
     if (remap) freshIds(f, rec, remap);
     const at = files.indexOf(f);
     for (const k of [...store.dirtySheets]) if (k.startsWith(f.id + ':')) store.dirtySheets.delete(k);

@@ -127,9 +127,11 @@ export function mountFiles(ctx) {
     await frame();
     try { lib = await pdfLib(); } catch (e) { busy(''); status(t('save.load_failed', { error: e.message })); return; }
     const done = [];
-    for (const f of targets) {
-      busy(t('save.saving', { file: f.name }));
+    for (const chosen of targets) {
+      busy(t('save.saving', { file: chosen.name }));
       await frame();
+      const f = files.find((x) => x.id === chosen.id);   // by now its pages can have been changed (then another record stands for the file), or the set closed
+      if (!f) continue;
       try {
         ST.formUi?.flush();   // values typed a moment ago mark their sheets now, before the file is read, not after it
         const at = store.dirtySheets.now;   // what is changed from here on may not be in the file, however long the writing and the save dialog take
@@ -176,6 +178,7 @@ export function mountFiles(ctx) {
       const marked = f.pages.flatMap((pg) => store.onSheet(pg.key)).filter((m) => m.flat && !m.locked && m.type !== 'foreign').map((m) => m.id);
       if (marked.length) flatten = new Set([...(flatten || []), ...marked]);
     }
+    if (back) { ST.formUi?.flush(); f.readAt = store.dirtySheets.now; }   // what is changed from here on may not be in the copy (pages-ui.js replaceFile)
     const ids = back ? new Map() : store.idsInFile(f.id + ':');
     const src = await ctx.baseUi.bytesFor(f);   // the working copy when the page's own content was edited (0.6 DF.14)
     const pages = f.pages.map((pg) => ({ index: pg.index,
