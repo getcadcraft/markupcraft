@@ -54,6 +54,12 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
     };
     return f.storeRead ||= read().catch(() => false).finally(() => { f.storeRead = null; });
   }
+  /** Those of the names the host's store has nothing under, or cannot tell: they stay with the PDF, as another project may have notes there. */
+  async function notHere(names) {
+    const left = [];
+    for (const name of names) { try { if ((await hostStore().read(name))?.length) continue; } catch { /* it stays */ } left.push(name); }
+    return left;
+  }
   /** A file's notes in clear, and its private notes as one new sealed blob (null: none). Sealing failing fails the save. */
   async function sealMine(f, remap, ids = store.idsInFile(f.id + ':')) {
     const notes = [], mine = [];
@@ -84,9 +90,9 @@ export function installNotes({ root, store, view, status, dialog, files, curShee
       if (stored.length && !f.notesUid) f.notesUid = newName();
       const pack = { notes, sealed, stored, ...nameOf(f) };   // named with none left too: the save takes them out of the store
       if (hold || !(stored.length || f.storeKnown.size)) return pack;
-      if (!stored.length) pack.from = [];   // all deleted: older ones do not come back in their place
-      if (!f.notesCopy) return pack;
-      return { ...pack, uid: newName(), copy: false, from: stored.length ? [f.notesUid, ...pack.from] : [] };
+      if (f.notesCopy) Object.assign(pack, { uid: newName(), copy: false, from: [f.notesUid, ...pack.from] });
+      if (!stored.length) pack.from = await notHere(pack.from);   // all deleted: older ones do not come back in their place
+      return pack;
     }
     const late = inStore.filter((b) => !f.storeKnown?.has(b?.iv));   // sealed by Lock since the last save: the store does not have them
     const name = { ...nameOf(f), ...(persist ? {} : { uid: null }), ...(hs ? {} : { copy: true }) };

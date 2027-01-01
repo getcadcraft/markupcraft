@@ -381,6 +381,9 @@ for (const [what, from] of [['a PDF of the desktop app', filed], ['a PDF saved i
   const [, his] = await bySomebody(await (await opened(through)).save('set.pdf'));
   ok(same(his, ['4 only for Bo']), what + ': back with them, after its writer and a browser, theirs are there', his);
   reset();
+  const [without] = await bySomebody(theirs, () => a.store.change('delete', (tx) => tx.remove('mc-bo')));
+  ok(same(mine((await opened(without)).whole('set.pdf')), ALL), what + ', and theirs deleted again: its writer still has all of them', mine((await opened(without)).whole('set.pdf')));
+  ok(!(await bySomebody(without))[1].length, what + ', and theirs deleted again: for them they stay deleted');
 }
 
 section('Pages changed in a browser');
