@@ -163,10 +163,10 @@ export function mountFiles(ctx) {
       if (hf) host.recentPicture(hf, [ui.base, ui.over]);
     }
     if (done.length) status(t('save.done', { list: done.join('; ') }) + (ST.notesUi?.takeFiled() ? ' ' + t('pnotes.filed') : ''));
-    if (unfiled.length) await ask(t('pnotes.unfiled.title'), t('pnotes.unfiled', { list: unfiled.join(', ') }), [['cancel', t('dlg.ok'), 'btn-plot']]);
     syncAutosave();
     refreshToolbar();
     ST.wsSoon?.();   // 2026-12-09: the layout's title bar redraws now, so its " *" clears when the save is done (the tab title follows by its own poll)
+    if (unfiled.length) await ask(t('pnotes.unfiled.title'), t('pnotes.unfiled', { list: unfiled.join(', ') }), [['cancel', t('dlg.ok'), 'btn-plot']]);
   }
 
   /**
