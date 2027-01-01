@@ -51,7 +51,7 @@ export function mountTextEdit(ctx) {
   // `placed`: where the person put a new one, when that is not the whole box (a click: the box round it is the app's)
   function startEdit(m, isNew = false, placed = null) {
     commitEdit();
-    const field = m.type === 'note' ? 'comment' : m.type === 'stamp' ? null : 'text';
+    const field = m.type === 'note' ? 'comment' : m.type === 'stamp' || !m.rect ? null : 'text';   // no box to type in (a line, a measurement): Properties has its comment
     if (!field) { tabTo('props'); return; }
     ST.editing = { m: clone(m), isNew, field, placed: placed || (!isNew && isBox(m) ? wordsBox(m) : m.rect) };
     if (!isNew) { view.hidden = new Set([m.id]); }
@@ -138,8 +138,9 @@ export function mountTextEdit(ctx) {
     if (ed.isNew) {
       if (!value && ed.m.type !== 'note') { status(t('edit.empty', { type: ctx.tlow(ed.m.type) })); view.invalidate(true); return; }
       commitNew({ ...ed.m, [ed.field]: value });
-    } else if (value !== (store.get(ed.m.id)?.[ed.field] || '') || JSON.stringify(ed.m.rect) !== JSON.stringify(store.get(ed.m.id)?.rect)) {
-      store.change(t('undo.edit_text'), (tx) => tx.update(ed.m.id, { [ed.field]: value, ...(ed.m.rect ? { rect: ed.m.rect } : {}) }));
+    } else if (value !== (store.get(ed.m.id)?.[ed.field] || '') || (isBox(ed.m) && JSON.stringify(ed.m.rect) !== JSON.stringify(store.get(ed.m.id)?.rect))) {
+      // a shape's words are not drawn: only the field grew with them, and the shape keeps its size
+      store.change(t('undo.edit_text'), (tx) => tx.update(ed.m.id, { [ed.field]: value, ...(isBox(ed.m) ? { rect: ed.m.rect } : {}) }));
       refreshAll();
     } else said = '';
     status(said);
