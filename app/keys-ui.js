@@ -115,7 +115,7 @@ export function mountKeys(ctx) {
     const pdfs = list.filter((f) => !pics.includes(f));
     if (pics.length) {
       const [x, y] = localXY(e);
-      (async () => { for (const [i, f] of pics.entries()) await insertPicture(f, [x + i * 24, y + i * 24]); })();
+      (async () => { for (const [i, f] of pics.entries()) await insertPicture(f, [x + i * 24, y + i * 24], i > 0); })();
     }
     if (pdfs.length) openFiles(pdfs);
   });
