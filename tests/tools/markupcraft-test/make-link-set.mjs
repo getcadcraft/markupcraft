@@ -10,17 +10,18 @@
  * Callouts on A-101 / A-201: "SEE 3/A-501" (inline), a bubble "5" over "A-501" (stacked), "1/A-301", "DETAIL 2 ON A-501",
  * "4/A-501", "2/A-401" (needs the typed number), "7/A-501" (no view 7: a view miss), "2/A-601" (no such sheet yet: a miss),
  * and codes that must NOT be taken for sheets: "R-19", "W12X26", "2X4", the notes "1 ALL DIMENSIONS …".
- *   node tools/markupcraft-test/make-link-set.mjs [--force]
+ *   node tools/markupcraft-test/make-link-set.mjs [--force] [--out <folder>]   (another folder: bin/test-markupcraft-links.mjs asks for a temporary one)
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../..');
-const OUTDIR = path.resolve(REPO, '../testfiles/generated/markup');
+const out = process.argv.indexOf('--out');
+const OUTDIR = out > 0 ? path.resolve(process.argv[out + 1]) : path.resolve(REPO, '../testfiles/generated/markup');
 const force = process.argv.includes('--force');
-const PDFLib = await import(path.join(REPO, 'public_html/assets/vendor/pdf-lib/current/pdf-lib.esm.js'));
+const PDFLib = await import(pathToFileURL(path.join(REPO, 'public_html/assets/vendor/pdf-lib/current/pdf-lib.esm.js')).href);
 const { PDFDocument, StandardFonts, rgb } = PDFLib;
 const W = 1728, H = 1296;
 const black = rgb(0, 0, 0), grey = rgb(0.45, 0.45, 0.45);

@@ -150,10 +150,13 @@ function pythonVenvs(only) {
     if (!fs.existsSync(req) || fs.existsSync(path.join(dir, 'venv/bin/python'))) continue;
     if (OFFLINE) { out.push(`${d}: Python packages not installed (--offline)`); continue; }
     console.log(`python venv in tests/tools/${d} …`);
+    // A venv whose making or filling failed is taken away: it can hold a python without the packages, and the tests take that
+    // python for the sign that the packages are there, so their checks would fail instead of being skipped, on every later run too.
+    const drop = () => fs.rmSync(path.join(dir, 'venv'), { recursive: true, force: true });
     const mk = spawnSync('python3', ['-m', 'venv', path.join(dir, 'venv')], { stdio: 'inherit' });
-    if (mk.status !== 0) { out.push(`${d}: python3 -m venv failed (install python3-venv), its checks are skipped`); continue; }
+    if (mk.status !== 0) { drop(); out.push(`${d}: python3 -m venv failed (install python3-venv), its checks are skipped`); continue; }
     const pip = spawnSync(path.join(dir, 'venv/bin/pip'), ['install', '-q', '-r', req], { stdio: 'inherit' });
-    if (pip.status !== 0) out.push(`${d}: pip install -r requirements.txt failed`);
+    if (pip.status !== 0) { drop(); out.push(`${d}: pip install -r requirements.txt failed, its checks are skipped`); }
   }
   return out;
 }

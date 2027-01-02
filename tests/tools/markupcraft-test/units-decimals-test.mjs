@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* SPDX-License-Identifier: Apache-2.0 */
-/** units-decimals-test.mjs — FX.1121: the number of decimals a measurement label shows is a setting (auto keeps today's labels). node tools/markupcraft-test/units-decimals-test.mjs */
+/** units-decimals-test.mjs — FX.1121: the number of decimals a measurement label shows is a setting (auto keeps today's labels). node tools/markupcraft-test/units-decimals-test.mjs (npm test runs it as bin/test-markupcraft-units-decimals.mjs) */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
