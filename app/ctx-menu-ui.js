@@ -7,6 +7,7 @@
 import { panButton } from './input-mouse.js';
 import { clipBounds } from './clip.js';
 import { pick } from './geom.js';
+import { withMembers, canGroup, canUngroup } from './groups.js';
 import { el } from './ui-util.js';
 import { t } from './i18n.js';
 
@@ -52,7 +53,7 @@ export function mountCtxMenu(mnt) {
     if (ST.tool === 'content') mnt.baseUi.pickAt(p);
     else if (ST.tool === 'select' || mnt.DRAW_TOOLS.has(ST.tool)) {
       const m = pick(pickable(), p, tolerance(), envOf);
-      if (m && !ST.sel.has(m.id)) { if (ST.tool !== 'select') setTool('select'); ST.sel = new Set([m.id]); refreshSelection(); }
+      if (m && !ST.sel.has(m.id)) { if (ST.tool !== 'select') setTool('select'); ST.sel = withMembers(store, [m.id]); refreshSelection(); }
     }
     const content = ST.tool === 'content';
     const has = content ? mnt.baseUi.selection.length > 0 : editable().length > 0;
@@ -61,6 +62,8 @@ export function mountCtxMenu(mnt) {
       ['cut', 'menu.cut', has, 'Ctrl+X'], ['copy', 'menu.copy', has, 'Ctrl+C'],
       ['paste-here', 'ctx.paste_here', hasClip(), 'Ctrl+V'], ['paste-in-place', 'menu.paste_in_place', hasClip(), 'Ctrl+Shift+V'],
       ['duplicate', 'menu.duplicate', has, 'Ctrl+D'], ['delete', 'menu.delete', has, 'Delete'], null,
+      ...(!content && canGroup(store, ST.sel) ? [['group', 'menu.group', true, 'Ctrl+G']] : []),
+      ...(!content && canUngroup(store, ST.sel) ? [['ungroup', 'menu.ungroup', true, 'Ctrl+Shift+G']] : []),
       ['save-stamp', 'menu.save_stamp', has, ''],
       ...(marks.length ? [['flat', marks.every((m) => m.flat) ? 'ctx.flat.off' : 'ctx.flat.on', true, '']] : []),
       ['insert-picture-here', 'ctx.insert_picture', !!curSheet(), ''], null,

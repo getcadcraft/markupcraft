@@ -48,6 +48,7 @@ export function mountKeys(ctx) {
         ST.pasteHow = how;
       }
       else if (lk === 'd') { e.preventDefault(); duplicate(); }
+      else if (lk === 'g' && !e.altKey) { e.preventDefault(); if (ST.tool !== 'content') act(e.shiftKey ? 'ungroup' : 'group'); }   // NOTES.2
       else if (k === '0') { e.preventDefault(); view.fit('page'); }
       else if (k === '9') { e.preventDefault(); view.fit('width'); }
       else if (k === '=' || k === '+') { e.preventDefault(); view.zoomAt(1.25, view.w / 2, view.h / 2); }

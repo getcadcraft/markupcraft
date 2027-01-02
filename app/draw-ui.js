@@ -13,6 +13,7 @@ import { frame as textFrame, NOTE_SIZE } from './shapes.js';
 import { el } from './ui-util.js';
 import { sketchPoint } from './sketch.js';
 import { holeProblem } from './holes.js';
+import { withMembers, pickedWith, groupsOf } from './groups.js';
 
 export function mountDraw(ctx) {
   const { ST, ui, store, view, settings, cmp, curSheet, curKey, envOf, pickable, tolerance, styleFor, status, followLink, startEdit, currentPicture, placePicture, setTool, updateCursor, newMarkup, commitNew, stampBox, refreshAll, refreshSelection } = ctx;
@@ -58,13 +59,20 @@ export function mountDraw(ctx) {
     const m = pick(pickable(), p, tolerance(), envOf);
     if (m?.link && (e.ctrlKey || e.metaKey)) { followLink(m); return; }   // Ctrl/⌘+click follows a sheet link (0.4 K9)
     if (m) {
+      // a grouped markup picks its whole group; with Alt it is that one markup (NOTES.2)
+      const ids0 = e.altKey ? [m.id] : [...withMembers(store, [m.id])];
       if (e.shiftKey) {
-        if (ST.sel.has(m.id)) ST.sel.delete(m.id); else ST.sel.add(m.id);
+        const on = ST.sel.has(m.id);
+        for (const id of ids0) { if (on) ST.sel.delete(id); else ST.sel.add(id); }
         ST.sel = new Set(ST.sel);
         refreshSelection();
         return;
       }
-      if (!ST.sel.has(m.id)) { ST.sel = new Set([m.id]); refreshSelection(); }
+      if (!ST.sel.has(m.id) || (e.altKey && ST.sel.size > 1)) {
+        ST.sel = new Set(ids0);
+        refreshSelection();
+        if (ids0.length > 1) status(t('grp.selected', { name: groupsOf(store.everything()).get(m.id)?.name || t('grp.unnamed'), n: ids0.length }));
+      }
       const ids = [...ST.sel].filter((id) => store.get(id) && !store.get(id).locked);
       ST.drag = { kind: 'move', ids, m0s: ids.map((id) => clone(store.get(id))), a: p, d: [0, 0], sx, sy, moved: false };
       return;
@@ -102,10 +110,11 @@ export function mountDraw(ctx) {
       segs: (m) => outlineOf(m, envOf(m)).segs,
       filled: (m) => outlineOf(m, envOf(m)).filled,
     });
-    ST.sel = add ? new Set([...ST.sel, ...hits.map((m) => m.id)]) : new Set(hits.map((m) => m.id));
+    const got = pickedWith(store, hits, pickable(), mode === 'window');
+    ST.sel = add ? new Set([...ST.sel, ...got]) : got;
     refreshSelection();
     const sh = d.shape === 'ellipse' ? 'ellipse' : 'lasso';
-    status(hits.length ? t('select.window', { n: hits.length }) : t(mode === 'fence' ? 'select.' + sh + '.none_fence' : mode === 'crossing' ? 'select.' + sh + '.none_touch' : 'select.' + sh + '.none_inside'));
+    status(got.size ? t('select.window', { n: got.size }) : t(mode === 'fence' ? 'select.' + sh + '.none_fence' : mode === 'crossing' ? 'select.' + sh + '.none_touch' : 'select.' + sh + '.none_inside'));
   }
 
   // live previews while dragging: originals hidden on the base canvas, moved copies on the overlay
@@ -136,9 +145,10 @@ export function mountDraw(ctx) {
     const r = [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])];
     const crossing = d.b[0] < d.a[0];
     const hits = pickWindow(pickable(), r, crossing, envOf);
-    ST.sel = add ? new Set([...ST.sel, ...hits.map((m) => m.id)]) : new Set(hits.map((m) => m.id));
+    const got = pickedWith(store, hits, pickable(), !crossing);
+    ST.sel = add ? new Set([...ST.sel, ...got]) : got;
     refreshSelection();
-    status(hits.length ? t('select.window', { n: hits.length }) : t(crossing ? 'select.window.none_touch' : 'select.window.none_inside'));
+    status(got.size ? t('select.window', { n: got.size }) : t(crossing ? 'select.window.none_touch' : 'select.window.none_inside'));
   }
 
   function finishFree(pts) {

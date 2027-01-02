@@ -53,7 +53,8 @@ Shortcuts written with {{key:Mod}} accept either ⌘ or Control on a Mac, and Ct
 
 | Key or action | What it does |
 |---|---|
-| Click | Select a markup |
+| Click | Select a markup (a grouped markup selects its whole group) |
+| {{key:Alt}}-click | Select one member of a group |
 | {{key:Shift}}-click | Add or remove a markup from the selection |
 | Drag left to right on empty sheet | Select what is fully inside the window |
 | Drag right to left on empty sheet | Select what the window touches |
@@ -62,6 +63,7 @@ Shortcuts written with {{key:Mod}} accept either ⌘ or Control on a Mac, and Ct
 | Drag a handle | Resize or reshape ({{key:Shift}}: keep proportions, or 45°) |
 | Arrow keys | Nudge the selection one screen pixel ({{key:Shift}}: ten) |
 | Double-click, or {{key:Enter}} | Edit the text of a text box, callout or note; for a stamp, open {{ui:Properties}} |
+| {{key:Mod+G}} or {{key:Mod+Shift+G}} | Group the selected markups, or ungroup them |
 | {{key:Delete}} or {{key:Backspace}} | Delete the selection |
 | {{key:Esc}} | Select nothing |
 | {{key:Mod+Z}} | Undo |

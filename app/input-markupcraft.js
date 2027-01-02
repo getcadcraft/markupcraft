@@ -91,6 +91,8 @@ export const COMMANDS = [
   C('edit.save-stamp', 'edit', 'bi-collection', A('save-stamp')),
   C('edit.clean-pen', 'edit', 'bi-vector-pen', A('clean-pen')),   // 0.8 EG.55: pen strokes become lines, circles, arcs, rectangles                   // 0.7.1 71.9 (a selection → the tool chest)
   C('edit.duplicate', 'edit', 'bi-files', A('duplicate'), { defKeys: ['Ctrl+D'] }),
+  C('edit.group', 'edit', 'bi-union', A('group'), { defKeys: ['Ctrl+G'] }),   // NOTES.2
+  C('edit.ungroup', 'edit', 'bi-exclude', A('ungroup'), { defKeys: ['Ctrl+Shift+G'] }),
   C('edit.delete', 'edit', 'bi-trash', A('delete'), { defKeys: ['Delete'], fixed: true }),
   C('edit.select-all', 'edit', 'bi-check2-all', A('select-all'), { defKeys: ['Ctrl+A'] }),
   C('edit.select-none', 'edit', 'bi-x-square', A('select-none'), { defKeys: ['Escape'], fixed: true }),
@@ -163,7 +165,7 @@ const RIBBON_TABS = [
     ['r-measure', [lg('tool.measure'), lg('tool.area'), sm('tool.angle'), sm('tool.count'), sm('tool.lengthnote'), sm('tool.areanote')]],
   ]),
   rtab('r-edit', [
-    ['r-clipboard', [lg('edit.paste'), sm('edit.cut'), sm('edit.copy'), sm('edit.duplicate'), sm('edit.paste-in-place'), sm('edit.paste-picture'), sm('edit.insert-picture'), sm('edit.my-objects'), sm('edit.copy-area'), sm('edit.line-up'), sm('edit.save-stamp'), sm('edit.clean-pen'), sm('edit.delete')]],
+    ['r-clipboard', [lg('edit.paste'), sm('edit.cut'), sm('edit.copy'), sm('edit.duplicate'), sm('edit.paste-in-place'), sm('edit.paste-picture'), sm('edit.insert-picture'), sm('edit.my-objects'), sm('edit.copy-area'), sm('edit.line-up'), sm('edit.save-stamp'), sm('edit.clean-pen'), sm('edit.group'), sm('edit.ungroup'), sm('edit.delete')]],
     ['r-selection', [sm('edit.select-all'), sm('edit.select-none'), sm('edit.find')]],
   ]),
   rtab('r-review', [
@@ -195,7 +197,7 @@ const RIBBON_LABELS = {
   'tool.callout': 'tool.callout', 'tool.text': 'tool.text', 'tool.note': 'tool.note', 'tool.stamp': 'tool.stamp', 'tool.calibrate': 'tool.calibrate',
   'tool.measure': 'tool.measure', 'tool.angle': 'tool.angle', 'tool.area': 'tool.area', 'tool.count': 'tool.count', 'tool.lengthnote': 'tool.lengthnote', 'tool.areanote': 'tool.areanote',
   'edit.paste': 'tool.paste', 'edit.cut': 'menu.cut', 'edit.copy': 'tool.copy', 'edit.duplicate': 'menu.duplicate', 'edit.paste-in-place': 'menu.paste_in_place',
-  'edit.paste-picture': L('picture'), 'edit.insert-picture': 'menu.insert_picture', 'edit.my-objects': 'menu.my_objects', 'edit.copy-area': 'menu.copy_area', 'edit.line-up': 'menu.line_up', 'edit.save-stamp': 'menu.save_stamp', 'edit.delete': 'menu.delete', 'edit.select-all': 'menu.select_all', 'edit.select-none': 'menu.select_none', 'edit.find': L('find'),
+  'edit.paste-picture': L('picture'), 'edit.insert-picture': 'menu.insert_picture', 'edit.my-objects': 'menu.my_objects', 'edit.copy-area': 'menu.copy_area', 'edit.line-up': 'menu.line_up', 'edit.save-stamp': 'menu.save_stamp', 'edit.group': 'menu.group', 'edit.ungroup': 'menu.ungroup', 'edit.delete': 'menu.delete', 'edit.select-all': 'menu.select_all', 'edit.select-none': 'menu.select_none', 'edit.find': L('find'),
   'panel.list': 'tab.list', 'panel.punch': 'tab.punch', 'panel.field': 'tab.field', 'panel.chest': 'tab.chest', 'panel.compare': 'tab.compare', 'panel.props': 'tab.props',
   'markups.csv': 'list.csv', 'markups.xlsx': 'list.xlsx', 'markups.summary': L('summary'), 'markups.legend': 'legend.add', 'markups.bcf': L('bcf'), 'markups.bcf-import': 'bcfin.button',
   'punch.add': L('punch-add'), 'punch.csv': 'punch.csv', 'chest.save': L('chest-save'), 'chest.import': 'chest.import', 'chest.export': 'chest.export',
@@ -217,7 +219,7 @@ export const STYLES = {
     format: 'cadcraft-input', version: 1, id: 'review', name: 'input.style.review', builtin: true, layout: 'menubar',
     menus: [
       m('file', ['file.new', 'file.open', '-', 'file.save', 'file.save-flat', 'file.save-clean', 'file.print', '-', 'file.close', '-', 'app.settings', 'app.palette', 'app.help', 'app.about']),
-      m('edit', ['edit.undo', 'edit.redo', '-', 'edit.cut', 'edit.copy', 'edit.paste', 'edit.paste-in-place', 'edit.paste-picture', 'edit.insert-picture', 'edit.my-objects', 'edit.copy-area', 'edit.line-up', 'edit.duplicate', 'edit.delete', '-', 'edit.save-stamp', 'edit.clean-pen', '-', 'edit.select-all', 'edit.select-none', '-', 'edit.find']),
+      m('edit', ['edit.undo', 'edit.redo', '-', 'edit.cut', 'edit.copy', 'edit.paste', 'edit.paste-in-place', 'edit.paste-picture', 'edit.insert-picture', 'edit.my-objects', 'edit.copy-area', 'edit.line-up', 'edit.duplicate', 'edit.group', 'edit.ungroup', 'edit.delete', '-', 'edit.save-stamp', 'edit.clean-pen', '-', 'edit.select-all', 'edit.select-none', '-', 'edit.find']),
       m('view', ['view.prev', 'view.next', 'view.page-mode', 'view.notes-toggle', '-', 'view.zoom-in', 'view.zoom-out', 'view.fit-page', 'view.fit-width', '-', 'view.turn-ccw', 'view.turn-cw', '-', 'tool.pan']),
       m('document', ['pages.rotate-cw', 'pages.rotate-ccw', 'pages.move-up', 'pages.move-down', '-', 'pages.insert-pdf', 'pages.replace', 'pages.insert-blank', 'pages.delete', 'pages.extract', '-', 'pages.ocr', 'pages.slip-sheet', 'pages.batch-links', 'pages.client-review', 'view.takeoff']),
       m('markup', ['tool.select', 'select.box', 'select.ellipse', 'select.lasso', 'tool.content', 'tool.seltext', 'tool.fill', '-', 'tool.pen', 'tool.highlight', 'tool.line', 'tool.arrow', 'tool.arc', 'tool.rect', 'tool.ellipse', 'tool.polyline', 'tool.polygon', '-', 'tool.cloudrect', 'tool.cloud', '-', 'tool.callout', 'tool.text', 'tool.note', 'tool.stamp']),

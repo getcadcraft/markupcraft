@@ -14,6 +14,11 @@
  * full markup (status, punch item, style…) as JSON in a private /MarkupCraft key so it reopens
  * exactly. Area → Polygon /IT /PolygonDimension + /Measure; a count group → ONE Ink annotation
  * (/IT /CountMarks, a ring per mark, /Contents "<group>: n").
+ * A group (NOTES.2, groups.js) is written the standard way: every member after the first names the first with /IRT and
+ * /RT /Group, so other viewers that know grouped annotations treat them as one (they show the first member's author and
+ * comment for the group). Except a sticky note: the released readers would drop one written that way, so only MarkupCraft
+ * sees it in the group. A kept annotation another program grouped with one of our markups is pointed at its new object, unless
+ * it named a sticky note that was itself grouped: then it stands on its own, for the same readers.
  * Each markup's thread (also on read-only annotations kept from the file) is written as reply
  * annotations: Text, /IRT → the markup, /RT /R, /T /M /Contents /NM, an empty appearance (no icon on the
  * sheet); status entries add /StateModel Review /State, which other review tools show as status
@@ -157,7 +162,7 @@ export function privateData(m, rect, line1) {
     v: 1, id: m.id, type: m.type, pts: m.pts, rect: m.rect, rot: m.rot, style: m.style, text: m.text, label: m.label,
     bcfGuid: m.bcfGuid || undefined,   // the BCF topic it was imported as
     subject: m.subject, comment: m.comment, author: m.author, created: m.created, modified: m.modified, status: m.status,
-    punch: m.punch, layer: m.layer || undefined, img: m.type === 'image' ? m.img : undefined, link: m.link || undefined, linkView: m.link && m.linkView ? m.linkView : undefined, legend: m.legend || undefined, fields: Object.keys(m.fields || {}).length ? m.fields : undefined, holes: m.holes?.length ? m.holes : undefined, xd: m.xd || undefined, task: m.task || undefined, voice: m.voice || undefined, decision: m.decision || undefined, flat: m.flat === true ? true : undefined, dim: m.dim || undefined, fileValue: m.fileValue, turned: m.turned, ar: rect.map((v) => Math.round(v * 1000) / 1000), line1,
+    punch: m.punch, layer: m.layer || undefined, img: m.type === 'image' ? m.img : undefined, link: m.link || undefined, linkView: m.link && m.linkView ? m.linkView : undefined, legend: m.legend || undefined, fields: Object.keys(m.fields || {}).length ? m.fields : undefined, holes: m.holes?.length ? m.holes : undefined, xd: m.xd || undefined, task: m.task || undefined, voice: m.voice || undefined, decision: m.decision || undefined, flat: m.flat === true ? true : undefined, dim: m.dim || undefined, fileValue: m.fileValue, turned: m.turned, ar: rect.map((v) => Math.round(v * 1000) / 1000), line1, group: m.group || undefined,
   });
 }
 
@@ -260,6 +265,9 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
     report.pages++;
     // keep the annotations we did not take over
     const keep = [];
+    const regrouped = [];   // kept annotations grouped (/RT /Group) with one we rewrite: [dictionary, the old object's key]
+    const newRefs = new Map();   // the old object's key → the annotation written for it
+    const primaries = new Map();   // group id → its first member's annotation
     const old = page.node.lookupMaybe(N('Annots'), PDFArray);
     if (old) {
       for (let i = 0; i < old.size(); i++) {
@@ -270,7 +278,15 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
         if (dict && (dict.get(N(PRIVATE_LINK_KEY)) !== undefined || (dict.get(N('Subtype')) === N('FileAttachment') && dict.get(N(PRIVATE_PHOTO_KEY)) !== undefined))) { if (item instanceof PDFRef) dropped.push(item); continue; }   // our sheet links and photo attachments: written again below
         if (dict) {
           const irt = dict.get(N('IRT'));
-          if (irt instanceof PDFRef && removeRefs.has(refKey(irt.objectNumber, irt.generationNumber))) { if (item instanceof PDFRef) dropped.push(item); continue; }
+          if (irt instanceof PDFRef && removeRefs.has(refKey(irt.objectNumber, irt.generationNumber))) {
+            // a reply goes with its markup (written again below); a grouped annotation is one of its own and stays
+            if (dict.get(N('RT')) !== N('Group')) { if (item instanceof PDFRef) dropped.push(item); continue; }
+            // Not when that one is a sticky note itself grouped: the released readers leave such a note alone, so they keep this
+            // one; naming the note as it is written again would have them drop it. It then stands on its own.
+            const up = ctx.lookupMaybe(irt, PDFDict);
+            const chained = up?.get(N('Subtype')) === N('Text') && up.get(N('RT')) === N('Group');
+            regrouped.push([dict, chained ? '' : refKey(irt.objectNumber, irt.generationNumber)]);
+          }
           const parent = dict.get(N('Parent'));
           const sub = dict.get(N('Subtype'));
           if (sub === N('Popup') && parent instanceof PDFRef && removeRefs.has(refKey(parent.objectNumber, parent.generationNumber))) { if (item instanceof PDFRef) dropped.push(item); continue; }
@@ -386,7 +402,19 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
         continue;
       }
       if (m.layer && ocgOf.has(m.layer)) d.OC = ocgOf.get(m.layer);
+      // A sticky note (/Text) never names a markup of ours: the released readers (0.16, 0.17) take a /Text with /IRT for a reply or
+      // skip it before they look at /MarkupCraft, and drop it on save. Its group is then in its private data alone.
+      const gid = m.group?.id || '';
+      if (gid && primaries.has(gid) && d.Subtype !== 'Text') { d.IRT = primaries.get(gid); d.RT = 'Group'; }
+      else {
+        // grouped by another program with an annotation we leave as it is: still grouped with it
+        const was = refOf(m.src?.ref), old = was ? ctx.lookupMaybe(was, PDFDict) : null;
+        const up = old?.get(N('RT')) === N('Group') ? old.get(N('IRT')) : null;
+        if (up instanceof PDFRef && !removeRefs.has(refKey(up.objectNumber, up.generationNumber))) { d.IRT = up; d.RT = 'Group'; }
+      }
       const annotRef = ctx.register(ctx.obj(d));
+      if (gid && !primaries.has(gid)) primaries.set(gid, annotRef);
+      if (m.src?.ref) newRefs.set(m.src.ref, annotRef);
       const lp = m.link && linkPage ? linkPage(m.link, m) : null;
       const lpi = lp && typeof lp === 'object' ? lp.index : lp;
       if (Number.isInteger(lpi) && pdfPages[lpi]) {
@@ -400,6 +428,10 @@ export async function writeMarkedUp(lib, bytes, { pages = [], removeRefs = new S
       report.written++;
 
       writeThread(m, annotRef, rect);
+    }
+    for (const [dict, was] of regrouped) {
+      const now = newRefs.get(was);
+      if (now) dict.set(N('IRT'), now); else { dict.delete(N('IRT')); dict.delete(N('RT')); }   // its markup was deleted, or was chained (above)
     }
     page.node.set(N('Annots'), ctx.obj(keep));
 
